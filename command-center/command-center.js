@@ -322,19 +322,20 @@
     var mode = state === "in" ? "live" :
       state === "post" ? "postgame" : "pregame";
 
-    var visibleSections = {
+var visibleSections = {
       "sh-command-team-stats": mode !== "pregame",
       "sh-command-period-stats": mode !== "pregame",
       "sh-command-game-flow": mode !== "pregame",
       "sh-command-game-leaders": mode !== "pregame",
       "sh-command-player-stats": mode !== "pregame",
-      "sh-command-season-results": true,
+      "sh-command-season-results": mode !== "live",
       "sh-home-away": mode === "pregame",
       "sh-scoring-trend": false,
       "sh-command-pregame": false,
-      "sh-command-stat-comparison": mode === "pregame"
+      "sh-command-stat-comparison": mode === "pregame",
+      "sh-pregame-intelligence-suite": mode === "pregame"
     };
-
+     
     Object.keys(visibleSections).forEach(function (id) {
       var element = document.getElementById(id);
 
