@@ -1,0 +1,2317 @@
+/* =========================================
+   SIENAHOOP METRO CONFERENCE CENTER    FULL DISPLAY STYLES
+========================================= */
+#metro-center {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    color: #202a35;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+#metro-center *,
+#metro-center *:before,
+#metro-center *:after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+#metro-center .metro-center-header {
+    background: linear-gradient(115deg, #003A70 0%, #00264a 75%, #C8102E 100%);
+    color: #fff;
+    padding: 38px 34px;
+    border-bottom: 5px solid #C8102E;
+    text-align: left;
+}
+
+#metro-center .metro-center-kicker {
+    color: #dce8f4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+#metro-center .metro-center-header h1 {
+    color: #fff;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+#metro-center .metro-center-header p {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin: 0;
+}
+
+/* MAIN CONTENT */
+
+#metro-center .metro-center-content {
+    background: #eef1f5;
+    padding: 25px;
+}
+
+#metro-center-status {
+    background: #fff;
+    border-left: 4px solid #003A70;
+    border-radius: 3px;
+    padding: 13px 16px;
+    margin-bottom: 24px;
+    color: #344252;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#metro-center .metro-center-intro {
+    border-bottom: 1px solid #d5dce4;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+#metro-center .metro-center-intro h2 {
+    color: #003A70;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    margin: 0 0 6px;
+}
+
+#metro-center .metro-center-intro p {
+    color: #647181;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* SECTION HEADINGS */
+
+#metro-center .metro-section {
+    margin: 0 0 34px;
+}
+
+#metro-center .metro-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #003A70;
+    border-bottom: 4px solid #C8102E;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 4px 4px 0 0;
+}
+
+#metro-center .metro-section-heading > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    background: #C8102E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 3px;
+}
+
+#metro-center .metro-section-heading h2 {
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: .5px;
+    margin: 0;
+}
+
+#metro-center .metro-section-note {
+    color: #687584;
+    font-size: 12px;
+    margin: 0 0 16px;
+}
+
+/* STANDINGS TABLE */
+
+#metro-center .metro-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #dce2e9;
+    border-radius: 4px;
+}
+
+#metro-center .metro-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    background: #fff;
+}
+
+#metro-center .metro-table th {
+    background: #003A70;
+    color: #fff;
+    padding: 14px 13px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-align: center;
+    white-space: nowrap;
+    border: 0;
+}
+
+#metro-center .metro-table th:first-child {
+    text-align: left;
+    padding-left: 18px;
+}
+
+#metro-center .metro-table td {
+    padding: 12px 13px;
+    color: #344252;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e7ebef;
+    white-space: nowrap;
+}
+
+#metro-center .metro-table tbody tr:nth-child(even) {
+    background: #f5f7fa;
+}
+
+#metro-center .metro-table tbody tr:hover {
+    background: #eaf1f8;
+}
+
+#metro-center .metro-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#metro-center .metro-table td.metro-team-name {
+    color: #003A70;
+    font-weight: 800;
+    text-align: left;
+    padding-left: 18px;
+}
+
+/* PLAYER LEADER GRID */
+
+#metro-center .metro-leader-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+#metro-center .metro-leader-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dce2e9;
+    border-top: 4px solid #003A70;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 30, 60, .05);
+}
+
+#metro-center .metro-leader-card h3 {
+    background: #f7f8fa;
+    color: #003A70;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e7ed;
+}
+
+/* INDIVIDUAL PLAYER ROW */
+
+#metro-center .metro-leader-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 13px;
+    min-height: 66px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+#metro-center .metro-leader-row:last-child {
+    border-bottom: 0;
+}
+
+#metro-center .metro-player-image {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e5ebf1;
+    border: 1px solid #d7e0e9;
+}
+
+#metro-center .metro-player-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+#metro-center .metro-player-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #003A70;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+#metro-center .metro-player-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    gap: 4px;
+}
+
+#metro-center .metro-player-info strong {
+    color: #263648;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+#metro-center .metro-player-info span {
+    color: #7a8795;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+#metro-center .metro-player-stat {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 48px;
+}
+
+#metro-center .metro-player-stat strong {
+    color: #C8102E;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+#metro-center .metro-player-stat span {
+    color: #82909e;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#metro-center .metro-empty {
+    color: #7a8795;
+    font-size: 12px;
+    padding: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    #metro-center .metro-center-header {
+        padding: 27px 20px;
+    }
+
+    #metro-center .metro-center-header h1 {
+        font-size: 24px;
+    }
+
+    #metro-center .metro-center-content {
+        padding: 15px;
+    }
+
+    #metro-center .metro-leader-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    #metro-center .metro-section-heading h2 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    #metro-center .metro-player-image {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    #metro-center .metro-player-info strong {
+        font-size: 11px;
+    }
+
+    #metro-center .metro-player-stat strong {
+        font-size: 15px;
+    }
+}
+
+/* SIENA TEAM STATISTICS */
+
+#metro-center .metro-siena-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#metro-center .metro-siena-stat-card {
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-top: 4px solid #C8102E;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#metro-center .metro-siena-stat-card h3 {
+    background: #f7f8fa;
+    color: #003A70;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 13px 15px;
+    margin: 0;
+    border-bottom: 1px solid #e2e7ed;
+}
+
+#metro-center .metro-siena-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+#metro-center .metro-siena-stat-row:last-child {
+    border-bottom: 0;
+}
+
+#metro-center .metro-siena-stat-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: #344252;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#metro-center .metro-siena-stat-value {
+    flex: 0 0 auto;
+    color: #003A70;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+#metro-center .metro-siena-stat-rank {
+    flex: 0 0 auto;
+    color: #8995a2;
+    font-size: 10px;
+    min-width: 65px;
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    #metro-center .metro-siena-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SIENA VS METRO COMPARISON */
+
+#metro-center .metro-comparison-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+    border: 1px solid #d7dce2;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+#metro-center .metro-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 13px;
+}
+
+#metro-center .metro-comparison-table th {
+    padding: 13px 12px;
+    background: #003A70;
+    color: #ffffff;
+    text-align: left;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+#metro-center .metro-comparison-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e8ec;
+    color: #303943;
+    white-space: nowrap;
+}
+
+#metro-center .metro-comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#metro-center .metro-comparison-table tbody tr:nth-child(even) {
+    background: #f4f6f8;
+}
+
+#metro-center .metro-comparison-table td.metro-comparison-siena {
+    background: #e8f0f7;
+    color: #003A70;
+    font-weight: 900;
+}
+
+#metro-center .metro-comparison-table th:nth-child(2) {
+    background: #C8102E;
+}
+
+@media (max-width: 600px) {
+    #metro-center .metro-comparison-table {
+        font-size: 12px;
+    }
+
+    #metro-center .metro-comparison-table th,
+    #metro-center .metro-comparison-table td {
+        padding: 10px 8px;
+    }
+}
+
+/* METRO TEAM STATISTICAL RANKINGS */
+
+#metro-center .metro-team-rank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+#metro-center .metro-team-rank-card {
+    background: #ffffff;
+    border: 1px solid #d7dce2;
+    border-top: 4px solid #003A70;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#metro-center .metro-team-rank-card h3 {
+    margin: 0;
+    padding: 13px 14px;
+    background: #f1f4f7;
+    color: #003A70;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#metro-center .metro-team-rank-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-top: 1px solid #e8ebef;
+    color: #303943;
+    font-size: 12px;
+}
+
+#metro-center .metro-team-rank-number {
+    color: #7b8793;
+    font-weight: 800;
+    text-align: center;
+}
+
+#metro-center .metro-team-rank-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#metro-center .metro-team-rank-value {
+    color: #003A70;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+#metro-center .metro-team-rank-siena {
+    background: #e8f0f7;
+    border-left: 3px solid #C8102E;
+}
+
+#metro-center .metro-team-rank-siena .metro-team-rank-number,
+#metro-center .metro-team-rank-siena .metro-team-rank-name,
+#metro-center .metro-team-rank-siena .metro-team-rank-value {
+    color: #003A70;
+    font-weight: 900;
+}
+
+@media (max-width: 850px) {
+    #metro-center .metro-team-rank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    #metro-center .metro-team-rank-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SECTION 06 — METRO GAME RESULTS & SCHEDULE */
+
+#metro-center .metro-games-section {
+    margin-top: 28px;
+}
+
+#metro-center .metro-games-subheading {
+    margin: 22px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #003A70;
+    color: #003A70;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+#metro-center .metro-games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#metro-center .metro-game-card {
+    position: relative;
+    padding: 13px 15px;
+    background: #ffffff;
+    border: 1px solid #d8dee5;
+    border-left: 4px solid #003A70;
+    border-radius: 5px;
+}
+
+#metro-center .metro-game-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    color: #687586;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#metro-center .metro-game-status {
+    color: #003A70;
+    text-align: right;
+}
+
+#metro-center .metro-game-team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+    color: #263342;
+    font-size: 14px;
+}
+
+#metro-center .metro-game-team-name {
+    min-width: 0;
+}
+
+#metro-center .metro-game-score {
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#metro-center .metro-game-winner {
+    color: #003A70;
+    font-weight: 800;
+}
+
+#metro-center .metro-game-siena {
+    border: 2px solid #b99a45;
+    border-left: 5px solid #b99a45;
+    background: #fffdf6;
+}
+
+#metro-center .metro-game-siena-label {
+    margin-top: 8px;
+    color: #78601e;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+#metro-center .metro-game-live {
+    border: 2px solid #C8102E;
+    border-left: 6px solid #C8102E;
+    background: #fff5f5;
+    box-shadow: 0 2px 8px rgba(200, 16, 46, 0.12);
+}
+
+#metro-center .metro-game-live .metro-game-status {
+    color: #C8102E;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+#metro-center .metro-game-live .metro-game-score {
+    color: #003A70;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+#metro-center .metro-live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #C8102E;
+    vertical-align: middle;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.14);
+    animation: metroLivePulse 1.4s infinite;
+}
+
+@keyframes metroLivePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@media (max-width: 700px) {
+    #metro-center .metro-games-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SECTION 06 — TEAM LOGOS */
+
+#metro-center .metro-game-team-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+#metro-center .metro-game-team-logo {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#metro-center .metro-game-team-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* SECTION 06 — LIVE GAME INDICATOR */
+
+#metro-center .metro-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #C8102E;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+}
+
+#metro-center .metro-movement {
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 800;
+    width: 85px;
+}
+
+#metro-center .metro-movement-up {
+    color: #16803c;
+    font-weight: 900;
+}
+
+#metro-center .metro-movement-down {
+    color: #C8102E;
+    font-weight: 900;
+}
+
+#metro-center .metro-movement-none {
+    color: #888888;
+    font-weight: 700;
+}
+
+/* SIENA CONFERENCE RANKING TRACKER — METRO THEME */
+
+#metro-center .metro-siena-ranking-tracker {
+    background: #ffffff;
+    color: #252525;
+    border: 1px solid #003A70;
+}
+
+#metro-center .metro-siena-ranking-tracker .metro-section-note {
+    color: #555555;
+}
+
+#metro-center .metro-siena-rank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#metro-center .metro-siena-rank-card {
+    background: #f2f4f7;
+    border: 1px solid #003A70;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    min-width: 0;
+}
+
+#metro-center .metro-siena-rank-label {
+    color: #252525;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    min-height: 34px;
+}
+
+#metro-center .metro-siena-rank-number {
+    color: #003A70;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 6px 0;
+}
+
+#metro-center .metro-siena-rank-value {
+    color: #252525;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#metro-center .metro-siena-rank-movement-wrap {
+    min-height: 22px;
+    margin: 2px 0 5px;
+}
+
+#metro-center .metro-siena-rank-movement {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #A7ADB4;
+}
+
+#metro-center .metro-rank-up {
+    color: #003A70;
+}
+
+#metro-center .metro-rank-down {
+    color: #C8102E;
+}
+
+@media (max-width: 600px) {
+    #metro-center .metro-siena-rank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #metro-center .metro-siena-rank-card {
+        padding: 11px 7px;
+    }
+}
+
+/* SIENA RANKING MOVEMENT INDICATORS */
+
+/* SIENA RANK + MOVEMENT INLINE LAYOUT */
+
+#metro-center .metro-siena-rank-position {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 4px;
+}
+
+#metro-center .metro-siena-rank-position .metro-siena-rank-number {
+    margin: 0;
+}
+
+#metro-center .metro-siena-rank-position .metro-siena-rank-movement-wrap {
+    min-height: 0;
+    margin: 0;
+}
+
+#metro-center .metro-siena-rank-position .metro-siena-rank-movement {
+    font-size: 15px;
+    font-weight: 800;
+}
+/* SIENA SEASON-LONG RANKING HISTORY */
+
+#metro-center .metro-siena-history {
+    margin-top: 24px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #003A70;
+    border-radius: 8px;
+    color: #252525;
+}
+
+#metro-center .metro-siena-history-heading {
+    border-bottom: 2px solid #003A70;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+#metro-center .metro-siena-history-heading h3 {
+    color: #003A70;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+#metro-center .metro-siena-history-heading p {
+    color: #666666;
+    font-size: 11px;
+    margin: 0;
+}
+
+#metro-center .metro-siena-history-controls {
+    margin-bottom: 15px;
+}
+
+#metro-center .metro-siena-history-controls label {
+    display: block;
+    color: #252525;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+#metro-center .metro-siena-history-controls select {
+    max-width: 100%;
+    min-width: 210px;
+    min-height: 42px;
+    height: 42px;
+    padding: 8px 12px;
+    line-height: 24px;
+    box-sizing: border-box;
+    border: 1px solid #003A70;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #252525;
+    font-size: 14px;
+}
+
+#metro-center #metro-siena-history-chart {
+    width: 100%;
+    overflow: hidden;
+}
+
+#metro-center #metro-siena-history-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#metro-center .metro-siena-history-note {
+    color: #666666;
+    font-size: 12px;
+    text-align: center;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+    #metro-center .metro-siena-history {
+        padding: 12px 8px;
+    }
+
+    #metro-center .metro-siena-history-controls select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* GAME DETAIL EXPANSION */
+
+.metro-game-detail-content {
+    margin-top: 12px;
+    padding: 14px;
+    background: #101812;
+    border: 1px solid #b99a45;
+    border-radius: 6px;
+    color: #eeeeee;
+}
+
+.metro-game-detail-content h4 {
+    margin: 16px 0 10px;
+    padding-bottom: 7px;
+    color: #b99a45;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(185, 154, 69, 0.4);
+}
+
+.metro-game-detail-content h4:first-child {
+    margin-top: 0;
+}
+
+.metro-game-detail-scoring {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metro-game-detail-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(32px, auto));
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.metro-game-detail-row strong:first-child {
+    color: #ffffff;
+}
+
+.metro-game-detail-row span,
+.metro-game-detail-row strong:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.metro-game-detail-row strong:last-child {
+    color: #d6b65d;
+}
+
+.metro-game-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.metro-game-detail-team {
+    min-width: 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(185, 154, 69, 0.25);
+    border-radius: 5px;
+}
+
+.metro-game-detail-team > strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #d6b65d;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.metro-game-detail-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.metro-game-detail-stat:last-child {
+    border-bottom: 0;
+}
+
+.metro-game-detail-stat span:first-child {
+    color: #bfc7c0;
+}
+
+.metro-game-detail-stat span:last-child {
+    flex-shrink: 0;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 600px) {
+    .metro-game-detail-content {
+        padding: 9px;
+    }
+
+    .metro-game-detail-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .metro-game-detail-row {
+        gap: 7px;
+        font-size: 12px;
+    }
+}
+
+/* GAME LEADER HEADSHOTS */
+
+.metro-game-detail-leader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.metro-game-detail-leader img {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    max-width: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #b99a45;
+}
+
+.metro-game-detail-leader-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.metro-game-detail-leader-info span {
+    color: #bfc7c0;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.metro-game-detail-leader-info strong {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.metro-game-detail-leader > b {
+    color: #d6b65d;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* GAME LEADER AVATAR FALLBACK */
+
+.metro-game-detail-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #b99a45;
+    color: #101812;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* GAME LEADER TEXT ALIGNMENT */
+
+.metro-game-detail-leader-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.metro-game-detail-leader-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.metro-game-detail-leader > b {
+    flex-shrink: 0;
+    min-width: 35px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* FULL PLAYER BOX SCORE */
+
+.metro-game-detail-boxscore-team {
+    margin-top: 14px;
+}
+
+.metro-game-detail-boxscore-team h5 {
+    margin: 0 0 8px;
+    color: #d6b65d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.metro-game-detail-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid rgba(185, 154, 69, 0.3);
+    border-radius: 5px;
+}
+
+.metro-game-detail-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.metro-game-detail-table th {
+    padding: 9px 7px;
+    background: #1d2a20;
+    color: #d6b65d;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid #b99a45;
+}
+
+.metro-game-detail-table th:first-child {
+    text-align: left;
+}
+
+.metro-game-detail-table td {
+    padding: 8px 7px;
+    color: #eeeeee;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-variant-numeric: tabular-nums;
+}
+
+.metro-game-detail-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.metro-game-detail-table td.metro-boxscore-player {
+    min-width: 145px;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+}
+
+.metro-boxscore-starter {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 4px;
+    background: rgba(185, 154, 69, 0.2);
+    color: #d6b65d;
+    border-radius: 3px;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+}
+
+/* BOX SCORE READABILITY FIX */
+
+.metro-game-detail-table {
+    background: #18251c !important;
+    color: #ffffff !important;
+}
+
+.metro-game-detail-table th {
+    background: #26382b !important;
+    color: #f1d477 !important;
+}
+
+.metro-game-detail-table td {
+    background: #18251c !important;
+    color: #ffffff !important;
+}
+
+.metro-game-detail-table tbody tr:nth-child(even) td {
+    background: #223126 !important;
+    color: #ffffff !important;
+}
+
+.metro-game-detail-table td.metro-boxscore-player {
+    color: #ffffff !important;
+}
+
+.metro-boxscore-starter {
+    background: #b99a45 !important;
+    color: #101812 !important;
+}
+
+/* STARTER BADGE PLACEMENT */
+
+.metro-game-detail-table td.metro-boxscore-player {
+    white-space: normal !important;
+    min-width: 145px;
+    line-height: 1.4;
+}
+
+.metro-boxscore-starter {
+    display: block !important;
+    width: fit-content;
+    margin: 4px 0 0 !important;
+    padding: 2px 6px;
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+}
+
+/* PLAYER NAME COLUMN SPACING FIX */
+
+.metro-game-detail-table {
+    min-width: 850px !important;
+    table-layout: auto !important;
+}
+
+.metro-game-detail-table th:first-child,
+.metro-game-detail-table td.metro-boxscore-player {
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+.metro-game-detail-table td.metro-boxscore-player {
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    line-height: 1.5 !important;
+    vertical-align: middle;
+}
+
+.metro-boxscore-starter {
+    display: block !important;
+    margin-top: 5px !important;
+}
+
+/* =========================================
+   METRO CENTER — GAME DETAILS THEME
+========================================= */
+
+/* MAIN DETAILS PANEL */
+
+#metro-center .metro-game-detail-content {
+    background: #ffffff !important;
+    color: #344252 !important;
+    border: 1px solid #dce2e9 !important;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 30, 60, .05);
+}
+
+/* DETAIL SECTION HEADINGS */
+
+#metro-center .metro-game-detail-content h4 {
+    color: #003A70 !important;
+    border-bottom: 2px solid #003A70 !important;
+}
+
+/* SCORING BY HALF */
+
+#metro-center .metro-game-detail-row {
+    background: #f5f7fa !important;
+    border: 1px solid #e2e7ed;
+    color: #344252 !important;
+}
+
+#metro-center .metro-game-detail-row strong:first-child {
+    color: #003A70 !important;
+}
+
+#metro-center .metro-game-detail-row strong:last-child {
+    color: #C8102E !important;
+}
+
+/* TEAM STATISTICS */
+
+#metro-center .metro-game-detail-team {
+    background: #ffffff !important;
+    border: 1px solid #dce2e9 !important;
+}
+
+#metro-center .metro-game-detail-team > strong {
+    color: #003A70 !important;
+}
+
+#metro-center .metro-game-detail-stat {
+    border-bottom-color: #edf0f3 !important;
+}
+
+#metro-center .metro-game-detail-stat span:first-child {
+    color: #647181 !important;
+}
+
+#metro-center .metro-game-detail-stat span:last-child {
+    color: #263648 !important;
+}
+
+/* GAME LEADERS */
+
+#metro-center .metro-game-detail-leader {
+    border-bottom-color: #edf0f3 !important;
+}
+
+#metro-center .metro-game-detail-leader-info span {
+    color: #7a8795 !important;
+}
+
+#metro-center .metro-game-detail-leader-info strong {
+    color: #263648 !important;
+}
+
+#metro-center .metro-game-detail-leader > b {
+    color: #C8102E !important;
+}
+
+#metro-center .metro-game-detail-leader img {
+    border-color: #003A70 !important;
+}
+
+#metro-center .metro-game-detail-avatar {
+    background: #003A70 !important;
+    color: #ffffff !important;
+}
+
+/* FULL PLAYER BOX SCORE */
+
+#metro-center .metro-game-detail-boxscore-team h5 {
+    color: #003A70 !important;
+}
+
+#metro-center .metro-game-detail-table {
+    background: #ffffff !important;
+    color: #344252 !important;
+}
+
+#metro-center .metro-game-detail-table th {
+    background: #003A70 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #C8102E !important;
+}
+
+#metro-center .metro-game-detail-table td {
+    background: #ffffff !important;
+    color: #344252 !important;
+}
+
+#metro-center .metro-game-detail-table tbody tr:nth-child(even) td {
+    background: #f5f7fa !important;
+    color: #344252 !important;
+}
+
+#metro-center .metro-game-detail-table td.metro-boxscore-player {
+    color: #003A70 !important;
+}
+
+#metro-center .metro-boxscore-starter {
+    background: #C8102E !important;
+    color: #ffffff !important;
+}
+
+/* GAME DETAILS BUTTON */
+
+#metro-center .metro-game-details-toggle {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 13px;
+    background: #003A70 !important;
+    color: #ffffff !important;
+    border: 1px solid #003A70 !important;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    cursor: pointer;
+}
+
+#metro-center .metro-game-details-toggle:hover {
+    background: #C8102E !important;
+    color: #ffffff !important;
+    border-color: #C8102E !important;
+}
+
+
+/* =========================================
+   METRO CENTER — DATA SOURCES PANEL
+========================================= */
+
+#metro-center .metro-data-sources {
+    border: 3px solid #003A70;
+    border-radius: 3px;
+    background: #ffffff;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+#metro-center .metro-data-sources .metro-section-heading {
+    border-radius: 0;
+    margin-bottom: 0;
+}
+
+
+/* Section 10 — Methodology subsection headings */
+
+#metro-center #metro-methodology-content h3 {
+    color: #003A70;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 24px 0 10px;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #d5dce3;
+    background: none;
+    border-radius: 0;
+    background: #eef3f7;
+padding: 8px 12px;
+}
+
+
+/* Section 10 — Advanced Metric Definitions spacing */
+
+#metro-center #metro-methodology-content h3:nth-of-type(2) + p {
+    line-height: 1.7;
+    margin-top: 12px;
+    margin-bottom: 18px;
+}
+
+
+#metro-center #metro-methodology-content h3:first-child {
+    margin-top: 8px;
+}
+
+
+#metro-center .metro-data-sources .metro-section-content {
+    padding: 12px 18px;
+}
+
+#metro-center .metro-data-sources .metro-section-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#metro-center .metro-data-sources .metro-section-content li {
+    margin: 0;
+    padding: 10px 0;
+    color: #344252;
+    font-size: 13px;
+    line-height: 1.6;
+    border-bottom: 1px solid #dce2e9;
+}
+
+#metro-center .metro-data-sources .metro-section-content li:last-child {
+    border-bottom: none;
+}
+
+#metro-center .metro-data-sources .metro-section-content strong {
+    color: #003A70;
+    font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+    #metro-center .metro-data-sources .metro-section-content {
+        padding: 10px 12px;
+    }
+}
+
+
+/* LAST UPDATED INDICATOR */
+
+#metro-center .metro-data-last-updated {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 11px 13px;
+    background: #f5f7fa;
+    border-left: 4px solid #C8102E;
+    border-radius: 4px;
+}
+
+#metro-center .metro-data-last-updated span {
+    color: #647181;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .8px;
+}
+
+#metro-center .metro-data-last-updated strong {
+    color: #003A70;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+@media screen and (max-width: 600px) {
+    #metro-center .metro-data-last-updated {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #metro-center .metro-data-last-updated strong {
+        text-align: left;
+    }
+}
+
+/* =========================================
+   SECTION 09 — ADVANCED TEAM STATISTICS
+========================================= */
+
+#metro-center .metro-advanced-stats {
+    margin-top: 30px;
+}
+
+/* SECTION HEADER */
+
+#metro-center .metro-advanced-stats .metro-section-note {
+    color: #647181;
+    line-height: 1.6;
+}
+
+/* METRIC SELECTOR */
+
+#metro-center .metro-advanced-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-left: 4px solid #C8102E;
+    border-radius: 5px;
+}
+
+#metro-center .metro-advanced-controls label {
+    color: #003A70;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .8px;
+}
+
+#metro-center .metro-advanced-controls select {
+    flex: 1 1 240px;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 12px;
+    background: #ffffff;
+    color: #263648;
+    border: 1px solid #003A70;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* RANKINGS TABLE */
+
+#metro-center .metro-advanced-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 30, 60, .05);
+}
+
+#metro-center .metro-advanced-table {
+    width: 100%;
+    min-width: 430px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    background: #ffffff;
+}
+
+#metro-center .metro-advanced-table th {
+    padding: 14px 15px;
+    background: #003A70;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-align: center;
+    white-space: nowrap;
+    border: 0;
+    border-bottom: 3px solid #C8102E;
+}
+
+#metro-center .metro-advanced-table th:nth-child(2) {
+    text-align: left;
+}
+
+#metro-center .metro-advanced-table td {
+    padding: 12px 15px;
+    color: #344252;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e7ebef;
+    font-variant-numeric: tabular-nums;
+}
+
+#metro-center .metro-advanced-table td:nth-child(2) {
+    color: #003A70;
+    font-weight: 800;
+    text-align: left;
+}
+
+#metro-center .metro-advanced-table td:last-child {
+    font-weight: 900;
+    font-size: 14px;
+}
+
+#metro-center .metro-advanced-table tbody tr:nth-child(even) {
+    background: #f5f7fa;
+}
+
+#metro-center .metro-advanced-table tbody tr:hover {
+    background: #eaf1f8;
+}
+
+#metro-center .metro-advanced-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* SIENA HIGHLIGHT — GREEN AND GOLD */
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena {
+    background: #101812;
+    outline: 2px solid #b99a45;
+    outline-offset: -2px;
+}
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena td {
+    background: #101812;
+    color: #ffffff;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(185, 154, 69, .35);
+}
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena td:first-child {
+    color: #d6b65d;
+    border-left: 5px solid #b99a45;
+}
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena td:nth-child(2) {
+    color: #d6b65d;
+}
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena td:last-child {
+    color: #ffffff;
+}
+
+#metro-center .metro-advanced-table tbody tr.metro-advanced-siena:hover td {
+    background: #1b2a20;
+}
+
+/* FORMULA AND EXPLANATION PANEL */
+
+#metro-center .metro-advanced-explanation {
+    margin-top: 18px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-left: 4px solid #003A70;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 30, 60, .04);
+}
+
+#metro-center .metro-advanced-explanation h3 {
+    margin: 0 0 12px;
+    padding-bottom: 9px;
+    color: #003A70;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #C8102E;
+}
+
+#metro-center .metro-advanced-explanation p {
+    margin: 9px 0;
+    color: #344252;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+#metro-center .metro-advanced-explanation strong {
+    color: #003A70;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    #metro-center .metro-advanced-controls {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+
+#metro-center .metro-advanced-controls select,
+#metro-center .metro-advanced-controls select option {
+    color: #101812 !important;
+    background: #ffffff !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+}
+
+#metro-center .metro-advanced-controls select {
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 12px;
+    line-height: 1.5;
+    border: 2px solid #003A70;
+    border-radius: 5px;
+    opacity: 1;
+    -webkit-text-fill-color: #101812;
+}
+
+    #metro-center .metro-advanced-table th,
+    #metro-center .metro-advanced-table td {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+
+    #metro-center .metro-advanced-explanation {
+        padding: 13px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #metro-center #metro-advanced-metric {
+        color: #101812 !important;
+        background-color: #ffffff !important;
+        -webkit-text-fill-color: #101812 !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        height: 80px !important;
+        min-height: 80px !important;
+        padding: 20px 14px !important;
+        border: 2px solid #003A70 !important;
+        opacity: 1 !important;
+        line-height: 36px !important;
+        box-sizing: border-box !important;
+        vertical-align: middle !important;
+        text-indent: 0 !important;
+        text-align: left !important;
+        overflow: visible !important;
+        appearance: auto !important;
+        -webkit-appearance: menulist !important;
+    }
+}
+/* =========================================
+   SECTION 9 — CUSTOM STATISTIC SELECTOR
+========================================= */
+#metro-center .metro-advanced-picker {
+    position: relative;
+    width: 100%;
+    flex: 1 1 240px;
+}
+#metro-center #metro-advanced-picker-button {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    background: #ffffff;
+    color: #101812;
+    border: 2px solid #003A70;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+#metro-center #metro-advanced-picker-options {
+    width: 100%;
+    margin-top: 6px;
+    background: #ffffff;
+    border: 2px solid #003A70;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+}
+
+#metro-center #metro-advanced-picker-options button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #101812;
+    border: 0;
+    border-bottom: 1px solid #dce2e9;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+#metro-center #metro-advanced-picker-options button:last-child {
+    border-bottom: 0;
+}
+
+#metro-center #metro-advanced-picker-options button:active {
+    background: #eaf1f8;
+}
+
+@media screen and (max-width: 600px) {
+    #metro-center .metro-advanced-picker {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+    #metro-center #metro-advanced-picker-button {
+        min-height: 76px;
+        padding: 20px 16px;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+    #metro-center #metro-advanced-picker-options button {
+        min-height: 56px;
+        padding: 16px;
+        font-size: 16px;
+        max-height: 360px;
+overflow-y: auto;
+overflow-x: hidden;
+    }
+}
+
+
+/* =========================================
+   METRO CENTER — SECTION NAVIGATION
+========================================= */
+
+#metro-center .metro-center-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 24px;
+    padding: 12px;
+    background: #003A70;
+    border: 1px solid #C8102E;
+    border-radius: 5px;
+}
+
+#metro-center .metro-center-nav a {
+    display: inline-block;
+    padding: 9px 12px;
+    background: #003A70;
+    border: 1px solid #C8102E;
+    border-radius: 3px;
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+}
+
+#metro-center .metro-center-nav a:hover,
+#metro-center .metro-center-nav a:focus {
+    background: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#metro-center .metro-center-nav a:active {
+    background: #ffffff;
+    color: #003A70 !important;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+    #metro-center .metro-center-nav {
+        gap: 6px;
+        padding: 9px;
+    }
+
+    #metro-center .metro-center-nav a {
+        flex: 1 1 auto;
+        padding: 10px 8px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   METRO CENTER — COLLAPSIBLE SECTIONS
+========================================= */
+
+#metro-center .metro-section.is-collapsed > :not(.metro-section-heading) {
+    display: none !important;
+}
+
+#metro-center .metro-section-heading {
+    cursor: pointer;
+}
+
+#metro-center .metro-section-heading:focus-visible {
+    outline: 3px solid #C8102E;
+    outline-offset: 3px;
+}
+
+#metro-center .metro-section-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+#metro-center .metro-section-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 22px;
+}
+
+#metro-center .metro-section-controls button {
+    padding: 9px 15px;
+    background: #003A70;
+    color: #ffffff;
+    border: 1px solid #003A70;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+
+#metro-center .metro-section-controls button:hover,
+#metro-center .metro-section-controls button:focus {
+    background: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    #metro-center .metro-section-controls button {
+        flex: 1 1 auto;
+        padding: 11px 10px;
+    }
+}
+
+
+/* =========================================
+   SECTION 9 — PRESEASON PREDICTION ACCURACY
+   MATCH EXISTING METRO CENTER DESIGN
+   ========================================= */
+
+#metro-center #metro-section-9 {
+    color: #202a35;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#metro-center #metro-section-9 .metro-section-content {
+    color: #344252;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+#metro-center #metro-section-9 .metro-section-content > p {
+    color: #647181;
+    margin: 0 0 14px;
+}
+
+/* Subheadings */
+
+#metro-center #metro-section-9 h3 {
+    color: #003A70;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    margin: 25px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #003A70;
+}
+
+/* Leaderboard tables */
+
+#metro-center #metro-section-9 .metro-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0 20px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-radius: 4px;
+}
+
+#metro-center #metro-section-9 .metro-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    background: #ffffff;
+}
+
+#metro-center #metro-section-9 .metro-table th {
+    background: #003A70;
+    color: #ffffff;
+    padding: 13px 11px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    text-align: center;
+    white-space: nowrap;
+    border: 0;
+}
+
+#metro-center #metro-section-9 .metro-table td {
+    padding: 11px;
+    color: #344252;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e7ebef;
+    white-space: nowrap;
+}
+
+#metro-center #metro-section-9 .metro-table tbody tr:nth-child(even) {
+    background: #f5f7fa;
+}
+
+#metro-center #metro-section-9 .metro-table tbody tr:hover {
+    background: #eaf1f8;
+}
+
+#metro-center #metro-section-9 .metro-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Outlet expansion panels */
+
+#metro-center #metro-section-9 .metro-prediction-outlet {
+    display: block;
+    margin: 11px 0;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-left: 4px solid #003A70;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet summary {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    padding: 14px 150px 14px 15px;
+    background: #f1f4f7;
+    color: #003A70;
+    font-size: 13px;
+    font-weight: 800;
+    list-style: none;
+    min-height: 48px;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet summary::-webkit-details-marker {
+    display: none;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet summary::after {
+    content: "+  VIEW 13 TEAMS";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #003A70;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .4px;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet[open] summary::after {
+    content: "−  HIDE TEAMS";
+    color: #C8102E;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet summary:hover {
+    background: #e8eef5;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet summary strong {
+    color: #003A70;
+}
+
+#metro-center #metro-section-9 .metro-prediction-outlet > .metro-table-wrap {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #dce2e9;
+    border-radius: 0;
+}
+
+/* Methodology panel */
+
+#metro-center #metro-section-9 .metro-prediction-methodology {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-top: 3px solid #C8102E;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#metro-center #metro-section-9 .metro-prediction-methodology summary {
+    cursor: pointer;
+    padding: 14px 15px;
+    background: #f1f4f7;
+    color: #003A70;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    list-style-position: inside;
+}
+
+#metro-center #metro-section-9 .metro-prediction-methodology summary:hover {
+    background: #e8eef5;
+}
+
+#metro-center #metro-section-9 .metro-prediction-methodology .metro-table-wrap {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #dce2e9;
+    border-radius: 0;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+    #metro-center #metro-section-9 .metro-prediction-outlet summary {
+        padding: 13px 15px;
+    }
+
+    #metro-center #metro-section-9 .metro-prediction-outlet summary::after {
+        position: static;
+        display: block;
+        transform: none;
+        margin-top: 7px;
+    }
+
+    #metro-center #metro-section-9 .metro-table {
+        min-width: 650px;
+    }
+}
+
+
+/* =========================================
+   SECTION 9 — METHODOLOGY CARDS
+   ========================================= */
+
+#metro-center #metro-section-9 .metro-prediction-methodology-content {
+    padding: 12px;
+    background: #eef1f5;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 17px 20px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-left: 5px solid #003A70;
+    border-radius: 4px;
+    color: #344252;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card:last-child {
+    margin-bottom: 0;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card h4 {
+    margin: 0 0 14px;
+    padding: 0 0 10px;
+    border-bottom: 2px solid #C8102E;
+    color: #003A70;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    line-height: 1.4;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card p {
+    margin: 10px 0;
+    padding: 0;
+    color: #344252;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card p:last-child {
+    margin-bottom: 0;
+}
+
+#metro-center #metro-section-9 .metro-prediction-method-card strong {
+    color: #003A70;
+    font-weight: 800;
+}
+
+/* SECTION 8 — MAKE METRIC DROPDOWN ARROW VISIBLE */
+
+#metro-advanced-picker-button {
+    position: relative;
+    padding-right: 38px !important;
+}
+
+#metro-advanced-picker-button::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
