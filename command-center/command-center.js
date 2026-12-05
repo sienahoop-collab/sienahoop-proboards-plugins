@@ -336,15 +336,6 @@ var visibleSections = {
       "sh-pregame-intelligence-suite": mode === "pregame"
     };
      
-    Object.keys(visibleSections).forEach(function (id) {
-      var element = document.getElementById(id);
-
-      if (element) {
-        element.style.display = visibleSections[id] ? "" : "none";
-      }
-    });
-  }
-   
 Object.keys(visibleSections).forEach(function (id) {
       var element = document.getElementById(id);
 
