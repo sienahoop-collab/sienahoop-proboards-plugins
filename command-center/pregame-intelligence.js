@@ -23,9 +23,6 @@
   if (window.SienaHoopPregameSuite &&
       window.SienaHoopPregameSuite.version === "2.0.7") return;
   
-  if (window.SienaHoopPregameSuite &&
-      window.SienaHoopPregameSuite.version === "2.0.6") return;
-
   var ROOT = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/";
   var SIENA_ID = "2561";
   var SEASON = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
@@ -799,22 +796,6 @@ function setSuiteVisibility(visible) {
       }
     }
     existing.style.display="";
-    existing.innerHTML=
-
-  function mount(data) {
-    var existing=el("sh-pregame-intelligence-suite");
-    if(!existing){
-      existing=document.createElement("section");
-      existing.id="sh-pregame-intelligence-suite";
-      var last=el("sh-pregame-last-five");
-      var keys=el("sh-pregame-keys");
-      var anchor=el("sh-command-pregame")||el("sh-pregame-overview")||keys||last;
-      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(existing,anchor.nextSibling);
-      else {
-        var root=el("sh-command-center")||document.body;
-        root.appendChild(existing);
-      }
-    }
     existing.innerHTML='<div class="sh-pi-suite-header"><div>SIENAHOOP PREGAME INTELLIGENCE</div><p>ADVANCED MATCHUP ANALYSIS</p></div><div class="sh-pi-suite-grid"><section class="sh-pi-suite-card sh-pi-factor-panel">'+renderFactors(data)+'</section><section class="sh-pi-suite-card sh-pi-verdict-panel">'+renderVerdict(data)+'</section><section class="sh-pi-suite-card sh-pi-predictor-panel">'+renderPredictor(data)+'</section></div><div class="sh-pi-suite-footer">Analysis uses available season statistics and completed-game results. Schedule strength adjusts the projected score using opponents’ pregame winning percentages. If the required schedule data is unavailable, the model omits this adjustment rather than inventing values. Missing data is not estimated or invented.</div>';
     renderRecent(data);
     renderKeysAndFirstFive(data);
