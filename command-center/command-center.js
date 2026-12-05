@@ -344,7 +344,41 @@ var visibleSections = {
       }
     });
   }
+   
+Object.keys(visibleSections).forEach(function (id) {
+      var element = document.getElementById(id);
 
+      if (element) {
+        element.style.display = visibleSections[id] ? "" : "none";
+      }
+    });
+
+    var teamStatsEl = document.getElementById("sh-command-team-stats");
+    var gameFlowEl = document.getElementById("sh-command-game-flow");
+    var leadersEl = document.getElementById("sh-command-game-leaders");
+    var playerStatsEl = document.getElementById("sh-command-player-stats");
+
+    if (mode === "live") {
+      if (teamStatsEl && teamStatsEl.parentNode) {
+        if (playerStatsEl && playerStatsEl.nextElementSibling !== teamStatsEl) {
+          teamStatsEl.parentNode.insertBefore(playerStatsEl, teamStatsEl);
+        }
+        var liveLeaderTarget = playerStatsEl || teamStatsEl;
+        if (leadersEl && leadersEl.nextElementSibling !== liveLeaderTarget) {
+          teamStatsEl.parentNode.insertBefore(leadersEl, liveLeaderTarget);
+        }
+      }
+    } else if (gameFlowEl && gameFlowEl.parentNode) {
+      if (leadersEl && gameFlowEl.nextElementSibling !== leadersEl) {
+        gameFlowEl.insertAdjacentElement("afterend", leadersEl);
+      }
+      var postBoxAnchor = leadersEl || gameFlowEl;
+      if (playerStatsEl && postBoxAnchor.nextElementSibling !== playerStatsEl) {
+        postBoxAnchor.insertAdjacentElement("afterend", playerStatsEl);
+      }
+    }
+  }
+ 
   function renderScoreboard(game) {
     var competition = game.competitions[0];
     var teams = competition.competitors || [];
