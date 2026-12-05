@@ -9,6 +9,8 @@
 (function () {
   "use strict";
 
+  if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") return;
+
   var DEV_USER_IDS = [1]; // Add your ProBoards admin user ID(s)
   var user = window.pb && pb.data && pb.data("user");
   var isStaff =
@@ -71,7 +73,7 @@
 
 /* ============================================================
    SIENAHOOP — LIVE GAME SITUATION
-   Version 1.0.0
+   Version 1.1.1
 
    Independent companion to SienaHoop Command Center.
    Does NOT replace or modify:
@@ -80,7 +82,9 @@
    - Existing ESPN schedule / game engine
 
    Data:
-   - ESPN game situation endpoint
+   - ESPN game situation endpoint (lastPlay + live counts if populated)
+   - ESPN game summary play-by-play fallback for NCAA team fouls,
+     shooting bonus state, fouls to give, and timeouts remaining
    - Current game from SienaHoopCommandCenter
 
    Refresh: 30 seconds during live games
@@ -92,8 +96,12 @@
   if (window.SienaHoopLiveSituationLoaded) return;
   window.SienaHoopLiveSituationLoaded = true;
 
+  if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") return;
+
   var ROOT =
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/";
+  var SUMMARY_ROOT =
+    "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/";
 
   var REFRESH_MS = 30000;
   var PANEL_ID = "sh-live-situation-panel";
@@ -239,6 +247,10 @@
     );
   }
 
+  function getSummaryUrl(eventId) {
+    return SUMMARY_ROOT + "summary?event=" + encodeURIComponent(eventId);
+  }
+
   function fetchJson(url) {
     return fetch(url, {
       method: "GET",
@@ -254,8 +266,148 @@
   }
 
   /* ------------------------------------------------------------
-     DATA FORMATTING
+     DATA FORMATTING & PLAY-BY-PLAY SITUATION DERIVATION
   ------------------------------------------------------------ */
+
+  function hasLiveSituationCounts(data) {
+    if (!data) return false;
+    var hf = data.homeFouls && (data.homeFouls.teamFoulsCurrent || data.homeFouls.teamFouls || 0);
+    var af = data.awayFouls && (data.awayFouls.teamFoulsCurrent || data.awayFouls.teamFouls || 0);
+    var ht = data.homeTimeouts && (data.homeTimeouts.timeoutsRemainingCurrent || data.homeTimeouts.timeoutsCurrent || 0);
+    var at = data.awayTimeouts && (data.awayTimeouts.timeoutsRemainingCurrent || data.awayTimeouts.timeoutsCurrent || 0);
+    return Number(hf) > 0 || Number(af) > 0 || Number(ht) > 0 || Number(at) > 0;
+  }
+
+  function formatPlayObject(play) {
+    if (!play) return "";
+    var period = play.period && play.period.displayValue ? play.period.displayValue : "";
+    if (!period && play.period && play.period.number) {
+      var pn = Number(play.period.number);
+      period = pn === 1 ? "1st Half" : pn === 2 ? "2nd Half" : pn === 3 ? "OT" : "OT" + (pn - 2);
+    }
+    var clock = play.clock && play.clock.displayValue ? play.clock.displayValue : "";
+    var meta = [period, clock].filter(Boolean).join(" · ");
+    var desc = play.text || play.shortText || play.alternativeText || "";
+    return meta && desc ? meta + " — " + desc : desc;
+  }
+
+  function computeSituationFromSummary(summary, game) {
+    var plays = (summary && summary.plays) || [];
+    var headerComp =
+      (summary && summary.header && summary.header.competitions && summary.header.competitions[0]) ||
+      getCompetition(game) ||
+      {};
+    var competitors = headerComp.competitors || getCompetitors(game);
+    var home = null;
+    var away = null;
+
+    for (var i = 0; i < competitors.length; i++) {
+      if (competitors[i].homeAway === "home") home = competitors[i];
+      if (competitors[i].homeAway === "away") away = competitors[i];
+    }
+
+    if (!home || !away) return null;
+
+    var homeId = String((home.team && home.team.id) || home.id || "");
+    var awayId = String((away.team && away.team.id) || away.id || "");
+
+    var currentPeriod = Number(
+      (game && game.status && game.status.period) ||
+      (headerComp && headerComp.status && headerComp.status.period) ||
+      0
+    );
+
+    if (!currentPeriod && plays.length) {
+      plays.forEach(function (p) {
+        var pn = Number(p.period && p.period.number || 0);
+        if (pn > currentPeriod) currentPeriod = pn;
+      });
+    }
+    if (!currentPeriod) currentPeriod = 1;
+
+    function calcTeamFouls(teamId) {
+      var count = 0;
+      plays.forEach(function (p) {
+        if (String(p.team && p.team.id || "") !== teamId) return;
+        var period = Number(p.period && p.period.number || 0);
+        if (currentPeriod === 1 ? period !== 1 : period < 2) return;
+        var typeText = (p.type && p.type.text) || "";
+        var text = p.text || "";
+        if (/foul/i.test(typeText + " " + text)) {
+          count++;
+        }
+      });
+
+      var bonusState = count >= 10 ? "DOUBLE_BONUS" : count >= 7 ? "BONUS" : "NONE";
+      var foulsToGive = count >= 7 ? 0 : Math.max(0, 7 - count);
+
+      return {
+        teamFoulsCurrent: count,
+        foulsToGive: foulsToGive,
+        bonusState: bonusState
+      };
+    }
+
+    function calcTimeouts(teamId) {
+      var used1H = 0;
+      var used2HPlus = 0;
+      var seenTimeoutClock = {};
+
+      // Pass 1: standard team timeout plays (exclude Official TV timeouts & Challenge rows)
+      plays.forEach(function (p) {
+        if (String(p.team && p.team.id || "") !== teamId) return;
+        var typeText = (p.type && p.type.text) || "";
+        var text = p.text || "";
+        if (/official\s*tv|officialtvtimeout/i.test(typeText + " " + text)) return;
+        if (/challenge/i.test(typeText + " " + text)) return;
+        if (/timeout/i.test(typeText) || /\btimeout\b/i.test(text)) {
+          var period = Number(p.period && p.period.number || 1);
+          var clock = (p.clock && p.clock.displayValue) || "";
+          seenTimeoutClock[period + "|" + clock] = true;
+          if (period === 1) used1H++;
+          else used2HPlus++;
+        }
+      });
+
+      // Pass 2: unsuccessful coach's challenge charged with a timeout if not already paired with a timeout play
+      plays.forEach(function (p) {
+        if (String(p.team && p.team.id || "") !== teamId) return;
+        var text = p.text || "";
+        if (/charged with a timeout/i.test(text)) {
+          var period = Number(p.period && p.period.number || 1);
+          var clock = (p.clock && p.clock.displayValue) || "";
+          var key = period + "|" + clock;
+          if (!seenTimeoutClock[key]) {
+            seenTimeoutClock[key] = true;
+            if (period === 1) used1H++;
+            else used2HPlus++;
+          }
+        }
+      });
+
+      // NCAA Men's Basketball: 4 regulation timeouts, max 3 carry over into 2nd half, +1 per OT
+      var remaining;
+      if (currentPeriod <= 1) {
+        remaining = Math.max(0, 4 - used1H);
+      } else {
+        var carryOver = Math.min(3, Math.max(0, 4 - used1H));
+        var otCount = Math.max(0, currentPeriod - 2);
+        remaining = Math.max(0, carryOver + otCount - used2HPlus);
+      }
+
+      return { timeoutsRemainingCurrent: remaining };
+    }
+
+    var lastPlayObj = plays.length ? plays[plays.length - 1] : null;
+
+    return {
+      homeFouls: calcTeamFouls(homeId),
+      awayFouls: calcTeamFouls(awayId),
+      homeTimeouts: calcTimeouts(homeId),
+      awayTimeouts: calcTimeouts(awayId),
+      fallbackLastPlayText: formatPlayObject(lastPlayObj)
+    };
+  }
 
   function numberOrDash(value) {
     if (value === undefined || value === null || value === "") {
@@ -287,33 +439,24 @@
     };
   }
 
-    function resolveLastPlay(data) {
+  function resolveLastPlay(data) {
     var lp = data && data.lastPlay;
     if (!lp) return Promise.resolve("");
 
-    function formatPlay(play) {
-      if (!play) return "";
-      var period = play.period && play.period.displayValue ? play.period.displayValue : "";
-      var clock = play.clock && play.clock.displayValue ? play.clock.displayValue : "";
-      var meta = [period, clock].filter(Boolean).join(" · ");
-      var desc = play.text || play.shortText || "";
-      return meta && desc ? meta + " — " + desc : desc;
-    }
-
     if (lp.text || lp.shortText) {
-      return Promise.resolve(formatPlay(lp));
+      return Promise.resolve(formatPlayObject(lp));
     }
 
     if (lp.$ref) {
       var refUrl = String(lp.$ref).replace(/^http:\/\//i, "https://");
-      return fetchJson(refUrl).then(formatPlay).catch(function () {
+      return fetchJson(refUrl).then(formatPlayObject).catch(function () {
         return "";
       });
     }
 
     return Promise.resolve("");
   }
-    
+
   function getTimeouts(data, side) {
     var item =
       side === "home"
@@ -342,7 +485,7 @@
       bonus === "BONUS" ||
       bonus.indexOf("BONUS") !== -1
     ) {
-      return "BONUS";
+      return "BONUS (1-AND-1)";
     }
 
     if (bonus === "NONE" || bonus === "NO_BONUS") {
@@ -350,71 +493,6 @@
     }
 
     return bonus === "UNKNOWN" ? "—" : bonus.replace(/_/g, " ");
-  }
-
-  function getPossessionValue(data, game) {
-    /*
-      ESPN's supplied situation sample did not contain a
-      confirmed possession-arrow field.
-
-      Check several possible field names in case ESPN supplies
-      one in a future response. Never infer possession from
-      the last scoring team.
-    */
-
-    var candidates = [
-      data && data.possession,
-      data && data.possessionArrow,
-      data && data.possessionTeam,
-      data && data.currentPossession,
-      data && data.possessionIndicator,
-      game && game.possession,
-      game && game.possessionArrow,
-      game && game.possessionTeam
-    ];
-
-    for (var i = 0; i < candidates.length; i++) {
-      var value = candidates[i];
-
-      if (value && typeof value === "object") {
-        value =
-          value.displayName ||
-          value.name ||
-          value.abbreviation ||
-          value.id ||
-          value.teamId ||
-          "";
-      }
-
-      if (value !== undefined && value !== null && value !== "") {
-        return String(value);
-      }
-    }
-
-    return "";
-  }
-
-  function getClockInfo(game) {
-    var competition = getCompetition(game);
-    var status =
-      game.status ||
-      (competition && competition.status) ||
-      {};
-
-    var period =
-      status.period ||
-      (status.type && status.type.period) ||
-      "";
-
-    var clock =
-      status.displayClock ||
-      status.clock ||
-      "";
-
-    return {
-      period: period ? "PERIOD " + period : "LIVE",
-      clock: clock || "—"
-    };
   }
 
   function getLastPlayText(data) {
@@ -444,7 +522,7 @@
     );
   }
 
-function ensurePanel() {
+  function ensurePanel() {
     var host = getHost();
     if (!host) return null;
 
@@ -523,21 +601,19 @@ function ensurePanel() {
     var homeClass = sienaSide === "home" ? " sh-ls-siena" : "";
     var awayClass = sienaSide === "away" ? " sh-ls-siena" : "";
 
-    var clock = getClockInfo(game);
     var lastPlay = getLastPlayText(data);
-    var possession = getPossessionValue(data, game);
 
-    function teamCard(name, fouls, timeouts, extraClass) {
-      var foulCount = fouls
-        ? numberOrDash(fouls.total)
+    function teamCard(name, ownFouls, opponentFouls, timeouts, extraClass) {
+      var foulCount = ownFouls
+        ? numberOrDash(ownFouls.total)
         : "—";
 
-      var foulToGive = fouls
-        ? numberOrDash(fouls.toGive)
+      var foulToGive = ownFouls
+        ? numberOrDash(ownFouls.toGive)
         : "—";
 
-      var bonus = fouls
-        ? bonusLabel(fouls.bonus)
+      var shootingBonus = opponentFouls
+        ? bonusLabel(opponentFouls.bonus)
         : "—";
 
       var timeoutCount = timeouts
@@ -558,8 +634,8 @@ function ensurePanel() {
             '</div>' +
           '</div>' +
           '<div class="sh-ls-bonus">' +
-            '<span>BONUS STATUS</span>' +
-            '<strong>' + esc(bonus) + '</strong>' +
+            '<span>SHOOTING BONUS</span>' +
+            '<strong>' + esc(shootingBonus) + '</strong>' +
           '</div>' +
           '<div class="sh-ls-fouls-to-give">' +
             'Fouls to give: ' + esc(foulToGive) +
@@ -568,11 +644,7 @@ function ensurePanel() {
       );
     }
 
-    var possessionText = possession
-      ? esc(possession)
-      : "Not supplied by ESPN";
-
- var resolvedLastPlay = data._lastPlayText || lastPlay;
+    var resolvedLastPlay = data._lastPlayText || lastPlay;
 
     var lastPlayHtml =
       '<div class="sh-ls-last-play">' +
@@ -582,14 +654,14 @@ function ensurePanel() {
 
     content.innerHTML =
       '<div class="sh-ls-teams">' +
-        teamCard(homeName, homeFouls, homeTimeouts, homeClass) +
-        teamCard(awayName, awayFouls, awayTimeouts, awayClass) +
+        teamCard(homeName, homeFouls, awayFouls, homeTimeouts, homeClass) +
+        teamCard(awayName, awayFouls, homeFouls, awayTimeouts, awayClass) +
       '</div>' +
 
       lastPlayHtml +
 
       '<div class="sh-ls-timeout-note">' +
-        '*Timeout figure is the value supplied by ESPN for the current period.' +
+        '*Fouls, shooting bonus, and timeouts are derived from ESPN play-by-play when ESPN’s live situation feed leaves them blank.' +
       '</div>';
 
     var updated = panel.querySelector(".sh-ls-updated");
@@ -662,9 +734,38 @@ function ensurePanel() {
       renderMessage("Loading live game situation...");
     }
 
-fetchJson(getSituationUrl(eventId))
+    fetchJson(getSituationUrl(eventId))
+      .catch(function () {
+        return {};
+      })
       .then(function (data) {
-        return resolveLastPlay(data).then(function (lastPlayText) {
+        var needsSummaryFallback = !hasLiveSituationCounts(data);
+        var lastPlayPromise = resolveLastPlay(data);
+        var summaryPromise = needsSummaryFallback
+          ? fetchJson(getSummaryUrl(eventId)).catch(function () { return null; })
+          : Promise.resolve(null);
+
+        return Promise.all([lastPlayPromise, summaryPromise]).then(function (results) {
+          var lastPlayText = results[0];
+          var summary = results[1];
+
+          if (needsSummaryFallback && summary) {
+            var derived = computeSituationFromSummary(summary, game);
+            if (derived) {
+              data.homeFouls = derived.homeFouls;
+              data.awayFouls = derived.awayFouls;
+              data.homeTimeouts = derived.homeTimeouts;
+              data.awayTimeouts = derived.awayTimeouts;
+              if (!lastPlayText && derived.fallbackLastPlayText) {
+                lastPlayText = derived.fallbackLastPlayText;
+              }
+            }
+          }
+
+          if (!lastPlayText && !hasLiveSituationCounts(data)) {
+            throw new Error("ESPN situation and summary play data unavailable");
+          }
+
           data._lastPlayText = lastPlayText;
           lastSituation = data;
           renderSituation(game, data);
@@ -688,7 +789,6 @@ fetchJson(getSituationUrl(eventId))
         requestInProgress = false;
       });
   }
-  
 
   /* ------------------------------------------------------------
      INITIALIZATION / REFRESH
@@ -708,44 +808,30 @@ fetchJson(getSituationUrl(eventId))
     }, REFRESH_MS);
   }
 
-  /*
-    The Command Center may render after this component loads.
-    Watch for its arrival and for its content being rebuilt.
-  */
-
-/*
-    Only observe on /page/live-game-center, and narrow the observer
-    to #sh-command-center as soon as it arrives.
-  */
-  var isGameCenterPage =
-    window.location.pathname.replace(/\/+$/, "") === "/page/live-game-center";
-
-  if (isGameCenterPage) {
-    var attachedRoot = null;
-    var observer = new MutationObserver(function () {
-      var ccRoot = document.getElementById("sh-command-center");
-      if (ccRoot && attachedRoot !== ccRoot) {
-        attachedRoot = ccRoot;
-        observer.disconnect();
-        observer.observe(ccRoot, { childList: true, subtree: true });
-      }
-      if (ccRoot && !document.getElementById(PANEL_ID)) {
-        ensurePanel();
-      }
-    });
-
-    var initialTarget =
-      document.getElementById("sh-command-center") ||
-      document.querySelector(".pbcpe-widgets.content") ||
-      document.body;
-
-    if (initialTarget) {
-      attachedRoot = document.getElementById("sh-command-center");
-      observer.observe(initialTarget, {
-        childList: true,
-        subtree: true
-      });
+  var attachedRoot = null;
+  var observer = new MutationObserver(function () {
+    var ccRoot = document.getElementById("sh-command-center");
+    if (ccRoot && attachedRoot !== ccRoot) {
+      attachedRoot = ccRoot;
+      observer.disconnect();
+      observer.observe(ccRoot, { childList: true, subtree: true });
     }
+    if (ccRoot && !document.getElementById(PANEL_ID)) {
+      ensurePanel();
+    }
+  });
+
+  var initialTarget =
+    document.getElementById("sh-command-center") ||
+    document.querySelector(".pbcpe-widgets.content") ||
+    document.body;
+
+  if (initialTarget) {
+    attachedRoot = document.getElementById("sh-command-center");
+    observer.observe(initialTarget, {
+      childList: true,
+      subtree: true
+    });
   }
 
   if (document.readyState === "loading") {
@@ -762,6 +848,4 @@ fetchJson(getSituationUrl(eventId))
   };
 
   console.log("SienaHoop Live Game Situation loaded.");
-
 })();
-  
