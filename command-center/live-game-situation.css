@@ -1,1 +1,278 @@
 
+/* ============================================================
+   SIENAHOOP — LIVE GAME SITUATION
+   Version 1.0.0
+   ============================================================ */
+
+#sh-live-situation-panel {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #31513d;
+  border-radius: 12px;
+  background: #071b12;
+  color: #f3f5ef;
+  font-family: inherit;
+}
+
+/* HEADER */
+
+#sh-live-situation-panel .sh-ls-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #294535;
+  background: linear-gradient(110deg, #0b2c1c, #10251a);
+}
+
+#sh-live-situation-panel .sh-ls-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #e8c75a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+#sh-live-situation-panel .sh-ls-heading h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#sh-live-situation-panel .sh-ls-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  color: #a9e5b6;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#sh-live-situation-panel .sh-ls-live-indicator i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #43d477;
+  box-shadow: 0 0 8px rgba(67, 212, 119, .65);
+}
+
+/* MAIN CONTENT */
+
+#sh-live-situation-panel .sh-ls-content {
+  padding: 15px;
+}
+
+#sh-live-situation-panel .sh-ls-loading {
+  padding: 22px 10px;
+  color: #c1cfc4;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* TEAM CARDS */
+
+#sh-live-situation-panel .sh-ls-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#sh-live-situation-panel .sh-ls-team {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #294535;
+  border-radius: 9px;
+  background: #0d2519;
+}
+
+#sh-live-situation-panel .sh-ls-team.sh-ls-siena {
+  border-color: #b99a45;
+  box-shadow: inset 0 0 0 1px rgba(185, 154, 69, .18);
+}
+
+#sh-live-situation-panel .sh-ls-team-name {
+  min-height: 22px;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+#sh-live-situation-panel .sh-ls-siena .sh-ls-team-name {
+  color: #e8c75a;
+}
+
+#sh-live-situation-panel .sh-ls-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#sh-live-situation-panel .sh-ls-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: 6px;
+  background: #071b12;
+}
+
+#sh-live-situation-panel .sh-ls-stat span,
+#sh-live-situation-panel .sh-ls-bonus span {
+  color: #aab9ae;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .7px;
+}
+
+#sh-live-situation-panel .sh-ls-stat strong {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* BONUS */
+
+#sh-live-situation-panel .sh-ls-bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #132d20;
+}
+
+#sh-live-situation-panel .sh-ls-bonus strong {
+  color: #e8c75a;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+#sh-live-situation-panel .sh-ls-fouls-to-give {
+  margin-top: 9px;
+  color: #b7c5ba;
+  font-size: 11px;
+}
+
+/* LAST PLAY */
+
+#sh-live-situation-panel .sh-ls-last-play {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 13px;
+  border-left: 3px solid #b99a45;
+  border-radius: 5px;
+  background: #0d2519;
+}
+
+#sh-live-situation-panel .sh-ls-last-play span {
+  color: #aab9ae;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#sh-live-situation-panel .sh-ls-last-play strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* FOOTNOTE */
+
+#sh-live-situation-panel .sh-ls-timeout-note {
+  margin-top: 11px;
+  color: #84988a;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* FOOTER */
+
+#sh-live-situation-panel .sh-ls-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 15px;
+  border-top: 1px solid #294535;
+  background: #06160e;
+  color: #84988a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+#sh-live-situation-panel .sh-ls-updated {
+  color: #a9c2ae;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  #sh-live-situation-panel {
+    margin: 13px 0;
+    border-radius: 9px;
+  }
+
+  #sh-live-situation-panel .sh-ls-heading {
+    padding: 13px;
+  }
+
+  #sh-live-situation-panel .sh-ls-heading h3 {
+    font-size: 14px;
+  }
+
+  #sh-live-situation-panel .sh-ls-content {
+    padding: 10px;
+  }
+
+  #sh-live-situation-panel .sh-ls-teams {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  #sh-live-situation-panel .sh-ls-team {
+    padding: 12px;
+  }
+
+  #sh-live-situation-panel .sh-ls-stat strong {
+    font-size: 20px;
+  }
+
+  #sh-live-situation-panel .sh-ls-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 360px) {
+  #sh-live-situation-panel .sh-ls-live-indicator {
+    font-size: 8px;
+  }
+
+  #sh-live-situation-panel .sh-ls-stat span {
+    font-size: 8px;
+  }
+}
+
