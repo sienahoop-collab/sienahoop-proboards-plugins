@@ -18,6 +18,11 @@
 (function () {
   "use strict";
 
+  if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") return;
+
+  if (window.SienaHoopPregameSuite &&
+      window.SienaHoopPregameSuite.version === "2.0.7") return;
+  
   if (window.SienaHoopPregameSuite &&
       window.SienaHoopPregameSuite.version === "2.0.6") return;
 
@@ -774,7 +779,27 @@ displayAvg(o.papg) + ' PAPG.<br>' +
       esc(h2hText) + '</p>';
   }
 
+function setSuiteVisibility(visible) {
+    var host=el("sh-pregame-intelligence-suite");
+    if(host) host.style.display=visible?"":"none";
+  }
 
+  function mount(data) {
+    var existing=el("sh-pregame-intelligence-suite");
+    if(!existing){
+      existing=document.createElement("section");
+      existing.id="sh-pregame-intelligence-suite";
+      var last=el("sh-pregame-last-five");
+      var keys=el("sh-pregame-keys");
+      var anchor=el("sh-command-pregame")||el("sh-pregame-overview")||keys||last;
+      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(existing,anchor.nextSibling);
+      else {
+        var root=el("sh-command-center")||document.body;
+        root.appendChild(existing);
+      }
+    }
+    existing.style.display="";
+    existing.innerHTML=
 
   function mount(data) {
     var existing=el("sh-pregame-intelligence-suite");
@@ -850,22 +875,44 @@ return {
   status:stateOf(game)
 };
   }
-  async function refresh() {
+async function refresh() {
     if(running) return DATA;
     if(!el("sh-command-center") && !el("sh-pregame-last-five") && !el("sh-pregame-keys")) return null;
+    var cc=window.SienaHoopCommandCenter;
+    var game=cc&&cc.getCurrentGame?cc.getCurrentGame():null;
+    if(!game||!game.id){
+      if(attempts++<20){setTimeout(refresh,1500);}
+      return DATA;
+    }
+    var state=(stateOf(game)||"pre").toLowerCase();
+    if(state!=="pre"){
+      attempts=0;
+      setSuiteVisibility(false);
+      return DATA;
+    }
     running=true;
     try {
       var data=await collect();
-      if(data){DATA=data;mount(data);attempts=0;}
+      var latestGame=cc&&cc.getCurrentGame?cc.getCurrentGame():game;
+      var latestState=(stateOf(latestGame)||"pre").toLowerCase();
+      if(latestState!=="pre"){
+        setSuiteVisibility(false);
+        attempts=0;
+        return DATA;
+      }
+      if(data){DATA=data;mount(data);setSuiteVisibility(true);attempts=0;}
       else if(attempts++<20){setTimeout(refresh,1500);}
       return DATA;
     } catch(e) {
       console.warn("SienaHoop Pregame Intelligence update:",e);
       var host=el("sh-pregame-intelligence-suite");
-      if(host && !DATA) host.innerHTML='<div class="sh-pi-analysis-note">Pregame analysis is waiting for complete ESPN matchup data. Existing Command Center panels are unaffected.</div>';
+      if(host && !DATA && (stateOf(cc&&cc.getCurrentGame?cc.getCurrentGame():null)||"pre").toLowerCase()==="pre") {
+        host.innerHTML='<div class="sh-pi-analysis-note">Pregame analysis is waiting for complete ESPN matchup data. Existing Command Center panels are unaffected.</div>';
+      }
       return DATA;
     } finally { running=false; }
   }
+    
   function start() {
     if(timer) clearInterval(timer);
     refresh();
