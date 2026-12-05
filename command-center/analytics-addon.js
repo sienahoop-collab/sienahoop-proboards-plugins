@@ -174,13 +174,13 @@
           { id: "sh-pregame-keys", label: "Keys" },
           { id: "sh-command-season-results", label: "Season" }
         ]
-      : state === "in"
+     : state === "in"
       ? [
           { id: "sh-live-situation-panel", label: "Sit" },
-          { id: "sh-command-team-stats", label: "Team" },
-          { id: "sh-command-game-flow", label: "Flow" },
           { id: "sh-command-game-leaders", label: "Leaders" },
-          { id: "sh-command-player-stats", label: "Box" }
+          { id: "sh-command-player-stats", label: "Box" },
+          { id: "sh-command-team-stats", label: "Team" },
+          { id: "sh-command-game-flow", label: "Flow" }
         ]
       : [
           { id: "sh-command-team-stats", label: "Team" },
