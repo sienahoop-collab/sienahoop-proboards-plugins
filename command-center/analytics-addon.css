@@ -1,1 +1,490 @@
+/* ============================================================
+   SIENAHOOP — ANALYTICS & UX ADD-ON (4TH STANDALONE PLUGIN CSS)
+   Paste into the CSS component of your new 4th ProBoards plugin.
+   ============================================================ */
 
+/* Scroll offset so sticky jump bar never hides section headings */
+#sh-command-center #sh-live-situation-panel,
+#sh-command-center #sh-command-team-stats,
+#sh-command-center #sh-command-period-stats,
+#sh-command-center #sh-command-game-flow,
+#sh-command-center #sh-command-game-leaders,
+#sh-command-center #sh-command-player-stats,
+#sh-command-center #sh-command-stat-comparison,
+#sh-command-center #sh-command-players-to-watch,
+#sh-command-center #sh-command-pregame-rotation,
+#sh-command-center #sh-pregame-intelligence-suite,
+#sh-command-center #sh-pregame-keys,
+#sh-command-center #sh-command-season-results {
+  scroll-margin-top: 66px;
+}
+
+/* 1. Sticky Section Quick-Jump Bar & Live Refresh Control */
+#sh-command-center .sh-cc-jump-bar {
+  position: sticky;
+  top: 6px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  background: rgba(13, 21, 16, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(214, 183, 94, 0.55);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+#sh-command-center .sh-cc-jump-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+#sh-command-center .sh-cc-jump-links::-webkit-scrollbar {
+  display: none;
+}
+
+#sh-command-center .sh-cc-jump-link {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid #2e4234;
+  background: #18261d;
+  color: #f4f1e8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+#sh-command-center .sh-cc-jump-link:hover,
+#sh-command-center .sh-cc-jump-link:focus-visible {
+  border-color: #d6b75e;
+  color: #ecd17b;
+  background: #1f3125;
+  outline: none;
+}
+
+#sh-command-center .sh-cc-jump-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#sh-command-center .sh-cc-jump-timer {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #a9e5b6;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#sh-command-center .sh-cc-jump-timer-muted {
+  color: #b5c0b7;
+}
+
+#sh-command-center .sh-cc-jump-btn {
+  appearance: none;
+  border: 1px solid rgba(214, 183, 94, 0.65);
+  background: #223224;
+  color: #ecd17b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#sh-command-center .sh-cc-jump-btn:hover {
+  background: #2b4231;
+  border-color: #ecd17b;
+}
+
+/* 2. Four Factors, Live Efficiency & Scoring Mix Cards */
+#sh-command-center #sh-command-team-stats .sh-cc-four-factors-card .sh-cc-category-table tbody td,
+#sh-command-center #sh-command-team-stats .sh-cc-analytics-card .sh-cc-category-table tbody td,
+#sh-command-center #sh-command-team-stats .sh-cc-four-factors-card .sh-cc-category-table tbody tr:nth-child(even) td,
+#sh-command-center #sh-command-team-stats .sh-cc-analytics-card .sh-cc-category-table tbody tr:nth-child(even) td {
+  background: #1b2b20 !important;
+  background-image: none !important;
+  color: #f4f1e8 !important;
+  font-weight: 400 !important;
+}
+
+#sh-command-center #sh-command-team-stats .sh-cc-four-factors-card .sh-cc-category-table tbody tr:hover td,
+#sh-command-center #sh-command-team-stats .sh-cc-analytics-card .sh-cc-category-table tbody tr:hover td {
+  background: #1f3125 !important;
+  background-image: none !important;
+  color: #f4f1e8 !important;
+}
+
+#sh-command-center #sh-command-team-stats .sh-cc-four-factors-card .sh-cc-category-table tbody td.sh-cc-factor-win,
+#sh-command-center #sh-command-team-stats .sh-cc-analytics-card .sh-cc-category-table tbody td.sh-cc-factor-win,
+#sh-command-center #sh-command-team-stats .sh-cc-four-factors-card .sh-cc-category-table tbody tr:hover td.sh-cc-factor-win,
+#sh-command-center #sh-command-team-stats .sh-cc-analytics-card .sh-cc-category-table tbody tr:hover td.sh-cc-factor-win {
+  background: #223224 !important;
+  background-image: none !important;
+  color: #ecd17b !important;
+  font-weight: 800 !important;
+}
+
+#sh-command-center .sh-cc-factor-note {
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  color: #b5c0b7;
+}
+
+#sh-command-center .sh-cc-mix-bars {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #2e4234;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sh-command-center .sh-cc-mix-row {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+#sh-command-center .sh-cc-mix-row span {
+  color: #f4f1e8;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sh-command-center .sh-cc-mix-track {
+  display: flex;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #101a14;
+  border: 1px solid #2e4234;
+}
+
+#sh-command-center .sh-cc-mix-2pt { background: #d6b75e; }
+#sh-command-center .sh-cc-mix-3pt { background: #3b9c6e; }
+#sh-command-center .sh-cc-mix-ft  { background: #6d8c76; }
+
+#sh-command-center .sh-cc-mix-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 10px;
+  color: #b5c0b7;
+  margin-top: 2px;
+}
+
+#sh-command-center .sh-cc-mix-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+
+/* 3. Game Flow Active Run, FG Drought & Kill Shots */
+#sh-command-center #sh-command-game-flow .sh-cc-flow-momentum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#sh-command-center #sh-command-game-flow .sh-cc-flow-stat small {
+  display: block;
+  color: #b5c0b7;
+  font-size: 11px;
+  margin-top: 5px;
+  line-height: 1.35;
+}
+
+/* 4. Box Score Starters vs. Bench Split & Gold Team Highs */
+#sh-command-center #sh-command-player-stats .sh-cc-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#sh-command-center #sh-command-player-stats .sh-cc-box-split-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4f1e8;
+  letter-spacing: 0.4px;
+}
+
+#sh-command-center #sh-command-player-stats .sh-cc-table tr.sh-cc-box-divider td {
+  background: #101a14 !important;
+  color: #d6b75e !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase;
+  padding: 6px 10px !important;
+  border-bottom: 1px solid #2e4234 !important;
+}
+
+#sh-command-center #sh-command-player-stats .sh-cc-table tr.sh-cc-box-subtotal td {
+  background: #1f3125 !important;
+  color: #ecd17b !important;
+  font-weight: 800 !important;
+  border-top: 1px solid rgba(214, 183, 94, 0.45) !important;
+  border-bottom: 1px solid rgba(214, 183, 94, 0.45) !important;
+}
+
+#sh-command-center #sh-command-player-stats .sh-cc-table td.sh-cc-box-high {
+  color: #ecd17b !important;
+  font-weight: 800 !important;
+}
+
+/* 5. Pre-Game Players to Watch Shooting Splits */
+#sh-command-center #sh-command-players-to-watch .sh-pw-splits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(46, 66, 52, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  color: #d6b75e;
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-command-center #sh-command-players-to-watch .sh-pw-splits span {
+  white-space: nowrap;
+}
+
+/* 6. Pre-Game Four Factors & Shot Profile Card (Matches Live Four Factors Palette) */
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-wrap {
+  margin: 18px 0;
+  padding: 16px;
+  background: #18261d !important;
+  border: 1px solid #2e4234 !important;
+  border-radius: 8px;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: #1b2b20 !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table thead tr,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table thead th,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table thead tr:hover th {
+  padding: 9px 10px !important;
+  text-align: center;
+  background: #1f3125 !important;
+  background-image: none !important;
+  color: #ecd17b !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #2e4234 !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table th:first-child,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table td:first-child {
+  text-align: left !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:hover,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(odd),
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(even) {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody td,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(odd) td,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(even) td {
+  padding: 9px 10px !important;
+  text-align: center;
+  background: #1b2b20 !important;
+  background-image: none !important;
+  color: #f4f1e8 !important;
+  border-bottom: 1px solid #2e4234 !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:hover td {
+  background: #1f3125 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody td.sh-cc-factor-win,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(odd) td.sh-cc-factor-win,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:nth-child(even) td.sh-cc-factor-win,
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:hover td.sh-cc-factor-win {
+  background: #223224 !important;
+  background-image: none !important;
+  color: #ecd17b !important;
+  font-weight: 800 !important;
+}
+
+#sh-command-center #sh-command-stat-comparison .sh-stat-ff-table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* 7. Pre-Game Last Game Rotation & Starters Snapshot */
+#sh-command-center #sh-command-pregame-rotation {
+  background: #121d16;
+  border: 1px solid rgba(214, 183, 94, 0.45);
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 16px;
+  color: #f4f1e8;
+}
+
+#sh-command-center .sh-rot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#sh-command-center .sh-rot-card {
+  background: #18261d;
+  border: 1px solid #2e4234;
+  border-radius: 8px;
+  padding: 14px;
+  min-width: 0;
+}
+
+#sh-command-center .sh-rot-card-siena {
+  border-color: rgba(214, 183, 94, 0.6);
+}
+
+#sh-command-center .sh-rot-team-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #2e4234;
+}
+
+#sh-command-center .sh-rot-team-head strong {
+  color: #ecd17b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+#sh-command-center .sh-rot-depth-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #1f3125;
+  color: #a9e5b6;
+  border: 1px solid #2e4234;
+}
+
+#sh-command-center .sh-rot-game-meta {
+  font-size: 11px;
+  color: #b5c0b7;
+  margin-bottom: 10px;
+}
+
+#sh-command-center .sh-rot-subhead {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d6b75e;
+  margin: 10px 0 6px;
+}
+
+#sh-command-center .sh-rot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#sh-command-center .sh-rot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #101a14;
+  border: 1px solid rgba(46, 66, 52, 0.7);
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+#sh-command-center .sh-rot-row-name {
+  color: #f4f1e8;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sh-command-center .sh-rot-row-line {
+  color: #ecd17b;
+  font-weight: 700;
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-command-center .sh-rot-bench-summary {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b5c0b7;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  #sh-command-center #sh-command-game-flow .sh-cc-flow-momentum,
+  #sh-command-center .sh-rot-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #sh-command-center .sh-cc-jump-bar {
+    padding: 7px 9px;
+  }
+
+  #sh-command-center #sh-command-pregame-rotation {
+    padding: 12px;
+  }
+}
