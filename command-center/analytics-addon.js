@@ -180,8 +180,7 @@
           { id: "sh-command-team-stats", label: "Team" },
           { id: "sh-command-game-flow", label: "Flow" },
           { id: "sh-command-game-leaders", label: "Leaders" },
-          { id: "sh-command-player-stats", label: "Box" },
-          { id: "sh-command-season-results", label: "Season" }
+          { id: "sh-command-player-stats", label: "Box" }
         ]
       : [
           { id: "sh-command-team-stats", label: "Team" },
