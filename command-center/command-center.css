@@ -1945,3 +1945,75 @@
     white-space: normal !important;
   }
 }
+
+/* RESPONSIVE COMMAND CENTER LAYOUT (MIGRATED FROM JS2) */
+/* Keep wide player tables inside the Command Center */
+#sh-command-center #sh-command-player-stats {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#sh-command-center #sh-command-player-stats table {
+  min-width: 620px;
+}
+
+/* Narrow Command Center layout */
+@media (max-width: 720px) {
+  #sh-command-center {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #sh-command-center img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  #sh-command-center #sh-command-stat-comparison .sh-stat-row {
+    gap: 6px;
+  }
+
+  #sh-command-center #sh-command-game-leaders .sh-leaders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #sh-command-center #sh-command-game-leaders .sh-leaders-team {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #sh-command-center #sh-command-player-stats table {
+    min-width: 620px;
+  }
+}
+
+/* Small phone layout */
+@media (max-width: 480px) {
+  #sh-command-center {
+    padding: 0 4px;
+  }
+
+  #sh-command-center h2,
+  #sh-command-center h3 {
+    font-size: 16px;
+  }
+
+  #sh-command-center #sh-command-scoreboard {
+    padding: 10px;
+  }
+
+  #sh-command-center #sh-command-stat-comparison {
+    padding: 10px;
+  }
+
+  #sh-command-center #sh-command-game-leaders {
+    padding: 10px;
+  }
+
+  #sh-command-center #sh-command-player-stats {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
