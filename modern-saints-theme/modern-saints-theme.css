@@ -33,6 +33,14 @@ body.siena-modern a:hover {
 }
 
 /* Championship banner */
+/* Reserve the banner's natural proportions before the image finishes loading. */
+#logo img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 #sh-modern-theme {
   width: 100%;
   margin: 0 auto 18px;
@@ -269,7 +277,7 @@ body.siena-modern img {
   box-sizing: border-box;
   padding: 0;
   overflow: hidden;
-  background: #FFFFFF;
+  background: var(--sh-paper);
   border: 1px solid #D9E2DC;
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(3, 30, 22, .08);
@@ -283,7 +291,9 @@ body.siena-modern img {
 
 /* Card visual panels */
 .sh-home-card__visual {
-  min-height: 145px;
+  height: 190px;
+  min-height: 190px;
+  flex: 0 0 190px;
   padding: 20px 14px;
   box-sizing: border-box;
   display: flex;
@@ -377,7 +387,7 @@ body.siena-modern img {
 .sh-home-card__visual--challenge img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 
