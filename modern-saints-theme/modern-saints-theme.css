@@ -640,3 +640,8 @@ body.siena-modern img {
   object-fit: cover;
 }
 
+/* Force the Saints Fan Zone background */
+body.siena-modern .sh-home-feature {
+  background-color: #F4F6F4 !important;
+}
+
