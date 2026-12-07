@@ -24,9 +24,9 @@
           <div class="sh-home-tnt-graphic">
             <span class="sh-home-tnt-kicker">THE LATEST</span>
             <strong>T-N-T</strong>
-            <span class="sh-home-tnt-subtitle">POWER RANKINGS</span>
+            <span class="sh-home-tnt-subtitle">TIM & TONY'S POWER RANKINGS</span>
             <span class="sh-home-tnt-rule"></span>
-            <span class="sh-home-tnt-tagline">WHO'S ON TOP?</span>
+            <span class="sh-home-tnt-tagline">SIENAHOOP PRESENTS</span>
           </div>
         </div>
         <div class="sh-home-card__body">
