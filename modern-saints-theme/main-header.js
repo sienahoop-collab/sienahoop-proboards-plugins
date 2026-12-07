@@ -19,17 +19,22 @@
   <div class="sh-home-feature__viewport">
     <div class="sh-home-feature__grid" data-sh-track>
 
-      <div class="sh-home-card sh-home-card--metro">
-        <div class="sh-home-card__visual sh-home-card__visual--metro">
-          <img src="https://i.postimg.cc/mrSfGXKj/menucard1a.png" alt="Metro Center neon OPEN basketball sign">
+      <div class="sh-home-card sh-home-card--tnt">
+        <div class="sh-home-card__visual sh-home-card__visual--tnt">
+          <div class="sh-home-tnt-graphic">
+            <span class="sh-home-tnt-kicker">THE LATEST</span>
+            <strong>T-N-T</strong>
+            <span class="sh-home-tnt-subtitle">POWER RANKINGS</span>
+            <span class="sh-home-tnt-rule"></span>
+            <span class="sh-home-tnt-tagline">WHO'S ON TOP?</span>
+          </div>
         </div>
         <div class="sh-home-card__body">
-          <h3>METRO CENTER</h3>
-          <p>Explore conference standings, player leaders, team statistics, and more.</p>
-          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/metro-center">EXPLORE METRO CENTER →</a>
+          <h3>T-N-T POWER RANKINGS</h3>
+          <p>See how the Metro teams stack up. Follow the rankings, debate the order, and track the conference race.</p>
+          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/tnt-power-rankings">VIEW POWER RANKINGS →</a>
         </div>
       </div>
-
       <div class="sh-home-card sh-home-card--live">
         <div class="sh-home-card__visual sh-home-card__visual--live">
           <img src="https://i.postimg.cc/mgvVB52c/gamecenteropen.png" alt="Siena Saints basketball arena with game scoreboard">
@@ -52,22 +57,17 @@
         </div>
       </div>
 
-      <div class="sh-home-card sh-home-card--tnt">
-        <div class="sh-home-card__visual sh-home-card__visual--tnt">
-          <div class="sh-home-tnt-graphic">
-            <span class="sh-home-tnt-kicker">THE LATEST</span>
-            <strong>T-N-T</strong>
-            <span class="sh-home-tnt-subtitle">POWER RANKINGS</span>
-            <span class="sh-home-tnt-rule"></span>
-            <span class="sh-home-tnt-tagline">WHO'S ON TOP?</span>
-          </div>
+      <div class="sh-home-card sh-home-card--metro">
+        <div class="sh-home-card__visual sh-home-card__visual--metro">
+          <img src="https://i.postimg.cc/mrSfGXKj/menucard1a.png" alt="Metro Center neon OPEN basketball sign">
         </div>
         <div class="sh-home-card__body">
-          <h3>T-N-T POWER RANKINGS</h3>
-          <p>See how the Metro teams stack up. Follow the rankings, debate the order, and track the conference race.</p>
-          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/tnt-power-rankings">VIEW POWER RANKINGS →</a>
+          <h3>METRO CENTER</h3>
+          <p>Explore conference standings, player leaders, team statistics, and more.</p>
+          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/metro-center">EXPLORE METRO CENTER →</a>
         </div>
       </div>
+
 
     </div>
   </div>
