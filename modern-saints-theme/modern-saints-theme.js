@@ -1,90 +1,3 @@
-/*
-(function () {
-  "use strict";
-
-  function initSienaHoopTheme() {
-    if (!document.body) return;
-*/
-    /* Preserve the existing SienaHoop theme behavior */
-/*    document.body.classList.add("siena-modern");
-
-    var banners = document.querySelectorAll("#sh-modern-theme");
-
-    for (var i = 0; i < banners.length; i++) {
-      banners[i].setAttribute("role", "region");
-      banners[i].setAttribute(
-        "aria-label",
-        "Siena Saints basketball banner"
-      );
-    }
-*/
-    /* SienaHoop custom navigation links */
-/*   var customLinks = [
-      {
-        name: "Resources",
-        href: "/page/resources",
-        label: "SienaHoop Resources"
-      },
-      {
-        name: "About",
-        href: "/page/about",
-        label: "About SienaHoop"
-      }
-    ];
-
-    var navigation = document.querySelector(
-      "#navigation-menu ul[role='navigation']"
-    );
-
-    if (!navigation) return;
-
-    customLinks.forEach(function (item) {
- */   
-      /* Prevent duplicate links */
- /*     if (
-        navigation.querySelector(
-          '[data-sh-custom-nav="' + item.name + '"]'
-        )
-      ) {
-        return;
-      }
-
-      var listItem = document.createElement("li");
-      listItem.setAttribute("data-sh-custom-nav", item.name);
-
-      var link = document.createElement("a");
-      link.href = item.href;
-      link.textContent = item.name;
-      link.setAttribute("aria-label", item.label);
-*/      
-
-      /* Highlight the link when its page is open */
-/*      var currentPath = window.location.pathname.replace(/\/$/, "");
-      var linkPath = item.href.replace(/\/$/, "");
-
-      if (currentPath === linkPath) {
-        link.classList.add("state-active");
-      }
-
-      listItem.appendChild(link);
-      navigation.appendChild(listItem);
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initSienaHoopTheme
-    );
-  } else {
-    initSienaHoopTheme();
-  }
-})();
-*/
-
-
-
-/*####################################################################*/
 (function () {
   "use strict";
 
@@ -117,3 +30,69 @@
   }
 })();
 
+
+/* =========================================================
+   SIENAHOOP SAINTS FAN ZONE - CAROUSEL CONTROLS
+   ========================================================= */
+
+(function () {
+  "use strict";
+
+  function initSaintsFanZoneCarousel() {
+    var carousels = document.querySelectorAll("[data-sh-carousel]");
+
+    carousels.forEach(function (carousel) {
+      if (carousel.dataset.shCarouselReady === "true") return;
+
+      var track = carousel.querySelector("[data-sh-track]");
+      var previous = carousel.querySelector("[data-sh-prev]");
+      var next = carousel.querySelector("[data-sh-next]");
+
+      if (!track || !previous || !next) return;
+
+      carousel.dataset.shCarouselReady = "true";
+
+      function getScrollAmount() {
+        var card = track.querySelector(".sh-home-card");
+        if (!card) return track.clientWidth;
+
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap) || 0;
+
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function updateButtons() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= maxScroll - 2;
+      }
+
+      previous.addEventListener("click", function () {
+        track.scrollBy({
+          left: -getScrollAmount(),
+          behavior: "smooth"
+        });
+      });
+
+      next.addEventListener("click", function () {
+        track.scrollBy({
+          left: getScrollAmount(),
+          behavior: "smooth"
+        });
+      });
+
+      track.addEventListener("scroll", updateButtons, { passive: true });
+      window.addEventListener("resize", updateButtons);
+
+      updateButtons();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSaintsFanZoneCarousel);
+  } else {
+    initSaintsFanZoneCarousel();
+  }
+})();
