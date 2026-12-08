@@ -10,13 +10,18 @@
     var LIVE_MARKER = "[[SH_METRO_STANDINGS_LIVE]]";
     var SNAPSHOT_PREFIX = "[[SH_METRO_STANDINGS_SNAPSHOT:";
     var REFRESH_MS = 300000;
+
     var cachedData = null;
     var lastFetch = 0;
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.0"
+        version: "1.0.1"
     };
+
+    /* --------------------------------------------------
+       STANDINGS DATA
+    -------------------------------------------------- */
 
     function getStat(entry, type) {
         var stats = entry && entry.stats ? entry.stats : [];
@@ -57,13 +62,20 @@
             var pctA = getStat(a, "vsconf_winpercent");
             var pctB = getStat(b, "vsconf_winpercent");
 
-            if (pctA === null) pctA = getStat(a, "leaguewinpercent");
-            if (pctB === null) pctB = getStat(b, "leaguewinpercent");
+            if (pctA === null) {
+                pctA = getStat(a, "leaguewinpercent");
+            }
+
+            if (pctB === null) {
+                pctB = getStat(b, "leaguewinpercent");
+            }
 
             pctA = pctA === null ? 0 : pctA;
             pctB = pctB === null ? 0 : pctB;
 
-            if (pctA !== pctB) return pctB - pctA;
+            if (pctA !== pctB) {
+                return pctB - pctA;
+            }
 
             var gbA = getStat(a, "vsconf_gamesbehind");
             var gbB = getStat(b, "vsconf_gamesbehind");
@@ -71,17 +83,33 @@
             gbA = gbA === null ? 0 : gbA;
             gbB = gbB === null ? 0 : gbB;
 
-            if (gbA !== gbB) return gbA - gbB;
+            if (gbA !== gbB) {
+                return gbA - gbB;
+            }
 
-            var winA = getStat(a, "winpercent") || 0;
-            var winB = getStat(b, "winpercent") || 0;
+            var winA = getStat(a, "winpercent");
+            var winB = getStat(b, "winpercent");
 
-            if (winA !== winB) return winB - winA;
+            winA = winA === null ? 0 : winA;
+            winB = winB === null ? 0 : winB;
+
+            if (winA !== winB) {
+                return winB - winA;
+            }
 
             var nameA =
-                (a.team && (a.team.location || a.team.displayName || a.team.name)) || "";
+                (a.team &&
+                    (a.team.location ||
+                        a.team.displayName ||
+                        a.team.name)) ||
+                "";
+
             var nameB =
-                (b.team && (b.team.location || b.team.displayName || b.team.name)) || "";
+                (b.team &&
+                    (b.team.location ||
+                        b.team.displayName ||
+                        b.team.name)) ||
+                "";
 
             return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
         });
@@ -89,7 +117,9 @@
 
     function buildRows(data) {
         var entries = sortStandings(
-            data && data.standings && data.standings.entries
+            data &&
+            data.standings &&
+            data.standings.entries
                 ? data.standings.entries
                 : []
         );
@@ -102,13 +132,25 @@
             var pct = getStat(entry, "vsconf_winpercent");
             var gb = getStat(entry, "vsconf_gamesbehind");
 
-            if (wins === null) wins = getStat(entry, "leaguewins");
-            if (losses === null) losses = getStat(entry, "leaguelosses");
-            if (pct === null) pct = getStat(entry, "leaguewinpercent");
+            if (wins === null) {
+                wins = getStat(entry, "leaguewins");
+            }
+
+            if (losses === null) {
+                losses = getStat(entry, "leaguelosses");
+            }
+
+            if (pct === null) {
+                pct = getStat(entry, "leaguewinpercent");
+            }
 
             return {
                 rank: index + 1,
-                team: team.location || team.displayName || team.name || "Unknown",
+                team:
+                    team.location ||
+                    team.displayName ||
+                    team.name ||
+                    "Unknown",
                 wins: wins,
                 losses: losses,
                 pct: pct,
@@ -118,24 +160,35 @@
     }
 
     function fetchStandings(force) {
-        if (!force && cachedData && Date.now() - lastFetch < REFRESH_MS) {
+        if (
+            !force &&
+            cachedData &&
+            Date.now() - lastFetch < REFRESH_MS
+        ) {
             return Promise.resolve(cachedData);
         }
 
-        if (loading) return loading;
+        if (loading) {
+            return loading;
+        }
 
         loading = fetch(API)
             .then(function (response) {
                 if (!response.ok) {
-                    throw new Error("ESPN returned HTTP " + response.status);
+                    throw new Error(
+                        "ESPN returned HTTP " + response.status
+                    );
                 }
+
                 return response.json();
             })
             .then(function (json) {
                 var rows = buildRows(json);
 
                 if (!rows.length) {
-                    throw new Error("No conference standings were returned.");
+                    throw new Error(
+                        "No conference standings were returned."
+                    );
                 }
 
                 cachedData = {
@@ -158,27 +211,49 @@
         return loading;
     }
 
+    /* --------------------------------------------------
+       SNAPSHOT ENCODING
+    -------------------------------------------------- */
+
     function encodeSnapshot(data) {
-        return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        return btoa(
+            unescape(
+                encodeURIComponent(JSON.stringify(data))
+            )
+        );
     }
 
     function decodeSnapshot(value) {
         return JSON.parse(
-            decodeURIComponent(escape(atob(value)))
+            decodeURIComponent(
+                escape(atob(value))
+            )
         );
     }
 
+    /* --------------------------------------------------
+       TABLE RENDERING
+    -------------------------------------------------- */
+
     function addCell(row, value, heading) {
-        var cell = document.createElement(heading ? "th" : "td");
+        var cell = document.createElement(
+            heading ? "th" : "td"
+        );
+
         cell.textContent =
-            value === null || value === undefined || value === ""
+            value === null ||
+            value === undefined ||
+            value === ""
                 ? "—"
                 : String(value);
+
         row.appendChild(cell);
     }
 
     function formatPct(value) {
-        if (value === null || value === undefined) return "—";
+        if (value === null || value === undefined) {
+            return "—";
+        }
 
         if (value >= 0 && value <= 1) {
             return value.toFixed(3).replace(/^0/, "");
@@ -192,7 +267,10 @@
 
         var heading = document.createElement("div");
         heading.className = "shdq-heading";
-        heading.textContent = data.title || "Metro Center Conference Standings";
+        heading.textContent =
+            data.title ||
+            "Metro Center Conference Standings";
+
         container.appendChild(heading);
 
         var tableWrap = document.createElement("div");
@@ -204,9 +282,11 @@
         var thead = document.createElement("thead");
         var headerRow = document.createElement("tr");
 
-        ["#", "Team", "W", "L", "Pct", "GB"].forEach(function (label) {
-            addCell(headerRow, label, true);
-        });
+        ["#", "Team", "W", "L", "Pct", "GB"].forEach(
+            function (label) {
+                addCell(headerRow, label, true);
+            }
+        );
 
         thead.appendChild(headerRow);
         table.appendChild(thead);
@@ -246,13 +326,18 @@
 
     function showError(container, error) {
         container.textContent =
-            "Metro standings could not be loaded: " + error.message;
+            "Metro standings could not be loaded: " +
+            error.message;
+
         container.classList.add("shdq-error");
     }
 
     function renderLive(container) {
-        container.className = "shdq-container shdq-live";
-        container.textContent = "Loading Metro Center standings…";
+        container.className =
+            "shdq-container shdq-live";
+
+        container.textContent =
+            "Loading Metro Center standings…";
 
         fetchStandings(false)
             .then(function (data) {
@@ -264,7 +349,9 @@
     }
 
     function renderSnapshot(container, data) {
-        container.className = "shdq-container shdq-snapshot";
+        container.className =
+            "shdq-container shdq-snapshot";
+
         renderTable(container, data, false);
     }
 
@@ -281,36 +368,56 @@
         return wrapper;
     }
 
+    /* --------------------------------------------------
+       POST MARKER RENDERING
+    -------------------------------------------------- */
+
     function processTextNode(node) {
         var text = node.nodeValue;
+
         var pattern =
             /\[\[SH_METRO_STANDINGS_LIVE\]\]|\[\[SH_METRO_STANDINGS_SNAPSHOT:([A-Za-z0-9+/=]+)\]\]/g;
 
-        if (!pattern.test(text)) return;
+        if (!pattern.test(text)) {
+            return;
+        }
 
         pattern.lastIndex = 0;
 
-        var fragment = document.createDocumentFragment();
+        var fragment =
+            document.createDocumentFragment();
+
         var lastIndex = 0;
         var match;
 
-        while ((match = pattern.exec(text)) !== null) {
+        while (
+            (match = pattern.exec(text)) !== null
+        ) {
             if (match.index > lastIndex) {
                 fragment.appendChild(
-                    document.createTextNode(text.slice(lastIndex, match.index))
+                    document.createTextNode(
+                        text.slice(lastIndex, match.index)
+                    )
                 );
             }
 
             if (match[0] === LIVE_MARKER) {
-                fragment.appendChild(makeWidget("live"));
+                fragment.appendChild(
+                    makeWidget("live")
+                );
             } else {
                 try {
                     fragment.appendChild(
-                        makeWidget("snapshot", decodeSnapshot(match[1]))
+                        makeWidget(
+                            "snapshot",
+                            decodeSnapshot(match[1])
+                        )
                     );
                 } catch (error) {
                     fragment.appendChild(
-                        document.createTextNode("[Metro standings snapshot unavailable]")
+                        document.createTextNode(
+                            "[Metro standings snapshot unavailable]"
+                        )
                     );
                 }
             }
@@ -320,17 +427,24 @@
 
         if (lastIndex < text.length) {
             fragment.appendChild(
-                document.createTextNode(text.slice(lastIndex))
+                document.createTextNode(
+                    text.slice(lastIndex)
+                )
             );
         }
 
         if (node.parentNode) {
-            node.parentNode.replaceChild(fragment, node);
+            node.parentNode.replaceChild(
+                fragment,
+                node
+            );
         }
     }
 
     function scanPosts() {
-        if (!document.body) return;
+        if (!document.body) {
+            return;
+        }
 
         var walker = document.createTreeWalker(
             document.body,
@@ -339,7 +453,9 @@
                 acceptNode: function (node) {
                     var parent = node.parentElement;
 
-                    if (!parent) return NodeFilter.FILTER_REJECT;
+                    if (!parent) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
 
                     if (
                         parent.closest(
@@ -350,7 +466,9 @@
                     }
 
                     if (
-                        node.nodeValue.indexOf("[[SH_METRO_STANDINGS_") === -1
+                        node.nodeValue.indexOf(
+                            "[[SH_METRO_STANDINGS_"
+                        ) === -1
                     ) {
                         return NodeFilter.FILTER_REJECT;
                     }
@@ -363,155 +481,295 @@
         var nodes = [];
         var node;
 
-        while ((node = walker.nextNode())) nodes.push(node);
+        while ((node = walker.nextNode())) {
+            nodes.push(node);
+        }
 
         nodes.forEach(processTextNode);
     }
 
-    function insertAtCaret(textarea, value) {
-        var start = textarea.selectionStart;
-        var end = textarea.selectionEnd;
+    /* --------------------------------------------------
+       PROBOARDS EDITOR INSERTION
+    -------------------------------------------------- */
 
-        if (typeof start !== "number" || typeof end !== "number") {
-            start = end = textarea.value.length;
+    function syncEditorTextarea(form, body) {
+        var textarea = form.querySelector(
+            'textarea[name="message"]'
+        );
+
+        if (!textarea || !body) {
+            return;
         }
 
-        textarea.value =
-            textarea.value.substring(0, start) +
-            value +
-            textarea.value.substring(end);
+        textarea.value = body.innerHTML;
 
-        textarea.focus();
+        textarea.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
 
-        var cursor = start + value.length;
-        textarea.setSelectionRange(cursor, cursor);
-
-        textarea.dispatchEvent(new Event("input", { bubbles: true }));
-        textarea.dispatchEvent(new Event("change", { bubbles: true }));
+        textarea.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
     }
 
-    function insertIntoForm(form, value) {
-        var editable = form.querySelector('[contenteditable="true"]');
-
-        if (editable) {
-            editable.focus();
-            document.execCommand("insertText", false, value);
-            return true;
+    function insertIntoProBoardsEditor(form, value) {
+        if (!form) {
+            return false;
         }
 
-        var frames = form.querySelectorAll("iframe");
+        var iframe = form.querySelector("iframe");
 
-        for (var i = 0; i < frames.length; i++) {
+        if (!iframe) {
+            return false;
+        }
+
+        var iframeDocument;
+
+        try {
+            iframeDocument =
+                iframe.contentDocument ||
+                iframe.contentWindow.document;
+        } catch (error) {
+            return false;
+        }
+
+        if (!iframeDocument || !iframeDocument.body) {
+            return false;
+        }
+
+        var body = iframeDocument.body;
+
+        if (!body.isContentEditable) {
+            return false;
+        }
+
+        try {
+            iframe.contentWindow.focus();
+            body.focus();
+
+            var selection =
+                iframeDocument.getSelection();
+
+            var range =
+                iframeDocument.createRange();
+
+            /*
+             * Insert at the end of the message.
+             * This avoids losing the cursor position
+             * when a confirmation or alert has opened.
+             */
+
+            range.selectNodeContents(body);
+            range.collapse(false);
+
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            var inserted = false;
+
             try {
-                var body = frames[i].contentDocument.body;
-
-                if (body && body.isContentEditable) {
-                    body.focus();
-                    frames[i].contentDocument.execCommand(
+                inserted =
+                    iframeDocument.execCommand(
                         "insertText",
                         false,
                         value
                     );
-                    return true;
-                }
-            } catch (error) {}
-        }
+            } catch (error) {
+                inserted = false;
+            }
 
-        var textarea = form.querySelector(
-            'textarea[name="message"], textarea#message, textarea[id*="message"]'
-        );
+            /*
+             * Fallback if execCommand does not insert.
+             */
 
-        if (textarea) {
-            insertAtCaret(textarea, value);
+            if (!inserted) {
+                var fallbackRange =
+                    iframeDocument.createRange();
+
+                fallbackRange.selectNodeContents(body);
+                fallbackRange.collapse(false);
+
+                fallbackRange.insertNode(
+                    iframeDocument.createTextNode(value)
+                );
+            }
+
+            body.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            body.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
+
+            syncEditorTextarea(form, body);
+
             return true;
+        } catch (error) {
+            return false;
         }
-
-        return false;
     }
 
     function addEditorButtons() {
-        var forms = document.querySelectorAll("form");
+        /*
+         * Only target the new-post form.
+         * Do not add buttons to the shoutbox.
+         */
+
+        var forms = document.querySelectorAll(
+            "form.form_post_new"
+        );
 
         forms.forEach(function (form) {
-            if (form.querySelector(".shdq-insert-button")) return;
+            if (
+                form.querySelector(
+                    ".shdq-insert-button"
+                )
+            ) {
+                return;
+            }
 
-            var editor = form.querySelector(
-                'textarea[name="message"], textarea#message, textarea[id*="message"], [contenteditable="true"]'
+            var textarea = form.querySelector(
+                'textarea[name="message"]'
             );
 
-            if (!editor) return;
+            var iframe = form.querySelector("iframe");
+
+            if (!textarea || !iframe) {
+                return;
+            }
 
             var button = document.createElement("button");
+
             button.type = "button";
             button.className = "shdq-insert-button";
-            button.textContent = "Insert Metro Standings";
+            button.textContent =
+                "Insert Metro Standings";
 
-            button.addEventListener("click", function () {
-                var live = window.confirm(
-                    "Insert LIVE standings?\n\nOK = Live standings\nCancel = Insert a fixed snapshot"
-                );
+            button.addEventListener(
+                "click",
+                function () {
+                    var live = window.confirm(
+                        "Insert LIVE standings?\n\n" +
+                        "OK = Live standings\n" +
+                        "Cancel = Insert a fixed snapshot"
+                    );
 
-                if (live) {
-                    if (!insertIntoForm(form, LIVE_MARKER)) {
-                        window.alert("Could not locate the message editor.");
-                    }
-                    return;
-                }
+                    if (live) {
+                        var liveInserted =
+                            insertIntoProBoardsEditor(
+                                form,
+                                LIVE_MARKER
+                            );
 
-                button.disabled = true;
-                button.textContent = "Loading standings…";
-
-                fetchStandings(true)
-                    .then(function (data) {
-                        var marker =
-                            SNAPSHOT_PREFIX +
-                            encodeSnapshot(data) +
-                            "]]";
-
-                        if (!insertIntoForm(form, marker)) {
-                            window.alert("Could not locate the message editor.");
+                        if (!liveInserted) {
+                            window.alert(
+                                "Could not insert into the ProBoards editor."
+                            );
                         }
-                    })
-                    .catch(function (error) {
-                        window.alert(error.message);
-                    })
-                    .finally(function () {
-                        button.disabled = false;
-                        button.textContent = "Insert Metro Standings";
-                    });
-            });
 
-            editor.parentNode.insertBefore(button, editor);
+                        return;
+                    }
+
+                    button.disabled = true;
+                    button.textContent =
+                        "Loading standings…";
+
+                    fetchStandings(true)
+                        .then(function (data) {
+                            var marker =
+                                SNAPSHOT_PREFIX +
+                                encodeSnapshot(data) +
+                                "]]";
+
+                            var snapshotInserted =
+                                insertIntoProBoardsEditor(
+                                    form,
+                                    marker
+                                );
+
+                            if (!snapshotInserted) {
+                                window.alert(
+                                    "Could not insert into the ProBoards editor."
+                                );
+                            }
+                        })
+                        .catch(function (error) {
+                            window.alert(
+                                "Standings could not be loaded: " +
+                                error.message
+                            );
+                        })
+                        .finally(function () {
+                            button.disabled = false;
+                            button.textContent =
+                                "Insert Metro Standings";
+                        });
+                }
+            );
+
+            textarea.parentNode.insertBefore(
+                button,
+                textarea
+            );
         });
     }
+
+    /* --------------------------------------------------
+       REFRESH LIVE STANDINGS
+    -------------------------------------------------- */
+
+    function refreshLiveWidgets() {
+        var widgets = document.querySelectorAll(
+            ".shdq-live"
+        );
+
+        if (!widgets.length) {
+            return;
+        }
+
+        fetchStandings(true)
+            .then(function (data) {
+                widgets.forEach(function (widget) {
+                    renderTable(widget, data, true);
+                });
+            })
+            .catch(function () {
+                /* Keep the last displayed standings. */
+            });
+    }
+
+    /* --------------------------------------------------
+       INITIALIZATION
+    -------------------------------------------------- */
 
     function initialize() {
         scanPosts();
         addEditorButtons();
 
-        var observer = new MutationObserver(function () {
-            scanPosts();
-            addEditorButtons();
-        });
+        var observer = new MutationObserver(
+            function () {
+                scanPosts();
+                addEditorButtons();
+            }
+        );
 
         observer.observe(document.body, {
             childList: true,
             subtree: true
         });
 
-        window.setInterval(function () {
-            if (document.querySelector(".shdq-live")) {
-                fetchStandings(true).then(function (data) {
-                    document.querySelectorAll(".shdq-live").forEach(function (node) {
-                        renderTable(node, data, true);
-                    });
-                }).catch(function () {});
-            }
-        }, REFRESH_MS);
+        window.setInterval(
+            refreshLiveWidgets,
+            REFRESH_MS
+        );
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initialize);
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize
+        );
     } else {
         initialize();
     }
