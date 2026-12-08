@@ -472,3 +472,125 @@
   font-weight: 900 !important;
 }
 
+/* POST-GAME PREDICTOR RECAP */
+#sh-pregame-intelligence-suite .sh-pi-recap-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-badge.is-hit {
+  background: #174d32;
+  color: #a9e5bd;
+  border: 1px solid #2b7a50;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-badge.is-mixed {
+  background: #3d3316;
+  color: #f0d477;
+  border: 1px solid #b99a45;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-badge.is-miss {
+  background: #4e2222;
+  color: #f4b6b6;
+  border: 1px solid #8a3d3d;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-source {
+  color: #aeb8ae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-box {
+  padding: 12px 10px;
+  background: #101812;
+  border: 1px solid #344b38;
+  border-radius: 7px;
+  text-align: center;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-box.is-actual {
+  border-color: #b99a45;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-box span {
+  display: block;
+  color: #aeb8ae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-box strong {
+  display: block;
+  margin: 6px 0 4px;
+  color: #f0d477;
+  font-size: 26px;
+  font-weight: 900;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-box small {
+  color: #d8ded7;
+  font-size: 11px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-metrics > div {
+  padding: 9px 6px;
+  background: #101812;
+  border: 1px solid #344b38;
+  border-radius: 6px;
+  text-align: center;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-metrics span {
+  display: block;
+  color: #aeb8ae;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-metrics b {
+  display: block;
+  margin-top: 4px;
+  color: #f5f1e5;
+  font-size: 13px;
+  font-weight: 900;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-why {
+  padding: 12px;
+  background: #101812;
+  border: 1px solid #344b38;
+  border-radius: 6px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-why b {
+  display: block;
+  margin-bottom: 6px;
+  color: #d5b65c;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+#sh-pregame-intelligence-suite .sh-pi-recap-why ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #d8ded7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  #sh-pregame-intelligence-suite .sh-pi-recap-compare { grid-template-columns: 1fr; }
+  #sh-pregame-intelligence-suite .sh-pi-recap-metrics { grid-template-columns: 1fr 1fr; }
+}
