@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.3"
+        version: "1.0.4"
     };
 
     /* ==================================================
@@ -474,182 +474,98 @@
 
     function dispatchEditorEvent(target, type) {
         if (!target) return;
-
         var ownerDocument = target.ownerDocument || document;
         var event = ownerDocument.createEvent("HTMLEvents");
         event.initEvent(type, true, false);
         target.dispatchEvent(event);
     }
 
-    function syncEditorTextarea(form, body) {
-        var textarea = form.querySelector(
-            'textarea[name="message"]'
-        );
-
-        if (!textarea || !body) {
-            throw new Error("The ProBoards message textarea was not found.");
-        }
-
-        /*
-         * Create and dispatch events in the target element's own
-         * document. The editor body is in the iframe; the message
-         * textarea is in the main page.
-         */
-        textarea.value = body.innerHTML;
-        dispatchEditorEvent(textarea, "input");
-        dispatchEditorEvent(textarea, "change");
-    }
-
     function insertIntoProBoardsEditor(form, value) {
-        if (!form) {
-            throw new Error("The new-post form was not found.");
-        }
-
+        if (!form) throw new Error("The new-post form was not found.");
         var iframe = form.querySelector("iframe");
-
-        if (!iframe) {
-            throw new Error("The post editor iframe was not found.");
-        }
+        if (!iframe) throw new Error("The post editor iframe was not found.");
 
         var iframeDocument;
-
         try {
-            iframeDocument =
-                iframe.contentDocument ||
-                iframe.contentWindow.document;
+            iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
         } catch (error) {
             throw new Error("The post editor iframe could not be accessed.");
         }
 
-        if (!iframeDocument || !iframeDocument.body) {
-            throw new Error("The post editor is not ready.");
-        }
-
-        var body = iframeDocument.body;
-
-        if (!body.isContentEditable) {
-            throw new Error("The post editor is not editable.");
+        var body = iframeDocument && iframeDocument.body;
+        if (!body || !body.isContentEditable) {
+            throw new Error("The post editor is not ready or is not editable.");
         }
 
         try {
-            /*
-             * Do not refocus the editor after the button click.
-             * Range insertion works without moving focus back into
-             * the iframe, avoiding the focus/scrollbar problem.
-             */
             var range = iframeDocument.createRange();
             range.selectNodeContents(body);
             range.collapse(false);
+            range.insertNode(iframeDocument.createTextNode(value));
 
-            range.insertNode(
-                iframeDocument.createTextNode(value)
-            );
-
-            /*
-             * Notify the iframe editor with events created by its
-             * own document.
-             */
+            /* Let ProBoards synchronize its own message textarea. */
             dispatchEditorEvent(body, "input");
-            dispatchEditorEvent(body, "change");
-
-            /*
-             * Synchronize the ProBoards message textarea. Its events
-             * are created in the main page document.
-             */
-            syncEditorTextarea(form, body);
 
             if (body.textContent.indexOf(value) === -1) {
                 throw new Error("The marker did not appear in the editor.");
             }
-
             return true;
         } catch (error) {
-            throw new Error(
-                "Editor insertion failed: " + error.message
-            );
+            throw new Error("Editor insertion failed: " + error.message);
         }
     }
 
     function addEditorButtons() {
-        /*
-         * Target only the new-post form.
-         * Do not add buttons to the shoutbox.
-         */
-
-        var forms = document.querySelectorAll(
-            "form.form_post_new"
-        );
+        /* Target only the new-post form, never the shoutbox. */
+        var forms = document.querySelectorAll("form.form_post_new");
 
         forms.forEach(function (form) {
-            if (form.querySelector(".shdq-insert-button")) {
-                return;
-            }
+            if (form.querySelector(".shdq-insert-live")) return;
 
-            var textarea = form.querySelector(
-                'textarea[name="message"]'
-            );
-
+            var textarea = form.querySelector('textarea[name="message"]');
             var iframe = form.querySelector("iframe");
+            if (!textarea || !iframe || !textarea.parentNode) return;
 
-            if (!textarea || !iframe) {
-                return;
-            }
-
-            var button = document.createElement("button");
-
-            button.type = "button";
-            button.className = "shdq-insert-button";
-            button.textContent = "Insert Metro Standings";
-
-            button.addEventListener("click", function () {
-                var live = window.confirm(
-                    "Insert LIVE standings?\n\n" +
-                    "OK = Live standings\n" +
-                    "Cancel = Insert a fixed snapshot"
-                );
-
-                if (live) {
-                    try {
-                        insertIntoProBoardsEditor(
-                            form,
-                            LIVE_MARKER
-                        );
-                    } catch (error) {
-                        window.alert(error.message);
-                    }
-
-                    return;
+            var liveButton = document.createElement("button");
+            liveButton.type = "button";
+            liveButton.className = "shdq-insert-button shqd-insert-live";
+            liveButton.textContent = "Insert Live Standings";
+            liveButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                try {
+                    insertIntoProBoardsEditor(form, LIVE_MARKER);
+                } catch (error) {
+                    window.alert(error.message);
                 }
+            });
 
-                button.disabled = true;
-                button.textContent = "Loading standings…";
+            var snapshotButton = document.createElement("button");
+            snapshotButton.type = "button";
+            snapshotButton.className = "shdq-insert-button shqd-insert-snapshot";
+            snapshotButton.textContent = "Insert Snapshot";
+            snapshotButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                snapshotButton.disabled = true;
+                snapshotButton.textContent = "Loading snapshot…";
 
                 fetchStandings(true)
                     .then(function (data) {
-                        var marker =
-                            SNAPSHOT_PREFIX +
-                            encodeSnapshot(data) +
-                            "]]";
-
-                        insertIntoProBoardsEditor(
-                            form,
-                            marker
-                        );
+                        var marker = SNAPSHOT_PREFIX + encodeSnapshot(data) + "]]";
+                        insertIntoProBoardsEditor(form, marker);
                     })
                     .catch(function (error) {
-                        window.alert(
-                            "Standings could not be inserted: " +
-                            error.message
-                        );
+                        window.alert("Snapshot could not be inserted: " + error.message);
                     })
                     .finally(function () {
-                        button.disabled = false;
-                        button.textContent =
-                            "Insert Metro Standings";
+                        snapshotButton.disabled = false;
+                        snapshotButton.textContent = "Insert Snapshot";
                     });
             });
 
-            textarea.parentNode.insertBefore(button, textarea);
+            textarea.parentNode.insertBefore(liveButton, textarea);
+            liveButton.parentNode.insertBefore(snapshotButton, liveButton.nextSibling);
         });
     }
 
