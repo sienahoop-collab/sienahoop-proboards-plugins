@@ -2708,20 +2708,32 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
   "use strict";
 
   const ID = "sh-command-players-to-watch";
-  const API = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball/statistics/byathlete?region=us&lang=en&season=" + CURRENT_SEASON + "&seasontype=2&isqualified=true&limit=50&conference=13&sort=offensive.avgPoints%3Adesc";
+  const BASE_API = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball/statistics/byathlete?region=us&lang=en&season=" + CURRENT_SEASON + "&seasontype=2&isqualified=true&limit=50&sort=offensive.avgPoints%3Adesc";
+  const TEAM_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/";
 
   let loadedGame = "";
   let loadingGame = "";
-  let playerDataPromise = null;
+  const conferencePlayersCache = {};
+  const teamConferenceCache = {};
+  const teamStatsFallbackCache = {};
 
   function safe(v) {
-    return String(v ?? "").replace(/[&<>"']/g, c => ({
+    return String(v ?? "").replace(/[&<>\"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;",
       '"': "&quot;", "'": "&#39;"
     })[c]);
   }
 
   function getStat(player, categoryName, statName) {
+    const directCategory = (player.categories || []).find(c =>
+      c.name === categoryName && Array.isArray(c.stats)
+    );
+    if (directCategory) {
+      const statObj = directCategory.stats.find(s => s.name === statName);
+      const directVal = Number(statObj?.value);
+      return Number.isFinite(directVal) ? directVal : null;
+    }
+
     const category = (player.categories || []).find(c =>
       c.name === categoryName
     );
@@ -2737,23 +2749,42 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
     return Number.isFinite(value) ? value : null;
   }
 
-  async function getPlayers() {
-    if (playerDataPromise) return playerDataPromise;
+  async function getConferenceId(teamId) {
+    const id = String(teamId || "");
+    if (!id) return "";
+    if (id === "2561") return "13";
+    if (teamConferenceCache[id]) return teamConferenceCache[id];
 
-    playerDataPromise = (async function () {
-      const first = await fetch(API).then(r => {
+    teamConferenceCache[id] = fetch(TEAM_API + encodeURIComponent(id))
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => String(data?.team?.groups?.id || ""))
+      .catch(() => "");
+
+    return teamConferenceCache[id];
+  }
+
+  async function getConferencePlayers(conferenceId) {
+    const conf = String(conferenceId || "");
+    if (!conf) return [];
+    if (conferencePlayersCache[conf]) return conferencePlayersCache[conf];
+
+    const url = BASE_API + "&conference=" + encodeURIComponent(conf);
+    conferencePlayersCache[conf] = (async function () {
+      const first = await fetch(url).then(r => {
         if (!r.ok) throw new Error("ESPN leaderboard request failed");
         return r.json();
       });
 
-      window.__shPlayerStatDefinitions = first.categories || [];
+      if (!window.__shPlayerStatDefinitions && first.categories) {
+        window.__shPlayerStatDefinitions = first.categories;
+      }
 
       const pages = Number(first.pagination?.pages || 1);
       const requests = [];
 
       for (let p = 2; p <= pages; p++) {
         requests.push(
-          fetch(API + "&page=" + p).then(r => {
+          fetch(url + "&page=" + p).then(r => {
             if (!r.ok) throw new Error("ESPN leaderboard page failed");
             return r.json();
           })
@@ -2765,11 +2796,65 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
         ...rest.map(data => data.athletes || [])
       );
     })().catch(error => {
-      playerDataPromise = null;
+      delete conferencePlayersCache[conf];
       throw error;
     });
 
-    return playerDataPromise;
+    return conferencePlayersCache[conf];
+  }
+
+  async function getTeamFallbackPlayers(teamId) {
+    const id = String(teamId || "");
+    if (!id) return [];
+    if (teamStatsFallbackCache[id]) return teamStatsFallbackCache[id];
+
+    teamStatsFallbackCache[id] = fetch(
+      TEAM_API + encodeURIComponent(id) + "/athletes/statistics"
+    )
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        const leaders = data?.results?.[0]?.leaders || [];
+        return leaders.map(entry => ({
+          athlete: Object.assign({}, entry.athlete || {}, { teamId: id }),
+          categories: entry.statistics || []
+        }));
+      })
+      .catch(() => []);
+
+    return teamStatsFallbackCache[id];
+  }
+
+  function hasTeamPlayers(players, teamId) {
+    const id = String(teamId || "");
+    return players.some(p =>
+      String(p.athlete?.teamId || p.athlete?.teams?.[0]?.id || "") === id
+    );
+  }
+
+  async function getPlayers(opponentId) {
+    const oppId = String(opponentId || "");
+    const oppConf = oppId ? await getConferenceId(oppId) : "";
+    const confIds = oppConf && oppConf !== "13" ? ["13", oppConf] : ["13"];
+
+    const lists = await Promise.all(
+      confIds.map(id =>
+        getConferencePlayers(id).catch(err => {
+          if (id === "13") throw err;
+          return [];
+        })
+      )
+    );
+
+    let combined = [].concat(...lists);
+
+    if (oppId && !hasTeamPlayers(combined, oppId)) {
+      const fallback = await getTeamFallbackPlayers(oppId);
+      if (fallback.length) {
+        combined = combined.concat(fallback);
+      }
+    }
+
+    return combined;
   }
 
   function createPanel() {
@@ -2782,14 +2867,14 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
       '<div class="sh-pw-title">PLAYERS TO WATCH</div>' +
       '<div class="sh-pw-note">Loading season player leaders...</div>';
 
-const comparison = document.getElementById("sh-command-stat-comparison");
-const root = document.getElementById("sh-command-center");
+    const comparison = document.getElementById("sh-command-stat-comparison");
+    const root = document.getElementById("sh-command-center");
 
-if (comparison) {
-  comparison.insertAdjacentElement("afterend", panel);
-} else if (root) {
-  root.appendChild(panel);
-}
+    if (comparison) {
+      comparison.insertAdjacentElement("afterend", panel);
+    } else if (root) {
+      root.appendChild(panel);
+    }
 
     return panel;
   }
@@ -2854,10 +2939,11 @@ if (comparison) {
 
     if (!siena || !opponent) return;
 
+    const opponentId = String(opponent.team?.id || opponent.id || "");
     loadingGame = gameId;
 
     try {
-      const players = await getPlayers();
+      const players = await getPlayers(opponentId);
 
       if (String(window.SienaHoopCommandCenter
         ?.getCurrentGame?.()?.id || "") !== gameId) return;
@@ -2870,7 +2956,7 @@ if (comparison) {
         <div class="sh-pw-subtitle">SEASON SCORING LEADERS · POINTS · REBOUNDS · ASSISTS</div>
         <div class="sh-pw-teams">
           ${renderTeam(siena.team?.shortDisplayName || siena.team?.displayName || "Siena", "2561", players)}
-          ${renderTeam(opponent.team?.shortDisplayName || opponent.team?.displayName || "Opponent", String(opponent.team?.id || opponent.id || ""), players)}
+          ${renderTeam(opponent.team?.shortDisplayName || opponent.team?.displayName || "Opponent", opponentId, players)}
         </div>
         <div class="sh-pw-footer">Season player statistics supplied by ESPN.</div>`;
 
@@ -2906,7 +2992,6 @@ if (comparison) {
 
   window.SienaHoopPlayersToWatch = { refresh: refresh };
 })();
-
 (function () {
   "use strict";
 
