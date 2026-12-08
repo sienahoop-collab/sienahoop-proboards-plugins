@@ -16,12 +16,12 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.5"
+        version: "1.0.6"
     };
 
-    /* ==================================================
+    /* --------------------------------------------------
        STANDINGS DATA
-    ================================================== */
+    -------------------------------------------------- */
 
     function getStat(entry, type) {
         var stats = entry && entry.stats ? entry.stats : [];
@@ -101,13 +101,15 @@
                 (a.team &&
                     (a.team.location ||
                         a.team.displayName ||
-                        a.team.name)) || "";
+                        a.team.name)) ||
+                "";
 
             var nameB =
                 (b.team &&
                     (b.team.location ||
                         b.team.displayName ||
-                        b.team.name)) || "";
+                        b.team.name)) ||
+                "";
 
             return nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
         });
@@ -209,9 +211,9 @@
         return loading;
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        SNAPSHOT ENCODING
-    ================================================== */
+    -------------------------------------------------- */
 
     function encodeSnapshot(data) {
         return btoa(
@@ -229,9 +231,9 @@
         );
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        TABLE RENDERING
-    ================================================== */
+    -------------------------------------------------- */
 
     function addCell(row, value, heading) {
         var cell = document.createElement(
@@ -266,7 +268,8 @@
         var heading = document.createElement("div");
         heading.className = "shdq-heading";
         heading.textContent =
-            data.title || "Metro Center Conference Standings";
+            data.title ||
+            "Metro Center Conference Standings";
 
         container.appendChild(heading);
 
@@ -330,8 +333,11 @@
     }
 
     function renderLive(container) {
-        container.className = "shdq-container shdq-live";
-        container.textContent = "Loading Metro Center standings…";
+        container.className =
+            "shdq-container shdq-live";
+
+        container.textContent =
+            "Loading Metro Center standings…";
 
         fetchStandings(false)
             .then(function (data) {
@@ -343,7 +349,9 @@
     }
 
     function renderSnapshot(container, data) {
-        container.className = "shdq-container shdq-snapshot";
+        container.className =
+            "shdq-container shdq-snapshot";
+
         renderTable(container, data, false);
     }
 
@@ -360,9 +368,9 @@
         return wrapper;
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        POST MARKER RENDERING
-    ================================================== */
+    -------------------------------------------------- */
 
     function processTextNode(node) {
         var text = node.nodeValue;
@@ -376,11 +384,15 @@
 
         pattern.lastIndex = 0;
 
-        var fragment = document.createDocumentFragment();
+        var fragment =
+            document.createDocumentFragment();
+
         var lastIndex = 0;
         var match;
 
-        while ((match = pattern.exec(text)) !== null) {
+        while (
+            (match = pattern.exec(text)) !== null
+        ) {
             if (match.index > lastIndex) {
                 fragment.appendChild(
                     document.createTextNode(
@@ -390,7 +402,9 @@
             }
 
             if (match[0] === LIVE_MARKER) {
-                fragment.appendChild(makeWidget("live"));
+                fragment.appendChild(
+                    makeWidget("live")
+                );
             } else {
                 try {
                     fragment.appendChild(
@@ -413,17 +427,24 @@
 
         if (lastIndex < text.length) {
             fragment.appendChild(
-                document.createTextNode(text.slice(lastIndex))
+                document.createTextNode(
+                    text.slice(lastIndex)
+                )
             );
         }
 
         if (node.parentNode) {
-            node.parentNode.replaceChild(fragment, node);
+            node.parentNode.replaceChild(
+                fragment,
+                node
+            );
         }
     }
 
     function scanPosts() {
-        if (!document.body) return;
+        if (!document.body) {
+            return;
+        }
 
         var walker = document.createTreeWalker(
             document.body,
@@ -467,116 +488,245 @@
         nodes.forEach(processTextNode);
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        PROBOARDS EDITOR INSERTION
-       Range API only — no execCommand.
-    ================================================== */
+    -------------------------------------------------- */
 
-    function dispatchEditorEvent(target, type) {
-        if (!target) return;
-        var ownerDocument = target.ownerDocument || document;
-        var event = ownerDocument.createEvent("HTMLEvents");
-        event.initEvent(type, true, false);
-        target.dispatchEvent(event);
+    function syncEditorTextarea(form, body) {
+        var textarea = form.querySelector(
+            'textarea[name="message"]'
+        );
+
+        if (!textarea || !body) {
+            return;
+        }
+
+        textarea.value = body.innerHTML;
+
+        textarea.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+
+        textarea.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
     }
 
     function insertIntoProBoardsEditor(form, value) {
-        if (!form) throw new Error("The new-post form was not found.");
+        if (!form) {
+            return false;
+        }
+
         var iframe = form.querySelector("iframe");
-        if (!iframe) throw new Error("The post editor iframe was not found.");
+
+        if (!iframe) {
+            return false;
+        }
 
         var iframeDocument;
+
         try {
-            iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+            iframeDocument =
+                iframe.contentDocument ||
+                iframe.contentWindow.document;
         } catch (error) {
-            throw new Error("The post editor iframe could not be accessed.");
+            return false;
         }
 
-        var body = iframeDocument && iframeDocument.body;
-        if (!body || !body.isContentEditable) {
-            throw new Error("The post editor is not ready or is not editable.");
+        if (!iframeDocument || !iframeDocument.body) {
+            return false;
+        }
+
+        var body = iframeDocument.body;
+
+        if (!body.isContentEditable) {
+            return false;
         }
 
         try {
-            var range = iframeDocument.createRange();
+            iframe.contentWindow.focus();
+            body.focus();
+
+            var selection =
+                iframeDocument.getSelection();
+
+            var range =
+                iframeDocument.createRange();
+
+            /*
+             * Insert at the end of the message.
+             * This avoids losing the cursor position
+             * when a confirmation or alert has opened.
+             */
+
             range.selectNodeContents(body);
             range.collapse(false);
-            range.insertNode(iframeDocument.createTextNode(value));
 
-            /* Let ProBoards synchronize its own message textarea. */
-            dispatchEditorEvent(body, "input");
+            selection.removeAllRanges();
+            selection.addRange(range);
 
-            if (body.textContent.indexOf(value) === -1) {
-                throw new Error("The marker did not appear in the editor.");
+            var inserted = false;
+
+            try {
+                inserted =
+                    iframeDocument.execCommand(
+                        "insertText",
+                        false,
+                        value
+                    );
+            } catch (error) {
+                inserted = false;
             }
+
+            /*
+             * Fallback if execCommand does not insert.
+             */
+
+            if (!inserted) {
+                var fallbackRange =
+                    iframeDocument.createRange();
+
+                fallbackRange.selectNodeContents(body);
+                fallbackRange.collapse(false);
+
+                fallbackRange.insertNode(
+                    iframeDocument.createTextNode(value)
+                );
+            }
+
+            body.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            body.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
+
+            syncEditorTextarea(form, body);
+
             return true;
         } catch (error) {
-            throw new Error("Editor insertion failed: " + error.message);
+            return false;
         }
     }
 
     function addEditorButtons() {
-        /* Target only the new-post form, never the shoutbox. */
-        var forms = document.querySelectorAll("form.form_post_new");
+        /*
+         * Only target the new-post form.
+         * Do not add buttons to the shoutbox.
+         */
+
+        var forms = document.querySelectorAll(
+            "form.form_post_new"
+        );
 
         forms.forEach(function (form) {
-            if (form.querySelector(".shdq-insert-live")) return;
+            if (
+                form.querySelector(
+                    ".shdq-insert-button"
+                )
+            ) {
+                return;
+            }
 
-            var textarea = form.querySelector('textarea[name="message"]');
+            var textarea = form.querySelector(
+                'textarea[name="message"]'
+            );
+
             var iframe = form.querySelector("iframe");
-            if (!textarea || !iframe || !textarea.parentNode) return;
 
-            var liveButton = document.createElement("button");
-            liveButton.type = "button";
-            liveButton.className = "shdq-insert-button shdq-insert-live";
-            liveButton.textContent = "Insert Live Standings";
-            liveButton.addEventListener("click", function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-                try {
-                    insertIntoProBoardsEditor(form, LIVE_MARKER);
-                } catch (error) {
-                    window.alert(error.message);
+            if (!textarea || !iframe) {
+                return;
+            }
+
+            var button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "shdq-insert-button";
+            button.textContent =
+                "Insert Metro Standings";
+
+            button.addEventListener(
+                "click",
+                function () {
+                    var live = window.confirm(
+                        "Insert LIVE standings?\n\n" +
+                        "OK = Live standings\n" +
+                        "Cancel = Insert a fixed snapshot"
+                    );
+
+                    if (live) {
+                        var liveInserted =
+                            insertIntoProBoardsEditor(
+                                form,
+                                LIVE_MARKER
+                            );
+
+                        if (!liveInserted) {
+                            window.alert(
+                                "Could not insert into the ProBoards editor."
+                            );
+                        }
+
+                        return;
+                    }
+
+                    button.disabled = true;
+                    button.textContent =
+                        "Loading standings…";
+
+                    fetchStandings(true)
+                        .then(function (data) {
+                            var marker =
+                                SNAPSHOT_PREFIX +
+                                encodeSnapshot(data) +
+                                "]]";
+
+                            var snapshotInserted =
+                                insertIntoProBoardsEditor(
+                                    form,
+                                    marker
+                                );
+
+                            if (!snapshotInserted) {
+                                window.alert(
+                                    "Could not insert into the ProBoards editor."
+                                );
+                            }
+                        })
+                        .catch(function (error) {
+                            window.alert(
+                                "Standings could not be loaded: " +
+                                error.message
+                            );
+                        })
+                        .finally(function () {
+                            button.disabled = false;
+                            button.textContent =
+                                "Insert Metro Standings";
+                        });
                 }
-            });
+            );
 
-            var snapshotButton = document.createElement("button");
-            snapshotButton.type = "button";
-            snapshotButton.className = "shdq-insert-button shdq-insert-snapshot";
-            snapshotButton.textContent = "Insert Snapshot";
-            snapshotButton.addEventListener("click", function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-                snapshotButton.disabled = true;
-                snapshotButton.textContent = "Loading snapshot…";
-
-                fetchStandings(true)
-                    .then(function (data) {
-                        var marker = SNAPSHOT_PREFIX + encodeSnapshot(data) + "]]";
-                        insertIntoProBoardsEditor(form, marker);
-                    })
-                    .catch(function (error) {
-                        window.alert("Snapshot could not be inserted: " + error.message);
-                    })
-                    .finally(function () {
-                        snapshotButton.disabled = false;
-                        snapshotButton.textContent = "Insert Snapshot";
-                    });
-            });
-
-            textarea.parentNode.insertBefore(liveButton, textarea);
-            liveButton.parentNode.insertBefore(snapshotButton, liveButton.nextSibling);
+            textarea.parentNode.insertBefore(
+                button,
+                textarea
+            );
         });
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        REFRESH LIVE STANDINGS
-    ================================================== */
+    -------------------------------------------------- */
 
     function refreshLiveWidgets() {
-        var widgets = document.querySelectorAll(".shdq-live");
+        var widgets = document.querySelectorAll(
+            ".shdq-live"
+        );
 
-        if (!widgets.length) return;
+        if (!widgets.length) {
+            return;
+        }
 
         fetchStandings(true)
             .then(function (data) {
@@ -589,18 +739,20 @@
             });
     }
 
-    /* ==================================================
+    /* --------------------------------------------------
        INITIALIZATION
-    ================================================== */
+    -------------------------------------------------- */
 
     function initialize() {
         scanPosts();
         addEditorButtons();
 
-        var observer = new MutationObserver(function () {
-            scanPosts();
-            addEditorButtons();
-        });
+        var observer = new MutationObserver(
+            function () {
+                scanPosts();
+                addEditorButtons();
+            }
+        );
 
         observer.observe(document.body, {
             childList: true,
