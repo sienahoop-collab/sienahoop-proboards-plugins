@@ -1,4 +1,3 @@
-
 /* =========================================
    SIENAHOOP MODERN SAINTS THEME
    Plugin stylesheet — ProBoards v5
@@ -33,6 +32,13 @@ body.siena-modern a:hover {
 }
 
 /* Championship banner */
+#logo img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 #sh-modern-theme {
   width: 100%;
   margin: 0 auto 18px;
@@ -45,13 +51,12 @@ body.siena-modern a:hover {
   padding: 38px 20px;
   color: var(--sh-white);
   text-align: center;
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      #147B4E 0%,
-      #075437 38%,
-      #031E16 100%
-    );
+  background: radial-gradient(
+    circle at 50% 0%,
+    #147B4E 0%,
+    #075437 38%,
+    #031E16 100%
+  );
   border-top: 5px solid var(--sh-gold);
   border-bottom: 5px solid var(--sh-gold);
 }
@@ -67,13 +72,8 @@ body.siena-modern a:hover {
   opacity: .65;
 }
 
-.sh-championship::before {
-  left: 12px;
-}
-
-.sh-championship::after {
-  right: 12px;
-}
+.sh-championship::before { left: 12px; }
+.sh-championship::after { right: 12px; }
 
 .sh-championship__inner {
   position: relative;
@@ -192,43 +192,22 @@ body.siena-modern img {
   height: auto;
 }
 
-
-
-/* Mobile */
 @media (max-width: 700px) {
-  .sh-championship {
-    padding: 28px 20px;
-  }
-
-  .sh-eyebrow {
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .sh-subtitle {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  .sh-tagline {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
+  .sh-championship { padding: 28px 20px; }
+  .sh-eyebrow { font-size: 9px; letter-spacing: 2px; }
+  .sh-subtitle { font-size: 12px; letter-spacing: 2px; }
+  .sh-tagline { font-size: 10px; letter-spacing: 2px; }
 }
 
-/* =========================================
-   SIENAHOOP HOMEPAGE FEATURE CARDS
-   Metro Center / Live Game Center /
-   Metro Tournament Challenge
-   ========================================= */
-
-/* Homepage feature strip */
+/* =========================================================
+   SIENAHOOP HOMEPAGE FEATURE CARDS (SAINTS FAN ZONE)
+   ========================================================= */
 .sh-home-feature {
-  margin: 0 0 20px;
-  padding: 18px;
-  background: #F4F6F4;
-  border: 1px solid #D9E2DC;
-  border-top: 4px solid #006B3F;
+  margin: 0 0 18px;
+  padding: 14px 16px 16px;
+  background: var(--sh-paper);
+  border: 1px solid var(--sh-border);
+  border-top: 4px solid var(--sh-green);
   border-radius: 5px;
   box-shadow: 0 3px 12px rgba(3, 30, 22, .06);
 }
@@ -239,254 +218,56 @@ body.siena-modern img {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding-bottom: 14px;
-  color: #062F22;
+  padding-bottom: 12px;
+  color: var(--sh-deep);
   font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
+.sh-home-feature__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
 .sh-home-feature__label {
-  padding: 6px 9px;
-  color: #062F22;
-  background: #E8C75A;
-  border-radius: 3px;
-  font-size: 10px;
-}
-
-/* Three-column card grid */
-.sh-home-feature__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-/* Individual cards */
-.sh-home-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 0;
-  overflow: hidden;
-  background: #FFFFFF;
-  border: 1px solid #D9E2DC;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(3, 30, 22, .08);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.sh-home-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 22px rgba(3, 30, 22, .16);
-}
-
-/* Card visual panels */
-.sh-home-card__visual {
-  min-height: 145px;
-  padding: 20px 14px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #FFFFFF;
-  position: relative;
-  overflow: hidden;
-}
-
-.sh-home-card__visual-kicker {
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.sh-home-card__visual-main {
-  margin: 12px 0 8px;
-  font-size: clamp(23px, 3vw, 34px);
-  line-height: 1.1;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.sh-home-card__visual-sub {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-/* Metro Center visual */
-.sh-home-card__visual--metro {
-  padding: 0;
-  min-height: 0;
-  display: block;
-  background: #003A70;
-  border-bottom: 5px solid #C8102E;
-}
-
-.sh-home-card--metro .sh-home-card__visual-main {
-  color: #FFFFFF;
-  text-shadow:
-    0 0 5px #FFFFFF,
-    0 0 12px #C8102E,
-    0 0 22px #C8102E;
-  letter-spacing: 6px;
-}
-
-.sh-home-card--metro h3 {
-  color: #003A70;
-}
-
-.sh-home-card--metro .sh-home-card__number {
-  color: #C8102E;
-}
-
-/* Live Game Center visual */
-.sh-home-card__visual--live {
-  padding: 0;
-  min-height: 0;
-  display: block;
-  background: #062F22;
-  border-bottom: 5px solid #E8C75A;
-}
-
-.sh-home-card__visual--live .sh-home-card__visual-main {
-  color: #E8C75A;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
-}
-
-/* Tournament Challenge visual */
-.sh-home-card__visual--challenge {
-  padding: 0;
-  min-height: 0;
-  display: block;
-  background: #003A70;
-  border-bottom: 5px solid #E8C75A;
-}
-
-.sh-home-card__visual--challenge .sh-home-card__visual-main {
-  color: #FFFFFF;
-  font-size: clamp(19px, 2.5vw, 28px);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .55);
-}
-
-/* Hosted card images */
-.sh-home-card__visual--metro img,
-.sh-home-card__visual--live img,
-.sh-home-card__visual--challenge img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-/* Card text area */
-.sh-home-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  min-height: 32px;
   box-sizing: border-box;
-  padding: 16px;
-}
-
-.sh-home-card__number {
-  color: #A77D08;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.sh-home-card h3 {
-  margin: 8px 0;
-  color: #006B3F;
-  font-size: 16px;
-  line-height: 1.3;
-}
-
-.sh-home-card p {
-  margin: 0 0 14px;
-  color: #506359;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* Metro Center action link */
-.sh-home-card__link {
-  color: #FFFFFF !important;
-  background: #003A70;
-  border-left: 4px solid #C8102E;
-}
-
-.sh-home-card__link:hover {
-  color: #FFFFFF !important;
-  background: #C8102E;
-}
-
-/* Coming Soon / Coming in March labels */
-.sh-home-card__status {
-  color: #062F22;
-  background: #E8C75A;
-  border: 1px solid #A77D08;
-}
-
-/* Matching action boxes and bottom alignment */
-.sh-home-card__link,
-.sh-home-card__status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 38px;
-  margin-top: auto;
-  padding: 9px 11px;
-  border-radius: 3px;
-  text-align: center;
+  padding: 6px 10px;
+  color: var(--sh-deep);
+  background: var(--sh-gold);
+  border-radius: 4px;
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1px;
-  line-height: 1.3;
 }
-
-/* Mobile layout */
-@media (max-width: 650px) {
-  .sh-home-feature__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .sh-home-card__visual {
-    min-height: 125px;
-  }
-}
-
-
-/* =========================================================
-   SIENAHOOP SAINTS FAN ZONE - CARD CAROUSEL
-   ========================================================= */
 
 .sh-home-carousel-controls {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin: 0 0 10px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
 }
 
 .sh-home-carousel-arrow {
-  width: 38px;
-  height: 34px;
-  border: 1px solid #E8C75A;
-  border-radius: 6px;
-  background: #062F22;
-  color: #E8C75A;
-  font-size: 21px;
+  width: 34px;
+  height: 32px;
+  border: 1px solid var(--sh-gold);
+  border-radius: 4px;
+  background: var(--sh-deep);
+  color: var(--sh-gold);
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
 
 .sh-home-carousel-arrow:hover:not(:disabled) {
-  background: #006B3F;
-  color: #fff;
+  background: var(--sh-green);
+  color: #FFFFFF;
 }
 
 .sh-home-carousel-arrow:disabled {
@@ -500,8 +281,9 @@ body.siena-modern img {
 }
 
 .sh-home-feature__grid {
-  display: flex !important;
-  flex-wrap: nowrap !important;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
   gap: 12px;
   width: 100%;
   overflow-x: auto;
@@ -518,117 +300,60 @@ body.siena-modern img {
 
 .sh-home-feature__grid > .sh-home-card {
   flex: 0 0 calc((100% - 24px) / 3);
-  min-width: 0;
   width: calc((100% - 24px) / 3);
-  scroll-snap-align: start;
-  box-sizing: border-box;
-}
-
-/* TNT card graphic */
-.sh-home-card__visual--tnt {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 190px;
-  padding: 18px;
-  box-sizing: border-box;
-  background:
-    radial-gradient(circle at center, #176443 0%, #062F22 55%, #031E16 100%);
-  border-bottom: 2px solid #E8C75A;
-}
-
-.sh-home-tnt-graphic {
+  min-width: 0;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  color: #fff;
-  text-align: center;
-}
-
-.sh-home-tnt-kicker {
-  color: #E8C75A;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 4px;
-}
-
-.sh-home-tnt-graphic strong {
-  display: block;
-  margin: 4px 0;
-  color: #E8C75A;
-  font-size: clamp(42px, 5vw, 66px);
-  font-weight: 1000;
-  line-height: 1;
-  letter-spacing: 3px;
-  text-shadow: 3px 3px 0 #031E16;
-}
-
-.sh-home-tnt-subtitle {
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.sh-home-tnt-rule {
-  width: 65%;
-  height: 2px;
-  margin: 12px 0;
-  background: #E8C75A;
-}
-
-.sh-home-tnt-tagline {
-  color: #E8C75A;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-/* Mobile: one card visible */
-@media (max-width: 650px) {
-  .sh-home-feature__grid > .sh-home-card {
-    flex: 0 0 100%;
-    width: 100%;
-  }
-
-  .sh-home-card__visual--tnt {
-    min-height: 180px;
-  }
-
-  .sh-home-carousel-controls {
-    margin-top: 8px;
-  }
-}
-
-/* SienaHoop: Prevent championship banner layout shift */
-#logo img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-}
-
-
-/* SienaHoop: Standardize all four homepage feature cards */
-
-.sh-home-feature__grid {
-  align-items: stretch;
-}
-
-.sh-home-feature__grid > .sh-home-card {
-  align-self: stretch;
   height: auto;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  background: var(--sh-white);
+  border: 1px solid var(--sh-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(3, 30, 22, .08);
+  scroll-snap-align: start;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
+.sh-home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(3, 30, 22, .16);
+}
+
+/* Uniform 180px visual header across all 4 cards */
 .sh-home-card__visual,
 .sh-home-card__visual--metro,
 .sh-home-card__visual--live,
 .sh-home-card__visual--challenge,
 .sh-home-card__visual--tnt {
-  height: 190px;
-  min-height: 190px;
+  height: 180px;
+  min-height: 180px;
   box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.sh-home-card__visual--metro {
+  padding: 0;
+  display: block;
+  background: #003A70;
+  border-bottom: 5px solid #C8102E;
+}
+
+.sh-home-card__visual--live {
+  padding: 0;
+  display: block;
+  background: #062F22;
+  border-bottom: 5px solid var(--sh-gold);
+}
+
+.sh-home-card__visual--challenge {
+  padding: 0;
+  display: block;
+  background: #003A70;
+  border-bottom: 5px solid var(--sh-gold);
 }
 
 .sh-home-card__visual--metro img,
@@ -640,8 +365,141 @@ body.siena-modern img {
   object-fit: cover;
 }
 
+/* TNT card graphic */
+.sh-home-card__visual--tnt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  background: radial-gradient(circle at center, #176443 0%, #062F22 55%, #031E16 100%);
+  border-bottom: 5px solid var(--sh-gold);
+}
 
-/* Match the SienaHoop site background */
-body.siena-modern .sh-home-feature {
-  background: var(--sh-paper) !important;
+.sh-home-tnt-graphic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.sh-home-tnt-kicker {
+  color: var(--sh-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sh-home-tnt-graphic strong {
+  display: block;
+  margin: 4px 0;
+  color: var(--sh-gold);
+  font-size: clamp(36px, 4.2vw, 54px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 3px;
+  text-shadow: 3px 3px 0 #031E16;
+}
+
+.sh-home-tnt-subtitle {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.sh-home-tnt-rule {
+  width: 65%;
+  height: 2px;
+  margin: 9px 0;
+  background: var(--sh-gold);
+}
+
+.sh-home-tnt-tagline {
+  color: var(--sh-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Card body */
+.sh-home-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 14px 16px 16px;
+}
+
+.sh-home-card h3 {
+  margin: 0 0 8px;
+  color: var(--sh-green);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.sh-home-card--metro h3 {
+  color: #003A70;
+}
+
+.sh-home-card p {
+  margin: 0 0 14px;
+  color: #506359;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sh-home-card__link {
+  color: #FFFFFF !important;
+  background: #003A70;
+  border-left: 4px solid #C8102E;
+}
+
+.sh-home-card__link:hover {
+  color: #FFFFFF !important;
+  background: #C8102E;
+}
+
+.sh-home-card__status {
+  color: var(--sh-deep);
+  background: var(--sh-gold);
+  border: 1px solid #A77D08;
+}
+
+.sh-home-card__link,
+.sh-home-card__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+/* Mobile: one card visible */
+@media (max-width: 650px) {
+  .sh-home-feature__grid > .sh-home-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .sh-home-card__visual,
+  .sh-home-card__visual--metro,
+  .sh-home-card__visual--live,
+  .sh-home-card__visual--challenge,
+  .sh-home-card__visual--tnt {
+    height: 165px;
+    min-height: 165px;
+  }
 }
