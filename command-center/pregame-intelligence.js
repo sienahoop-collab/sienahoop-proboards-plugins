@@ -165,11 +165,14 @@
       .sort(function (a,b) { return new Date(b.date)-new Date(a.date); });
   }
 
-async function getRecentTeam(id) {
+async function getRecentTeam(id, cutoffDate) {
     var schedule = await cacheFetch("schedule:"+id, scheduleUrl(id));
-    var allCompleted = getRecordFromSchedule(schedule, id);
+    var cutoff = easternDateKey(cutoffDate);
+    var allCompleted = getRecordFromSchedule(schedule, id).filter(function (g) {
+      return !cutoff || easternDateKey(g.date) < cutoff;
+    });
     var games = allCompleted.slice(0,5);
-
+  
     var detailed = await Promise.all(games.map(async function (g) {
       try {
         var summary = await cacheFetch("summary:"+g.id, summaryUrl(g.id));
@@ -306,11 +309,11 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
     });
     return out;
   }
-  function currentSeasonMetrics(summary, sienaId, opponentId) {
+ function currentSeasonMetrics(summary, sienaId, opponentId, isPregame) {
     var s = statsFromSummary(summary, sienaId);
     var o = statsFromSummary(summary, opponentId);
-    var dom = seasonStatsFromDom();
-    function domPick(part) {
+    var dom = isPregame ? seasonStatsFromDom() : {};
+   function domPick(part) {
       var keys = Object.keys(dom);
       var row = keys.find(function (k) { return part.test(k); });
       return row ? dom[row] : null;
@@ -579,7 +582,35 @@ function renderRematch(data) {
 
 
 
-function renderPredictor(data) {
+var HOME_COURT_EDGE = 1.75; // +1.75 home / -1.75 away = 3.5-point D1 home-court advantage
+
+  function predictionStorageKey(gameId) {
+    return "sh_pi_locked_pred_v3_" + String(gameId || "");
+  }
+
+  function loadLockedPrediction(gameId) {
+    if (!gameId) return null;
+    try {
+      var raw = localStorage.getItem(predictionStorageKey(gameId));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && parsed.version === 3 ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveLockedPrediction(gameId, model) {
+    if (!gameId || !model || !model.ready) return;
+    try {
+      localStorage.setItem(
+        predictionStorageKey(gameId),
+        JSON.stringify(Object.assign({ version: 3, gameId: String(gameId), lockedAt: Date.now() }, model))
+      );
+    } catch (_) {}
+  }
+
+  function computePredictorModel(data) {
     var s = data.recent && data.recent.siena || {};
     var o = data.recent && data.recent.opponent || {};
     var sm = data.metrics && data.metrics.siena || {};
@@ -591,189 +622,346 @@ function renderPredictor(data) {
       return null;
     }
 
-    function displayAvg(value) {
-      var n = Number(value);
-      return value != null && value !== "" && Number.isFinite(n)
-        ? n.toFixed(1)
-        : "—";
-    }
-function displaySOS(value) {
-  return value !== null && Number.isFinite(value)
-    ? (value * 100).toFixed(1) + "%"
-    : "Unavailable";
-}
     var sOff = available(s.seasonPpg, sm.ppg);
     var sDef = available(s.seasonPapg, sm.papg);
     var oOff = available(o.seasonPpg, om.ppg);
     var oDef = available(o.seasonPapg, om.papg);
 
-    var location = data.homeAway === "home"
-      ? data.sienaName + " is at home"
-      : data.homeAway === "away"
-        ? data.sienaName + " is on the road"
-        : "Home-court status is not confirmed";
+    if (sOff == null || sDef == null || oOff == null || oDef == null) {
+      return { ready: false };
+    }
 
-    var h2hText = data.headToHead && data.headToHead.length
-      ? " Recent head-to-head results are available as secondary context."
-      : " No meaningful recent head-to-head sample is available.";
+    var sBase = (sOff + oDef) / 2;
+    var oBase = (oOff + sDef) / 2;
+
+    var sRecentAdjustment = 0;
+    var oRecentAdjustment = 0;
+    if (Number.isFinite(num(s.ppg))) sRecentAdjustment += 0.20 * (num(s.ppg) - sOff);
+    if (Number.isFinite(num(o.papg))) sRecentAdjustment += 0.20 * (num(o.papg) - oDef);
+    if (Number.isFinite(num(o.ppg))) oRecentAdjustment += 0.20 * (num(o.ppg) - oOff);
+    if (Number.isFinite(num(s.papg))) oRecentAdjustment += 0.20 * (num(s.papg) - sDef);
+
+    var sSOS = data.seasonSOS && Number.isFinite(data.seasonSOS.siena) ? data.seasonSOS.siena : null;
+    var oSOS = data.seasonSOS && Number.isFinite(data.seasonSOS.opponent) ? data.seasonSOS.opponent : null;
+    var strengthDifference = sSOS !== null && oSOS !== null ? sSOS - oSOS : 0;
+    var strengthAdjustment = strengthDifference * 6;
+
+    var comp = data.game && data.game.competitions && data.game.competitions[0];
+    var isNeutral = Boolean(comp && comp.neutralSite);
+    var sHomeAdj = 0;
+    var oHomeAdj = 0;
+    if (!isNeutral) {
+      if (data.homeAway === "home") {
+        sHomeAdj = HOME_COURT_EDGE;
+        oHomeAdj = -HOME_COURT_EDGE;
+      } else if (data.homeAway === "away") {
+        sHomeAdj = -HOME_COURT_EDGE;
+        oHomeAdj = HOME_COURT_EDGE;
+      }
+    }
+
+    var sProjection = Math.max(0, sBase + sRecentAdjustment + strengthAdjustment + sHomeAdj);
+    var oProjection = Math.max(0, oBase + oRecentAdjustment - strengthAdjustment + oHomeAdj);
+    var sScore = Math.round(sProjection);
+    var oScore = Math.round(oProjection);
+    var margin = sScore - oScore;
+
+    var sOT = 0, oOT = 0, sFinal = sScore, oFinal = oScore;
+    if (margin === 0) {
+      var sOTRaw = sProjection / 8;
+      var oOTRaw = oProjection / 8;
+      sOT = Math.round(sOTRaw);
+      oOT = Math.round(oOTRaw);
+      if (sOT === oOT && sOTRaw !== oOTRaw) {
+        if (sOTRaw > oOTRaw) sOT += 1;
+        else oOT += 1;
+      }
+      sFinal = sScore + sOT;
+      oFinal = oScore + oOT;
+    }
+
+    return {
+      ready: true,
+      sOff: sOff,
+      sDef: sDef,
+      oOff: oOff,
+      oDef: oDef,
+      sRecentPpg: num(s.ppg),
+      sRecentPapg: num(s.papg),
+      oRecentPpg: num(o.ppg),
+      oRecentPapg: num(o.papg),
+      sRecentCount: Array.isArray(s.games) ? s.games.length : 0,
+      oRecentCount: Array.isArray(o.games) ? o.games.length : 0,
+      sSOS: sSOS,
+      oSOS: oSOS,
+      strengthAdjustment: strengthAdjustment,
+      sHomeAdj: sHomeAdj,
+      oHomeAdj: oHomeAdj,
+      isNeutral: isNeutral,
+      homeAway: data.homeAway || "unknown",
+      sProjection: sProjection,
+      oProjection: oProjection,
+      sScore: sScore,
+      oScore: oScore,
+      margin: margin,
+      sOT: sOT,
+      oOT: oOT,
+      sFinal: sFinal,
+      oFinal: oFinal,
+      sBaselineFg: num(s.fg),
+      oBaselineFg: num(o.fg),
+      sBaselineThree: num(s.three),
+      oBaselineThree: num(o.three)
+    };
+  }
+
+  function renderPredictor(data) {
+    function displayAvg(value) {
+      var n = Number(value);
+      return value != null && value !== "" && Number.isFinite(n) ? n.toFixed(1) : "—";
+    }
+    function displaySOS(value) {
+      return value !== null && Number.isFinite(value) ? (value * 100).toFixed(1) + "%" : "Unavailable";
+    }
 
     var factors = data.factors || [];
-    var factorNames = factors.map(function(f) {
-      return f.name;
-    }).join(", ");
+    var factorNames = factors.map(function(f) { return f.name; }).join(", ");
+    var model = computePredictorModel(data);
 
-    if (sOff == null || sDef == null || oOff == null || oDef == null) {
+    if (!model.ready) {
       return '<div class="sh-pi-analysis-kicker">GAME-WINNING PREDICTOR</div>' +
         '<div class="sh-pi-predictor-status"><span class="sh-pi-status-dot"></span><b>AWAITING COMPARABLE SEASON DATA</b></div>' +
         '<p class="sh-pi-analysis-note">A projected score cannot yet be calculated because one or more season scoring or defensive averages are unavailable. The model will not substitute invented values.</p>' +
         '<p class="sh-pi-analysis-note">Current matchup inputs: ' + esc(factorNames || "Waiting for comparable statistics") + '.</p>';
     }
 
-    // Regulation projection: blend each offense with the opposing defense.
-    var sBase = (sOff + oDef) / 2;
-    var oBase = (oOff + sDef) / 2;
-
-    // Last-five form contributes 20% of the difference from season averages.
-    var sRecentAdjustment = 0;
-    var oRecentAdjustment = 0;
-
-    if (Number.isFinite(num(s.ppg))) {
-      sRecentAdjustment += 0.20 * (num(s.ppg) - sOff);
-    }
-    if (Number.isFinite(num(o.papg))) {
-      sRecentAdjustment += 0.20 * (num(o.papg) - oDef);
-    }
-    if (Number.isFinite(num(o.ppg))) {
-      oRecentAdjustment += 0.20 * (num(o.ppg) - oOff);
-    }
-    if (Number.isFinite(num(s.papg))) {
-      oRecentAdjustment += 0.20 * (num(s.papg) - sDef);
+    if ((stateOf(data.game) || "pre").toLowerCase() === "pre") {
+      saveLockedPrediction(data.game && data.game.id, model);
     }
 
-var sSOS = data.seasonSOS && Number.isFinite(data.seasonSOS.siena)
-  ? data.seasonSOS.siena : null;
+    var location = model.isNeutral
+      ? "Neutral site (no home-court adjustment)"
+      : data.homeAway === "home"
+        ? data.sienaName + " has home-court advantage (+3.5 net swing)"
+        : data.homeAway === "away"
+          ? data.opponentName + " has home-court advantage (+3.5 net swing)"
+          : "Home-court status is not confirmed";
 
-var oSOS = data.seasonSOS && Number.isFinite(data.seasonSOS.opponent)
-  ? data.seasonSOS.opponent : null;
+    var h2hText = data.headToHead && data.headToHead.length
+      ? " Recent head-to-head results are available as secondary context."
+      : "";
 
-var strengthDifference = sSOS !== null && oSOS !== null
-  ? sSOS - oSOS : 0;
-
-var strengthAdjustment = strengthDifference * 6;
-
-var sProjection = Math.max(0,
-  sBase + sRecentAdjustment + strengthAdjustment
-);
-
-var oProjection = Math.max(0,
-  oBase + oRecentAdjustment - strengthAdjustment
-);
-
-    var sScore = Math.round(sProjection);
-    var oScore = Math.round(oProjection);
-    var margin = sScore - oScore;
-
-    var sRecentCount = Array.isArray(s.games) ? s.games.length : 0;
-    var oRecentCount = Array.isArray(o.games) ? o.games.length : 0;
-
-    var lean = Math.abs(margin) <= 2
+    var lean = Math.abs(model.margin) <= 2
       ? "PROJECTED CLOSE GAME"
-      : margin > 0
+      : model.margin > 0
         ? data.sienaName + " PROJECTED TO WIN"
         : data.opponentName + " PROJECTED TO WIN";
 
-    var marginText = margin === 0
+    var marginText = model.margin === 0
       ? "Regulation is projected to finish tied"
-      : margin > 0
-        ? data.sienaName + " by " + Math.abs(margin) + " points"
-        : data.opponentName + " by " + Math.abs(margin) + " points";
+      : model.margin > 0
+        ? data.sienaName + " by " + Math.abs(model.margin) + " points"
+        : data.opponentName + " by " + Math.abs(model.margin) + " points";
 
-    // Overtime is projected only when regulation rounds to a tie.
-    // Men's college basketball overtime periods are five minutes.
     var overtimeHtml = "";
-
-    if (margin === 0) {
-      var sOTRaw = sProjection / 8;
-      var oOTRaw = oProjection / 8;
-
-      var sOT = Math.round(sOTRaw);
-      var oOT = Math.round(oOTRaw);
-
-      // If rounded overtime scores tie, use the unrounded model edge.
-      // Do not invent a winner when the underlying projections are equal.
-      if (sOT === oOT && sOTRaw !== oOTRaw) {
-        if (sOTRaw > oOTRaw) {
-          sOT += 1;
-        } else {
-          oOT += 1;
-        }
-      }
-
-      var sFinal = sScore + sOT;
-      var oFinal = oScore + oOT;
-      var otWinnerText = "";
-
-      if (sFinal > oFinal) {
-        otWinnerText = data.sienaName + " PROJECTED TO WIN";
-      } else if (oFinal > sFinal) {
-        otWinnerText = data.opponentName + " PROJECTED TO WIN";
-      } else {
-        otWinnerText = "NO CLEAR PROJECTED WINNER";
-      }
+    if (model.margin === 0) {
+      var otWinnerText = model.sFinal > model.oFinal
+        ? data.sienaName + " PROJECTED TO WIN"
+        : model.oFinal > model.sFinal
+          ? data.opponentName + " PROJECTED TO WIN"
+          : "NO CLEAR PROJECTED WINNER";
 
       overtimeHtml =
         '<div class="sh-pi-predictor-status"><span class="sh-pi-status-dot"></span><b>PROJECTED OVERTIME</b></div>' +
         '<p class="sh-pi-analysis-note">Regulation is projected to end in a tie. The model adds a separate five-minute overtime estimate.</p>' +
         '<div class="sh-pi-predictor-grid">' +
-          '<div><b>' + esc(data.sienaName) + '</b><strong>+' + sOT + '</strong><span>Projected overtime points</span></div>' +
-          '<div><b>' + esc(data.opponentName) + '</b><strong>+' + oOT + '</strong><span>Projected overtime points</span></div>' +
+          '<div><b>' + esc(data.sienaName) + '</b><strong>+' + model.sOT + '</strong><span>Projected overtime points</span></div>' +
+          '<div><b>' + esc(data.opponentName) + '</b><strong>+' + model.oOT + '</strong><span>Projected overtime points</span></div>' +
         '</div>' +
         '<h3>' + esc(otWinnerText) + '</h3>' +
         '<div class="sh-pi-predictor-grid">' +
-          '<div><b>' + esc(data.sienaName) + '</b><strong>' + sFinal + '</strong><span>Projected final score</span></div>' +
-          '<div><b>' + esc(data.opponentName) + '</b><strong>' + oFinal + '</strong><span>Projected final score</span></div>' +
-        '</div>' +
-        '<p class="sh-pi-analysis-note">Overtime scoring is an experimental five-minute rate estimate based on the regulation projections. It is not yet calibrated against historical overtime results.</p>';
+          '<div><b>' + esc(data.sienaName) + '</b><strong>' + model.sFinal + '</strong><span>Projected final score</span></div>' +
+          '<div><b>' + esc(data.opponentName) + '</b><strong>' + model.oFinal + '</strong><span>Projected final score</span></div>' +
+        '</div>';
     }
 
+    var hcaNote = model.sHomeAdj === 0
+      ? "Neutral / unconfirmed (0.00 pts)."
+      : (model.sHomeAdj > 0 ? "+" : "") + model.sHomeAdj.toFixed(2) + " to " + data.sienaName + "; " + (model.oHomeAdj > 0 ? "+" : "") + model.oHomeAdj.toFixed(2) + " to " + data.opponentName + ".";
+
     return '<div class="sh-pi-analysis-kicker">GAME-WINNING PREDICTOR</div>' +
-      '<div class="sh-pi-predictor-status"><span class="sh-pi-status-dot"></span><b>PRELIMINARY SCORE ESTIMATE</b></div>' +
-      '<h3>' + esc(margin === 0 ? "REGULATION PROJECTED TO END TIED" : lean) + '</h3>' +
+      '<div class="sh-pi-predictor-status"><span class="sh-pi-status-dot"></span><b>LOCKED PRE-GAME PROJECTION</b></div>' +
+      '<h3>' + esc(model.margin === 0 ? "REGULATION PROJECTED TO END TIED" : lean) + '</h3>' +
       '<div class="sh-pi-predictor-grid">' +
-        '<div><b>' + esc(data.sienaName) + '</b><strong>' + sScore + '</strong><span>Regulation points</span></div>' +
-        '<div><b>' + esc(data.opponentName) + '</b><strong>' + oScore + '</strong><span>Regulation points</span></div>' +
+        '<div><b>' + esc(data.sienaName) + '</b><strong>' + model.sScore + '</strong><span>Projected points</span></div>' +
+        '<div><b>' + esc(data.opponentName) + '</b><strong>' + model.oScore + '</strong><span>Projected points</span></div>' +
       '</div>' +
-      '<p class="sh-pi-analysis-note"><b>' + esc(marginText) + '.</b> ' +
-      esc(location) + '. Recent head-to-head results are secondary context.</p>' +
+      '<p class="sh-pi-analysis-note"><b>' + esc(marginText) + '.</b> ' + esc(location) + '. Total: ' + (model.sScore + model.oScore) + ' pts.</p>' +
       overtimeHtml +
       '<div class="sh-pi-analysis-note">' +
         '<b>MODEL INPUTS</b><br>' +
-        '<b>' + esc(data.sienaName) + ':</b> Season ' +
-        displayAvg(s.seasonPpg) + ' PPG / ' +
-        displayAvg(s.seasonPapg) + ' PAPG; last ' +
-        sRecentCount + ' games: ' +
-        displayAvg(s.ppg) + ' PPG / ' +
-        displayAvg(s.papg) + ' PAPG.<br>' +
-        '<b>' + esc(data.opponentName) + ':</b> Season ' +
-        displayAvg(o.seasonPpg) + ' PPG / ' +
-        displayAvg(o.seasonPapg) + ' PAPG; last ' +
-        oRecentCount + ' games: ' +
-displayAvg(o.ppg) + ' PPG / ' +
-displayAvg(o.papg) + ' PAPG.<br>' +
-        '<b>Schedule strength:</b> ' +
-        esc(data.sienaName) + ' ' + displaySOS(sSOS) +
-        ' / ' + esc(data.opponentName) + ' ' + displaySOS(oSOS) +
-        '<br><b>Factor 6 adjustment:</b> ' +
-        (strengthAdjustment >= 0 ? '+' : '') +
-        strengthAdjustment.toFixed(2) + ' points to ' +
-        esc(data.sienaName) + '; ' +
-        (strengthAdjustment <= 0 ? '+' : '-') +
-        Math.abs(strengthAdjustment).toFixed(2) + ' to ' +
-        esc(data.opponentName) + '.' +
+        '<b>' + esc(data.sienaName) + ':</b> Season ' + displayAvg(model.sOff) + ' PPG / ' + displayAvg(model.sDef) + ' PAPG; last ' + model.sRecentCount + ' games: ' + displayAvg(model.sRecentPpg) + ' PPG / ' + displayAvg(model.sRecentPapg) + ' PAPG.<br>' +
+        '<b>' + esc(data.opponentName) + ':</b> Season ' + displayAvg(model.oOff) + ' PPG / ' + displayAvg(model.oDef) + ' PAPG; last ' + model.oRecentCount + ' games: ' + displayAvg(model.oRecentPpg) + ' PPG / ' + displayAvg(model.oRecentPapg) + ' PAPG.<br>' +
+        '<b>Schedule strength:</b> ' + esc(data.sienaName) + ' ' + displaySOS(model.sSOS) + ' / ' + esc(data.opponentName) + ' ' + displaySOS(model.oSOS) +
+        '<br><b>SOS adjustment:</b> ' + (model.strengthAdjustment >= 0 ? "+" : "") + model.strengthAdjustment.toFixed(2) + ' to ' + esc(data.sienaName) + '; ' + (model.strengthAdjustment <= 0 ? "+" : "-") + Math.abs(model.strengthAdjustment).toFixed(2) + ' to ' + esc(data.opponentName) + '.' +
+        '<br><b>Home-court adjustment:</b> ' + esc(hcaNote) +
       '</div>' +
-      '<p class="sh-pi-analysis-note">Projection method: season scoring and points-allowed averages are combined for each matchup. Last-five scoring and defensive trends contribute a 20% adjustment to the season baseline. Factor 6 applies an additional schedule-strength adjustment based on each team’s opponents’ pregame winning percentages. No home-court bonus or win probability is applied.</p>' +
-      '<p class="sh-pi-analysis-note">This is an experimental statistical estimate, not a calibrated forecast. Its accuracy must be measured against completed games before the model is tuned or probabilities are published. ' +
-      esc(h2hText) + '</p>';
+      '<p class="sh-pi-analysis-note">Projection method: blends each team’s season scoring with opponent points allowed, adjusts 20% for last-five trends, weights schedule strength by pre-game opponent win %, and applies NCAA D-I home-court advantage (±1.75 pts / 3.5-pt swing, 0 neutral). Locked automatically before tipoff for post-game comparison.' + esc(h2hText) + '</p>';
+  }
+
+  function parseMadeAtt(team, name) {
+    var stats = team && team.statistics || [];
+    var s = stats.find(function (x) { return x && x.name === name; });
+    var raw = String((s && (s.displayValue || s.value)) || "");
+    var m = raw.match(/(\d+)\s*[-/]\s*(\d+)/);
+    return m ? { made: Number(m[1]), att: Number(m[2]) } : null;
+  }
+
+  function renderPostgamePredictorRecap(data) {
+    var gameId = data.game && data.game.id;
+    var locked = loadLockedPrediction(gameId);
+    var sourceLabel = locked ? "LOCKED PRE-GAME SNAPSHOT" : "PRE-TIPOFF BASELINE PROJECTION";
+    var pred = locked || computePredictorModel(data);
+
+    if (!pred || !pred.ready) {
+      return '<div class="sh-pi-analysis-kicker">PREDICTOR POST-GAME RECAP</div>' +
+        '<p class="sh-pi-analysis-note">Pre-game baseline data was unavailable to score this matchup.</p>';
+    }
+    if (!locked) saveLockedPrediction(gameId, pred);
+
+    var headerComp = data.summary && data.summary.header && data.summary.header.competitions && data.summary.header.competitions[0];
+    var comps = (headerComp && headerComp.competitors) || getTeams(data.game);
+    var sComp = comps.find(isSiena);
+    var oComp = comps.find(function (c) { return c !== sComp; });
+    var actualS = num(sComp && (sComp.score && typeof sComp.score === "object" ? (sComp.score.value != null ? sComp.score.value : sComp.score.displayValue) : sComp.score));
+    var actualO = num(oComp && (oComp.score && typeof oComp.score === "object" ? (oComp.score.value != null ? oComp.score.value : oComp.score.displayValue) : oComp.score));
+
+    if (actualS == null || actualO == null) {
+      return '<div class="sh-pi-analysis-kicker">PREDICTOR POST-GAME RECAP</div>' +
+        '<p class="sh-pi-analysis-note">Final score is not available yet.</p>';
+    }
+
+    var predS = pred.sFinal != null ? pred.sFinal : pred.sScore;
+    var predO = pred.oFinal != null ? pred.oFinal : pred.oScore;
+    var predMargin = predS - predO;
+    var actualMargin = actualS - actualO;
+    var spreadErr = Math.abs(actualMargin - predMargin);
+    var avgErr = (Math.abs(actualS - predS) + Math.abs(actualO - predO)) / 2;
+    var totalDiff = (actualS + actualO) - (predS + predO);
+    var winnerCorrect = (predMargin > 0 && actualMargin > 0) || (predMargin < 0 && actualMargin < 0);
+
+    var verdictBadge = "";
+    var verdictClass = "";
+    if (winnerCorrect && avgErr <= 4.5 && spreadErr <= 5) {
+      verdictBadge = "SPOT-ON PROJECTION";
+      verdictClass = "is-hit";
+    } else if (winnerCorrect && avgErr <= 8.5) {
+      verdictBadge = "SOLID CALL";
+      verdictClass = "is-hit";
+    } else if (winnerCorrect) {
+      verdictBadge = "RIGHT WINNER · WIDE SCORE";
+      verdictClass = "is-mixed";
+    } else if (spreadErr <= 5) {
+      verdictBadge = "CLOSE CALL · WRONG WINNER";
+      verdictClass = "is-mixed";
+    } else {
+      verdictBadge = "WENT OFF THE RAILS";
+      verdictClass = "is-miss";
+    }
+
+    var sBox = findTeamStats(data.summary, data.sienaId);
+    var oBox = findTeamStats(data.summary, data.opponentId);
+    var reasons = [];
+
+    var periodCount = Number((headerComp && headerComp.status && headerComp.status.period) || (sComp && Array.isArray(sComp.linescores) && sComp.linescores.length) || 2);
+    if (periodCount > 2) {
+      reasons.push("Game went " + (periodCount === 3 ? "to overtime" : "to " + (periodCount - 2) + "OT") + ", pushing final scoring beyond the 40-minute regulation projection.");
+    }
+
+    if (sBox && oBox) {
+      var sFgPct = statValue(sBox, ["fieldGoalPct"]);
+      var oFgPct = statValue(oBox, ["fieldGoalPct"]);
+      var s3Pct = statValue(sBox, ["threePointFieldGoalPct"]);
+      var o3Pct = statValue(oBox, ["threePointFieldGoalPct"]);
+      var s3 = parseMadeAtt(sBox, "threePointFieldGoalsMade-threePointFieldGoalsAttempted");
+      var o3 = parseMadeAtt(oBox, "threePointFieldGoalsMade-threePointFieldGoalsAttempted");
+      var sFt = parseMadeAtt(sBox, "freeThrowsMade-freeThrowsAttempted");
+      var oFt = parseMadeAtt(oBox, "freeThrowsMade-freeThrowsAttempted");
+      var sTo = statValue(sBox, ["totalTurnovers", "turnovers"]);
+      var oTo = statValue(oBox, ["totalTurnovers", "turnovers"]);
+      var sToPts = statValue(sBox, ["turnoverPoints"]);
+      var oToPts = statValue(oBox, ["turnoverPoints"]);
+      var sReb = statValue(sBox, ["totalRebounds"]);
+      var oReb = statValue(sBox, ["totalRebounds"]);
+      var sOreb = statValue(sBox, ["offensiveRebounds"]);
+      var oOreb = statValue(oBox, ["offensiveRebounds"]);
+
+      if (sFgPct != null && pred.sBaselineFg != null && Math.abs(sFgPct - pred.sBaselineFg) >= 4.5) {
+        reasons.push(data.sienaName + " shot " + sFgPct.toFixed(1) + "% FG" + (s3Pct != null ? " (" + s3Pct.toFixed(1) + "% from 3" + (s3 ? ", " + s3.made + "-" + s3.att : "") + ")" : "") + " vs. its " + pred.sBaselineFg.toFixed(1) + "% pre-game recent baseline, directly shifting its " + actualS + " pts vs. " + predS + " projected.");
+      } else if (sFgPct != null && sFgPct >= 50) {
+        reasons.push(data.sienaName + " shot an efficient " + sFgPct.toFixed(1) + "% FG" + (s3 ? " and " + s3.made + "-" + s3.att + " from three" : "") + " to finish at " + actualS + " pts (" + (actualS - predS >= 0 ? "+" : "") + (actualS - predS) + " vs. model).");
+      }
+
+      if (oFgPct != null && pred.oBaselineFg != null && Math.abs(oFgPct - pred.oBaselineFg) >= 4.5) {
+        reasons.push(data.opponentName + " shot " + oFgPct.toFixed(1) + "% FG" + (o3Pct != null ? " (" + o3Pct.toFixed(1) + "% from 3" + (o3 ? ", " + o3.made + "-" + o3.att : "") + ")" : "") + " vs. its " + pred.oBaselineFg.toFixed(1) + "% pre-game recent baseline (" + actualO + " actual vs. " + predO + " projected).");
+      }
+
+      if (s3 && o3 && Math.abs(s3.made - o3.made) >= 4) {
+        var edge3 = Math.abs(s3.made - o3.made) * 3;
+        reasons.push("Three-point volume created a " + edge3 + "-point gap (" + data.sienaName + " " + s3.made + "-" + s3.att + " vs. " + data.opponentName + " " + o3.made + "-" + o3.att + ").");
+      }
+
+      if (sTo != null && oTo != null && (Math.abs(sTo - oTo) >= 4 || (sToPts != null && oToPts != null && Math.abs(sToPts - oToPts) >= 8))) {
+        var toLine = "Turnovers favored " + (sTo < oTo ? data.sienaName : data.opponentName) + " (" + sTo + " to " + oTo + ")";
+        if (sToPts != null && oToPts != null) {
+          toLine += " with points off turnovers " + sToPts + "–" + oToPts;
+        }
+        reasons.push(toLine + ".");
+      }
+
+      if (sFt && oFt && Math.abs(sFt.made - oFt.made) >= 7) {
+        reasons.push("Free-throw disparity swung " + Math.abs(sFt.made - oFt.made) + " points (" + data.sienaName + " " + sFt.made + "-" + sFt.att + " vs. " + data.opponentName + " " + oFt.made + "-" + oFt.att + ").");
+      }
+
+      if (sReb != null && oReb != null && Math.abs(sReb - oReb) >= 8) {
+        reasons.push("Rebounding margin was " + (sReb > oReb ? data.sienaName + " +" + (sReb - oReb) : data.opponentName + " +" + (oReb - sReb)) + " (" + sReb + "–" + oReb + (sOreb != null && oOreb != null ? ", OREB " + sOreb + "–" + oOreb : "") + ").");
+      }
+    }
+
+    if (!reasons.length) {
+      reasons.push("Both teams stayed close to their season scoring and defensive profiles (average error of " + avgErr.toFixed(1) + " pts per team).");
+    }
+
+    var predLine = data.sienaName + " " + predS + " – " + data.opponentName + " " + predO;
+    var actualLine = data.sienaName + " " + actualS + " – " + data.opponentName + " " + actualO;
+
+    return '<div class="sh-pi-analysis-kicker">PREGAME PREDICTOR VS. FINAL SCORE</div>' +
+      '<div class="sh-pi-recap-badges">' +
+        '<span class="sh-pi-recap-badge ' + verdictClass + '">' + esc(verdictBadge) + '</span>' +
+        '<span class="sh-pi-recap-source">' + esc(sourceLabel) + '</span>' +
+      '</div>' +
+      '<div class="sh-pi-recap-compare">' +
+        '<div class="sh-pi-recap-box">' +
+          '<span>PRE-GAME PREDICTION</span>' +
+          '<strong>' + predS + ' – ' + predO + '</strong>' +
+          '<small>' + esc(predLine) + '</small>' +
+        '</div>' +
+        '<div class="sh-pi-recap-box is-actual">' +
+          '<span>ACTUAL FINAL SCORE</span>' +
+          '<strong>' + actualS + ' – ' + actualO + '</strong>' +
+          '<small>' + esc(actualLine) + '</small>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sh-pi-recap-metrics">' +
+        '<div><span>WINNER PICK</span><b>' + (winnerCorrect ? "CORRECT" : "MISSED") + '</b></div>' +
+        '<div><span>SPREAD ERROR</span><b>' + spreadErr + ' pts</b></div>' +
+        '<div><span>AVG TEAM ERROR</span><b>' + avgErr.toFixed(1) + ' pts</b></div>' +
+        '<div><span>TOTAL VS. PROJ</span><b>' + (totalDiff > 0 ? "+" : "") + totalDiff + ' pts</b></div>' +
+      '</div>' +
+      '<div class="sh-pi-recap-why">' +
+        '<b>WHAT DROVE THE DIFFERENCE</b>' +
+        '<ul>' + reasons.slice(0, 4).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>' +
+      '</div>';
   }
 
 function setSuiteVisibility(visible) {
@@ -799,7 +987,28 @@ function setSuiteVisibility(visible) {
     existing.innerHTML='<div class="sh-pi-suite-header"><div>SIENAHOOP PREGAME INTELLIGENCE</div><p>ADVANCED MATCHUP ANALYSIS</p></div><div class="sh-pi-suite-grid"><section class="sh-pi-suite-card sh-pi-factor-panel">'+renderFactors(data)+'</section><section class="sh-pi-suite-card sh-pi-verdict-panel">'+renderVerdict(data)+'</section><section class="sh-pi-suite-card sh-pi-predictor-panel">'+renderPredictor(data)+'</section></div><div class="sh-pi-suite-footer">Analysis uses available season statistics and completed-game results. Schedule strength adjusts the projected score using opponents’ pregame winning percentages. If the required schedule data is unavailable, the model omits this adjustment rather than inventing values. Missing data is not estimated or invented.</div>';
     renderRecent(data);
     renderKeysAndFirstFive(data);
+existing.classList.remove("sh-pi-is-postgame");
     renderRematch(data);
+  }
+  function mountPostgame(data) {
+    var existing = el("sh-pregame-intelligence-suite");
+    if (!existing) {
+      existing = document.createElement("section");
+      existing.id = "sh-pregame-intelligence-suite";
+      var anchor = el("sh-command-pregame") || el("sh-command-scoreboard");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(existing, anchor.nextSibling);
+      else {
+        var root = el("sh-command-center") || document.body;
+        root.appendChild(existing);
+      }
+    }
+    existing.style.display = "";
+    existing.classList.add("sh-pi-is-postgame");
+    existing.innerHTML =
+      '<div class="sh-pi-suite-header"><div>SIENAHOOP PREDICTOR RECAP</div><p>LOCKED PRE-GAME PROJECTION VS. FINAL SCORE</p></div>' +
+      '<div class="sh-pi-suite-grid"><section class="sh-pi-suite-card sh-pi-predictor-panel">' +
+      renderPostgamePredictorRecap(data) +
+      '</section></div>';
   }
   function extractHeadToHead(schedule, opponentId) {
     var events=schedule && (schedule.events||schedule.items)||[];
@@ -815,21 +1024,21 @@ function setSuiteVisibility(visible) {
     var opponent=competitors.find(function(t){return !isSiena(t);});
     if(!siena||!opponent) return null;
     var sienaId=teamId(siena), opponentId=teamId(opponent);
-    var currentSummary=await cacheFetch("summary:"+game.id,summaryUrl(game.id));
-    var schedules=await Promise.all([
-      getRecentTeam(sienaId), getRecentTeam(opponentId),
-      cacheFetch("schedule:"+sienaId,scheduleUrl(sienaId,SEASON)),
-      cacheFetch("schedule:"+sienaId+":"+(SEASON-1),scheduleUrl(sienaId,SEASON-1)).catch(function(){return null;})
+   var st = (stateOf(game) || "pre").toLowerCase();
+    var currentSummary = await cacheFetch("summary:" + game.id + ":" + st, summaryUrl(game.id));
+    var schedules = await Promise.all([
+      getRecentTeam(sienaId, game.date), getRecentTeam(opponentId, game.date),
+      cacheFetch("schedule:" + sienaId, scheduleUrl(sienaId, SEASON)),
+      cacheFetch("schedule:" + sienaId + ":" + (SEASON - 1), scheduleUrl(sienaId, SEASON - 1)).catch(function () { return null; })
     ]);
-var recent={siena:schedules[0],opponent:schedules[1],opponentName:teamName(opponent)};
+    var recent = { siena: schedules[0], opponent: schedules[1], opponentName: teamName(opponent) };
 
-var seasonSOS=await Promise.all([
-  getPregameScheduleStrength(sienaId,game.date).catch(function(){return null;}),
-  getPregameScheduleStrength(opponentId,game.date).catch(function(){return null;})
-]);
+    var seasonSOS = await Promise.all([
+      getPregameScheduleStrength(sienaId, game.date).catch(function () { return null; }),
+      getPregameScheduleStrength(opponentId, game.date).catch(function () { return null; })
+    ]);
 
-var metrics=currentSeasonMetrics(currentSummary,sienaId,opponentId);
-    var factors=buildFactors(metrics,recent);
+    var metrics = currentSeasonMetrics(currentSummary, sienaId, opponentId, st === "pre");    var factors=buildFactors(metrics,recent);
     var h2h=extractHeadToHead(schedules[2],opponentId).concat(extractHeadToHead(schedules[3],opponentId))
       .sort(function(a,b){return new Date(b.date)-new Date(a.date);}).slice(0,5);
     var players=currentSummary.boxscore && currentSummary.boxscore.players || [];
@@ -853,7 +1062,7 @@ return {
   homeAway:siena.homeAway||"unknown", metrics:metrics,recent:recent,recentSummary:buildRecentSummary(recent,metrics),
   seasonSOS:{siena:seasonSOS[0],opponent:seasonSOS[1]},
   factors:factors,headToHead:h2h,playerLeaders:playerLeaders,
-  status:stateOf(game)
+  gameId:String(game.id), summary:currentSummary, status:(stateOf(game)||"pre").toLowerCase()
 };
   }
 async function refresh() {
@@ -865,10 +1074,16 @@ async function refresh() {
       if(attempts++<20){setTimeout(refresh,1500);}
       return DATA;
     }
-    var state=(stateOf(game)||"pre").toLowerCase();
-    if(state!=="pre"){
+var state=(stateOf(game)||"pre").toLowerCase();
+    if(state!=="pre" && state!=="post"){
       attempts=0;
       setSuiteVisibility(false);
+      return DATA;
+    }
+    var gid = String(game.id);
+    if (DATA && DATA.gameId === gid && DATA.status === state && state === "post") {
+      mountPostgame(DATA);
+      setSuiteVisibility(true);
       return DATA;
     }
     running=true;
@@ -876,12 +1091,21 @@ async function refresh() {
       var data=await collect();
       var latestGame=cc&&cc.getCurrentGame?cc.getCurrentGame():game;
       var latestState=(stateOf(latestGame)||"pre").toLowerCase();
-      if(latestState!=="pre"){
+      if(latestState!=="pre" && latestState!=="post"){
         setSuiteVisibility(false);
         attempts=0;
         return DATA;
       }
-      if(data){DATA=data;mount(data);setSuiteVisibility(true);attempts=0;}
+      if(data){
+        DATA=data;
+        if(latestState==="post"){
+          mountPostgame(data);
+        } else {
+          mount(data);
+        }
+        setSuiteVisibility(true);
+        attempts=0;
+      }
       else if(attempts++<20){setTimeout(refresh,1500);}
       return DATA;
     } catch(e) {
