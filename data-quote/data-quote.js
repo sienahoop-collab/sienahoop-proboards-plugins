@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.6"
+        version: "1.0.7"
     };
 
     /* --------------------------------------------------
@@ -492,117 +492,31 @@
        PROBOARDS EDITOR INSERTION
     -------------------------------------------------- */
 
-    function syncEditorTextarea(form, body) {
-        var textarea = form.querySelector(
-            'textarea[name="message"]'
-        );
-
-        if (!textarea || !body) {
-            return;
-        }
-
-        textarea.value = body.innerHTML;
-
-        textarea.dispatchEvent(
-            new Event("input", { bubbles: true })
-        );
-
-        textarea.dispatchEvent(
-            new Event("change", { bubbles: true })
-        );
-    }
-
-    function insertIntoProBoardsEditor(form, value) {
-        if (!form) {
-            return false;
-        }
-
-        var iframe = form.querySelector("iframe");
-
+    /*
+     * Use the same Range insertion that was verified directly
+     * in the ProBoards iframe console. Do not use execCommand,
+     * focus changes, confirmation dialogs, or textarea rewriting.
+     */
+    function insertIntoProBoardsEditor(iframe, value) {
         if (!iframe) {
             return false;
         }
 
-        var iframeDocument;
-
         try {
-            iframeDocument =
+            var doc =
                 iframe.contentDocument ||
                 iframe.contentWindow.document;
-        } catch (error) {
-            return false;
-        }
 
-        if (!iframeDocument || !iframeDocument.body) {
-            return false;
-        }
+            var body = doc && doc.body;
 
-        var body = iframeDocument.body;
+            if (!body || !body.isContentEditable) {
+                return false;
+            }
 
-        if (!body.isContentEditable) {
-            return false;
-        }
-
-        try {
-            iframe.contentWindow.focus();
-            body.focus();
-
-            var selection =
-                iframeDocument.getSelection();
-
-            var range =
-                iframeDocument.createRange();
-
-            /*
-             * Insert at the end of the message.
-             * This avoids losing the cursor position
-             * when a confirmation or alert has opened.
-             */
-
+            var range = doc.createRange();
             range.selectNodeContents(body);
             range.collapse(false);
-
-            selection.removeAllRanges();
-            selection.addRange(range);
-
-            var inserted = false;
-
-            try {
-                inserted =
-                    iframeDocument.execCommand(
-                        "insertText",
-                        false,
-                        value
-                    );
-            } catch (error) {
-                inserted = false;
-            }
-
-            /*
-             * Fallback if execCommand does not insert.
-             */
-
-            if (!inserted) {
-                var fallbackRange =
-                    iframeDocument.createRange();
-
-                fallbackRange.selectNodeContents(body);
-                fallbackRange.collapse(false);
-
-                fallbackRange.insertNode(
-                    iframeDocument.createTextNode(value)
-                );
-            }
-
-            body.dispatchEvent(
-                new Event("input", { bubbles: true })
-            );
-
-            body.dispatchEvent(
-                new Event("change", { bubbles: true })
-            );
-
-            syncEditorTextarea(form, body);
+            range.insertNode(doc.createTextNode(value));
 
             return true;
         } catch (error) {
@@ -613,103 +527,98 @@
     function addEditorButtons() {
         /*
          * Only target the new-post form.
-         * Do not add buttons to the shoutbox.
+         * Never target the shoutbox.
          */
-
         var forms = document.querySelectorAll(
             "form.form_post_new"
         );
 
         forms.forEach(function (form) {
-            if (
-                form.querySelector(
-                    ".shdq-insert-button"
-                )
-            ) {
+            if (form.querySelector(".shdq-insert-button")) {
                 return;
             }
 
             var textarea = form.querySelector(
                 'textarea[name="message"]'
             );
-
             var iframe = form.querySelector("iframe");
 
             if (!textarea || !iframe) {
                 return;
             }
 
-            var button = document.createElement("button");
+            var controls = document.createElement("div");
+            controls.className = "shdq-insert-controls";
 
-            button.type = "button";
-            button.className = "shdq-insert-button";
-            button.textContent =
-                "Insert Metro Standings";
+            var liveButton = document.createElement("button");
+            liveButton.type = "button";
+            liveButton.className =
+                "shdq-insert-button shdq-insert-live";
+            liveButton.textContent = "Insert LIVE Standings";
 
-            button.addEventListener(
-                "click",
-                function () {
-                    var live = window.confirm(
-                        "Insert LIVE standings?\n\n" +
-                        "OK = Live standings\n" +
-                        "Cancel = Insert a fixed snapshot"
-                    );
+            var snapshotButton = document.createElement("button");
+            snapshotButton.type = "button";
+            snapshotButton.className =
+                "shdq-insert-button shdq-insert-snapshot";
+            snapshotButton.textContent = "Insert Standings Snapshot";
 
-                    if (live) {
-                        var liveInserted =
-                            insertIntoProBoardsEditor(
-                                form,
-                                LIVE_MARKER
-                            );
+            var status = document.createElement("span");
+            status.className = "shdq-insert-status";
+            status.setAttribute("aria-live", "polite");
 
-                        if (!liveInserted) {
-                            window.alert(
-                                "Could not insert into the ProBoards editor."
-                            );
-                        }
+            liveButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
 
-                        return;
-                    }
+                var inserted = insertIntoProBoardsEditor(
+                    iframe,
+                    LIVE_MARKER
+                );
 
-                    button.disabled = true;
-                    button.textContent =
-                        "Loading standings…";
+                status.textContent = inserted
+                    ? "Live standings marker inserted."
+                    : "Insertion failed: ProBoards editor was unavailable.";
+            });
 
-                    fetchStandings(true)
-                        .then(function (data) {
-                            var marker =
-                                SNAPSHOT_PREFIX +
-                                encodeSnapshot(data) +
-                                "]]";
+            snapshotButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
 
-                            var snapshotInserted =
-                                insertIntoProBoardsEditor(
-                                    form,
-                                    marker
-                                );
+                snapshotButton.disabled = true;
+                status.textContent = "Loading standings snapshot…";
 
-                            if (!snapshotInserted) {
-                                window.alert(
-                                    "Could not insert into the ProBoards editor."
-                                );
-                            }
-                        })
-                        .catch(function (error) {
-                            window.alert(
-                                "Standings could not be loaded: " +
-                                error.message
-                            );
-                        })
-                        .finally(function () {
-                            button.disabled = false;
-                            button.textContent =
-                                "Insert Metro Standings";
-                        });
-                }
-            );
+                fetchStandings(true)
+                    .then(function (data) {
+                        var marker =
+                            SNAPSHOT_PREFIX +
+                            encodeSnapshot(data) +
+                            "]]";
+
+                        var inserted = insertIntoProBoardsEditor(
+                            iframe,
+                            marker
+                        );
+
+                        status.textContent = inserted
+                            ? "Standings snapshot marker inserted."
+                            : "Insertion failed: ProBoards editor was unavailable.";
+                    })
+                    .catch(function (error) {
+                        status.textContent =
+                            "Standings could not be loaded: " +
+                            error.message;
+                    })
+                    .finally(function () {
+                        snapshotButton.disabled = false;
+                    });
+            });
+
+            controls.appendChild(liveButton);
+            controls.appendChild(snapshotButton);
+            controls.appendChild(status);
 
             textarea.parentNode.insertBefore(
-                button,
+                controls,
                 textarea
             );
         });
