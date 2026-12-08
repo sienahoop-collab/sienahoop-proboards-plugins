@@ -182,15 +182,15 @@
           { id: "sh-command-team-stats", label: "Team" },
           { id: "sh-command-game-flow", label: "Flow" }
         ]
-      : [
+: [
+          { id: "sh-command-game-leaders", label: "Leaders" },
+          { id: "sh-command-player-stats", label: "Box" },
           { id: "sh-command-team-stats", label: "Team" },
           { id: "sh-command-period-stats", label: "Scoring" },
           { id: "sh-command-game-flow", label: "Flow" },
-          { id: "sh-command-game-leaders", label: "Leaders" },
-          { id: "sh-command-player-stats", label: "Box" },
           { id: "sh-command-season-results", label: "Season" }
         ];
-
+     
     var links = candidates.filter(function (c) {
       var el = document.getElementById(c.id);
       return el && el.style.display !== "none";
