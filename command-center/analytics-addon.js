@@ -1001,14 +1001,19 @@
 
     var root = document.getElementById("sh-command-center");
     if (!root) return;
-    if (!existing) {
+ if (!existing) {
       existing = document.createElement("section");
       existing.id = "sh-command-pregame-rotation";
-      var anchor = document.getElementById("sh-command-players-to-watch") || document.getElementById("sh-command-stat-comparison");
-      if (anchor && anchor.parentNode) anchor.insertAdjacentElement("afterend", existing);
-      else root.appendChild(existing);
     }
-    existing.style.display = "";
+    var anchor = document.getElementById("sh-command-players-to-watch") || document.getElementById("sh-command-stat-comparison");
+    if (anchor && anchor.parentNode) {
+      if (anchor.nextElementSibling !== existing) {
+        anchor.insertAdjacentElement("afterend", existing);
+      }
+    } else if (!existing.parentNode) {
+      root.appendChild(existing);
+    }
+     existing.style.display = "";
 
     var gid = String((game && game.id) || "");
     if (!gid || existing.getAttribute("data-sh-rot-game") === gid || existing.getAttribute("data-sh-rot-loading") === gid) return;
