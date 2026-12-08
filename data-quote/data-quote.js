@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.4"
+        version: "1.0.5"
     };
 
     /* ==================================================
@@ -528,7 +528,7 @@
 
             var liveButton = document.createElement("button");
             liveButton.type = "button";
-            liveButton.className = "shdq-insert-button shqd-insert-live";
+            liveButton.className = "shdq-insert-button shdq-insert-live";
             liveButton.textContent = "Insert Live Standings";
             liveButton.addEventListener("click", function (event) {
                 event.preventDefault();
@@ -542,7 +542,7 @@
 
             var snapshotButton = document.createElement("button");
             snapshotButton.type = "button";
-            snapshotButton.className = "shdq-insert-button shqd-insert-snapshot";
+            snapshotButton.className = "shdq-insert-button shdq-insert-snapshot";
             snapshotButton.textContent = "Insert Snapshot";
             snapshotButton.addEventListener("click", function (event) {
                 event.preventDefault();
