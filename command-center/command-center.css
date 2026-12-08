@@ -2017,3 +2017,54 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* SERIES HISTORY RECENT-5 + COLLAPSIBLE ARCHIVE */
+#sh-command-center .sh-pi-series-splits {
+  margin-top: 6px;
+  text-align: center;
+  color: #f0d477;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+#sh-command-center .sh-pi-series-collapse {
+  margin-top: 10px;
+  border: 1px solid #344b38;
+  border-radius: 7px;
+  background: #101812;
+  overflow: hidden;
+}
+
+#sh-command-center .sh-pi-series-collapse > summary {
+  padding: 11px 14px;
+  color: #f0d477;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#sh-command-center .sh-pi-series-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+#sh-command-center .sh-pi-series-collapse > summary::after {
+  content: "+";
+  float: right;
+  font-size: 16px;
+  line-height: 14px;
+}
+
+#sh-command-center .sh-pi-series-collapse[open] > summary::after {
+  content: "−";
+}
+
+#sh-command-center .sh-pi-series-earlier {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0 12px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #b99a45 #101812;
+}
