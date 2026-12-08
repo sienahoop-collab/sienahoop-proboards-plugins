@@ -340,7 +340,7 @@ var visibleSections = {
       "sh-scoring-trend": false,
       "sh-command-pregame": false,
       "sh-command-stat-comparison": mode === "pregame",
-      "sh-pregame-intelligence-suite": mode === "pregame"
+      "sh-pregame-intelligence-suite": mode !== "live"
     };
      
 Object.keys(visibleSections).forEach(function (id) {
