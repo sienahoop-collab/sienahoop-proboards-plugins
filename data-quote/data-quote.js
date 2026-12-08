@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.2"
+        version: "1.0.3"
     };
 
     /* ==================================================
@@ -472,24 +472,32 @@
        Range API only — no execCommand.
     ================================================== */
 
-    function syncEditorTextarea(form, body, iframeDocument) {
+    function dispatchEditorEvent(target, type) {
+        if (!target) return;
+
+        var ownerDocument = target.ownerDocument || document;
+        var event = ownerDocument.createEvent("HTMLEvents");
+        event.initEvent(type, true, false);
+        target.dispatchEvent(event);
+    }
+
+    function syncEditorTextarea(form, body) {
         var textarea = form.querySelector(
             'textarea[name="message"]'
         );
 
         if (!textarea || !body) {
-            throw new Error("The message textarea was not found.");
+            throw new Error("The ProBoards message textarea was not found.");
         }
 
+        /*
+         * Create and dispatch events in the target element's own
+         * document. The editor body is in the iframe; the message
+         * textarea is in the main page.
+         */
         textarea.value = body.innerHTML;
-
-        var inputEvent = iframeDocument.createEvent("HTMLEvents");
-        inputEvent.initEvent("input", true, false);
-        textarea.dispatchEvent(inputEvent);
-
-        var changeEvent = iframeDocument.createEvent("HTMLEvents");
-        changeEvent.initEvent("change", true, false);
-        textarea.dispatchEvent(changeEvent);
+        dispatchEditorEvent(textarea, "input");
+        dispatchEditorEvent(textarea, "change");
     }
 
     function insertIntoProBoardsEditor(form, value) {
@@ -510,7 +518,7 @@
                 iframe.contentDocument ||
                 iframe.contentWindow.document;
         } catch (error) {
-            throw new Error("The post editor could not be accessed.");
+            throw new Error("The post editor iframe could not be accessed.");
         }
 
         if (!iframeDocument || !iframeDocument.body) {
@@ -524,17 +532,12 @@
         }
 
         try {
-            iframe.contentWindow.focus();
-            body.focus();
-
             /*
-             * Always insert at the end of the message.
-             * This avoids relying on the cursor position,
-             * which can be lost when the confirmation dialog opens.
+             * Do not refocus the editor after the button click.
+             * Range insertion works without moving focus back into
+             * the iframe, avoiding the focus/scrollbar problem.
              */
-
             var range = iframeDocument.createRange();
-
             range.selectNodeContents(body);
             range.collapse(false);
 
@@ -543,36 +546,26 @@
             );
 
             /*
-             * Notify the editor that its content changed.
+             * Notify the iframe editor with events created by its
+             * own document.
              */
-
-            var inputEvent =
-                iframeDocument.createEvent("HTMLEvents");
-
-            inputEvent.initEvent("input", true, false);
-            body.dispatchEvent(inputEvent);
-
-            var changeEvent =
-                iframeDocument.createEvent("HTMLEvents");
-
-            changeEvent.initEvent("change", true, false);
-            body.dispatchEvent(changeEvent);
+            dispatchEditorEvent(body, "input");
+            dispatchEditorEvent(body, "change");
 
             /*
-             * Synchronize the ProBoards message textarea.
+             * Synchronize the ProBoards message textarea. Its events
+             * are created in the main page document.
              */
+            syncEditorTextarea(form, body);
 
-            syncEditorTextarea(
-                form,
-                body,
-                iframeDocument
-            );
+            if (body.textContent.indexOf(value) === -1) {
+                throw new Error("The marker did not appear in the editor.");
+            }
 
             return true;
         } catch (error) {
             throw new Error(
-                "The marker could not be inserted: " +
-                error.message
+                "Editor insertion failed: " + error.message
             );
         }
     }
