@@ -611,10 +611,13 @@
     }
     function n0(v) { var x = Number(v); return isFinite(x) ? x : 0; }
 
-    var pmMap = calcPlusMinus(summary) || {};
+var pmMap = calcPlusMinus(summary) || {};
     var html = "";
+    var playerGroups = summary.boxscore.players.slice().sort(function (a, b) {
+      return Number(teamIsSiena(b)) - Number(teamIsSiena(a));
+    });
 
-    summary.boxscore.players.forEach(function (group) {
+    playerGroups.forEach(function (group) {
       var team = (group.team && (group.team.displayName || group.team.name)) || "Team";
       (group.statistics || []).forEach(function (cat) {
         var active = (cat.athletes || []).filter(function (a) {
