@@ -3444,12 +3444,12 @@ const comparison = document.getElementById("sh-command-stat-comparison");
      
     if (!anchor) return;
 
-    /* First Five Minutes now follows Three Keys immediately. */
+/* Last Five Games & Recent Team Tendencies follow Last Game Rotation immediately. */
     const definitions = [
+      [IDS.recent, "LAST FIVE GAMES", "RECENT TEAM FORM"],
       [IDS.keys, "THREE KEYS TO VICTORY", "THE MATCHUP PLAN"],
       [IDS.opening, "FIRST FIVE MINUTES", "THE OPENING-MINUTES GAME PLAN"],
-      [IDS.series, "SERIES HISTORY", "THE TEAMS' HEAD-TO-HEAD RECORD"],
-      [IDS.recent, "LAST FIVE GAMES", "RECENT TEAM FORM"]
+      [IDS.series, "SERIES HISTORY", "THE TEAMS' HEAD-TO-HEAD RECORD"]
     ];
 
     definitions.forEach(function (item) {
