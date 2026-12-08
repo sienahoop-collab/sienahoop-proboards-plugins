@@ -2949,7 +2949,7 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
     if (id === "2561") return "13";
     if (teamConferenceCache[id]) return teamConferenceCache[id];
 
-    teamConferenceCache[id] = fetch(TEAM_API + encodeURIComponent(id))
+    teamConferenceCache[id] = fetch(TEAM_API + encodeURIComponent(id) + "/schedule")
       .then(r => (r.ok ? r.json() : null))
       .then(data => String(data?.team?.groups?.id || ""))
       .catch(() => "");
