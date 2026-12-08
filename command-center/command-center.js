@@ -356,18 +356,18 @@ Object.keys(visibleSections).forEach(function (id) {
     var leadersEl = document.getElementById("sh-command-game-leaders");
     var playerStatsEl = document.getElementById("sh-command-player-stats");
 
-    if (mode === "live") {
+if (mode === "live" || mode === "postgame") {
       if (teamStatsEl && teamStatsEl.parentNode) {
         if (playerStatsEl && playerStatsEl.nextElementSibling !== teamStatsEl) {
           teamStatsEl.parentNode.insertBefore(playerStatsEl, teamStatsEl);
         }
-        var liveLeaderTarget = playerStatsEl || teamStatsEl;
-        if (leadersEl && leadersEl.nextElementSibling !== liveLeaderTarget) {
-          teamStatsEl.parentNode.insertBefore(leadersEl, liveLeaderTarget);
+        var topLeaderTarget = playerStatsEl || teamStatsEl;
+        if (leadersEl && leadersEl.nextElementSibling !== topLeaderTarget) {
+          teamStatsEl.parentNode.insertBefore(leadersEl, topLeaderTarget);
         }
       }
     } else if (gameFlowEl && gameFlowEl.parentNode) {
-      if (leadersEl && gameFlowEl.nextElementSibling !== leadersEl) {
+   if (leadersEl && gameFlowEl.nextElementSibling !== leadersEl) {
         gameFlowEl.insertAdjacentElement("afterend", leadersEl);
       }
       var postBoxAnchor = leadersEl || gameFlowEl;
