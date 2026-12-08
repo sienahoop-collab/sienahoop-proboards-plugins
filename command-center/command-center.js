@@ -2068,7 +2068,199 @@ ${state === "pre" || !game.gameInfo ? `
   let advancedCache = null;
   let advancedCacheTime = 0;
   let advancedRequest = null;
+const ESPN_TEAM_API =
+    "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/";
+  const ESPN_SUMMARY_API =
+    "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=";
+  const espnFallbackCache = {};
 
+  async function loadEspnFallbackAdvanced(teamId, boxTeam) {
+    const id = String(teamId || "");
+    if (!id) return null;
+
+    const cached = espnFallbackCache[id];
+    if (cached && Date.now() - cached.time < 5 * 60 * 1000) {
+      return cached.promise;
+    }
+
+    const promise = (async function () {
+      const [teamStatsJson, scheduleJson] = await Promise.all([
+        fetch(ESPN_TEAM_API + encodeURIComponent(id) + "/statistics")
+          .then(r => (r.ok ? r.json() : null))
+          .catch(() => null),
+        fetch(ESPN_TEAM_API + encodeURIComponent(id) + "/schedule")
+          .then(r => (r.ok ? r.json() : null))
+          .catch(() => null)
+      ]);
+
+      const statsMap = {};
+      const cats = teamStatsJson?.results?.stats?.categories || [];
+      cats.forEach(cat => {
+        (cat.stats || []).forEach(stat => {
+          if (stat?.name && stat.value != null) {
+            statsMap[stat.name] = Number(stat.value);
+          }
+        });
+      });
+
+      const gp = Number(statsMap.gamesPlayed || 0);
+      const fga = Number(statsMap.fieldGoalsAttempted);
+      const oreb = Number(statsMap.offensiveRebounds);
+      const tov = Number(statsMap.turnovers);
+      const fta = Number(statsMap.freeThrowsAttempted);
+      const pts = Number(statsMap.points);
+      const ftPct = Number(statsMap.freeThrowPct);
+
+      const poss =
+        Number.isFinite(fga) &&
+        Number.isFinite(oreb) &&
+        Number.isFinite(tov) &&
+        Number.isFinite(fta)
+          ? fga - oreb + tov + 0.44 * fta
+          : NaN;
+
+      const ortg =
+        Number.isFinite(poss) && poss > 0 && Number.isFinite(pts)
+          ? (pts / poss) * 100
+          : NaN;
+
+      const tempo =
+        Number.isFinite(poss) && gp > 0
+          ? poss / gp
+          : NaN;
+
+      let drtg = NaN;
+      const completed = (scheduleJson?.events || []).filter(
+        ev => ev?.competitions?.[0]?.status?.type?.completed
+      );
+
+      if (completed.length) {
+        const summaries = await Promise.all(
+          completed.map(ev =>
+            fetch(ESPN_SUMMARY_API + encodeURIComponent(ev.id))
+              .then(r => (r.ok ? r.json() : null))
+              .catch(() => null)
+          )
+        );
+
+        let oppPts = 0;
+        let oppFga = 0;
+        let oppOreb = 0;
+        let oppTov = 0;
+        let oppFta = 0;
+        let boxCount = 0;
+        let scoreCount = 0;
+
+        summaries.forEach(sum => {
+          if (!sum) return;
+          const oppComp = (sum.header?.competitions?.[0]?.competitors || []).find(
+            c => String(c.id) !== id
+          );
+          const oppScore = Number(oppComp?.score);
+          if (Number.isFinite(oppScore)) {
+            oppPts += oppScore;
+            scoreCount++;
+          }
+
+          const boxOpp = (sum.boxscore?.teams || []).find(
+            t => String(t.team?.id) !== id
+          );
+          if (boxOpp?.statistics) {
+            const bm = {};
+            boxOpp.statistics.forEach(s => {
+              bm[s.name] = s.displayValue;
+            });
+            const bFga = Number(String(bm["fieldGoalsMade-fieldGoalsAttempted"] || "").split("-")[1]);
+            const bFta = Number(String(bm["freeThrowsMade-freeThrowsAttempted"] || "").split("-")[1]);
+            const bOreb = Number(bm.offensiveRebounds);
+            const bTov = Number(bm.turnovers ?? bm.totalTurnovers);
+
+            if (
+              Number.isFinite(bFga) &&
+              Number.isFinite(bFta) &&
+              Number.isFinite(bOreb) &&
+              Number.isFinite(bTov)
+            ) {
+              oppFga += bFga;
+              oppFta += bFta;
+              oppOreb += bOreb;
+              oppTov += bTov;
+              boxCount++;
+            }
+          }
+        });
+
+        const oppPoss = oppFga - oppOreb + oppTov + 0.44 * oppFta;
+        if (scoreCount > 0 && boxCount === scoreCount && oppPoss > 0) {
+          drtg = (oppPts / oppPoss) * 100;
+        } else if (scoreCount > 0 && Number.isFinite(poss) && poss > 0) {
+          drtg = (oppPts / poss) * 100;
+        }
+      }
+
+      if (!Number.isFinite(drtg) && boxTeam && Number.isFinite(poss) && poss > 0 && gp > 0) {
+        const avgAgainst = numberValue(getValue(boxTeam, "avgPointsAgainst"));
+        if (Number.isFinite(avgAgainst)) {
+          drtg = ((avgAgainst * gp) / poss) * 100;
+        }
+      }
+
+      return {
+        TeamID: id,
+        FreeThrowPct: Number.isFinite(ftPct) ? ftPct : NaN,
+        OffensiveRating: ortg,
+        DefensiveRating: drtg,
+        Tempo: tempo
+      };
+    })().catch(err => {
+      delete espnFallbackCache[id];
+      throw err;
+    });
+
+    espnFallbackCache[id] = { time: Date.now(), promise };
+    return promise;
+  }
+
+  async function resolveAdvancedTeams(summary, advancedData) {
+    const teams = summary?.boxscore?.teams || [];
+    const siena = teams.find(t =>
+      String(t.team?.id) === "2561" ||
+      /siena/i.test(t.team?.displayName || "")
+    );
+    const opponent = teams.find(t => t !== siena);
+    if (!siena || !opponent) return advancedData;
+
+    const sienaId = String(siena.team?.id || "2561");
+    const opponentId = String(opponent.team?.id || "");
+    const resolvedTeams = Array.isArray(advancedData?.teams)
+      ? advancedData.teams.slice()
+      : [];
+
+    const tasks = [];
+    if (!findAdvancedTeam({ teams: resolvedTeams }, sienaId)) {
+      tasks.push(
+        loadEspnFallbackAdvanced(sienaId, siena)
+          .then(t => { if (t) resolvedTeams.push(t); })
+          .catch(() => {})
+      );
+    }
+    if (opponentId && !findAdvancedTeam({ teams: resolvedTeams }, opponentId)) {
+      tasks.push(
+        loadEspnFallbackAdvanced(opponentId, opponent)
+          .then(t => { if (t) resolvedTeams.push(t); })
+          .catch(() => {})
+      );
+    }
+
+    if (tasks.length) {
+      await Promise.all(tasks);
+    }
+
+    return Object.assign({}, advancedData || {}, {
+      teams: resolvedTeams
+    });
+  }
+   
   function safe(value) {
     return String(value ?? "—").replace(/[&<>"']/g, c => ({
       "&": "&amp;",
@@ -2674,8 +2866,10 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
         return null;
       })
     ])
-      .then(([summary, advancedData]) => {
-        const currentGame =
+      .then(async ([summary, advancedData]) => {
+        advancedData = await resolveAdvancedTeams(summary, advancedData);
+         
+         const currentGame =
           window.SienaHoopCommandCenter?.getCurrentGame?.();
 
         if (String(currentGame?.id || "") !== String(game.id)) {
