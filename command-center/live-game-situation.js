@@ -652,12 +652,17 @@
         '<strong>' + esc(resolvedLastPlay || "Waiting for play update") + '</strong>' +
       '</div>';
 
+var homeCardHtml = teamCard(homeName, homeFouls, awayFouls, homeTimeouts, homeClass);
+    var awayCardHtml = teamCard(awayName, awayFouls, homeFouls, awayTimeouts, awayClass);
+    var leftCardHtml = sienaSide === "away" ? awayCardHtml : homeCardHtml;
+    var rightCardHtml = sienaSide === "away" ? homeCardHtml : awayCardHtml;
+
     content.innerHTML =
       '<div class="sh-ls-teams">' +
-        teamCard(homeName, homeFouls, awayFouls, homeTimeouts, homeClass) +
-        teamCard(awayName, awayFouls, homeFouls, awayTimeouts, awayClass) +
+        leftCardHtml +
+        rightCardHtml +
       '</div>' +
-
+       
       lastPlayHtml +
 
       '<div class="sh-ls-timeout-note">' +
