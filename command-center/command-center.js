@@ -204,7 +204,7 @@
     ) {
       return activeSummaryCache.promise;
     }
-    var promise = fetch(ROOT + "summary?event=" + encodeURIComponent(id))
+var promise = fetch(ROOT + "summary?event=" + encodeURIComponent(id), { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) throw new Error("Summary HTTP " + response.status);
         return response.json();
@@ -223,9 +223,16 @@
   var refreshTimer = null;
   var STATE_URL = "https://script.google.com/macros/s/AKfycbz3c8ibVGr6-Y4xeQbdndWQ3ETGaClaTncHjk7X9ZakE4J5j35Ap5OP44Q6aFzUd2TqXQ/exec?action=state";
   var sharedPostgameState = null;
+  var POSTGAME_HOLD_MS = 24 * 60 * 60 * 1000;
+  var POSTGAME_TIPOFF_WINDOW_MS = POSTGAME_HOLD_MS + 3 * 60 * 60 * 1000;
+  var NEXT_GAME_CUTOFF_MS = 2 * 60 * 60 * 1000;
+  var PRE_TIP_FAST_POLL_MS = 15 * 60 * 1000;
   var refreshDelay = 300000;
   var lastResultsUpdate = 0;
+  var lastAutoRefreshAt = 0;
+  var refreshInFlight = null;
   var currentGame = null;
+  var postgameHoldMap = Object.create(null);
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -454,12 +461,64 @@ ${state === "pre" || !game.gameInfo ? `
       </div>
     `);
 
-    refreshDelay = state === "in" ? 30000 : 300000;
+refreshDelay = computeRefreshDelay(game);
+  }
+
+  function hasModeOverride() {
+    try {
+      return Boolean(localStorage.getItem("sh_override_mode"));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function recordPostgameHold(gameId) {
+    var id = String(gameId || "");
+    if (!id) return;
+    var expiresAt = Date.now() + POSTGAME_HOLD_MS;
+    if (!postgameHoldMap[id]) {
+      postgameHoldMap[id] = expiresAt;
+    }
+    try {
+      var key = "sh_cc_postgame_hold_" + id;
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, String(expiresAt));
+      }
+    } catch (_) {}
+  }
+
+  function getPostgameHoldExpiry(gameId) {
+    var id = String(gameId || "");
+    if (!id) return 0;
+    if (postgameHoldMap[id]) return postgameHoldMap[id];
+    try {
+      var stored = Number(localStorage.getItem("sh_cc_postgame_hold_" + id) || 0);
+      if (isFinite(stored) && stored > 0) {
+        postgameHoldMap[id] = stored;
+        return stored;
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  function computeRefreshDelay(game) {
+    var state = game && game.status && game.status.type && game.status.type.state || "pre";
+    if (state === "in") return 30000;
+    if (state === "pre" && game && game.date) {
+      var msUntilTip = new Date(game.date).getTime() - Date.now();
+      if (isFinite(msUntilTip)) {
+        if (msUntilTip <= PRE_TIP_FAST_POLL_MS) return 30000;
+        if (msUntilTip < 20 * 60 * 1000) {
+          return Math.max(30000, msUntilTip - PRE_TIP_FAST_POLL_MS);
+        }
+      }
+    }
+    return 300000;
   }
 
   async function getScoreboard(date) {
     var url = ROOT + "scoreboard?dates=" + date + "&groups=50&limit=500";
-    var response = await fetch(url);
+    var response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error("ESPN scoreboard HTTP " + response.status);
     return response.json();
   }
@@ -468,7 +527,7 @@ ${state === "pre" || !game.gameInfo ? `
     var today = new Date();
     var dates = [];
 
-    for (var i = -1; i <= 14; i++) {
+    for (var i = -2; i <= 14; i++) {
       var d = new Date(today);
       d.setDate(today.getDate() + i);
       dates.push(dateKey(d));
@@ -505,13 +564,14 @@ ${state === "pre" || !game.gameInfo ? `
     });
     if (live) return live;
 
+    var now = Date.now();
     var postgame = null;
 
     if (
       sharedPostgameState &&
       sharedPostgameState.success &&
       sharedPostgameState.mode === "postgame" &&
-      new Date(sharedPostgameState.expiresAt).getTime() > Date.now()
+      new Date(sharedPostgameState.expiresAt).getTime() > now
     ) {
       postgame = games.find(function(game) {
         return String(game.id) === String(sharedPostgameState.gameId);
@@ -527,13 +587,54 @@ ${state === "pre" || !game.gameInfo ? `
       return new Date(a.date) - new Date(b.date);
     });
 
-    if (upcoming.length) return upcoming[0];
+    var nextUpcoming = upcoming[0] || null;
+    var nextGameImminent = Boolean(
+      nextUpcoming &&
+      nextUpcoming.date &&
+      (new Date(nextUpcoming.date).getTime() - now) <= NEXT_GAME_CUTOFF_MS
+    );
+    var adminForcedPregame = Boolean(
+      sharedPostgameState &&
+      sharedPostgameState.success &&
+      sharedPostgameState.mode === "pregame"
+    );
+
+    if (!nextGameImminent && !adminForcedPregame) {
+      var completed = games.filter(function(game) {
+        return game.status && game.status.type &&
+          game.status.type.state === "post";
+      }).sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+      });
+
+      var latestPost = completed[0];
+      if (latestPost) {
+        if (
+          currentGame &&
+          String(currentGame.id) === String(latestPost.id) &&
+          currentGame.status &&
+          currentGame.status.type &&
+          currentGame.status.type.state === "in"
+        ) {
+          recordPostgameHold(latestPost.id);
+        }
+
+        var holdExpiry = getPostgameHoldExpiry(latestPost.id);
+        var tipMs = latestPost.date ? new Date(latestPost.date).getTime() : NaN;
+        var withinTipWindow = isFinite(tipMs) && (now - tipMs) <= POSTGAME_TIPOFF_WINDOW_MS;
+
+        if ((holdExpiry && holdExpiry > now) || withinTipWindow) {
+          return latestPost;
+        }
+      }
+    }
+
+    if (nextUpcoming) return nextUpcoming;
 
     return games.sort(function(a, b) {
       return new Date(b.date) - new Date(a.date);
     })[0];
   }
-
     function statRows(stats) {
     if (!Array.isArray(stats)) return "";
 
@@ -1740,6 +1841,34 @@ function renderPlayerStats(summary) {
       html || emptyMessage("Player statistics are not available yet."));
   }
 
+  function syncGameFromSummary(game, summary) {
+    if (!game || !summary || hasModeOverride()) return false;
+    var headerComp = summary.header &&
+      summary.header.competitions &&
+      summary.header.competitions[0];
+    if (!headerComp || !headerComp.status || !headerComp.status.type) return false;
+
+    var prevState = game.status && game.status.type && game.status.type.state || "";
+    var nextState = headerComp.status.type.state || prevState;
+    var rank = { pre: 0, "in": 1, post: 2 };
+
+    if ((rank[nextState] || 0) >= (rank[prevState] || 0)) {
+      game.status = headerComp.status;
+      if (game.competitions && game.competitions[0]) {
+        game.competitions[0].status = headerComp.status;
+        if (Array.isArray(headerComp.competitors) && headerComp.competitors.length) {
+          game.competitions[0].competitors = headerComp.competitors;
+        }
+      }
+      if (prevState === "in" && nextState === "post") {
+        recordPostgameHold(game.id);
+        lastResultsUpdate = 0;
+      }
+    }
+
+    return prevState !== (game.status && game.status.type && game.status.type.state || "");
+  }
+
   async function loadGameSummary(game) {
     var id = game && game.id;
     if (!id) return;
@@ -1748,6 +1877,9 @@ function renderPlayerStats(summary) {
       var summary = await fetchGameSummary(id);
 
       game.gameInfo = summary.gameInfo || {};
+      if (syncGameFromSummary(game, summary)) {
+        applyGameCenterMode(game);
+      }
       renderScoreboard(game);
       renderTeamStats(summary);
       renderScoringShootingByPeriod(summary);
@@ -2033,11 +2165,16 @@ function renderPlayerStats(summary) {
       ${section("SEASON OVERVIEW & RECENT FORM", "sh-command-season-results",
         emptyMessage("Loading season overview and recent form..."))}
     `;
-    target.appendChild(root);
+  target.appendChild(root);
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - lastAutoRefreshAt > 15000) {
+        refresh();
+      }
+    });
 
     refresh();
   }
-
   /* =========================================================
      UNIFIED PANEL MODULES (PREGAME ANCHOR, STATS, PLAYERS, INTEL)
      ========================================================= */
