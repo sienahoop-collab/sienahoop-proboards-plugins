@@ -308,9 +308,14 @@ var promise = fetch(ROOT + "summary?event=" + encodeURIComponent(id), { cache: "
     return `<div class="sh-cc-empty">${esc(message)}</div>`;
   }
 
-  function teamMarkup(team) {
+function teamMarkup(team) {
     var name = teamName(team);
-    var logo = team.team && team.team.logo ? team.team.logo : "";
+    var logo =
+      team.team &&
+      (team.team.logo ||
+        (Array.isArray(team.team.logos) && team.team.logos[0] && team.team.logos[0].href))
+        ? (team.team.logo || team.team.logos[0].href)
+        : "";
     var score = team.score;
 
     return `
@@ -1854,10 +1859,34 @@ function renderPlayerStats(summary) {
 
     if ((rank[nextState] || 0) >= (rank[prevState] || 0)) {
       game.status = headerComp.status;
-      if (game.competitions && game.competitions[0]) {
+if (game.competitions && game.competitions[0]) {
         game.competitions[0].status = headerComp.status;
         if (Array.isArray(headerComp.competitors) && headerComp.competitors.length) {
-          game.competitions[0].competitors = headerComp.competitors;
+          var existingComps = Array.isArray(game.competitions[0].competitors)
+            ? game.competitions[0].competitors
+            : [];
+          if (existingComps.length) {
+            game.competitions[0].competitors = existingComps.map(function (existing) {
+              var eid = String(existing.id || (existing.team && existing.team.id) || "");
+              var hc = headerComp.competitors.find(function (c) {
+                return String(c.id || (c.team && c.team.id) || "") === eid;
+              });
+              if (!hc) return existing;
+              var mergedTeam = Object.assign({}, hc.team || {}, existing.team || {});
+              if (!mergedTeam.logo && hc.team && Array.isArray(hc.team.logos) && hc.team.logos[0] && hc.team.logos[0].href) {
+                mergedTeam.logo = hc.team.logos[0].href;
+              }
+              return Object.assign({}, existing, {
+                score: hc.score != null ? hc.score : existing.score,
+                winner: hc.winner != null ? hc.winner : existing.winner,
+                record: hc.record || existing.record,
+                records: existing.records || hc.record,
+                team: mergedTeam
+              });
+            });
+          } else {
+            game.competitions[0].competitors = headerComp.competitors;
+          }
         }
       }
       if (prevState === "in" && nextState === "post") {
