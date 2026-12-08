@@ -1,0 +1,92 @@
+
+.shdq-insert-button {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 8px 13px;
+    border: 1px solid #006B3F;
+    border-radius: 4px;
+    background: #006B3F;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.shdq-insert-button:hover {
+    background: #031E16;
+}
+
+.shdq-insert-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.shdq-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #d8dedb;
+    border-radius: 7px;
+    background: #fff;
+    color: #17231d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.shdq-heading {
+    margin-bottom: 12px;
+    color: #006B3F;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.shdq-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.shdq-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.shdq-table th {
+    padding: 9px 7px;
+    background: #006B3F;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.shdq-table td {
+    padding: 8px 7px;
+    border-bottom: 1px solid #e4e9e6;
+    white-space: nowrap;
+}
+
+.shdq-table th:nth-child(2),
+.shdq-table td:nth-child(2) {
+    text-align: left;
+}
+
+.shdq-table tbody tr:nth-child(even) {
+    background: #f3f6f4;
+}
+
+.shdq-table tbody tr:hover {
+    background: #e8f0eb;
+}
+
+.shdq-footer {
+    margin-top: 10px;
+    color: #647169;
+    font-size: 11px;
+}
+
+.shdq-error {
+    border-color: #b94a48;
+    color: #9b2c2c;
+}
