@@ -3751,9 +3751,41 @@ const competitors = Array.isArray(competition?.competitors)
         </div>`;
     }
 
-    const wins = completed.filter(game => game.result === "W").length;
+   const wins = completed.filter(game => game.result === "W").length;
     const losses = completed.filter(game => game.result === "L").length;
     const ties = completed.filter(game => game.result === "T").length;
+
+    function recordLine(list) {
+      const w = list.filter(g => g.result === "W").length;
+      const l = list.filter(g => g.result === "L").length;
+      const t = list.filter(g => g.result === "T").length;
+      return `${w}-${l}${t ? "-" + t : ""}`;
+    }
+
+    function renderSeriesRow(game) {
+      return `
+        <div class="sh-pi-game-row">
+          <span class="sh-pi-result ${
+            game.result === "W" ? "is-win" :
+            game.result === "T" ? "is-tie" : "is-loss"
+          }">
+            ${safe(game.result)}
+          </span>
+          <span class="sh-pi-game-opponent">${safe(opponentName)}</span>
+          <span class="sh-pi-game-score">${game.score}-${game.opponentScore}</span>
+          <span class="sh-pi-game-date">${safe(formatShortDate(game.date))}</span>
+        </div>`;
+    }
+
+    const recentFive = completed.slice(0, 5);
+    const earlierMeetings = completed.slice(5);
+    const streakParts = [];
+    if (completed.length > 5) {
+      streakParts.push(`Last 5: ${recordLine(recentFive)}`);
+    }
+    if (completed.length >= 10) {
+      streakParts.push(`Last 10: ${recordLine(completed.slice(0, 10))}`);
+    }
 
     return `
       <div class="sh-pi-series-summary">
@@ -3762,6 +3794,7 @@ const competitors = Array.isArray(competition?.competitors)
           <span>${wins}-${losses}${ties ? "-" + ties : ""}</span>
           <strong>${safe(opponentName)}</strong>
         </div>
+        ${streakParts.length ? `<div class="sh-pi-series-splits">${streakParts.join(" · ")}</div>` : ""}
         <div class="sh-pi-history-caveat">
           ESPN-recorded meetings found from 2000 through ${CURRENT_SEASON},
           including available postseason games. Earlier meetings
@@ -3769,20 +3802,15 @@ const competitors = Array.isArray(competition?.competitors)
         </div>
       </div>
       <div class="sh-pi-game-list">
-        ${completed.map(game => `
-          <div class="sh-pi-game-row">
-            <span class="sh-pi-result ${
-              game.result === "W" ? "is-win" :
-              game.result === "T" ? "is-tie" : "is-loss"
-            }">
-              ${safe(game.result)}
-            </span>
-            <span class="sh-pi-game-opponent">${safe(opponentName)}</span>
-            <span class="sh-pi-game-score">${game.score}-${game.opponentScore}</span>
-            <span class="sh-pi-game-date">${safe(formatShortDate(game.date))}</span>
+        ${recentFive.map(renderSeriesRow).join("")}
+      </div>
+      ${earlierMeetings.length ? `
+        <details class="sh-pi-series-collapse">
+          <summary>VIEW EARLIER MEETINGS (${earlierMeetings.length})</summary>
+          <div class="sh-pi-game-list sh-pi-series-earlier">
+            ${earlierMeetings.map(renderSeriesRow).join("")}
           </div>
-        `).join("")}
-      </div>`;
+        </details>` : ""}`;
   }
 
   function makeKeys(sienaName, opponentName, siena, opponent) {
