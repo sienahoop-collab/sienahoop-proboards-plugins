@@ -3286,17 +3286,21 @@ function safe(value) {
     const root = document.getElementById("sh-command-center");
     if (!root) return;
 
-    const comparison = document.getElementById("sh-command-stat-comparison");
+const comparison = document.getElementById("sh-command-stat-comparison");
     const players = document.getElementById("sh-command-players-to-watch");
+    const rotation = document.getElementById("sh-command-pregame-rotation");
 
     /* Keep the pregame reading order consistent. */
     if (comparison && players && players.previousElementSibling !== comparison) {
       comparison.insertAdjacentElement("afterend", players);
     }
+    if (players && rotation && rotation.previousElementSibling !== players) {
+      players.insertAdjacentElement("afterend", rotation);
+    }
 
-    let anchor = players || comparison ||
+    let anchor = rotation || players || comparison ||
       document.getElementById("sh-command-pregame");
-
+     
     if (!anchor) return;
 
     /* First Five Minutes now follows Three Keys immediately. */
