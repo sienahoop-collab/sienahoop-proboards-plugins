@@ -1517,9 +1517,11 @@ ${state === "pre" || !game.gameInfo ? `
     panel("sh-command-game-flow", html);
   }
 
-  function renderGameLeaders(summary) {
-    var groups = summary.boxscore &&
-      summary.boxscore.players || [];
+function renderGameLeaders(summary) {
+    var groups = (summary.boxscore &&
+      summary.boxscore.players || []).slice().sort(function(a, b) {
+        return Number(isSiena(b)) - Number(isSiena(a));
+      });
 
     if (!groups.length) {
       panel("sh-command-game-leaders",
@@ -1596,9 +1598,11 @@ ${state === "pre" || !game.gameInfo ? `
       html || emptyMessage("Game leaders are not available."));
   }
 
-  function renderPlayerStats(summary) {
+function renderPlayerStats(summary) {
     var box = summary.boxscore || {};
-    var groups = box.players || [];
+    var groups = (box.players || []).slice().sort(function(a, b) {
+      return Number(isSiena(b)) - Number(isSiena(a));
+    });
 
     if (!groups.length) {
       panel("sh-command-player-stats",
