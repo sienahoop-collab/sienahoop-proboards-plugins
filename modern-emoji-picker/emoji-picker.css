@@ -1,4 +1,4 @@
-/* SienaHoop Modern Emoji Picker v0.4.0 */
+/* SienaHoop Modern Emoji Picker v0.4.1 */
 #sh-modern-emoji-button { margin-left: 6px; cursor: pointer; }
 
 .sh-emoji-popup {
@@ -17,9 +17,9 @@
 .sh-emoji-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
 .sh-emoji-heading { font-size:14px; font-weight:700; }
 .sh-emoji-close { border:0; background:transparent; color:#355548; font-size:23px; line-height:1; cursor:pointer; padding:0 3px; }
-.sh-emoji-search { display:block; width:100%; box-sizing:border-box; margin:0 0 9px; padding:8px 9px; border:1px solid #c8d5ce; border-radius:7px; font-size:13px; }
-.sh-emoji-tabs { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px; }
-.sh-emoji-tab { border:1px solid #d5e0d9; border-radius:15px; padding:5px 8px; background:#f1f5f2; color:#244638; font-size:11px; cursor:pointer; }
+.sh-emoji-search { display:block; width:100%; box-sizing:border-box; margin:0 0 7px; padding:7px 8px; border:1px solid #c8d5ce; border-radius:7px; font-size:13px; }
+.sh-emoji-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:7px; }
+.sh-emoji-tab { min-width:0; border:1px solid #d5e0d9; border-radius:12px; padding:4px 3px; background:#f1f5f2; color:#244638; font-size:10px; line-height:1.15; white-space:nowrap; cursor:pointer; }
 .sh-emoji-tab.is-active { background:#006b3f; border-color:#006b3f; color:#fff; }
 .sh-emoji-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-height:220px; overflow-y:auto; }
 .sh-emoji-choice { display:flex; align-items:center; justify-content:center; min-width:0; height:35px; padding:0; border:0; border-radius:6px; background:#f1f5f2; font-size:21px; line-height:1; cursor:pointer; }
