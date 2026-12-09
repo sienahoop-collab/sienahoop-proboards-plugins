@@ -1,5 +1,5 @@
 /* SienaHoop Modern Emoji Picker v0.5.0 */
-#sh-modern-emoji-button { margin-left: 6px; cursor: pointer; }
+#sh-modern-emoji-button { margin-left: 6px; cursor: pointer; background-color: transparent; color: inherit; }
 
 .sh-emoji-popup {
     z-index: 999999;
