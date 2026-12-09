@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.2") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.3") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.2"
+        version: "1.1.3"
     };
 
     /* --------------------------------------------------
@@ -536,58 +536,135 @@
         }
     }
 
+    function findNativeToolbar(form, visibleEditor) {
+        var editorTop = visibleEditor.getBoundingClientRect().top;
+        var all = form.querySelectorAll("*");
+        var best = null;
+        var bestScore = Infinity;
+
+        for (var i = 0; i < all.length; i++) {
+            var candidate = all[i];
+
+            if (
+                candidate === visibleEditor ||
+                candidate.contains(visibleEditor) ||
+                candidate.closest(".bbcode-editor")
+            ) {
+                continue;
+            }
+
+            var rect = candidate.getBoundingClientRect();
+
+            if (
+                !rect.width ||
+                !rect.height ||
+                rect.top >= editorTop ||
+                editorTop - rect.bottom > 220
+            ) {
+                continue;
+            }
+
+            var controls = candidate.querySelectorAll(
+                'button, a, input[type="button"], input[type="submit"]'
+            );
+            var usable = [];
+
+            for (var j = 0; j < controls.length; j++) {
+                var control = controls[j];
+                var controlRect = control.getBoundingClientRect();
+
+                if (
+                    controlRect.width &&
+                    controlRect.height &&
+                    controlRect.top < editorTop &&
+                    !control.closest(".shdq-insert-controls")
+                ) {
+                    usable.push(control);
+                }
+            }
+
+            if (usable.length < 3) {
+                continue;
+            }
+
+            var score =
+                (editorTop - rect.bottom) +
+                Math.max(0, usable.length - 8) * 2 -
+                Math.min(candidate.children.length, 8);
+
+            if (score < bestScore) {
+                bestScore = score;
+                best = {
+                    container: candidate,
+                    sample: usable[0]
+                };
+            }
+        }
+
+        return best;
+    }
+
     function addEditorButtons() {
-        /*
-         * Only target the new-post form.
-         * Never target the shoutbox.
-         */
-        var forms = document.querySelectorAll(
-            "form.form_post_new"
-        );
+        var forms = document.querySelectorAll("form.form_post_new");
 
         forms.forEach(function (form) {
             if (form.querySelector(".shdq-insert-button")) {
                 return;
             }
 
-            var messageField = form.querySelector(
-                'textarea[name="message"]'
-            );
-            var visibleEditor = form.querySelector(
-                ".bbcode-editor textarea"
-            );
+            var messageField = form.querySelector('textarea[name="message"]');
+            var visibleEditor = form.querySelector(".bbcode-editor textarea");
 
             if (!messageField || !visibleEditor) {
                 return;
             }
 
-            var controls = document.createElement("div");
-            controls.className = "shdq-insert-controls";
+            var toolbar = findNativeToolbar(form, visibleEditor);
 
-            var panelButton = document.createElement("button");
-            panelButton.type = "button";
-            panelButton.className = "shdq-insert-button shdq-insert-panels";
-            panelButton.textContent = "SienaHoop Panels";
+            if (!toolbar || !toolbar.container || !toolbar.sample) {
+                return;
+            }
+
+            var panelButton = toolbar.sample.cloneNode(true);
+            panelButton.removeAttribute("id");
+            panelButton.removeAttribute("name");
+            panelButton.removeAttribute("accesskey");
+            panelButton.classList.add("shdq-insert-button");
+            panelButton.classList.add("shdq-insert-panels");
+            panelButton.setAttribute("title", "Insert a SienaHoop panel");
+            panelButton.setAttribute("aria-label", "SienaHoop Panels");
+
+            if (panelButton.tagName.toLowerCase() === "input") {
+                panelButton.type = "button";
+                panelButton.value = "SienaHoop Panels";
+            } else {
+                panelButton.textContent = "SienaHoop Panels";
+                if (panelButton.tagName.toLowerCase() === "a") {
+                    panelButton.setAttribute("href", "#");
+                }
+                if (panelButton.tagName.toLowerCase() === "button") {
+                    panelButton.type = "button";
+                }
+            }
 
             var status = document.createElement("span");
             status.className = "shdq-insert-status";
             status.setAttribute("aria-live", "polite");
+            status.style.display = "none";
 
             panelButton.addEventListener("click", function (event) {
                 event.preventDefault();
                 event.stopPropagation();
-
                 status.textContent =
-                    "SienaHoop panel selector will open here. Panel choices are the next step.";
+                    "The SienaHoop panel selector will be added in the next step.";
             });
 
-            controls.appendChild(panelButton);
-            controls.appendChild(status);
+            panelButton.addEventListener("mousedown", function (event) {
+                event.preventDefault();
+            });
 
-            visibleEditor.parentNode.insertBefore(
-                controls,
-                visibleEditor
-            );
+            toolbar.container.appendChild(panelButton);
+            toolbar.container.appendChild(status);
         });
     }
 
