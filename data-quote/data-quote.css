@@ -13,10 +13,10 @@
     font-size: 13px;
 }
 
-/* Match the Add Attachment button's vertical position. */
+/* Fine-tune alignment with the Add Attachment button. */
 .shdq-insert-panels {
     position: relative;
-    top: 2px;
+    top: 1px;
 }
 
 .shdq-heading {
