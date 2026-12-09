@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.0.8") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.0.9") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.8"
+        version: "1.0.9"
     };
 
     /* --------------------------------------------------
@@ -497,7 +497,7 @@
      * in the ProBoards iframe console. Do not use execCommand,
      * focus changes, confirmation dialogs, or textarea rewriting.
      */
-    function insertIntoProBoardsEditor(iframe, value) {
+    function insertIntoProBoardsEditor(iframe, value, savedRange) {
         if (!iframe) {
             return false;
         }
@@ -513,10 +513,51 @@
                 return false;
             }
 
-            var range = doc.createRange();
-            range.selectNodeContents(body);
-            range.collapse(false);
-            range.insertNode(doc.createTextNode(value));
+            var range = null;
+
+            if (
+                savedRange &&
+                body.contains(savedRange.commonAncestorContainer)
+            ) {
+                range = savedRange.cloneRange();
+            } else {
+                var selection = doc.getSelection();
+
+                if (
+                    selection &&
+                    selection.rangeCount &&
+                    body.contains(selection.getRangeAt(0).commonAncestorContainer)
+                ) {
+                    range = selection.getRangeAt(0).cloneRange();
+                }
+            }
+
+            /*
+             * If the editor has no saved caret, insert at the end
+             * of the editable message body as a safe fallback.
+             */
+            if (!range) {
+                range = doc.createRange();
+                range.selectNodeContents(body);
+                range.collapse(false);
+            }
+
+            var markerNode = doc.createTextNode(value);
+            range.deleteContents();
+            range.insertNode(markerNode);
+
+            /*
+             * Keep the caret immediately after the inserted marker
+             * so the next insertion does not jump behind the controls.
+             */
+            range.setStartAfter(markerNode);
+            range.collapse(true);
+
+            var updatedSelection = doc.getSelection();
+            if (updatedSelection) {
+                updatedSelection.removeAllRanges();
+                updatedSelection.addRange(range);
+            }
 
             return true;
         } catch (error) {
@@ -547,6 +588,62 @@
                 return;
             }
 
+            /*
+             * Preserve the editor caret before the user clicks an
+             * external insert button, because that click can move focus.
+             */
+            var savedEditorRange = null;
+
+            function rememberEditorCaret() {
+                try {
+                    var editorDoc =
+                        iframe.contentDocument ||
+                        iframe.contentWindow.document;
+                    var editorBody = editorDoc && editorDoc.body;
+                    var editorSelection =
+                        editorDoc && editorDoc.getSelection();
+
+                    if (
+                        editorBody &&
+                        editorSelection &&
+                        editorSelection.rangeCount
+                    ) {
+                        var currentRange =
+                            editorSelection.getRangeAt(0);
+
+                        if (
+                            editorBody.contains(
+                                currentRange.commonAncestorContainer
+                            )
+                        ) {
+                            savedEditorRange =
+                                currentRange.cloneRange();
+                        }
+                    }
+                } catch (error) {
+                    /* Ignore transient iframe selection errors. */
+                }
+            }
+
+            try {
+                var editorDoc =
+                    iframe.contentDocument ||
+                    iframe.contentWindow.document;
+
+                ["selectionchange", "mouseup", "keyup"].forEach(
+                    function (eventName) {
+                        editorDoc.addEventListener(
+                            eventName,
+                            rememberEditorCaret
+                        );
+                    }
+                );
+
+                rememberEditorCaret();
+            } catch (error) {
+                /* The insertion handler will report editor availability. */
+            }
+
             var controls = document.createElement("div");
             controls.className = "shdq-insert-controls";
 
@@ -572,7 +669,8 @@
 
                 var inserted = insertIntoProBoardsEditor(
                     iframe,
-                    LIVE_MARKER
+                    LIVE_MARKER,
+                    savedEditorRange
                 );
 
                 status.textContent = inserted
@@ -596,7 +694,8 @@
 
                         var inserted = insertIntoProBoardsEditor(
                             iframe,
-                            marker
+                            marker,
+                            savedEditorRange
                         );
 
                         status.textContent = inserted
