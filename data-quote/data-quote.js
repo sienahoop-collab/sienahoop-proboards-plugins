@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.7") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.8") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.7"
+        version: "1.1.8"
     };
 
     /* --------------------------------------------------
@@ -233,20 +233,70 @@
             })
         };
 
-        return btoa(
-            unescape(
-                encodeURIComponent(JSON.stringify(compact))
+        var json = JSON.stringify(compact);
+
+        // Fall back to the compact uncompressed format in older browsers.
+        if (typeof CompressionStream === "undefined") {
+            return Promise.resolve(
+                btoa(unescape(encodeURIComponent(json)))
+            );
+        }
+
+        var input = new TextEncoder().encode(json);
+        var stream = new Blob([input])
+            .stream()
+            .pipeThrough(new CompressionStream("gzip"));
+
+        return new Response(stream).arrayBuffer().then(function (buffer) {
+            var bytes = new Uint8Array(buffer);
+            var binary = "";
+            var chunkSize = 0x8000;
+
+            for (var i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(
+                    null,
+                    bytes.subarray(i, i + chunkSize)
+                );
+            }
+
+            return btoa(binary);
+        });
+    }
+
+    function decodeSnapshot(value) {
+        var binary = atob(value);
+        var bytes = new Uint8Array(binary.length);
+
+        for (var i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+
+        // Gzip starts with the fixed bytes 1F 8B. Older snapshots are
+        // plain Base64-encoded UTF-8 JSON and remain supported.
+        if (bytes.length > 2 && bytes[0] === 31 && bytes[1] === 139) {
+            if (typeof DecompressionStream === "undefined") {
+                return Promise.reject(
+                    new Error("This browser cannot decompress this snapshot.")
+                );
+            }
+
+            var stream = new Blob([bytes])
+                .stream()
+                .pipeThrough(new DecompressionStream("gzip"));
+
+            return new Response(stream).text().then(function (json) {
+                return restoreSnapshot(JSON.parse(json));
+            });
+        }
+
+        return Promise.resolve(
+            restoreSnapshot(
+                JSON.parse(decodeURIComponent(escape(binary)))
             )
         );
     }
 
-    function decodeSnapshot(value) {
-        var data = JSON.parse(
-            decodeURIComponent(
-                escape(atob(value))
-            )
-        );
-
+    function restoreSnapshot(data) {
         if (data && data.v === 2) {
             return {
                 capturedAt: data.c,
@@ -386,11 +436,19 @@
             });
     }
 
-    function renderSnapshot(container, data) {
+    function renderSnapshot(container, encoded) {
         container.className =
             "shdq-container shdq-snapshot";
 
-        renderTable(container, data, false);
+        container.textContent = "Loading standings snapshot…";
+
+        decodeSnapshot(encoded)
+            .then(function (data) {
+                renderTable(container, data, false);
+            })
+            .catch(function (error) {
+                showError(container, error);
+            });
     }
 
     function makeWidget(mode, snapshot) {
@@ -444,20 +502,12 @@
                     makeWidget("live")
                 );
             } else {
-                try {
-                    fragment.appendChild(
-                        makeWidget(
-                            "snapshot",
-                            decodeSnapshot(match[1])
-                        )
-                    );
-                } catch (error) {
-                    fragment.appendChild(
-                        document.createTextNode(
-                            "[Metro standings snapshot unavailable]"
-                        )
-                    );
-                }
+                fragment.appendChild(
+                    makeWidget(
+                        "snapshot",
+                        match[1]
+                    )
+                );
             }
 
             lastIndex = pattern.lastIndex;
@@ -613,21 +663,23 @@
 
                 fetchStandings(true)
                     .then(function (data) {
-                        var marker =
-                            SNAPSHOT_PREFIX +
-                            encodeSnapshot(data) +
-                            "]]";
+                        return encodeSnapshot(data).then(function (encoded) {
+                            var marker =
+                                SNAPSHOT_PREFIX +
+                                encoded +
+                                "]]";
 
-                        var inserted = insertIntoProBoardsEditor(
-                            form,
-                            visibleEditor,
-                            messageField,
-                            marker
-                        );
+                            var inserted = insertIntoProBoardsEditor(
+                                form,
+                                visibleEditor,
+                                messageField,
+                                marker
+                            );
 
-                        if (!inserted) {
-                            window.alert("Snapshot insertion failed: ProBoards editor was unavailable.");
-                        }
+                            if (!inserted) {
+                                window.alert("Snapshot insertion failed: ProBoards editor was unavailable.");
+                            }
+                        });
                     })
                     .catch(function (error) {
                         window.alert("Metro standings snapshot could not be created: " + error.message);
