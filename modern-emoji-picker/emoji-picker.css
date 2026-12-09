@@ -1,0 +1,58 @@
+/* SienaHoop Modern Emoji Picker v0.1.1 */
+#sh-modern-emoji-button {
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+.sh-emoji-popup {
+    z-index: 999999;
+    width: 236px;
+    padding: 10px;
+    background: #ffffff;
+    color: #18352a;
+    border: 1px solid #c8d5ce;
+    border-radius: 10px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+    font-family: Arial, sans-serif;
+}
+
+.sh-emoji-heading {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sh-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+}
+
+.sh-emoji-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #f1f5f2;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sh-emoji-choice:hover,
+.sh-emoji-choice:focus {
+    background: #e8c75a;
+    outline: 2px solid #006b3f;
+    outline-offset: 1px;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+    #sh-modern-emoji-button,
+    .sh-emoji-popup {
+        display: none !important;
+    }
+}
