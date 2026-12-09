@@ -1300,6 +1300,7 @@
     ];
 
     var state = { popup: null, button: null, activeGroup: "siena" };
+    var saintsDraft = null;
 
     function isDesktop() {
         return window.matchMedia && window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
@@ -1337,13 +1338,17 @@
         }
     }
 
+    function groupItems(group) {
+        return group.id === "siena" && saintsDraft ? saintsDraft : group.items;
+    }
+
     function renderChoices(popup, form, groupId, query) {
         var grid = popup.querySelector(".sh-emoji-grid");
         var empty = popup.querySelector(".sh-emoji-empty");
         var tabs = popup.querySelectorAll(".sh-emoji-tab");
         var normalized = (query || "").trim().toLowerCase();
         var selected = GROUPS.filter(function (g) { return g.id === groupId; })[0] || GROUPS[0];
-        var entries = normalized ? GROUPS.reduce(function (all, group) { return all.concat(group.items); }, []) : selected.items;
+        var entries = normalized ? GROUPS.reduce(function (all, group) { return all.concat(groupItems(group)); }, []) : groupItems(selected);
         grid.textContent = "";
         var seen = {};
         var count = 0;
@@ -1372,10 +1377,12 @@
     }
 
 
-    function renderSaintsEditor(popup, panel) {
+    function renderSaintsEditor(popup, panel, form) {
         var saints = GROUPS.filter(function (g) { return g.id === "siena"; })[0];
-        var draft = saints.items.map(function (item) { return item.slice(); });
+        if (!saintsDraft) saintsDraft = saints.items.map(function (item) { return item.slice(); });
+        var draft = saintsDraft;
         panel.textContent = "";
+        panel.addEventListener("click", function (event) { event.stopPropagation(); });
 
         var title = document.createElement("div");
         title.className = "sh-emoji-admin-title";
@@ -1426,6 +1433,7 @@
                         }
                         drawSelected();
                         drawAvailable(availableSearch.value);
+                        renderChoices(popup, form, "siena", "");
                     });
                     row.appendChild(control);
                 });
@@ -1474,6 +1482,7 @@
                         draft.push(item.slice());
                         drawSelected();
                         drawAvailable(availableSearch.value);
+                        renderChoices(popup, form, "siena", "");
                     });
                     availableGrid.appendChild(add);
                 });
@@ -1585,7 +1594,7 @@
                 adminPanel.hidden = !adminPanel.hidden;
                 adminToggle.textContent = adminPanel.hidden ? "Customize Saints" : "Close Saints editor";
                 if (!adminPanel.hidden && !adminPanel.getAttribute("data-ready")) {
-                    renderSaintsEditor(popup, adminPanel);
+                    renderSaintsEditor(popup, adminPanel, form);
                     adminPanel.setAttribute("data-ready", "true");
                 }
             });
