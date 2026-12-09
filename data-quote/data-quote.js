@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.0.9") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.0") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.9"
+        version: "1.1.0"
     };
 
     /* --------------------------------------------------
@@ -497,67 +497,38 @@
      * in the ProBoards iframe console. Do not use execCommand,
      * focus changes, confirmation dialogs, or textarea rewriting.
      */
-    function insertIntoProBoardsEditor(iframe, value, savedRange) {
-        if (!iframe) {
+    function insertIntoProBoardsEditor(form, visibleEditor, messageField, value) {
+        if (!form || !visibleEditor || !messageField) {
             return false;
         }
 
         try {
-            var doc =
-                iframe.contentDocument ||
-                iframe.contentWindow.document;
+            var start = typeof visibleEditor.selectionStart === "number"
+                ? visibleEditor.selectionStart
+                : visibleEditor.value.length;
+            var end = typeof visibleEditor.selectionEnd === "number"
+                ? visibleEditor.selectionEnd
+                : start;
 
-            var body = doc && doc.body;
+            var current = visibleEditor.value || "";
+            var updated =
+                current.slice(0, start) +
+                value +
+                current.slice(end);
 
-            if (!body || !body.isContentEditable) {
-                return false;
+            visibleEditor.value = updated;
+            messageField.value = updated;
+
+            var caret = start + value.length;
+
+            if (typeof visibleEditor.setSelectionRange === "function") {
+                visibleEditor.setSelectionRange(caret, caret);
             }
 
-            var range = null;
-
-            if (
-                savedRange &&
-                body.contains(savedRange.commonAncestorContainer)
-            ) {
-                range = savedRange.cloneRange();
-            } else {
-                var selection = doc.getSelection();
-
-                if (
-                    selection &&
-                    selection.rangeCount &&
-                    body.contains(selection.getRangeAt(0).commonAncestorContainer)
-                ) {
-                    range = selection.getRangeAt(0).cloneRange();
-                }
-            }
-
-            /*
-             * If the editor has no saved caret, insert at the end
-             * of the editable message body as a safe fallback.
-             */
-            if (!range) {
-                range = doc.createRange();
-                range.selectNodeContents(body);
-                range.collapse(false);
-            }
-
-            var markerNode = doc.createTextNode(value);
-            range.deleteContents();
-            range.insertNode(markerNode);
-
-            /*
-             * Keep the caret immediately after the inserted marker
-             * so the next insertion does not jump behind the controls.
-             */
-            range.setStartAfter(markerNode);
-            range.collapse(true);
-
-            var updatedSelection = doc.getSelection();
-            if (updatedSelection) {
-                updatedSelection.removeAllRanges();
-                updatedSelection.addRange(range);
-            }
+            [visibleEditor, messageField].forEach(function (field) {
+                field.dispatchEvent(new Event("input", { bubbles: true }));
+                field.dispatchEvent(new Event("change", { bubbles: true }));
+            });
 
             return true;
         } catch (error) {
@@ -579,69 +550,15 @@
                 return;
             }
 
-            var textarea = form.querySelector(
+            var messageField = form.querySelector(
                 'textarea[name="message"]'
             );
-            var iframe = form.querySelector("iframe");
+            var visibleEditor = form.querySelector(
+                ".bbcode-editor textarea"
+            );
 
-            if (!textarea || !iframe) {
+            if (!messageField || !visibleEditor) {
                 return;
-            }
-
-            /*
-             * Preserve the editor caret before the user clicks an
-             * external insert button, because that click can move focus.
-             */
-            var savedEditorRange = null;
-
-            function rememberEditorCaret() {
-                try {
-                    var editorDoc =
-                        iframe.contentDocument ||
-                        iframe.contentWindow.document;
-                    var editorBody = editorDoc && editorDoc.body;
-                    var editorSelection =
-                        editorDoc && editorDoc.getSelection();
-
-                    if (
-                        editorBody &&
-                        editorSelection &&
-                        editorSelection.rangeCount
-                    ) {
-                        var currentRange =
-                            editorSelection.getRangeAt(0);
-
-                        if (
-                            editorBody.contains(
-                                currentRange.commonAncestorContainer
-                            )
-                        ) {
-                            savedEditorRange =
-                                currentRange.cloneRange();
-                        }
-                    }
-                } catch (error) {
-                    /* Ignore transient iframe selection errors. */
-                }
-            }
-
-            try {
-                var editorDoc =
-                    iframe.contentDocument ||
-                    iframe.contentWindow.document;
-
-                ["selectionchange", "mouseup", "keyup"].forEach(
-                    function (eventName) {
-                        editorDoc.addEventListener(
-                            eventName,
-                            rememberEditorCaret
-                        );
-                    }
-                );
-
-                rememberEditorCaret();
-            } catch (error) {
-                /* The insertion handler will report editor availability. */
             }
 
             var controls = document.createElement("div");
@@ -668,9 +585,10 @@
                 event.stopPropagation();
 
                 var inserted = insertIntoProBoardsEditor(
-                    iframe,
-                    LIVE_MARKER,
-                    savedEditorRange
+                    form,
+                    visibleEditor,
+                    messageField,
+                    LIVE_MARKER
                 );
 
                 status.textContent = inserted
@@ -693,9 +611,10 @@
                             "]]";
 
                         var inserted = insertIntoProBoardsEditor(
-                            iframe,
-                            marker,
-                            savedEditorRange
+                            form,
+                            visibleEditor,
+                            messageField,
+                            marker
                         );
 
                         status.textContent = inserted
