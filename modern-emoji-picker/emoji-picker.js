@@ -1300,7 +1300,24 @@
     ];
 
     var state = { popup: null, button: null, activeGroup: "siena" };
+    var SAINTS_DRAFT_KEY = "sienahoopModernEmojiSaintsDraftV1";
     var saintsDraft = null;
+
+    try {
+        var savedSaintsDraft = localStorage.getItem(SAINTS_DRAFT_KEY);
+        if (savedSaintsDraft) {
+            var parsedSaintsDraft = JSON.parse(savedSaintsDraft);
+            if (Array.isArray(parsedSaintsDraft) && parsedSaintsDraft.every(function (item) {
+                return Array.isArray(item) && typeof item[0] === "string" && typeof item[1] === "string";
+            })) saintsDraft = parsedSaintsDraft;
+        }
+    } catch (ignore) {}
+
+    function saveSaintsDraft() {
+        try {
+            localStorage.setItem(SAINTS_DRAFT_KEY, JSON.stringify(saintsDraft || []));
+        } catch (ignore) {}
+    }
 
     function isDesktop() {
         return window.matchMedia && window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
@@ -1379,7 +1396,10 @@
 
     function renderSaintsEditor(popup, panel, form) {
         var saints = GROUPS.filter(function (g) { return g.id === "siena"; })[0];
-        if (!saintsDraft) saintsDraft = saints.items.map(function (item) { return item.slice(); });
+        if (!saintsDraft) {
+            saintsDraft = saints.items.map(function (item) { return item.slice(); });
+            saveSaintsDraft();
+        }
         var draft = saintsDraft;
         panel.textContent = "";
         panel.addEventListener("click", function (event) { event.stopPropagation(); });
@@ -1431,6 +1451,7 @@
                             draft[index] = draft[target];
                             draft[target] = swap;
                         }
+                        saveSaintsDraft();
                         drawSelected();
                         drawAvailable(availableSearch.value);
                         renderChoices(popup, form, "siena", "");
@@ -1480,6 +1501,7 @@
                     add.title = "Add " + item[1];
                     add.addEventListener("click", function () {
                         draft.push(item.slice());
+                        saveSaintsDraft();
                         drawSelected();
                         drawAvailable(availableSearch.value);
                         renderChoices(popup, form, "siena", "");
