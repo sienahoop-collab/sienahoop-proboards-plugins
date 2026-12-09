@@ -2,1305 +2,1261 @@
     "use strict";
     if (window.SienaHoopModernEmojiPicker) return;
 
-    var VERSION = "0.5.0";
+    var VERSION = "0.5.1";
     var ADMIN_MODE = new URLSearchParams(window.location.search).get("shEmojiAdmin") === "1";
-    var GROUPS =     [
-        {
-            "id": "siena",
-            "label": "Saints",
-            "items": [
-                [
-                    "🐶",
-                    "Saint Bernard dog mascot puppy"
-                ],
-                [
-                    "🐕",
-                    "Saint Bernard dog"
-                ],
-                [
-                    "🐾",
-                    "paw prints paws"
-                ],
-                [
-                    "🦴",
-                    "dog bone"
-                ],
-                [
-                    "🐕‍🦺",
-                    "working service dog"
-                ],
-                [
-                    "🦮",
-                    "guide dog"
-                ],
-                [
-                    "🐩",
-                    "poodle dog"
-                ],
-                [
-                    "🐺",
-                    "wolf"
-                ],
-                [
-                    "🦊",
-                    "fox"
-                ],
-                [
-                    "🦝",
-                    "raccoon"
-                ],
-                [
-                    "🦫",
-                    "beaver"
-                ],
-                [
-                    "🐻",
-                    "bear"
-                ],
-                [
-                    "🐻‍❄️",
-                    "polar bear"
-                ],
-                [
-                    "🐼",
-                    "panda"
-                ],
-                [
-                    "🦁",
-                    "lion"
-                ],
-                [
-                    "🐯",
-                    "tiger"
-                ],
-                [
-                    "🦮",
-                    "Saint Bernard helper dog"
-                ],
-                [
-                    "🏀",
-                    "Saints basketball hoops"
-                ],
-                [
-                    "🏆",
-                    "championship trophy"
-                ],
-                [
-                    "🥇",
-                    "gold medal winner"
-                ],
-                [
-                    "🥈",
-                    "silver medal"
-                ],
-                [
-                    "🥉",
-                    "bronze medal"
-                ],
-                [
-                    "💚",
-                    "Siena green heart"
-                ],
-                [
-                    "💛",
-                    "Siena gold heart"
-                ],
-                [
-                    "☘️",
-                    "clover luck"
-                ],
-                [
-                    "⚔️",
-                    "Saints swords"
-                ],
-                [
-                    "📣",
-                    "cheer megaphone"
-                ],
-                [
-                    "🙌",
-                    "raise hands celebration"
-                ],
-                [
-                    "🏟️",
-                    "arena stadium"
-                ],
-                [
-                    "🎟️",
-                    "game ticket"
-                ],
-                [
-                    "🏅",
-                    "medal"
-                ],
-                [
-                    "⛹️",
-                    "basketball player"
-                ],
-                [
-                    "🔥",
-                    "fire hot"
-                ],
-                [
-                    "💯",
-                    "perfect hundred"
-                ],
-                [
-                    "🤝",
-                    "handshake sportsmanship"
-                ],
-                [
-                    "💪",
-                    "strong muscle"
-                ]
+    var GROUPS = [
+    {
+        "id": "siena",
+        "label": "Saints",
+        "items": [
+            [
+                "🐶",
+                "Saint Bernard dog mascot puppy"
+            ],
+            [
+                "🐕",
+                "Saint Bernard dog"
+            ],
+            [
+                "🐾",
+                "paw prints paws"
+            ],
+            [
+                "🦴",
+                "dog bone"
+            ],
+            [
+                "🦮",
+                "Saint Bernard helper dog"
+            ],
+            [
+                "🏀",
+                "Saints basketball hoops"
+            ],
+            [
+                "🏆",
+                "championship trophy"
+            ],
+            [
+                "💚",
+                "Siena green heart"
+            ],
+            [
+                "💛",
+                "Siena gold heart"
+            ],
+            [
+                "☘️",
+                "clover luck"
+            ],
+            [
+                "📣",
+                "cheer megaphone"
+            ],
+            [
+                "🙌",
+                "raise hands celebration"
+            ],
+            [
+                "🏟️",
+                "arena stadium"
+            ],
+            [
+                "🎟️",
+                "game ticket"
+            ],
+            [
+                "🏅",
+                "medal"
+            ],
+            [
+                "⛹️",
+                "basketball player"
+            ],
+            [
+                "🔥",
+                "fire hot"
+            ],
+            [
+                "💯",
+                "perfect hundred"
+            ],
+            [
+                "💪",
+                "strong muscle"
+            ],
+            [
+                "😇",
+                "angel innocent"
+            ],
+            [
+                "🎉",
+                "party celebration"
+            ],
+            [
+                "⚡",
+                "lightning bolt"
+            ],
+            [
+                "🧨",
+                "firecracker"
+            ],
+            [
+                "🛸",
+                "flying saucer"
+            ],
+            [
+                "⏱️",
+                "shot clock stopwatch timer"
             ]
-        },
-        {
-            "id": "sports",
-            "label": "Sports",
-            "items": [
-                [
-                    "🏀",
-                    "basketball ball hoops"
-                ],
-                [
-                    "⛹️",
-                    "basketball player dribble"
-                ],
-                [
-                    "🏟️",
-                    "basketball arena stadium"
-                ],
-                [
-                    "🥅",
-                    "basketball hoop goal net"
-                ],
-                [
-                    "🎽",
-                    "jersey uniform"
-                ],
-                [
-                    "👟",
-                    "basketball sneakers shoes"
-                ],
-                [
-                    "🧢",
-                    "team cap hat"
-                ],
-                [
-                    "📋",
-                    "coach clipboard playbook"
-                ],
-                [
-                    "⏱️",
-                    "shot clock stopwatch timer"
-                ],
-                [
-                    "📊",
-                    "basketball stats chart"
-                ],
-                [
-                    "📈",
-                    "winning stats rising"
-                ],
-                [
-                    "📉",
-                    "losing stats falling"
-                ],
-                [
-                    "🔔",
-                    "buzzer bell"
-                ],
-                [
-                    "📣",
-                    "crowd megaphone"
-                ],
-                [
-                    "🎟️",
-                    "basketball game ticket"
-                ],
-                [
-                    "🏆",
-                    "championship trophy"
-                ],
-                [
-                    "🥇",
-                    "first place gold medal"
-                ],
-                [
-                    "🥈",
-                    "second place silver medal"
-                ],
-                [
-                    "🥉",
-                    "third place bronze medal"
-                ],
-                [
-                    "🏅",
-                    "sports medal"
-                ],
-                [
-                    "🎖️",
-                    "award decoration"
-                ],
-                [
-                    "🤾",
-                    "handball player"
-                ],
-                [
-                    "🏃",
-                    "player running fast break"
-                ],
-                [
-                    "🧍",
-                    "standing player"
-                ],
-                [
-                    "🧑‍⚖️",
-                    "referee official judge"
-                ],
-                [
-                    "🤼",
-                    "players wrestling rebound"
-                ],
-                [
-                    "💺",
-                    "arena seat"
-                ],
-                [
-                    "🎫",
-                    "admission ticket"
-                ],
-                [
-                    "📺",
-                    "game broadcast television"
-                ],
-                [
-                    "🎥",
-                    "game film video"
-                ],
-                [
-                    "📝",
-                    "score sheet notes"
-                ],
-                [
-                    "🗣️",
-                    "coach shouting talk"
-                ],
-                [
-                    "🏈",
-                    "American football"
-                ],
-                [
-                    "🏉",
-                    "rugby football"
-                ],
-                [
-                    "⚾",
-                    "baseball"
-                ],
-                [
-                    "🥎",
-                    "softball"
-                ],
-                [
-                    "⚽",
-                    "soccer football"
-                ],
-                [
-                    "🏐",
-                    "volleyball"
-                ],
-                [
-                    "🎾",
-                    "tennis"
-                ],
-                [
-                    "🏓",
-                    "ping pong table tennis"
-                ],
-                [
-                    "🏸",
-                    "badminton"
-                ],
-                [
-                    "🏒",
-                    "ice hockey"
-                ],
-                [
-                    "🥍",
-                    "lacrosse"
-                ],
-                [
-                    "🏑",
-                    "field hockey"
-                ],
-                [
-                    "🏏",
-                    "cricket"
-                ],
-                [
-                    "🥊",
-                    "boxing glove"
-                ],
-                [
-                    "🥋",
-                    "martial arts uniform"
-                ],
-                [
-                    "⛳",
-                    "golf flag hole"
-                ],
-                [
-                    "🏌️",
-                    "golfer"
-                ],
-                [
-                    "🎳",
-                    "bowling"
-                ],
-                [
-                    "🏹",
-                    "archery bow"
-                ],
-                [
-                    "🎯",
-                    "target bullseye"
-                ],
-                [
-                    "🤺",
-                    "fencing"
-                ],
-                [
-                    "🤽",
-                    "water polo"
-                ],
-                [
-                    "🏊",
-                    "swimming"
-                ],
-                [
-                    "🚴",
-                    "cycling"
-                ],
-                [
-                    "🚵",
-                    "mountain biking"
-                ],
-                [
-                    "🏋️",
-                    "weightlifting gym"
-                ],
-                [
-                    "🤸",
-                    "gymnastics"
-                ],
-                [
-                    "⛸️",
-                    "ice skating"
-                ],
-                [
-                    "🎿",
-                    "skiing"
-                ],
-                [
-                    "🏂",
-                    "snowboarding"
-                ],
-                [
-                    "🛹",
-                    "skateboarding"
-                ],
-                [
-                    "🥌",
-                    "curling stone"
-                ]
+        ]
+    },
+    {
+        "id": "sports",
+        "label": "Sports",
+        "items": [
+            [
+                "🏀",
+                "basketball ball hoops"
+            ],
+            [
+                "⛹️",
+                "basketball player dribble"
+            ],
+            [
+                "🏟️",
+                "basketball arena stadium"
+            ],
+            [
+                "🥅",
+                "basketball hoop goal net"
+            ],
+            [
+                "🎽",
+                "jersey uniform"
+            ],
+            [
+                "👟",
+                "basketball sneakers shoes"
+            ],
+            [
+                "🧢",
+                "team cap hat"
+            ],
+            [
+                "📋",
+                "coach clipboard playbook"
+            ],
+            [
+                "⏱️",
+                "shot clock stopwatch timer"
+            ],
+            [
+                "📊",
+                "basketball stats chart"
+            ],
+            [
+                "📈",
+                "winning stats rising"
+            ],
+            [
+                "📉",
+                "losing stats falling"
+            ],
+            [
+                "🔔",
+                "buzzer bell"
+            ],
+            [
+                "📣",
+                "crowd megaphone"
+            ],
+            [
+                "🎟️",
+                "basketball game ticket"
+            ],
+            [
+                "🏆",
+                "championship trophy"
+            ],
+            [
+                "🥇",
+                "first place gold medal"
+            ],
+            [
+                "🥈",
+                "second place silver medal"
+            ],
+            [
+                "🥉",
+                "third place bronze medal"
+            ],
+            [
+                "🏅",
+                "sports medal"
+            ],
+            [
+                "🎖️",
+                "award decoration"
+            ],
+            [
+                "🤾",
+                "handball player"
+            ],
+            [
+                "🏃",
+                "player running fast break"
+            ],
+            [
+                "🧍",
+                "standing player"
+            ],
+            [
+                "🧑‍⚖️",
+                "referee official judge"
+            ],
+            [
+                "🤼",
+                "players wrestling rebound"
+            ],
+            [
+                "💺",
+                "arena seat"
+            ],
+            [
+                "🎫",
+                "admission ticket"
+            ],
+            [
+                "📺",
+                "game broadcast television"
+            ],
+            [
+                "🎥",
+                "game film video"
+            ],
+            [
+                "📝",
+                "score sheet notes"
+            ],
+            [
+                "🗣️",
+                "coach shouting talk"
+            ],
+            [
+                "🏈",
+                "American football"
+            ],
+            [
+                "🏉",
+                "rugby football"
+            ],
+            [
+                "⚾",
+                "baseball"
+            ],
+            [
+                "🥎",
+                "softball"
+            ],
+            [
+                "⚽",
+                "soccer football"
+            ],
+            [
+                "🏐",
+                "volleyball"
+            ],
+            [
+                "🎾",
+                "tennis"
+            ],
+            [
+                "🏓",
+                "ping pong table tennis"
+            ],
+            [
+                "🏸",
+                "badminton"
+            ],
+            [
+                "🏒",
+                "ice hockey"
+            ],
+            [
+                "🥍",
+                "lacrosse"
+            ],
+            [
+                "🏑",
+                "field hockey"
+            ],
+            [
+                "🏏",
+                "cricket"
+            ],
+            [
+                "🥊",
+                "boxing glove"
+            ],
+            [
+                "🥋",
+                "martial arts uniform"
+            ],
+            [
+                "⛳",
+                "golf flag hole"
+            ],
+            [
+                "🏌️",
+                "golfer"
+            ],
+            [
+                "🎳",
+                "bowling"
+            ],
+            [
+                "🏹",
+                "archery bow"
+            ],
+            [
+                "🎯",
+                "target bullseye"
+            ],
+            [
+                "🤺",
+                "fencing"
+            ],
+            [
+                "🤽",
+                "water polo"
+            ],
+            [
+                "🏊",
+                "swimming"
+            ],
+            [
+                "🚴",
+                "cycling"
+            ],
+            [
+                "🚵",
+                "mountain biking"
+            ],
+            [
+                "🏋️",
+                "weightlifting gym"
+            ],
+            [
+                "🤸",
+                "gymnastics"
+            ],
+            [
+                "⛸️",
+                "ice skating"
+            ],
+            [
+                "🎿",
+                "skiing"
+            ],
+            [
+                "🏂",
+                "snowboarding"
+            ],
+            [
+                "🛹",
+                "skateboarding"
+            ],
+            [
+                "🥌",
+                "curling stone"
             ]
-        },
-        {
-            "id": "reactions",
-            "label": "Fans",
-            "items": [
-                [
-                    "😀",
-                    "happy grin smile"
-                ],
-                [
-                    "😃",
-                    "big smile"
-                ],
-                [
-                    "😄",
-                    "laughing smile"
-                ],
-                [
-                    "😁",
-                    "beaming grin"
-                ],
-                [
-                    "😆",
-                    "laugh hard"
-                ],
-                [
-                    "😅",
-                    "nervous laugh sweat"
-                ],
-                [
-                    "😂",
-                    "tears of joy laughing"
-                ],
-                [
-                    "🤣",
-                    "rolling on floor laughing"
-                ],
-                [
-                    "🥹",
-                    "holding back tears moved"
-                ],
-                [
-                    "😊",
-                    "pleased happy blush"
-                ],
-                [
-                    "😇",
-                    "angel innocent"
-                ],
-                [
-                    "🙂",
-                    "slight smile"
-                ],
-                [
-                    "🙃",
-                    "upside down sarcastic"
-                ],
-                [
-                    "😉",
-                    "wink"
-                ],
-                [
-                    "😏",
-                    "smirk"
-                ],
-                [
-                    "😍",
-                    "heart eyes love"
-                ],
-                [
-                    "🥰",
-                    "smiling hearts adore"
-                ],
-                [
-                    "😘",
-                    "kiss"
-                ],
-                [
-                    "😎",
-                    "cool sunglasses"
-                ],
-                [
-                    "🤓",
-                    "nerd glasses"
-                ],
-                [
-                    "🤔",
-                    "thinking"
-                ],
-                [
-                    "🧐",
-                    "examining curious"
-                ],
-                [
-                    "🤨",
-                    "skeptical raised eyebrow"
-                ],
-                [
-                    "🙄",
-                    "eye roll"
-                ],
-                [
-                    "😬",
-                    "grimace awkward"
-                ],
-                [
-                    "😱",
-                    "screaming shocked"
-                ],
-                [
-                    "🤯",
-                    "mind blown"
-                ],
-                [
-                    "🥶",
-                    "freezing cold"
-                ],
-                [
-                    "🥵",
-                    "overheated"
-                ],
-                [
-                    "😴",
-                    "sleepy bored"
-                ],
-                [
-                    "😭",
-                    "sobbing crying"
-                ],
-                [
-                    "😢",
-                    "sad tear"
-                ],
-                [
-                    "😤",
-                    "frustrated huff"
-                ],
-                [
-                    "😡",
-                    "angry mad"
-                ],
-                [
-                    "🤬",
-                    "cursing furious"
-                ],
-                [
-                    "🤮",
-                    "disgusted"
-                ],
-                [
-                    "🤢",
-                    "nauseated"
-                ],
-                [
-                    "🤦",
-                    "facepalm"
-                ],
-                [
-                    "🤷",
-                    "shrug"
-                ],
-                [
-                    "💀",
-                    "dead laughing shocked"
-                ]
+        ]
+    },
+    {
+        "id": "reactions",
+        "label": "Fans",
+        "items": [
+            [
+                "😀",
+                "happy grin smile"
+            ],
+            [
+                "😃",
+                "big smile"
+            ],
+            [
+                "😄",
+                "laughing smile"
+            ],
+            [
+                "😁",
+                "beaming grin"
+            ],
+            [
+                "😆",
+                "laugh hard"
+            ],
+            [
+                "😅",
+                "nervous laugh sweat"
+            ],
+            [
+                "😂",
+                "tears of joy laughing"
+            ],
+            [
+                "🤣",
+                "rolling on floor laughing"
+            ],
+            [
+                "🥹",
+                "holding back tears moved"
+            ],
+            [
+                "😊",
+                "pleased happy blush"
+            ],
+            [
+                "😇",
+                "angel innocent"
+            ],
+            [
+                "🙂",
+                "slight smile"
+            ],
+            [
+                "🙃",
+                "upside down sarcastic"
+            ],
+            [
+                "😉",
+                "wink"
+            ],
+            [
+                "😏",
+                "smirk"
+            ],
+            [
+                "😍",
+                "heart eyes love"
+            ],
+            [
+                "🥰",
+                "smiling hearts adore"
+            ],
+            [
+                "😘",
+                "kiss"
+            ],
+            [
+                "😎",
+                "cool sunglasses"
+            ],
+            [
+                "🤓",
+                "nerd glasses"
+            ],
+            [
+                "🤔",
+                "thinking"
+            ],
+            [
+                "🧐",
+                "examining curious"
+            ],
+            [
+                "🤨",
+                "skeptical raised eyebrow"
+            ],
+            [
+                "🙄",
+                "eye roll"
+            ],
+            [
+                "😬",
+                "grimace awkward"
+            ],
+            [
+                "😱",
+                "screaming shocked"
+            ],
+            [
+                "🤯",
+                "mind blown"
+            ],
+            [
+                "🥶",
+                "freezing cold"
+            ],
+            [
+                "🥵",
+                "overheated"
+            ],
+            [
+                "😴",
+                "sleepy bored"
+            ],
+            [
+                "😭",
+                "sobbing crying"
+            ],
+            [
+                "😢",
+                "sad tear"
+            ],
+            [
+                "😤",
+                "frustrated huff"
+            ],
+            [
+                "😡",
+                "angry mad"
+            ],
+            [
+                "🤬",
+                "cursing furious"
+            ],
+            [
+                "🤮",
+                "disgusted"
+            ],
+            [
+                "🤢",
+                "nauseated"
+            ],
+            [
+                "🤦",
+                "facepalm"
+            ],
+            [
+                "🤷",
+                "shrug"
+            ],
+            [
+                "💀",
+                "dead laughing shocked"
             ]
-        },
-        {
-            "id": "gameday",
-            "label": "Game Day",
-            "items": [
-                [
-                    "🎉",
-                    "party celebration"
-                ],
-                [
-                    "🎊",
-                    "confetti"
-                ],
-                [
-                    "🥳",
-                    "party face"
-                ],
-                [
-                    "🎈",
-                    "balloon"
-                ],
-                [
-                    "🎆",
-                    "fireworks"
-                ],
-                [
-                    "🎇",
-                    "sparkler"
-                ],
-                [
-                    "🪅",
-                    "pinata party"
-                ],
-                [
-                    "🪩",
-                    "disco ball"
-                ],
-                [
-                    "🎤",
-                    "microphone"
-                ],
-                [
-                    "🎧",
-                    "headphones music"
-                ],
-                [
-                    "🥁",
-                    "drum band"
-                ],
-                [
-                    "🎺",
-                    "trumpet pep band"
-                ],
-                [
-                    "🎷",
-                    "saxophone"
-                ],
-                [
-                    "🎸",
-                    "guitar"
-                ],
-                [
-                    "🎹",
-                    "piano keyboard"
-                ],
-                [
-                    "🪇",
-                    "maracas"
-                ],
-                [
-                    "🎼",
-                    "music score"
-                ],
-                [
-                    "🎵",
-                    "music note"
-                ],
-                [
-                    "🎶",
-                    "musical notes"
-                ],
-                [
-                    "🥂",
-                    "cheers toast"
-                ],
-                [
-                    "🍾",
-                    "celebration bottle"
-                ],
-                [
-                    "🎁",
-                    "gift"
-                ],
-                [
-                    "🎀",
-                    "ribbon"
-                ],
-                [
-                    "🏵️",
-                    "rosette award"
-                ],
-                [
-                    "🎗️",
-                    "ribbon support"
-                ],
-                [
-                    "🧨",
-                    "firecracker"
-                ],
-                [
-                    "🪄",
-                    "magic wand"
-                ],
-                [
-                    "✨",
-                    "sparkles"
-                ],
-                [
-                    "🌟",
-                    "glowing star"
-                ],
-                [
-                    "🚩",
-                    "red flag foul"
-                ]
+        ]
+    },
+    {
+        "id": "gameday",
+        "label": "Game Day",
+        "items": [
+            [
+                "🎉",
+                "party celebration"
+            ],
+            [
+                "🎊",
+                "confetti"
+            ],
+            [
+                "🥳",
+                "party face"
+            ],
+            [
+                "🎈",
+                "balloon"
+            ],
+            [
+                "🎆",
+                "fireworks"
+            ],
+            [
+                "🎇",
+                "sparkler"
+            ],
+            [
+                "🪅",
+                "pinata party"
+            ],
+            [
+                "🪩",
+                "disco ball"
+            ],
+            [
+                "🎤",
+                "microphone"
+            ],
+            [
+                "🎧",
+                "headphones music"
+            ],
+            [
+                "🥁",
+                "drum band"
+            ],
+            [
+                "🎺",
+                "trumpet pep band"
+            ],
+            [
+                "🎷",
+                "saxophone"
+            ],
+            [
+                "🎸",
+                "guitar"
+            ],
+            [
+                "🎹",
+                "piano keyboard"
+            ],
+            [
+                "🪇",
+                "maracas"
+            ],
+            [
+                "🎼",
+                "music score"
+            ],
+            [
+                "🎵",
+                "music note"
+            ],
+            [
+                "🎶",
+                "musical notes"
+            ],
+            [
+                "🥂",
+                "cheers toast"
+            ],
+            [
+                "🍾",
+                "celebration bottle"
+            ],
+            [
+                "🎁",
+                "gift"
+            ],
+            [
+                "🎀",
+                "ribbon"
+            ],
+            [
+                "🏵️",
+                "rosette award"
+            ],
+            [
+                "🎗️",
+                "ribbon support"
+            ],
+            [
+                "🧨",
+                "firecracker"
+            ],
+            [
+                "🪄",
+                "magic wand"
+            ],
+            [
+                "✨",
+                "sparkles"
+            ],
+            [
+                "🌟",
+                "glowing star"
+            ],
+            [
+                "🚩",
+                "red flag foul"
             ]
-        },
-        {
-            "id": "symbols",
-            "label": "Hearts",
-            "items": [
-                [
-                    "❤️",
-                    "red heart love"
-                ],
-                [
-                    "🧡",
-                    "orange heart"
-                ],
-                [
-                    "💛",
-                    "yellow gold heart"
-                ],
-                [
-                    "💚",
-                    "green heart Siena"
-                ],
-                [
-                    "💙",
-                    "blue heart"
-                ],
-                [
-                    "💜",
-                    "purple heart"
-                ],
-                [
-                    "🤎",
-                    "brown heart"
-                ],
-                [
-                    "🖤",
-                    "black heart"
-                ],
-                [
-                    "🩶",
-                    "gray heart"
-                ],
-                [
-                    "🤍",
-                    "white heart"
-                ],
-                [
-                    "🩷",
-                    "pink heart"
-                ],
-                [
-                    "🩵",
-                    "light blue heart"
-                ],
-                [
-                    "💔",
-                    "broken heart"
-                ],
-                [
-                    "❤️‍🔥",
-                    "heart on fire"
-                ],
-                [
-                    "❤️‍🩹",
-                    "mending heart"
-                ],
-                [
-                    "💕",
-                    "two hearts"
-                ],
-                [
-                    "💞",
-                    "revolving hearts"
-                ],
-                [
-                    "💓",
-                    "beating heart"
-                ],
-                [
-                    "💗",
-                    "growing heart"
-                ],
-                [
-                    "💖",
-                    "sparkling heart"
-                ],
-                [
-                    "💘",
-                    "heart arrow"
-                ],
-                [
-                    "💝",
-                    "heart gift"
-                ],
-                [
-                    "💟",
-                    "heart decoration"
-                ],
-                [
-                    "♥️",
-                    "heart suit"
-                ],
-                [
-                    "⭐",
-                    "star"
-                ],
-                [
-                    "⚡",
-                    "lightning bolt"
-                ],
-                [
-                    "☀️",
-                    "sun"
-                ],
-                [
-                    "❄️",
-                    "snowflake"
-                ],
-                [
-                    "☘️",
-                    "four leaf clover luck"
-                ],
-                [
-                    "♻️",
-                    "recycle"
-                ],
-                [
-                    "❗",
-                    "exclamation mark"
-                ],
-                [
-                    "❓",
-                    "question mark"
-                ],
-                [
-                    "‼️",
-                    "double exclamation"
-                ],
-                [
-                    "⁉️",
-                    "exclamation question"
-                ],
-                [
-                    "✅",
-                    "check mark yes"
-                ],
-                [
-                    "❌",
-                    "cross mark no"
-                ]
+        ]
+    },
+    {
+        "id": "symbols",
+        "label": "Hearts",
+        "items": [
+            [
+                "❤️",
+                "red heart love"
+            ],
+            [
+                "🧡",
+                "orange heart"
+            ],
+            [
+                "💛",
+                "yellow gold heart"
+            ],
+            [
+                "💚",
+                "green heart Siena"
+            ],
+            [
+                "💙",
+                "blue heart"
+            ],
+            [
+                "💜",
+                "purple heart"
+            ],
+            [
+                "🤎",
+                "brown heart"
+            ],
+            [
+                "🖤",
+                "black heart"
+            ],
+            [
+                "🩶",
+                "gray heart"
+            ],
+            [
+                "🤍",
+                "white heart"
+            ],
+            [
+                "🩷",
+                "pink heart"
+            ],
+            [
+                "🩵",
+                "light blue heart"
+            ],
+            [
+                "💔",
+                "broken heart"
+            ],
+            [
+                "❤️‍🔥",
+                "heart on fire"
+            ],
+            [
+                "❤️‍🩹",
+                "mending heart"
+            ],
+            [
+                "💕",
+                "two hearts"
+            ],
+            [
+                "💞",
+                "revolving hearts"
+            ],
+            [
+                "💓",
+                "beating heart"
+            ],
+            [
+                "💗",
+                "growing heart"
+            ],
+            [
+                "💖",
+                "sparkling heart"
+            ],
+            [
+                "💘",
+                "heart arrow"
+            ],
+            [
+                "💝",
+                "heart gift"
+            ],
+            [
+                "💟",
+                "heart decoration"
+            ],
+            [
+                "♥️",
+                "heart suit"
+            ],
+            [
+                "⭐",
+                "star"
+            ],
+            [
+                "⚡",
+                "lightning bolt"
+            ],
+            [
+                "☀️",
+                "sun"
+            ],
+            [
+                "❄️",
+                "snowflake"
+            ],
+            [
+                "☘️",
+                "four leaf clover luck"
+            ],
+            [
+                "♻️",
+                "recycle"
+            ],
+            [
+                "❗",
+                "exclamation mark"
+            ],
+            [
+                "❓",
+                "question mark"
+            ],
+            [
+                "‼️",
+                "double exclamation"
+            ],
+            [
+                "⁉️",
+                "exclamation question"
+            ],
+            [
+                "✅",
+                "check mark yes"
+            ],
+            [
+                "❌",
+                "cross mark no"
             ]
-        },
-        {
-            "id": "food",
-            "label": "Food",
-            "items": [
-                [
-                    "🍕",
-                    "pizza"
-                ],
-                [
-                    "🍔",
-                    "hamburger burger"
-                ],
-                [
-                    "🍟",
-                    "french fries"
-                ],
-                [
-                    "🌭",
-                    "hot dog"
-                ],
-                [
-                    "🍿",
-                    "popcorn"
-                ],
-                [
-                    "🥨",
-                    "pretzel"
-                ],
-                [
-                    "🧀",
-                    "cheese"
-                ],
-                [
-                    "🥪",
-                    "sandwich"
-                ],
-                [
-                    "🌮",
-                    "taco"
-                ],
-                [
-                    "🌯",
-                    "burrito"
-                ],
-                [
-                    "🥙",
-                    "stuffed flatbread"
-                ],
-                [
-                    "🧆",
-                    "falafel"
-                ],
-                [
-                    "🍗",
-                    "chicken leg"
-                ],
-                [
-                    "🍖",
-                    "meat bone"
-                ],
-                [
-                    "🥓",
-                    "bacon"
-                ],
-                [
-                    "🍳",
-                    "cooking egg"
-                ],
-                [
-                    "🥞",
-                    "pancakes"
-                ],
-                [
-                    "🧇",
-                    "waffle"
-                ],
-                [
-                    "🥯",
-                    "bagel"
-                ],
-                [
-                    "🍩",
-                    "donut"
-                ],
-                [
-                    "🍪",
-                    "cookie"
-                ],
-                [
-                    "🎂",
-                    "birthday cake"
-                ],
-                [
-                    "🧁",
-                    "cupcake"
-                ],
-                [
-                    "🍦",
-                    "ice cream"
-                ],
-                [
-                    "🍨",
-                    "ice cream sundae"
-                ],
-                [
-                    "🍫",
-                    "chocolate"
-                ],
-                [
-                    "🍬",
-                    "candy"
-                ],
-                [
-                    "🍎",
-                    "apple"
-                ],
-                [
-                    "🍌",
-                    "banana"
-                ],
-                [
-                    "🍉",
-                    "watermelon"
-                ],
-                [
-                    "☕",
-                    "coffee"
-                ],
-                [
-                    "🧋",
-                    "bubble tea"
-                ],
-                [
-                    "🥤",
-                    "soft drink cup"
-                ],
-                [
-                    "🧃",
-                    "juice box"
-                ],
-                [
-                    "🍺",
-                    "beer mug"
-                ]
+        ]
+    },
+    {
+        "id": "food",
+        "label": "Food",
+        "items": [
+            [
+                "🍕",
+                "pizza"
+            ],
+            [
+                "🍔",
+                "hamburger burger"
+            ],
+            [
+                "🍟",
+                "french fries"
+            ],
+            [
+                "🌭",
+                "hot dog"
+            ],
+            [
+                "🍿",
+                "popcorn"
+            ],
+            [
+                "🥨",
+                "pretzel"
+            ],
+            [
+                "🧀",
+                "cheese"
+            ],
+            [
+                "🥪",
+                "sandwich"
+            ],
+            [
+                "🌮",
+                "taco"
+            ],
+            [
+                "🌯",
+                "burrito"
+            ],
+            [
+                "🥙",
+                "stuffed flatbread"
+            ],
+            [
+                "🧆",
+                "falafel"
+            ],
+            [
+                "🍗",
+                "chicken leg"
+            ],
+            [
+                "🍖",
+                "meat bone"
+            ],
+            [
+                "🥓",
+                "bacon"
+            ],
+            [
+                "🍳",
+                "cooking egg"
+            ],
+            [
+                "🥞",
+                "pancakes"
+            ],
+            [
+                "🧇",
+                "waffle"
+            ],
+            [
+                "🥯",
+                "bagel"
+            ],
+            [
+                "🍩",
+                "donut"
+            ],
+            [
+                "🍪",
+                "cookie"
+            ],
+            [
+                "🎂",
+                "birthday cake"
+            ],
+            [
+                "🧁",
+                "cupcake"
+            ],
+            [
+                "🍦",
+                "ice cream"
+            ],
+            [
+                "🍨",
+                "ice cream sundae"
+            ],
+            [
+                "🍫",
+                "chocolate"
+            ],
+            [
+                "🍬",
+                "candy"
+            ],
+            [
+                "🍎",
+                "apple"
+            ],
+            [
+                "🍌",
+                "banana"
+            ],
+            [
+                "🍉",
+                "watermelon"
+            ],
+            [
+                "☕",
+                "coffee"
+            ],
+            [
+                "🧋",
+                "bubble tea"
+            ],
+            [
+                "🥤",
+                "soft drink cup"
+            ],
+            [
+                "🧃",
+                "juice box"
+            ],
+            [
+                "🍺",
+                "beer mug"
             ]
-        },
-        {
-            "id": "nature",
-            "label": "Nature",
-            "items": [
-                [
-                    "🌞",
-                    "sun face sunny"
-                ],
-                [
-                    "🌤️",
-                    "sun behind small cloud"
-                ],
-                [
-                    "⛅",
-                    "partly cloudy"
-                ],
-                [
-                    "🌥️",
-                    "sun behind large cloud"
-                ],
-                [
-                    "☁️",
-                    "cloud cloudy"
-                ],
-                [
-                    "🌦️",
-                    "sun rain"
-                ],
-                [
-                    "🌧️",
-                    "rain cloud"
-                ],
-                [
-                    "⛈️",
-                    "thunderstorm lightning"
-                ],
-                [
-                    "🌩️",
-                    "lightning cloud"
-                ],
-                [
-                    "🌨️",
-                    "snow cloud"
-                ],
-                [
-                    "❄️",
-                    "snowflake winter"
-                ],
-                [
-                    "☃️",
-                    "snowman"
-                ],
-                [
-                    "⛄",
-                    "snowman without snow"
-                ],
-                [
-                    "🌬️",
-                    "wind blowing"
-                ],
-                [
-                    "💨",
-                    "gust wind"
-                ],
-                [
-                    "🌪️",
-                    "tornado"
-                ],
-                [
-                    "🌫️",
-                    "fog"
-                ],
-                [
-                    "🌈",
-                    "rainbow"
-                ],
-                [
-                    "☂️",
-                    "umbrella"
-                ],
-                [
-                    "☔",
-                    "umbrella rain"
-                ],
-                [
-                    "🌊",
-                    "ocean wave"
-                ],
-                [
-                    "🔥",
-                    "fire"
-                ],
-                [
-                    "🌲",
-                    "evergreen tree"
-                ],
-                [
-                    "🌳",
-                    "deciduous tree"
-                ],
-                [
-                    "🌴",
-                    "palm tree"
-                ],
-                [
-                    "🌵",
-                    "cactus"
-                ],
-                [
-                    "🌻",
-                    "sunflower"
-                ],
-                [
-                    "🌹",
-                    "rose"
-                ],
-                [
-                    "🌷",
-                    "tulip"
-                ],
-                [
-                    "🍀",
-                    "four leaf clover"
-                ],
-                [
-                    "🍁",
-                    "maple leaf"
-                ],
-                [
-                    "🍂",
-                    "fallen leaves"
-                ],
-                [
-                    "🌱",
-                    "seedling"
-                ],
-                [
-                    "🌼",
-                    "blossom"
-                ],
-                [
-                    "🌺",
-                    "hibiscus"
-                ]
+        ]
+    },
+    {
+        "id": "nature",
+        "label": "Nature",
+        "items": [
+            [
+                "🌞",
+                "sun face sunny"
+            ],
+            [
+                "🌤️",
+                "sun behind small cloud"
+            ],
+            [
+                "⛅",
+                "partly cloudy"
+            ],
+            [
+                "🌥️",
+                "sun behind large cloud"
+            ],
+            [
+                "☁️",
+                "cloud cloudy"
+            ],
+            [
+                "🌦️",
+                "sun rain"
+            ],
+            [
+                "🌧️",
+                "rain cloud"
+            ],
+            [
+                "⛈️",
+                "thunderstorm lightning"
+            ],
+            [
+                "🌩️",
+                "lightning cloud"
+            ],
+            [
+                "🌨️",
+                "snow cloud"
+            ],
+            [
+                "❄️",
+                "snowflake winter"
+            ],
+            [
+                "☃️",
+                "snowman"
+            ],
+            [
+                "⛄",
+                "snowman without snow"
+            ],
+            [
+                "🌬️",
+                "wind blowing"
+            ],
+            [
+                "💨",
+                "gust wind"
+            ],
+            [
+                "🌪️",
+                "tornado"
+            ],
+            [
+                "🌫️",
+                "fog"
+            ],
+            [
+                "🌈",
+                "rainbow"
+            ],
+            [
+                "☂️",
+                "umbrella"
+            ],
+            [
+                "☔",
+                "umbrella rain"
+            ],
+            [
+                "🌊",
+                "ocean wave"
+            ],
+            [
+                "🔥",
+                "fire"
+            ],
+            [
+                "🌲",
+                "evergreen tree"
+            ],
+            [
+                "🌳",
+                "deciduous tree"
+            ],
+            [
+                "🌴",
+                "palm tree"
+            ],
+            [
+                "🌵",
+                "cactus"
+            ],
+            [
+                "🌻",
+                "sunflower"
+            ],
+            [
+                "🌹",
+                "rose"
+            ],
+            [
+                "🌷",
+                "tulip"
+            ],
+            [
+                "🍀",
+                "four leaf clover"
+            ],
+            [
+                "🍁",
+                "maple leaf"
+            ],
+            [
+                "🍂",
+                "fallen leaves"
+            ],
+            [
+                "🌱",
+                "seedling"
+            ],
+            [
+                "🌼",
+                "blossom"
+            ],
+            [
+                "🌺",
+                "hibiscus"
             ]
-        },
-        {
-            "id": "travel",
-            "label": "Travel",
-            "items": [
-                [
-                    "🚗",
-                    "car automobile"
-                ],
-                [
-                    "🚕",
-                    "taxi cab"
-                ],
-                [
-                    "🚙",
-                    "sport utility vehicle"
-                ],
-                [
-                    "🚌",
-                    "bus"
-                ],
-                [
-                    "🚎",
-                    "trolleybus"
-                ],
-                [
-                    "🏎️",
-                    "racing car"
-                ],
-                [
-                    "🚓",
-                    "police car"
-                ],
-                [
-                    "🚑",
-                    "ambulance"
-                ],
-                [
-                    "🚒",
-                    "fire engine truck"
-                ],
-                [
-                    "🚐",
-                    "minibus van"
-                ],
-                [
-                    "🚚",
-                    "delivery truck"
-                ],
-                [
-                    "🚛",
-                    "articulated truck"
-                ],
-                [
-                    "🚜",
-                    "tractor"
-                ],
-                [
-                    "🏍️",
-                    "motorcycle"
-                ],
-                [
-                    "🛵",
-                    "scooter"
-                ],
-                [
-                    "🚲",
-                    "bicycle bike"
-                ],
-                [
-                    "🛴",
-                    "kick scooter"
-                ],
-                [
-                    "🚂",
-                    "locomotive train"
-                ],
-                [
-                    "🚆",
-                    "train"
-                ],
-                [
-                    "🚇",
-                    "metro subway"
-                ],
-                [
-                    "🚊",
-                    "tram"
-                ],
-                [
-                    "✈️",
-                    "airplane"
-                ],
-                [
-                    "🛫",
-                    "airplane departure"
-                ],
-                [
-                    "🛬",
-                    "airplane arrival"
-                ],
-                [
-                    "🛩️",
-                    "small airplane"
-                ],
-                [
-                    "🚁",
-                    "helicopter"
-                ],
-                [
-                    "🚀",
-                    "rocket space"
-                ],
-                [
-                    "🛸",
-                    "flying saucer"
-                ],
-                [
-                    "⛵",
-                    "sailboat"
-                ],
-                [
-                    "🚤",
-                    "speedboat"
-                ],
-                [
-                    "🛳️",
-                    "passenger ship"
-                ],
-                [
-                    "⛴️",
-                    "ferry"
-                ],
-                [
-                    "🗺️",
-                    "world map"
-                ],
-                [
-                    "🧭",
-                    "compass"
-                ],
-                [
-                    "🧳",
-                    "luggage suitcase"
-                ]
+        ]
+    },
+    {
+        "id": "travel",
+        "label": "Travel",
+        "items": [
+            [
+                "🚗",
+                "car automobile"
+            ],
+            [
+                "🚕",
+                "taxi cab"
+            ],
+            [
+                "🚙",
+                "sport utility vehicle"
+            ],
+            [
+                "🚌",
+                "bus"
+            ],
+            [
+                "🚎",
+                "trolleybus"
+            ],
+            [
+                "🏎️",
+                "racing car"
+            ],
+            [
+                "🚓",
+                "police car"
+            ],
+            [
+                "🚑",
+                "ambulance"
+            ],
+            [
+                "🚒",
+                "fire engine truck"
+            ],
+            [
+                "🚐",
+                "minibus van"
+            ],
+            [
+                "🚚",
+                "delivery truck"
+            ],
+            [
+                "🚛",
+                "articulated truck"
+            ],
+            [
+                "🚜",
+                "tractor"
+            ],
+            [
+                "🏍️",
+                "motorcycle"
+            ],
+            [
+                "🛵",
+                "scooter"
+            ],
+            [
+                "🚲",
+                "bicycle bike"
+            ],
+            [
+                "🛴",
+                "kick scooter"
+            ],
+            [
+                "🚂",
+                "locomotive train"
+            ],
+            [
+                "🚆",
+                "train"
+            ],
+            [
+                "🚇",
+                "metro subway"
+            ],
+            [
+                "🚊",
+                "tram"
+            ],
+            [
+                "✈️",
+                "airplane"
+            ],
+            [
+                "🛫",
+                "airplane departure"
+            ],
+            [
+                "🛬",
+                "airplane arrival"
+            ],
+            [
+                "🛩️",
+                "small airplane"
+            ],
+            [
+                "🚁",
+                "helicopter"
+            ],
+            [
+                "🚀",
+                "rocket space"
+            ],
+            [
+                "🛸",
+                "flying saucer"
+            ],
+            [
+                "⛵",
+                "sailboat"
+            ],
+            [
+                "🚤",
+                "speedboat"
+            ],
+            [
+                "🛳️",
+                "passenger ship"
+            ],
+            [
+                "⛴️",
+                "ferry"
+            ],
+            [
+                "🗺️",
+                "world map"
+            ],
+            [
+                "🧭",
+                "compass"
+            ],
+            [
+                "🧳",
+                "luggage suitcase"
             ]
-        }
-    ];
+        ]
+    }
+];
 
     var state = { popup: null, button: null, activeGroup: "siena" };
-    var SAINTS_DRAFT_KEY = "sienahoopModernEmojiSaintsDraftV1";
+    var SAINTS_DRAFT_KEY = "sienahoopModernEmojiSaintsDraftV2";
     var saintsDraft = null;
 
     try {
