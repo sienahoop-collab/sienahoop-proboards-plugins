@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.6") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.7") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.6"
+        version: "1.1.7"
     };
 
     /* --------------------------------------------------
@@ -216,19 +216,57 @@
     -------------------------------------------------- */
 
     function encodeSnapshot(data) {
+        var compact = {
+            v: 2,
+            c: data.capturedAt,
+            s: data.season,
+            t: data.title,
+            r: (data.rows || []).map(function (item) {
+                return [
+                    item.rank,
+                    item.team,
+                    item.wins,
+                    item.losses,
+                    item.pct,
+                    item.gb
+                ];
+            })
+        };
+
         return btoa(
             unescape(
-                encodeURIComponent(JSON.stringify(data))
+                encodeURIComponent(JSON.stringify(compact))
             )
         );
     }
 
     function decodeSnapshot(value) {
-        return JSON.parse(
+        var data = JSON.parse(
             decodeURIComponent(
                 escape(atob(value))
             )
         );
+
+        if (data && data.v === 2) {
+            return {
+                capturedAt: data.c,
+                season: data.s,
+                title: data.t,
+                rows: (data.r || []).map(function (item) {
+                    return {
+                        rank: item[0],
+                        team: item[1],
+                        wins: item[2],
+                        losses: item[3],
+                        pct: item[4],
+                        gb: item[5]
+                    };
+                })
+            };
+        }
+
+        // Keep previously published full-format snapshots compatible.
+        return data;
     }
 
     /* --------------------------------------------------
