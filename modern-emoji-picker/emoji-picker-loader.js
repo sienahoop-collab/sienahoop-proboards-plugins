@@ -9,11 +9,11 @@
 
     var css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = base + "emoji-picker.css";
+    css.href = base + "emoji-picker.css?v=0.2.0";
     document.head.appendChild(css);
 
     var script = document.createElement("script");
-    script.src = base + "emoji-picker.js";
+    script.src = base + "emoji-picker.js?v=0.2.0";
     script.async = true;
     document.head.appendChild(script);
 })();
