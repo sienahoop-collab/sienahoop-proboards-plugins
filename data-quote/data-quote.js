@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote) return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.0.8") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.0.7"
+        version: "1.0.8"
     };
 
     /* --------------------------------------------------
