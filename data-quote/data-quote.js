@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.5") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.6") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.5"
+        version: "1.1.6"
     };
 
     /* --------------------------------------------------
@@ -567,12 +567,36 @@
                 var messageField = form.querySelector('textarea[name="message"]');
                 var visibleEditor = form.querySelector(".bbcode-editor textarea");
 
-                insertIntoProBoardsEditor(
-                    form,
-                    visibleEditor,
-                    messageField,
-                    LIVE_MARKER
-                );
+                if (panelButton.disabled) {
+                    return;
+                }
+
+                panelButton.disabled = true;
+
+                fetchStandings(true)
+                    .then(function (data) {
+                        var marker =
+                            SNAPSHOT_PREFIX +
+                            encodeSnapshot(data) +
+                            "]]";
+
+                        var inserted = insertIntoProBoardsEditor(
+                            form,
+                            visibleEditor,
+                            messageField,
+                            marker
+                        );
+
+                        if (!inserted) {
+                            window.alert("Snapshot insertion failed: ProBoards editor was unavailable.");
+                        }
+                    })
+                    .catch(function (error) {
+                        window.alert("Metro standings snapshot could not be created: " + error.message);
+                    })
+                    .finally(function () {
+                        panelButton.disabled = false;
+                    });
             });
 
             panelButton.addEventListener("mousedown", function (event) {
