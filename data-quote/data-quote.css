@@ -14,10 +14,6 @@
 }
 
 /* Fine-tune alignment with the Add Attachment button. */
-.shdq-insert-panels {
-    position: relative;
-    top: 1px;
-}
 
 .shdq-heading {
     margin-bottom: 12px;
