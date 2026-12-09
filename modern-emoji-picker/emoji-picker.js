@@ -2,7 +2,8 @@
     "use strict";
     if (window.SienaHoopModernEmojiPicker) return;
 
-    var VERSION = "0.4.1";
+    var VERSION = "0.5.0";
+    var ADMIN_MODE = new URLSearchParams(window.location.search).get("shEmojiAdmin") === "1";
     var GROUPS =     [
         {
             "id": "siena",
@@ -1370,6 +1371,162 @@
         });
     }
 
+
+    function renderSaintsEditor(popup, panel) {
+        var saints = GROUPS.filter(function (g) { return g.id === "siena"; })[0];
+        var draft = saints.items.map(function (item) { return item.slice(); });
+        panel.textContent = "";
+
+        var title = document.createElement("div");
+        title.className = "sh-emoji-admin-title";
+        title.textContent = "Customize the Saints category";
+        panel.appendChild(title);
+
+        var note = document.createElement("p");
+        note.className = "sh-emoji-admin-note";
+        note.textContent = "Add emojis from the other categories, remove ones you don't want, and move them into your preferred order. When finished, export the list and send it back to have the shared list updated for everyone.";
+        panel.appendChild(note);
+
+        var selectedTitle = document.createElement("div");
+        selectedTitle.className = "sh-emoji-admin-subtitle";
+        selectedTitle.textContent = "Current Saints emojis";
+        panel.appendChild(selectedTitle);
+
+        var selectedList = document.createElement("div");
+        selectedList.className = "sh-emoji-admin-selected";
+        panel.appendChild(selectedList);
+
+        function drawSelected() {
+            selectedList.textContent = "";
+            draft.forEach(function (item, index) {
+                var row = document.createElement("div");
+                row.className = "sh-emoji-admin-row";
+                var face = document.createElement("span");
+                face.className = "sh-emoji-admin-face";
+                face.textContent = item[0];
+                var desc = document.createElement("span");
+                desc.className = "sh-emoji-admin-desc";
+                desc.textContent = item[1];
+                row.appendChild(face);
+                row.appendChild(desc);
+                [["↑", -1, "Move up"], ["↓", 1, "Move down"], ["×", 0, "Remove"]].forEach(function (action) {
+                    var control = document.createElement("button");
+                    control.type = "button";
+                    control.className = "sh-emoji-admin-action";
+                    control.textContent = action[0];
+                    control.title = action[2];
+                    control.disabled = action[1] === -1 ? index === 0 : action[1] === 1 ? index === draft.length - 1 : false;
+                    control.addEventListener("click", function () {
+                        if (action[1] === 0) draft.splice(index, 1);
+                        else {
+                            var target = index + action[1];
+                            var swap = draft[index];
+                            draft[index] = draft[target];
+                            draft[target] = swap;
+                        }
+                        drawSelected();
+                        drawAvailable(availableSearch.value);
+                    });
+                    row.appendChild(control);
+                });
+                selectedList.appendChild(row);
+            });
+            if (!draft.length) {
+                var none = document.createElement("div");
+                none.className = "sh-emoji-admin-note";
+                none.textContent = "No emojis selected yet. Add some below.";
+                selectedList.appendChild(none);
+            }
+        }
+
+        var availableTitle = document.createElement("div");
+        availableTitle.className = "sh-emoji-admin-subtitle";
+        availableTitle.textContent = "Add emojis";
+        panel.appendChild(availableTitle);
+
+        var availableSearch = document.createElement("input");
+        availableSearch.type = "search";
+        availableSearch.className = "sh-emoji-search sh-emoji-admin-search";
+        availableSearch.placeholder = "Find an emoji to add";
+        panel.appendChild(availableSearch);
+
+        var availableGrid = document.createElement("div");
+        availableGrid.className = "sh-emoji-admin-available";
+        panel.appendChild(availableGrid);
+
+        function drawAvailable(query) {
+            var term = (query || "").trim().toLowerCase();
+            availableGrid.textContent = "";
+            var seen = {};
+            GROUPS.forEach(function (group) {
+                if (group.id === "siena") return;
+                group.items.forEach(function (item) {
+                    if (seen[item[0]]) return;
+                    seen[item[0]] = true;
+                    if (draft.some(function (chosen) { return chosen[0] === item[0]; })) return;
+                    if (term && (item[0] + " " + item[1]).toLowerCase().indexOf(term) === -1) return;
+                    var add = document.createElement("button");
+                    add.type = "button";
+                    add.className = "sh-emoji-choice";
+                    add.textContent = item[0];
+                    add.title = "Add " + item[1];
+                    add.addEventListener("click", function () {
+                        draft.push(item.slice());
+                        drawSelected();
+                        drawAvailable(availableSearch.value);
+                    });
+                    availableGrid.appendChild(add);
+                });
+            });
+        }
+
+        availableSearch.addEventListener("input", function () { drawAvailable(availableSearch.value); });
+        var exportButton = document.createElement("button");
+        exportButton.type = "button";
+        exportButton.className = "sh-emoji-admin-export";
+        exportButton.textContent = "Export Saints list";
+        panel.appendChild(exportButton);
+
+        var output = document.createElement("textarea");
+        output.className = "sh-emoji-admin-output";
+        output.readOnly = true;
+        output.rows = 7;
+        output.setAttribute("aria-label", "Exported Saints emoji list");
+        output.hidden = true;
+        panel.appendChild(output);
+
+        var copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "sh-emoji-admin-export";
+        copyButton.textContent = "Copy exported list";
+        copyButton.hidden = true;
+        panel.appendChild(copyButton);
+
+        exportButton.addEventListener("click", function () {
+            output.value = JSON.stringify(draft, null, 2);
+            output.hidden = false;
+            copyButton.hidden = false;
+            output.focus();
+            output.select();
+        });
+        copyButton.addEventListener("click", function () {
+            output.focus();
+            output.select();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(output.value).then(function () {
+                    copyButton.textContent = "Copied — send the list back to update everyone";
+                }).catch(function () {
+                    copyButton.textContent = "Selected — press Ctrl+C to copy";
+                });
+            } else {
+                copyButton.textContent = "Selected — press Ctrl+C to copy";
+            }
+        });
+
+        drawSelected();
+        drawAvailable("");
+    }
+
     function openPopup(button, form) {
         closePopup();
         var popup = document.createElement("div");
@@ -1415,6 +1572,26 @@
             tabs.appendChild(tab);
         });
         popup.appendChild(tabs);
+
+        if (ADMIN_MODE) {
+            var adminToggle = document.createElement("button");
+            adminToggle.type = "button";
+            adminToggle.className = "sh-emoji-admin-toggle";
+            adminToggle.textContent = "Customize Saints";
+            var adminPanel = document.createElement("div");
+            adminPanel.className = "sh-emoji-admin-panel";
+            adminPanel.hidden = true;
+            adminToggle.addEventListener("click", function () {
+                adminPanel.hidden = !adminPanel.hidden;
+                adminToggle.textContent = adminPanel.hidden ? "Customize Saints" : "Close Saints editor";
+                if (!adminPanel.hidden && !adminPanel.getAttribute("data-ready")) {
+                    renderSaintsEditor(popup, adminPanel);
+                    adminPanel.setAttribute("data-ready", "true");
+                }
+            });
+            popup.appendChild(adminToggle);
+            popup.appendChild(adminPanel);
+        }
 
         var grid = document.createElement("div");
         grid.className = "sh-emoji-grid";
@@ -1481,6 +1658,7 @@
     window.SienaHoopModernEmojiPicker = {
         version: VERSION,
         initialize: initialize,
+        adminMode: ADMIN_MODE,
         close: closePopup
     };
 })();
