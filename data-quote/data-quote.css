@@ -1,4 +1,3 @@
-
 .shdq-container {
     box-sizing: border-box;
     width: 100%;
@@ -12,8 +11,6 @@
     font-family: Arial, sans-serif;
     font-size: 13px;
 }
-
-/* Fine-tune alignment with the Add Attachment button. */
 
 .shdq-heading {
     margin-bottom: 12px;
