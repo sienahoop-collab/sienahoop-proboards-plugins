@@ -2,13 +2,19 @@
     "use strict";
     if (window.SienaHoopModernEmojiPicker) return;
 
-    var VERSION = "0.2.1";
+    var VERSION = "0.3.0";
     var GROUPS = [
         { id: "siena", label: "SienaHoop", items: [
             ["🏀","basketball"],["🏆","championship trophy"],["🥇","gold medal"],["🥈","silver medal"],["🥉","bronze medal"],
             ["💚","green"],["💛","gold yellow"],["☘️","clover"],["⚔️","saints"],["📣","cheer"],["💪","strong"],
             ["🔥","hot"],["💯","perfect"],["👏","applause"],["🙌","celebrate"],["😤","intense"],["🤝","handshake"],
-            ["🏟️","arena stadium"],["🎟️","ticket"],["🏅","medal"],["⛹️","basketball player"],["🏀","hoops"]
+            ["🏟️","arena stadium"],["🎟️","ticket"],["🏅","medal"],["⛹️","basketball player"],["🏀","hoops"],
+            ["🐶","Saint Bernard dog mascot puppy"],["🐕","Saint Bernard dog"],["🐾","paw prints paws"],["🦴","dog bone"]
+        ]},
+        { id: "dogs", label: "Dogs", items: [
+            ["🐶","dog face puppy Saint Bernard"],["🐕","dog Saint Bernard"],["🐕‍🦺","service dog"],["🦮","guide dog"],
+            ["🐩","poodle"],["🐾","paw prints paws"],["🦴","dog bone"],["🦴","bone"],["❤️","love dogs"],
+            ["🥰","adorable cute"],["😍","love"],["👏","good dog applause"]
         ]},
         { id: "faces", label: "Faces", items: [
             ["😀","grin happy"],["😃","smile"],["😄","laugh smile"],["😁","grin"],["😆","laugh"],["😅","sweat laugh"],
@@ -23,9 +29,13 @@
             ["💀","dead laughing"],["🤦","facepalm"],["🤷","shrug"],["💬","comment"],["❤️","heart"]
         ]},
         { id: "sports", label: "Sports", items: [
-            ["🏀","basketball"],["🏈","football"],["⚾","baseball"],["⚽","soccer"],["🏐","volleyball"],["🎾","tennis"],
-            ["🏆","trophy"],["🥇","gold medal"],["🥈","silver medal"],["🥉","bronze medal"],["🏅","medal"],
-            ["⛹️","basketball player"],["🏟️","stadium arena"],["🎽","jersey"],["📣","megaphone cheer"],["🎯","target"]
+            ["🏀","basketball hoops"],["🏈","football"],["⚾","baseball"],["⚽","soccer"],["🏐","volleyball"],["🎾","tennis"],
+            ["🏉","rugby"],["🏒","ice hockey"],["🥅","goal net"],["🏓","table tennis ping pong"],["🏸","badminton"],
+            ["🥊","boxing"],["🥋","martial arts"],["⛳","golf"],["🎳","bowling"],["🏹","archery"],
+            ["🏆","trophy championship"],["🥇","gold medal"],["🥈","silver medal"],["🥉","bronze medal"],["🏅","medal"],
+            ["⛹️","basketball player"],["🏟️","stadium arena"],["🎽","jersey"],["📣","megaphone cheer"],["🎯","target"],
+            ["🏀","basketball ball"],["🧢","cap"],["👟","sneaker shoe"],["📋","clipboard"],["⏱️","stopwatch timer"],
+            ["📊","stats chart"],["📈","winning streak chart"],["🔔","buzzer bell"],["🎟️","game ticket"]
         ]},
         { id: "celebrations", label: "Party", items: [
             ["🎉","party celebration"],["🎊","confetti"],["🥳","party face"],["🎈","balloon"],["🎆","fireworks"],
