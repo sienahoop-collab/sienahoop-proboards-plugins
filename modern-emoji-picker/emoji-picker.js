@@ -2,7 +2,7 @@
     "use strict";
     if (window.SienaHoopModernEmojiPicker) return;
 
-    var VERSION = "0.2.0";
+    var VERSION = "0.2.1";
     var GROUPS = [
         { id: "siena", label: "SienaHoop", items: [
             ["🏀","basketball"],["🏆","championship trophy"],["🥇","gold medal"],["🥈","silver medal"],["🥉","bronze medal"],
@@ -103,7 +103,6 @@
             choice.setAttribute("aria-label", item[1]);
             choice.addEventListener("click", function () {
                 insertEmoji(form, item[0]);
-                closePopup();
             });
             grid.appendChild(choice);
             count++;
