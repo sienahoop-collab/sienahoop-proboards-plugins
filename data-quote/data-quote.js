@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.4") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.5") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.4"
+        version: "1.1.5"
     };
 
     /* --------------------------------------------------
@@ -563,6 +563,16 @@
             panelButton.addEventListener("click", function (event) {
                 event.preventDefault();
                 event.stopPropagation();
+
+                var messageField = form.querySelector('textarea[name="message"]');
+                var visibleEditor = form.querySelector(".bbcode-editor textarea");
+
+                insertIntoProBoardsEditor(
+                    form,
+                    visibleEditor,
+                    messageField,
+                    LIVE_MARKER
+                );
             });
 
             panelButton.addEventListener("mousedown", function (event) {
