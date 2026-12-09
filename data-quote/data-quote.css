@@ -1,26 +1,4 @@
 
-.shdq-insert-button {
-    display: inline-block;
-    margin: 8px 0 12px;
-    padding: 8px 13px;
-    border: 1px solid #006B3F;
-    border-radius: 4px;
-    background: #006B3F;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.shdq-insert-button:hover {
-    background: #031E16;
-}
-
-.shdq-insert-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
 .shdq-container {
     box-sizing: border-box;
     width: 100%;
