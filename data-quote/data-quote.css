@@ -13,6 +13,12 @@
     font-size: 13px;
 }
 
+/* Match the Add Attachment button's vertical position. */
+.shdq-insert-panels {
+    position: relative;
+    top: 2px;
+}
+
 .shdq-heading {
     margin-bottom: 12px;
     color: #006B3F;
