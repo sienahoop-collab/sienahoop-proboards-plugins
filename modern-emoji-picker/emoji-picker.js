@@ -2,7 +2,7 @@
     "use strict";
     if (window.SienaHoopModernEmojiPicker) return;
 
-    var VERSION = "0.5.1";
+    var VERSION = "0.5.2";
     var ADMIN_MODE = new URLSearchParams(window.location.search).get("shEmojiAdmin") === "1";
     var GROUPS = [
     {
@@ -1614,7 +1614,7 @@
         button.setAttribute("role", "button");
         button.setAttribute("aria-label", "Open emoji picker");
         button.setAttribute("title", "Insert an emoji");
-        button.textContent = "☺ Emoji";
+        button.textContent = "Emoji";
         button.addEventListener("click", function (event) {
             event.preventDefault();
             event.stopPropagation();
