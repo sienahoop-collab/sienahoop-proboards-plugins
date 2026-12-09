@@ -2,7 +2,7 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.1") return;
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "1.1.2") return;
 
     var API =
         "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&season=2027&group=13&type=0&level=1";
@@ -16,7 +16,7 @@
     var loading = null;
 
     window.SienaHoopDataQuote = {
-        version: "1.1.1"
+        version: "1.1.2"
     };
 
     /* --------------------------------------------------
@@ -564,75 +564,24 @@
             var controls = document.createElement("div");
             controls.className = "shdq-insert-controls";
 
-            var liveButton = document.createElement("button");
-            liveButton.type = "button";
-            liveButton.className =
-                "shdq-insert-button shdq-insert-live";
-            liveButton.textContent = "Insert LIVE Standings";
-
-            var snapshotButton = document.createElement("button");
-            snapshotButton.type = "button";
-            snapshotButton.className =
-                "shdq-insert-button shdq-insert-snapshot";
-            snapshotButton.textContent = "Insert Standings Snapshot";
+            var panelButton = document.createElement("button");
+            panelButton.type = "button";
+            panelButton.className = "shdq-insert-button shdq-insert-panels";
+            panelButton.textContent = "SienaHoop Panels";
 
             var status = document.createElement("span");
             status.className = "shdq-insert-status";
             status.setAttribute("aria-live", "polite");
 
-            liveButton.addEventListener("click", function (event) {
+            panelButton.addEventListener("click", function (event) {
                 event.preventDefault();
                 event.stopPropagation();
 
-                var inserted = insertIntoProBoardsEditor(
-                    form,
-                    visibleEditor,
-                    messageField,
-                    LIVE_MARKER
-                );
-
-                status.textContent = inserted
-                    ? "Live standings marker inserted."
-                    : "Insertion failed: ProBoards editor was unavailable.";
+                status.textContent =
+                    "SienaHoop panel selector will open here. Panel choices are the next step.";
             });
 
-            snapshotButton.addEventListener("click", function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-
-                snapshotButton.disabled = true;
-                status.textContent = "Loading standings snapshot…";
-
-                fetchStandings(true)
-                    .then(function (data) {
-                        var marker =
-                            SNAPSHOT_PREFIX +
-                            encodeSnapshot(data) +
-                            "]]";
-
-                        var inserted = insertIntoProBoardsEditor(
-                            form,
-                            visibleEditor,
-                            messageField,
-                            marker
-                        );
-
-                        status.textContent = inserted
-                            ? "Standings snapshot marker inserted."
-                            : "Insertion failed: ProBoards editor was unavailable.";
-                    })
-                    .catch(function (error) {
-                        status.textContent =
-                            "Standings could not be loaded: " +
-                            error.message;
-                    })
-                    .finally(function () {
-                        snapshotButton.disabled = false;
-                    });
-            });
-
-            controls.appendChild(liveButton);
-            controls.appendChild(snapshotButton);
+            controls.appendChild(panelButton);
             controls.appendChild(status);
 
             visibleEditor.parentNode.insertBefore(
