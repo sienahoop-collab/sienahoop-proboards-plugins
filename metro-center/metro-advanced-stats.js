@@ -1403,9 +1403,16 @@ Metro.applyMethodologySection = function () {
         '<h3>ADVANCED METRIC DEFINITIONS</h3>' +
         '<p>The formulas, inputs, explanations, and metric interpretations for all 26 advanced statistics are provided in <a href="#metro-section-8">Section 8 — Advanced Team Statistics</a>. Those explanations are the reference for how each metric is calculated.</p>' +
 
-        '<h3>METHODOLOGY CHANGE LOG</h3>' +
-        '<p><strong>November 20, 2026 — Turnover calculation correction</strong></p>' +
+'<h3>METHODOLOGY CHANGE LOG</h3>' +
+        '<p><strong>December 10, 2026 — Preseason prediction accuracy standings correction</strong></p>' +
         '<ul>' +
+            '<li><strong>Previous method:</strong> Used the raw team order returned by ESPN’s conference standings feed as each team’s actual conference rank.</li>' +
+            '<li><strong>Corrected method:</strong> Maps each team’s actual rank from the sorted live conference standings in Section 1 (conference seed, conference win percentage, games behind, and overall win percentage) and recalculates all error metrics and outlet rankings.</li>' +
+            '<li><strong>Reason:</strong> ESPN’s standings feed returns teams in ascending worst-to-first order rather than standings order, which temporarily inverted top and bottom teams in Section 9.</li>' +
+            '<li><strong>Affected calculations:</strong> Actual conference rank, team ranking errors, Mean Absolute Ranking Error, Exact Position Accuracy, Top-Four Accuracy, Total Ranking Error, and prediction outlet rankings in Section 9.</li>' +
+        '</ul>' +
+        '<p><strong>November 20, 2026 — Turnover calculation correction</strong></p>' +
+		'<ul>' +
             '<li><strong>Previous method:</strong> Turnovers + TeamTurnovers.</li>' +
             '<li><strong>Corrected method:</strong> ESPN explicit TotalTurnovers field, counted once.</li>' +
             '<li><strong>Reason:</strong> The previous method could double-count turnovers already included in ESPN total turnovers.</li>' +
