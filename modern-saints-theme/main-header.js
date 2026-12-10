@@ -6,7 +6,7 @@
     '  <div class="sh-home-feature__heading">',
     '    <span>THE SAINTS FAN ZONE</span>',
     '    <div class="sh-home-feature__actions">',
-    '      <a href="https://sienahoop.proboards.com/thread/9759/siena-st-bonaventure-12-7pm?page=999">',
+    '      <a href="https://sienahoop.proboards.com/thread/9769/siena-ualbany-12-7pm?page=999">',
     '        <span class="sh-home-feature__label">GAME DAY CENTRAL</span>',
     '      </a>',
     '      <div class="sh-home-carousel-controls">',
