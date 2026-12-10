@@ -65,8 +65,14 @@ Metro.loadPredictionAccuracy = function () {
     var url = CONFIG.advancedStats +
         "?view=predictionAccuracy";
 
+    if ((!this.data.standings || !this.data.standings.length) &&
+        !this.data.standingsReady &&
+        typeof this.loadStandings === "function") {
+        this.loadStandings();
+    }
+
     this.getJSON(url, function (error, data) {
-        if (error) {
+		if (error) {
             self.data.predictionAccuracyError = error.message;
         } else if (!data || data.success !== true) {
             self.data.predictionAccuracyError =
@@ -190,11 +196,130 @@ Metro.renderAdvancedStats = function () {
 };
 
 
+Metro.normalizePredictionAccuracy = function (rawData) {
+    if (!rawData || !Array.isArray(rawData.outlets) || !rawData.outlets.length) {
+        return rawData;
+    }
+
+    var standings = Array.isArray(this.data && this.data.standings) ? this.data.standings : [];
+    if (!standings.length) {
+        return rawData;
+    }
+
+    function normalizeName(name) {
+        return String(name || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+    }
+
+    var rankById = {};
+    var rankByName = {};
+    var i;
+
+    for (i = 0; i < standings.length; i++) {
+        var entry = standings[i] || {};
+        var teamObj = entry.team || {};
+        var rank = i + 1;
+        if (teamObj.id != null) {
+            rankById[String(teamObj.id)] = rank;
+        }
+        [teamObj.location, teamObj.shortDisplayName, teamObj.displayName, teamObj.name].forEach(function (label) {
+            var key = normalizeName(label);
+            if (key && !rankByName[key]) {
+                rankByName[key] = rank;
+            }
+        });
+    }
+
+    var recalculatedOutlets = rawData.outlets.map(function (outlet) {
+        var teams = Array.isArray(outlet.teams) ? outlet.teams : [];
+        var totalAbs = 0;
+        var exactMatches = 0;
+        var topFourMatches = 0;
+        var validCount = 0;
+
+        var updatedTeams = teams.map(function (team) {
+            var idKey = team.teamId != null ? String(team.teamId) : "";
+            var nameKey = normalizeName(team.teamName);
+            var actualRank = rankById[idKey] != null
+                ? rankById[idKey]
+                : (rankByName[nameKey] != null ? rankByName[nameKey] : Number(team.actualRank));
+            var predictedRank = Number(team.predictedRank);
+            var hasBoth = isFinite(predictedRank) && isFinite(actualRank);
+            var rankingError = hasBoth ? (predictedRank - actualRank) : team.rankingError;
+            var absoluteError = hasBoth ? Math.abs(rankingError) : Number(team.absoluteError);
+
+            if (hasBoth) {
+                validCount += 1;
+                totalAbs += absoluteError;
+                if (predictedRank === actualRank) {
+                    exactMatches += 1;
+                }
+                if (predictedRank <= 4 && actualRank <= 4) {
+                    topFourMatches += 1;
+                }
+            }
+
+            return {
+                teamId: team.teamId,
+                teamName: team.teamName,
+                predictedRank: team.predictedRank,
+                actualRank: actualRank,
+                rankingError: rankingError,
+                absoluteError: absoluteError
+            };
+        });
+
+        return {
+            outlet: outlet.outlet,
+            meanAbsoluteRankingError: validCount ? (totalAbs / validCount) : outlet.meanAbsoluteRankingError,
+            exactPositionAccuracy: validCount ? ((exactMatches / validCount) * 100) : outlet.exactPositionAccuracy,
+            topFourAccuracy: validCount ? topFourMatches : outlet.topFourAccuracy,
+            totalRankingError: validCount ? totalAbs : outlet.totalRankingError,
+            teams: updatedTeams
+        };
+    });
+
+    recalculatedOutlets.sort(function (a, b) {
+        var meanA = Number(a.meanAbsoluteRankingError);
+        var meanB = Number(b.meanAbsoluteRankingError);
+        if (isFinite(meanA) && isFinite(meanB) && meanA !== meanB) {
+            return meanA - meanB;
+        }
+        var exactA = Number(a.exactPositionAccuracy);
+        var exactB = Number(b.exactPositionAccuracy);
+        if (isFinite(exactA) && isFinite(exactB) && exactA !== exactB) {
+            return exactB - exactA;
+        }
+        var topA = Number(a.topFourAccuracy);
+        var topB = Number(b.topFourAccuracy);
+        if (isFinite(topA) && isFinite(topB) && topA !== topB) {
+            return topB - topA;
+        }
+        return String(a.outlet || "").localeCompare(String(b.outlet || ""));
+    });
+
+    return {
+        success: rawData.success,
+        snapshotId: rawData.snapshotId,
+        snapshotDate: rawData.snapshotDate,
+        season: rawData.season,
+        outletCount: rawData.outletCount,
+        teamCount: rawData.teamCount,
+        outlets: recalculatedOutlets,
+        methodology: rawData.methodology
+    };
+};
+
 Metro.renderPredictionAccuracy = function () {
     var html = '';
-    var data = this.data.predictionAccuracy;
-    var ready = this.data.predictionAccuracyReady;
+    var data = this.normalizePredictionAccuracy(this.data.predictionAccuracy);
+    var waitingForStandings = !this.data.standingsReady &&
+        typeof this.loadStandings === "function" &&
+        (!this.standaloneSection || this.standaloneSection === "prediction-accuracy");
+    var ready = this.data.predictionAccuracyReady && !waitingForStandings;
     var error = this.data.predictionAccuracyError;
+	
 
     function safeText(value) {
         return String(value == null ? "" : value)
