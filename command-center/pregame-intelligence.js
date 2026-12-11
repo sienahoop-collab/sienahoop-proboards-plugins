@@ -1217,7 +1217,8 @@ existing.classList.remove("sh-pi-is-postgame");
       getPregameScheduleStrength(opponentId, game.date).catch(function () { return null; })
     ]);
 
-    var metrics = currentSeasonMetrics(currentSummary, sienaId, opponentId, st === "pre");    var factors=buildFactors(metrics,recent);
+   var metrics = currentSeasonMetrics(currentSummary, sienaId, opponentId, st === "pre");
+    var factors = buildFactors(metrics, recent, { siena: teamName(siena), opponent: teamName(opponent) });
     var h2h=extractHeadToHead(schedules[2],opponentId).concat(extractHeadToHead(schedules[3],opponentId))
       .sort(function(a,b){return new Date(b.date)-new Date(a.date);}).slice(0,5);
     var players=currentSummary.boxscore && currentSummary.boxscore.players || [];
@@ -1234,8 +1235,11 @@ existing.classList.remove("sh-pi-is-postgame");
           if(points!=null && (!best || points>best.points)) best={name:athlete.displayName||athlete.fullName||"Player",points:points};
         });
       });
-      if(best) playerLeaders.push({teamId:teamIdValue,team:teamLabel,player:best.name,points:best.points});
+if(best) playerLeaders.push({isSiena:teamIdValue===String(sienaId),teamId:teamIdValue,team:teamLabel,player:best.name,points:best.points});
     });
+    if (!playerLeaders.length) {
+      playerLeaders = readDomPlayersToWatch(teamName(siena), teamName(opponent));
+    }
 return {
   game:game, sienaId:sienaId, opponentId:opponentId, sienaName:teamName(siena), opponentName:teamName(opponent),
   homeAway:siena.homeAway||"unknown", metrics:metrics,recent:recent,recentSummary:buildRecentSummary(recent,metrics),
@@ -1286,6 +1290,9 @@ var state=(stateOf(game)||"pre").toLowerCase();
         attempts=0;
       }
       else if(attempts++<20){setTimeout(refresh,1500);}
+      if (data && latestState === "pre" && (!data.playerLeaders.length || data.metrics.siena.ppg == null) && attempts++ < 6) {
+        setTimeout(refresh, 1600);
+      }
       return DATA;
     } catch(e) {
       console.warn("SienaHoop Pregame Intelligence update:",e);
