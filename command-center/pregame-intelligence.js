@@ -20,8 +20,8 @@
 
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") return;
 
-  if (window.SienaHoopPregameSuite &&
-      window.SienaHoopPregameSuite.version === "2.0.7") return;
+if (window.SienaHoopPregameSuite &&
+      window.SienaHoopPregameSuite.version === "2.0.8") return;
   
   var ROOT = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/";
   var SIENA_ID = "2561";
