@@ -1,0 +1,668 @@
+(function () {
+  "use strict";
+
+  var VERSION = "1.0.0";
+  if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
+    return;
+  }
+
+  var NEWS_RAW_URL =
+    "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/command-center/news-feed.json";
+  var NEWS_CDN_URL =
+    "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
+
+  var THREAD_POLL_MS = 45000;
+  var TICKER_CYCLE_MS = 6000;
+  var MAX_TICKER_POSTS = 8;
+  var INITIAL_NEWS_LIMIT = 6;
+
+  var state = {
+    threadUrl: "",
+    lastPagePath: "",
+    threadTitle: "Game Day Thread",
+    posts: [],
+    tickerIdx: 0,
+    paused: false,
+    hovered: false,
+    lastThreadPollAt: 0,
+    threadError: "",
+    newsItems: [],
+    newsGeneratedAt: "",
+    newsLoaded: false,
+    newsError: "",
+    showAllNews: false,
+    opponentKey: ""
+  };
+
+  var cycleTimer = null;
+  var pollTimer = null;
+  var observerAttached = false;
+  var renderQueued = false;
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function safeHttpUrl(raw) {
+    var s = String(raw || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function normalizeSameOriginPath(raw, basePath) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    try {
+      var origin = window.location.origin;
+      var base = basePath ? origin + (basePath.charAt(0) === "/" ? basePath : "/" + basePath) : origin + "/";
+      var parsed = new URL(s, base);
+      if (parsed.origin !== origin) return "";
+      return parsed.pathname + parsed.search;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function formatRelativeTime(ms) {
+    if (!ms || !isFinite(ms)) return "";
+    var diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (diffSec < 60) return "just now";
+    var mins = Math.floor(diffSec / 60);
+    if (mins < 60) return mins + "m ago";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + "h ago";
+    var days = Math.floor(hrs / 24);
+    if (days < 7) return days + "d ago";
+    try {
+      return new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function formatNewsDate(isoStr) {
+    if (!isoStr) return "";
+    var ms = Date.parse(isoStr);
+    if (!isFinite(ms)) return "";
+    return formatRelativeTime(ms);
+  }
+
+  function extractGameDayUrlFromDoc(doc, rawHtml) {
+    if (doc) {
+      var el = doc.getElementById("sh-fan-zone-root");
+      if (el) {
+        var attr = el.getAttribute("data-game-day-url");
+        if (attr && attr.trim()) return attr.trim();
+      }
+      var anyRoot = doc.querySelector("[data-game-day-url]");
+      if (anyRoot) {
+        var anyAttr = anyRoot.getAttribute("data-game-day-url");
+        if (anyAttr && anyAttr.trim()) return anyAttr.trim();
+      }
+    }
+    if (rawHtml) {
+      var m =
+        rawHtml.match(/id=["']sh-fan-zone-root["'][^>]*data-game-day-url=["']([^"']+)["']/i) ||
+        rawHtml.match(/data-game-day-url=["']([^"']+)["'][^>]*id=["']sh-fan-zone-root["']/i) ||
+        rawHtml.match(/SH_GAME_DAY_URL\s*=\s*["']([^"']+)["']/i);
+      if (m && m[1]) return m[1].trim();
+    }
+    return "";
+  }
+
+  function resolveThreadUrl() {
+    var local = extractGameDayUrlFromDoc(document, "");
+    if (!local && typeof window.SH_GAME_DAY_URL === "string" && window.SH_GAME_DAY_URL.trim()) {
+      local = window.SH_GAME_DAY_URL.trim();
+    }
+    if (local) {
+      var normLocal = normalizeSameOriginPath(local);
+      if (normLocal) return Promise.resolve(normLocal);
+    }
+
+    return fetch("/", { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) return "";
+        return res.text();
+      })
+      .then(function (html) {
+        if (!html) return "";
+        var doc = null;
+        try {
+          doc = new DOMParser().parseFromString(html, "text/html");
+        } catch (e) {}
+        var found = extractGameDayUrlFromDoc(doc, html);
+        return found ? normalizeSameOriginPath(found) : "";
+      })
+      .catch(function () {
+        return "";
+      });
+  }
+
+  function parseProBoardsTimestamp(postEl) {
+    var tsEl = postEl.querySelector("abbr.time[data-timestamp], abbr.o-timestamp[data-timestamp], .date abbr[data-timestamp]");
+    if (tsEl) {
+      var raw = Number(tsEl.getAttribute("data-timestamp"));
+      if (isFinite(raw) && raw > 0) {
+        return raw < 1e12 ? raw * 1000 : raw;
+      }
+    }
+    var timeEl = postEl.querySelector("time[datetime]");
+    if (timeEl) {
+      var parsed = Date.parse(timeEl.getAttribute("datetime") || "");
+      if (isFinite(parsed)) return parsed;
+    }
+    var abbrEl = postEl.querySelector("abbr.time, abbr.o-timestamp, .date abbr");
+    if (abbrEl) {
+      var textTs = Date.parse(abbrEl.getAttribute("title") || abbrEl.textContent || "");
+      if (isFinite(textTs)) return textTs;
+    }
+    return 0;
+  }
+
+  function extractSnippet(postEl) {
+    var msg =
+      postEl.querySelector(".message") ||
+      postEl.querySelector(".post-content") ||
+      postEl.querySelector("td.content article") ||
+      postEl.querySelector("article");
+    if (!msg) return "";
+    var clone = msg.cloneNode(true);
+    var garbage = clone.querySelectorAll(
+      ".quote, blockquote, .quote_header, .quote_body, .shdq-post-table-wrap, .edited_by, .signature, script, style"
+    );
+    for (var i = 0; i < garbage.length; i++) {
+      if (garbage[i].parentNode) garbage[i].parentNode.removeChild(garbage[i]);
+    }
+    var txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
+    if (txt.length > 145) {
+      txt = txt.slice(0, 142).replace(/\s+\S*$/, "") + "...";
+    }
+    return txt;
+  }
+
+  function parseThreadDoc(html, currentPath) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var titleEl = doc.querySelector(".title-bar h1, .title-bar h2, h1.thread-title, title");
+    var title = titleEl ? titleEl.textContent.replace(/\s*\|\s*SienaHoop.*$/i, "").trim() : "Game Day Thread";
+
+    var maxPage = 1;
+    var lastPageHref = "";
+    var pageLinks = doc.querySelectorAll(".ui-pagination a[href], .pagination a[href], a[href*='page=']");
+    for (var p = 0; p < pageLinks.length; p++) {
+      var a = pageLinks[p];
+      var href = a.getAttribute("href") || "";
+      var pm = href.match(/[?&]page=(\d+)/i);
+      if (pm) {
+        var pNum = parseInt(pm[1], 10);
+        if (pNum > maxPage) {
+          maxPage = pNum;
+          lastPageHref = href;
+        }
+      }
+    }
+
+    var postEls = doc.querySelectorAll("tr.item.post, tr[id^='post-'], .posts .post, div.post[id^='post-']");
+    var posts = [];
+    for (var i = 0; i < postEls.length; i++) {
+      var el = postEls[i];
+      var rawId = el.getAttribute("id") || el.getAttribute("data-id") || "";
+      var postId = rawId.replace(/^post-/, "").replace(/[^0-9]/g, "");
+      if (!postId) {
+        var anchor = el.querySelector("a[name^='post-'], a[href*='/post/']");
+        if (anchor) {
+          var mId = (anchor.getAttribute("name") || anchor.getAttribute("href") || "").match(/post[\/-](\d+)/i);
+          if (mId) postId = mId[1];
+        }
+      }
+
+      var authorEl =
+        el.querySelector(".user-link, .js-user-link, .o-user-link, .post-author a, td.left-panel a[href*='/user/']") ||
+        el.querySelector(".post-author, .user_name");
+      var author = authorEl ? authorEl.textContent.replace(/\s+/g, " ").trim() : "Fan";
+      var snippet = extractSnippet(el);
+      if (!snippet) continue;
+
+      var ts = parseProBoardsTimestamp(el);
+      var abbrText = "";
+      var abbrNode = el.querySelector("abbr.time, abbr.o-timestamp, .date abbr");
+      if (abbrNode) abbrText = abbrNode.textContent.replace(/\s+/g, " ").trim();
+
+      var postHref = postId
+        ? "/post/" + postId + "/thread"
+        : (currentPath || state.threadUrl) + (rawId ? "#" + rawId : "");
+
+      posts.push({
+        id: postId || String(i),
+        author: author,
+        snippet: snippet,
+        timeLabel: ts ? formatRelativeTime(ts) : abbrText,
+        url: postHref
+      });
+    }
+
+    return {
+      title: title,
+      maxPage: maxPage,
+      lastPagePath: lastPageHref ? normalizeSameOriginPath(lastPageHref, currentPath) : "",
+      posts: posts
+    };
+  }
+
+  function fetchThreadPosts() {
+    state.lastThreadPollAt = Date.now();
+    return resolveThreadUrl().then(function (resolvedPath) {
+      state.threadUrl = resolvedPath;
+      if (!resolvedPath) {
+        state.posts = [];
+        state.lastPagePath = "";
+        state.threadError = "";
+        renderTicker();
+        return;
+      }
+
+      return fetch(resolvedPath, { credentials: "same-origin", cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (html) {
+          var first = parseThreadDoc(html, resolvedPath);
+          state.threadTitle = first.title || "Game Day Thread";
+          if (first.maxPage > 1 && first.lastPagePath && first.lastPagePath !== resolvedPath) {
+            state.lastPagePath = first.lastPagePath;
+            return fetch(first.lastPagePath, { credentials: "same-origin", cache: "no-store" })
+              .then(function (res2) {
+                if (!res2.ok) return first;
+                return res2.text().then(function (html2) {
+                  return parseThreadDoc(html2, first.lastPagePath);
+                });
+              })
+              .catch(function () {
+                return first;
+              });
+          }
+          state.lastPagePath = resolvedPath;
+          return first;
+        })
+        .then(function (finalDoc) {
+          var list = (finalDoc.posts || []).slice(-MAX_TICKER_POSTS).reverse();
+          state.posts = list;
+          state.threadError = "";
+          if (state.tickerIdx >= list.length) state.tickerIdx = 0;
+          renderTicker();
+        })
+        .catch(function () {
+          state.threadError = "Unable to load thread posts right now.";
+          renderTicker();
+        });
+    });
+  }
+
+  function detectOpponentFromScoreboard() {
+    var sb = document.getElementById("sh-command-scoreboard");
+    if (!sb) return "";
+    var names = sb.querySelectorAll(".sh-cc-team-name");
+    for (var i = 0; i < names.length; i++) {
+      var txt = (names[i].textContent || "").trim();
+      if (txt && !/siena/i.test(txt)) {
+        return txt.toLowerCase();
+      }
+    }
+    return "";
+  }
+
+  function isOpponentMatch(item, opp) {
+    if (!opp) return false;
+    var tokens = opp
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter(function (t) {
+        return t.length >= 4 && !/^(state|university|college|saints|hawks|gaels|stags|peacocks|bobcats|jaspers|broncs|griffins|purple|red|gold|blue|great|danes)$/i.test(t);
+      });
+    if (!tokens.length) tokens = [opp];
+    var haystack = ((item.title || "") + " " + (item.snippet || "")).toLowerCase();
+    for (var i = 0; i < tokens.length; i++) {
+      if (haystack.indexOf(tokens[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function fetchNewsFeed() {
+    var bucket = Math.floor(Date.now() / 300000);
+    var url = NEWS_RAW_URL + "?t=" + bucket;
+    return fetch(url, { credentials: "omit", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        return fetch(NEWS_CDN_URL + "?t=" + bucket, { credentials: "omit", cache: "no-store" }).then(function (r2) {
+          if (!r2.ok) throw new Error("HTTP " + r2.status);
+          return r2.json();
+        });
+      })
+      .then(function (data) {
+        state.newsItems = Array.isArray(data && data.items) ? data.items : [];
+        state.newsGeneratedAt = (data && data.generatedAt) || "";
+        state.newsLoaded = true;
+        state.newsError = "";
+        renderNewsPanel();
+      })
+      .catch(function () {
+        state.newsLoaded = true;
+        state.newsError = "News feed is initializing or temporarily unavailable.";
+        renderNewsPanel();
+      });
+  }
+
+  function ensureAnchors() {
+    var root = document.getElementById("sh-command-center");
+    if (!root) return false;
+
+    if (!document.getElementById("sh-cc-thread-ticker")) {
+      var sb = document.getElementById("sh-command-scoreboard");
+      var tickerEl = document.createElement("div");
+      tickerEl.id = "sh-cc-thread-ticker";
+      tickerEl.className = "sh-cc-ticker-bar";
+      if (sb && sb.parentNode) {
+        sb.insertAdjacentElement("afterend", tickerEl);
+      } else {
+        root.appendChild(tickerEl);
+      }
+      bindTickerEvents(tickerEl);
+    }
+
+    if (!document.getElementById("sh-cc-news-panel")) {
+      var seasonSec = document.getElementById("sh-command-season-results");
+      var newsSec = document.createElement("section");
+      newsSec.id = "sh-cc-news-panel";
+      newsSec.className = "sh-cc-section";
+      newsSec.innerHTML =
+        '<div class="sh-cc-section-title sh-cc-news-header">' +
+        '  <span>BEAT COVERAGE &amp; SIENA NEWS</span>' +
+        '  <span class="sh-cc-news-meta" id="sh-cc-news-meta">Loading coverage...</span>' +
+        '</div>' +
+        '<div id="sh-cc-news-body" class="sh-cc-empty">Loading latest Siena basketball articles...</div>';
+
+      var seasonWrapper = seasonSec && seasonSec.closest ? seasonSec.closest(".sh-cc-section") : null;
+      if (seasonWrapper && seasonWrapper.parentNode) {
+        seasonWrapper.insertAdjacentElement("beforebegin", newsSec);
+      } else {
+        root.appendChild(newsSec);
+      }
+      bindNewsEvents(newsSec);
+    }
+
+    return true;
+  }
+
+  function bindTickerEvents(tickerEl) {
+    tickerEl.addEventListener("mouseenter", function () {
+      state.hovered = true;
+    });
+    tickerEl.addEventListener("mouseleave", function () {
+      state.hovered = false;
+    });
+    tickerEl.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-ticker-action]") : null;
+      if (!btn) return;
+      var action = btn.getAttribute("data-ticker-action");
+      if (action === "prev" && state.posts.length) {
+        state.tickerIdx = (state.tickerIdx - 1 + state.posts.length) % state.posts.length;
+        renderTicker();
+      } else if (action === "next" && state.posts.length) {
+        state.tickerIdx = (state.tickerIdx + 1) % state.posts.length;
+        renderTicker();
+      } else if (action === "pause") {
+        state.paused = !state.paused;
+        renderTicker();
+      } else if (action === "refresh") {
+        fetchThreadPosts();
+      }
+    });
+  }
+
+  function bindNewsEvents(newsSec) {
+    newsSec.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-news-toggle]") : null;
+      if (!btn) return;
+      state.showAllNews = !state.showAllNews;
+      renderNewsPanel();
+    });
+  }
+
+  function renderTicker() {
+    if (!ensureAnchors()) return;
+    var el = document.getElementById("sh-cc-thread-ticker");
+    if (!el) return;
+
+    var hasPosts = state.posts.length > 0;
+    var active = hasPosts ? state.posts[state.tickerIdx % state.posts.length] : null;
+    var targetThreadUrl = state.lastPagePath || state.threadUrl || "/";
+
+    var stageHtml = "";
+    if (!state.threadUrl) {
+      stageHtml =
+        '<div class="sh-cc-ticker-empty">Game Day Thread URL not configured yet in Fan Zone Root.</div>';
+    } else if (state.threadError && !hasPosts) {
+      stageHtml = '<div class="sh-cc-ticker-empty">' + esc(state.threadError) + "</div>";
+    } else if (!hasPosts) {
+      stageHtml = '<div class="sh-cc-ticker-empty">Waiting for replies in ' + esc(state.threadTitle) + "...</div>";
+    } else {
+      stageHtml =
+        '<a class="sh-cc-ticker-post" href="' +
+        esc(active.url) +
+        '">' +
+        '<span class="sh-cc-ticker-author">' +
+        esc(active.author) +
+        "</span>" +
+        (active.timeLabel ? '<span class="sh-cc-ticker-time">' + esc(active.timeLabel) + "</span>" : "") +
+        '<span class="sh-cc-ticker-snippet">' +
+        esc(active.snippet) +
+        "</span>" +
+        "</a>";
+    }
+
+    var counterHtml = hasPosts
+      ? '<span class="sh-cc-ticker-counter">' + ((state.tickerIdx % state.posts.length) + 1) + "/" + state.posts.length + "</span>"
+      : "";
+
+    el.innerHTML =
+      '<div class="sh-cc-ticker-label">' +
+      '  <span class="sh-cc-ticker-dot' + (hasPosts ? "" : " is-idle") + '"></span>' +
+      '  <span>GAME THREAD</span>' +
+      '</div>' +
+      '<div class="sh-cc-ticker-stage">' +
+      stageHtml +
+      '</div>' +
+      '<div class="sh-cc-ticker-actions">' +
+      counterHtml +
+      (hasPosts
+        ? '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="prev" title="Previous reply" aria-label="Previous reply">&lsaquo;</button>' +
+          '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="pause" title="' +
+          (state.paused ? "Resume auto-scroll" : "Pause auto-scroll") +
+          '" aria-label="Toggle auto-scroll">' +
+          (state.paused ? "&#9654;" : "&#10074;&#10074;") +
+          "</button>" +
+          '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="next" title="Next reply" aria-label="Next reply">&rsaquo;</button>'
+        : "") +
+      '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="refresh" title="Refresh thread replies" aria-label="Refresh thread replies">&#8635;</button>' +
+      (state.threadUrl
+        ? '<a class="sh-cc-ticker-join" href="' + esc(targetThreadUrl) + '">Join Thread &rarr;</a>'
+        : '<a class="sh-cc-ticker-join" href="/">Forum &rarr;</a>') +
+      '</div>';
+  }
+
+  function renderNewsPanel() {
+    if (!ensureAnchors()) return;
+    var body = document.getElementById("sh-cc-news-body");
+    var meta = document.getElementById("sh-cc-news-meta");
+    if (!body) return;
+
+    state.opponentKey = detectOpponentFromScoreboard();
+
+    if (meta) {
+      if (state.newsGeneratedAt) {
+        meta.textContent = "Updated " + formatNewsDate(state.newsGeneratedAt);
+      } else if (state.newsLoaded) {
+        meta.textContent = "RSS Digest";
+      }
+    }
+
+    if (!state.newsLoaded) {
+      body.className = "sh-cc-empty";
+      body.textContent = "Loading latest Siena basketball articles...";
+      return;
+    }
+
+    if (!state.newsItems.length) {
+      body.className = "sh-cc-empty";
+      body.textContent = state.newsError || "No recent Siena basketball articles found.";
+      return;
+    }
+
+    var sorted = state.newsItems
+      .map(function (item, idx) {
+        return {
+          item: item,
+          idx: idx,
+          matchup: isOpponentMatch(item, state.opponentKey)
+        };
+      })
+      .sort(function (a, b) {
+        if (a.matchup !== b.matchup) return a.matchup ? -1 : 1;
+        return a.idx - b.idx;
+      });
+
+    var limit = state.showAllNews ? sorted.length : Math.min(INITIAL_NEWS_LIMIT, sorted.length);
+    var cards = [];
+    for (var i = 0; i < limit; i++) {
+      var entry = sorted[i];
+      var art = entry.item;
+      var href = safeHttpUrl(art.url);
+      if (!href) continue;
+
+      var badgeHtml = entry.matchup
+        ? '<span class="sh-cc-news-tag">MATCHUP</span>'
+        : art.official
+        ? '<span class="sh-cc-news-tag is-official">OFFICIAL</span>'
+        : "";
+
+      cards.push(
+        '<article class="sh-cc-news-card' +
+          (entry.matchup ? " is-matchup" : "") +
+          '">' +
+          '  <div class="sh-cc-news-top">' +
+          '    <div class="sh-cc-news-source-wrap">' +
+          '      <span class="sh-cc-news-source">' +
+          esc(art.source || "Siena News") +
+          '</span>' +
+          badgeHtml +
+          '    </div>' +
+          '    <span class="sh-cc-news-date">' +
+          esc(formatNewsDate(art.publishedAt)) +
+          '</span>' +
+          '  </div>' +
+          '  <a class="sh-cc-news-title" href="' +
+          esc(href) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          esc(art.title) +
+          '</a>' +
+          (art.snippet ? '  <div class="sh-cc-news-snippet">' + esc(art.snippet) + '</div>' : "") +
+          '</article>'
+      );
+    }
+
+    var toggleHtml =
+      sorted.length > INITIAL_NEWS_LIMIT
+        ? '<div class="sh-cc-news-footer"><button type="button" class="sh-cc-news-toggle" data-news-toggle="1">' +
+          (state.showAllNews ? "Show fewer articles" : "Show all " + sorted.length + " articles") +
+          '</button></div>'
+        : "";
+
+    body.className = "";
+    body.innerHTML = '<div class="sh-cc-news-grid">' + cards.join("") + "</div>" + toggleHtml;
+  }
+
+  function startTimers() {
+    if (!cycleTimer) {
+      cycleTimer = window.setInterval(function () {
+        if (state.paused || state.hovered || state.posts.length <= 1) return;
+        state.tickerIdx = (state.tickerIdx + 1) % state.posts.length;
+        renderTicker();
+      }, TICKER_CYCLE_MS);
+    }
+    if (!pollTimer) {
+      pollTimer = window.setInterval(function () {
+        if (document.visibilityState === "visible") {
+          fetchThreadPosts();
+        }
+      }, THREAD_POLL_MS);
+    }
+  }
+
+  function scheduleMount() {
+    if (renderQueued) return;
+    renderQueued = true;
+    window.setTimeout(function () {
+      renderQueued = false;
+      if (!ensureAnchors()) return;
+      renderTicker();
+      renderNewsPanel();
+    }, 60);
+  }
+
+  function init() {
+    if (ensureAnchors()) {
+      renderTicker();
+      renderNewsPanel();
+      fetchThreadPosts();
+      fetchNewsFeed();
+      startTimers();
+    }
+
+    if (!observerAttached && document.body && typeof MutationObserver === "function") {
+      observerAttached = true;
+      var obs = new MutationObserver(function () {
+        var root = document.getElementById("sh-command-center");
+        if (!root) return;
+        if (!document.getElementById("sh-cc-thread-ticker") || !document.getElementById("sh-cc-news-panel")) {
+          ensureAnchors();
+          renderTicker();
+          renderNewsPanel();
+          if (!state.lastThreadPollAt) fetchThreadPosts();
+          if (!state.newsLoaded) fetchNewsFeed();
+          startTimers();
+        } else {
+          var nextOpp = detectOpponentFromScoreboard();
+          if (nextOpp && nextOpp !== state.opponentKey && state.newsLoaded) {
+            scheduleMount();
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - state.lastThreadPollAt > 20000) {
+        fetchThreadPosts();
+      }
+    });
+  }
+
+  window.SienaHoopLiveFanFeed = {
+    version: VERSION,
+    refreshTicker: fetchThreadPosts,
+    refreshNews: fetchNewsFeed,
+    _parseThreadDoc: parseThreadDoc,
+    _normalizeSameOriginPath: normalizeSameOriginPath
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
