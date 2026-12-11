@@ -76,12 +76,25 @@
       });
   }
 
+function clearPostgameHolds() {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf("sh_cc_postgame_hold_") === 0) {
+          localStorage.removeItem(k);
+        }
+      });
+    } catch (_) {}
+  }
+
   function navigateWithParams(updates) {
     var next = new URLSearchParams(window.location.search);
     Object.keys(updates).forEach(function (k) {
       if (updates[k] === "auto") {
         if (k === "sh_mode") localStorage.removeItem("sh_override_mode");
-        if (k === "sh_event") localStorage.removeItem("sh_override_event");
+        if (k === "sh_event") {
+          localStorage.removeItem("sh_override_event");
+          clearPostgameHolds();
+        }
         if (k === "sh_situation") localStorage.removeItem("sh_override_situation");
         next.delete(k);
       } else {
@@ -118,7 +131,7 @@
       '<div style="font-weight:700;">Staff Dev Mode' +
       (forcedMode ? ' · FORCED: ' + forcedMode.toUpperCase() : ' · Live Auto') +
       (activeSit ? ' · SIT: ' + activeSit.toUpperCase() : '') +
-      (gameId ? ' · Event #' + gameId : '') +
+      (gameId ? (forcedEventId ? ' · FORCED Event #' : ' · Event #') + gameId : '') +
       '</div>' +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
       modes.map(function (m) {
@@ -139,9 +152,10 @@
       btn.onclick = function () {
         var nextMode = btn.getAttribute("data-sh-mode");
         if (nextMode === "auto") {
-          navigateWithParams({ sh_mode: "auto", sh_situation: "auto" });
+          clearPostgameHolds();
+          navigateWithParams({ sh_mode: "auto", sh_situation: "auto", sh_event: "auto" });
         } else {
-          navigateWithParams({ sh_mode: nextMode });
+           navigateWithParams({ sh_mode: nextMode });
         }
       };
     });
@@ -477,10 +491,19 @@ refreshDelay = computeRefreshDelay(game);
     }
   }
 
-  function recordPostgameHold(gameId) {
+function recordPostgameHold(gameId, tipDate) {
     var id = String(gameId || "");
-    if (!id) return;
+    if (!id || hasModeOverride()) return;
+    try {
+      if (localStorage.getItem("sh_override_event")) return;
+    } catch (_) {}
     var expiresAt = Date.now() + POSTGAME_HOLD_MS;
+    var tipMs = tipDate ? new Date(tipDate).getTime() : NaN;
+    if (isFinite(tipMs)) {
+      var maxExpiry = tipMs + POSTGAME_TIPOFF_WINDOW_MS;
+      if (maxExpiry <= Date.now()) return;
+      expiresAt = Math.min(expiresAt, maxExpiry);
+    }
     if (!postgameHoldMap[id]) {
       postgameHoldMap[id] = expiresAt;
     }
@@ -621,17 +644,17 @@ refreshDelay = computeRefreshDelay(game);
           currentGame.status.type &&
           currentGame.status.type.state === "in"
         ) {
-          recordPostgameHold(latestPost.id);
+         recordPostgameHold(latestPost.id, latestPost.date);
         }
 
         var holdExpiry = getPostgameHoldExpiry(latestPost.id);
         var tipMs = latestPost.date ? new Date(latestPost.date).getTime() : NaN;
         var withinTipWindow = isFinite(tipMs) && (now - tipMs) <= POSTGAME_TIPOFF_WINDOW_MS;
+        var holdValid = Boolean(holdExpiry && holdExpiry > now && (!isFinite(tipMs) || (now - tipMs) <= POSTGAME_TIPOFF_WINDOW_MS));
 
-        if ((holdExpiry && holdExpiry > now) || withinTipWindow) {
+        if (holdValid || withinTipWindow) {
           return latestPost;
-        }
-      }
+        }      }
     }
 
     if (nextUpcoming) return nextUpcoming;
@@ -1889,8 +1912,8 @@ if (game.competitions && game.competitions[0]) {
           }
         }
       }
-      if (prevState === "in" && nextState === "post") {
-        recordPostgameHold(game.id);
+if (prevState === "in" && nextState === "post") {
+        recordPostgameHold(game.id, game.date);
         lastResultsUpdate = 0;
       }
     }
