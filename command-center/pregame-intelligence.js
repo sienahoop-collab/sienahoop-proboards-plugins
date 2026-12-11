@@ -308,78 +308,205 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
       out[key] = { siena:num(vals[0].textContent), opponent:num(vals[1].textContent) };
     });
     return out;
+  }function readDomPlayersToWatch(sienaName, opponentName) {
+    var panel = el("sh-command-players-to-watch");
+    if (!panel) return [];
+    var teams = panel.querySelectorAll(".sh-pw-team");
+    var out = [];
+    Array.prototype.forEach.call(teams, function (teamEl) {
+      var tName = text(teamEl.querySelector(".sh-pw-team-name"));
+      var firstPlayer = teamEl.querySelector(".sh-pw-player");
+      if (!firstPlayer) return;
+      var pName = text(firstPlayer.querySelector(".sh-pw-player-name"));
+      if (!pName) return;
+      var statsText = text(firstPlayer.querySelector(".sh-pw-stats"));
+      var ppgM = statsText.match(/PPG:\s*([0-9.]+)/i);
+      var rpgM = statsText.match(/RPG:\s*([0-9.]+)/i);
+      var apgM = statsText.match(/APG:\s*([0-9.]+)/i);
+      out.push({
+        isSiena: /siena/i.test(tName),
+        team: tName || (/siena/i.test(tName) ? sienaName : opponentName),
+        player: pName,
+        points: ppgM ? Number(ppgM[1]) : null,
+        rebounds: rpgM ? Number(rpgM[1]) : null,
+        assists: apgM ? Number(apgM[1]) : null
+      });
+    });
+    return out;
   }
- function currentSeasonMetrics(summary, sienaId, opponentId, isPregame) {
+
+  function currentSeasonMetrics(summary, sienaId, opponentId, isPregame) {
     var s = statsFromSummary(summary, sienaId);
     var o = statsFromSummary(summary, opponentId);
     var dom = isPregame ? seasonStatsFromDom() : {};
-   function domPick(part) {
+    function domPick(part) {
       var keys = Object.keys(dom);
       var row = keys.find(function (k) { return part.test(k); });
       return row ? dom[row] : null;
     }
-    var ppg = domPick(/points per game/), papg = domPick(/points allowed/), reb = domPick(/rebounds per game/), to = domPick(/turnovers per game/), fg = domPick(/field goal/), three = domPick(/three.point/);
+    var ppg = domPick(/points per game/), papg = domPick(/points allowed/), reb = domPick(/rebounds per game/),
+      to = domPick(/turnovers per game/), fg = domPick(/field goal/), three = domPick(/three.point/),
+      ft = domPick(/free.throw/), ast = domPick(/assists/), stl = domPick(/steals/), blk = domPick(/blocks/),
+      ortg = domPick(/offensive efficiency|ortg/), drtg = domPick(/defensive efficiency|drtg/),
+      tempo = domPick(/pace|tempo/);
     if (ppg) { s.ppg = ppg.siena; o.ppg = ppg.opponent; }
     if (papg) { s.papg = papg.siena; o.papg = papg.opponent; }
     if (reb) { s.rebounds = reb.siena; o.rebounds = reb.opponent; }
     if (to) { s.turnovers = to.siena; o.turnovers = to.opponent; }
     if (fg) { s.fg = fg.siena; o.fg = fg.opponent; }
     if (three) { s.three = three.siena; o.three = three.opponent; }
-    return { siena:s, opponent:o };
+    if (ft) { s.ft = ft.siena; o.ft = ft.opponent; }
+    if (ast) { s.assists = ast.siena; o.assists = ast.opponent; }
+    if (stl) { s.steals = stl.siena; o.steals = stl.opponent; }
+    if (blk) { s.blocks = blk.siena; o.blocks = blk.opponent; }
+    if (ortg) { s.ortg = ortg.siena; o.ortg = ortg.opponent; }
+    if (drtg) { s.drtg = drtg.siena; o.drtg = drtg.opponent; }
+    if (tempo) { s.tempo = tempo.siena; o.tempo = tempo.opponent; }
+    return { siena: s, opponent: o };
   }
+
   function sampleConfidence(games) { return Math.max(0.35, Math.min(1, (games || 0) / 12)); }
-  function makeFactor(name, category, edge, scale, weight, explanation, sienaAction, opponentCounter, recentSignal, sample) {
+
+  function makeFactor(name, category, edge, scale, weight, detail, sienaAction, opponentCounter, recentSignal, sample) {
     if (!Number.isFinite(edge)) return null;
     var confidence = sampleConfidence(sample);
     var recentMultiplier = Number.isFinite(recentSignal) ? Math.max(0.75, Math.min(1.25, 1 + recentSignal / 20)) : 1;
     var impact = Math.min(3, Math.abs(edge) / scale) * weight * confidence * recentMultiplier;
     return {
-      name:name, category:category, edge:edge, side:edge >= 0 ? "Siena" : "Opponent",
-      impact:impact, level:impact >= 0.9 ? "High impact" : impact >= 0.48 ? "Moderate impact" : "Supporting factor",
-      explanation:explanation, action:sienaAction, counter:opponentCounter
+      name: name, category: category, edge: edge, side: edge >= 0 ? "Siena" : "Opponent",
+      impact: impact, level: impact >= 0.9 ? "High impact" : impact >= 0.48 ? "Moderate impact" : "Supporting factor",
+      detail: detail, action: sienaAction, counter: opponentCounter
     };
   }
-  function buildFactors(metrics, recent) {
-    var s=metrics.siena, o=metrics.opponent, rs=recent.siena, ro=recent.opponent;
-    var factors=[];
-    var sienaOffenseVsDefense = s.ppg != null && o.papg != null ? s.ppg-o.papg : null;
-    var opponentOffenseVsDefense = o.ppg != null && s.papg != null ? o.ppg-s.papg : null;
-    var offenseEdge = sienaOffenseVsDefense != null && opponentOffenseVsDefense != null
-      ? sienaOffenseVsDefense-opponentOffenseVsDefense : null;
-    if (Number.isFinite(offenseEdge)) factors.push(makeFactor("Offensive execution","offense",offenseEdge,10,1.05,"The scoring-versus-defense matchup indicates which team is more likely to create efficient scoring opportunities.","Get into the preferred offensive action early and avoid empty possessions.","Make the opponent score over a set defense and limit transition chances.",rs.margin != null && ro.margin != null ? rs.margin-ro.margin : null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    var rebS = rs.rebounds != null ? rs.rebounds : s.rebounds;
-    var rebO = ro.rebounds != null ? ro.rebounds : o.rebounds;
-    if (rebS != null && rebO != null) factors.push(makeFactor("Rebounding and second chances","rebounding",rebS-rebO,5,1.0,"The stronger rebounding profile can create extra possessions and end the opponent's trips.","Establish inside position, pursue offensive boards selectively and finish defensive rebounds.","Box out as a unit and prevent second-chance possessions.",rs.rebounds != null && ro.rebounds != null ? rs.rebounds-ro.rebounds : null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    var toS = rs.turnovers != null ? rs.turnovers : s.turnovers;
-    var toO = ro.turnovers != null ? ro.turnovers : o.turnovers;
-    if (toS != null && toO != null) factors.push(makeFactor("Ball security","turnovers",toO-toS,3,0.95,"The team that protects the ball better can preserve possessions and reduce opponent transition chances.","Use strong spacing, clear passing angles and controlled early possessions.","Pressure the ball without sacrificing defensive position.",rs.turnovers != null && ro.turnovers != null ? ro.turnovers-rs.turnovers : null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    if (s.three != null && o.three != null) factors.push(makeFactor("Perimeter shooting","perimeter",s.three-o.three,5,0.9,"Three-point accuracy can change scoring efficiency, especially when paired with reliable perimeter defense.","Create clean catch-and-shoot opportunities and close possessions with defensive rebounds.","Run shooters off the line and contest without giving up straight-line drives.",rs.three != null && ro.three != null ? rs.three-ro.three : null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    if (s.fg != null && o.fg != null) factors.push(makeFactor("Overall shooting efficiency","shooting",s.fg-o.fg,5,0.85,"A shooting-efficiency edge can indicate more productive possessions across the game.","Prioritize quality attempts and avoid settling for contested shots.","Contest the paint and perimeter while limiting fouls.",null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    if (s.ortg != null && o.drtg != null && o.ortg != null && s.drtg != null) {
-      var effEdge=(s.ortg-o.drtg)-(o.ortg-s.drtg);
-      factors.push(makeFactor("Offensive and defensive efficiency","efficiency",effEdge,8,1.1,"The efficiency matchup compares each offense with the opposing defense rather than relying on scoring totals alone.","Create efficient half-court possessions and defend without fouling.","Force difficult attempts and disrupt the opponent's preferred actions.",null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
+
+  function buildFactors(metrics, recent, names) {
+    var sName = (names && names.siena) || "Siena";
+    var oName = (names && names.opponent) || "Opponent";
+    var s = metrics.siena || {}, o = metrics.opponent || {}, rs = recent.siena || {}, ro = recent.opponent || {};
+    var factors = [];
+    var sample = Math.min(rs.completedGames || 0, ro.completedGames || 0);
+
+    var sienaOffVsDef = s.ppg != null && o.papg != null ? s.ppg - o.papg : null;
+    var oppOffVsDef = o.ppg != null && s.papg != null ? o.ppg - s.papg : null;
+    var offenseEdge = sienaOffVsDef != null && oppOffVsDef != null ? sienaOffVsDef - oppOffVsDef : null;
+    if (Number.isFinite(offenseEdge)) {
+      var offDetail = offenseEdge >= 0
+        ? sName + " (" + fmt(s.ppg) + " PPG) faces an " + oName + " defense allowing " + fmt(o.papg) + " PPG, while " + oName + " (" + fmt(o.ppg) + " PPG) meets " + sName + "'s " + fmt(s.papg) + " PAPG."
+        : oName + " (" + fmt(o.ppg) + " PPG) carries the scoring-vs-defense edge against " + sName + " (" + fmt(s.papg) + " PAPG), compared with " + sName + " (" + fmt(s.ppg) + " PPG) vs. " + oName + " (" + fmt(o.papg) + " PAPG).";
+      factors.push(makeFactor(
+        "Scoring vs. opposing defense", "offense", offenseEdge, 10, 1.05, offDetail,
+        offenseEdge >= 0
+          ? "Attack " + oName + "'s " + fmt(o.papg) + " PAPG defense early in the clock" + (ro.papg != null ? " (allowing " + fmt(ro.papg) + " PPG over its last 5)." : ".")
+          : "Slow " + oName + "'s " + fmt(o.ppg) + " PPG attack in the half court and limit transition runouts.",
+        offenseEdge >= 0
+          ? oName + " forces " + sName + " into late-clock jumpers and slows tempo below " + fmt(s.tempo || 67) + " poss/40."
+          : sName + " exploits " + oName + "'s defensive lapses to push past " + fmt(o.papg) + " points.",
+        rs.margin != null && ro.margin != null ? rs.margin - ro.margin : null, sample
+      ));
     }
-    if (rs.margin != null && ro.margin != null) factors.push(makeFactor("Recent team form","form",rs.margin-ro.margin,8,0.7,"Last-five scoring margins show whether recent results differ from each team's season identity.","Carry forward the habits that have produced recent positive possessions.","Make the opponent prove its recent form against a new matchup.",null,Math.min(recent.siena.completedGames,recent.opponent.completedGames)));
-    var scheduleStrengthDifference = rs.opponentStrength != null && ro.opponentStrength != null
-      ? rs.opponentStrength-ro.opponentStrength : null;
-    if (scheduleStrengthDifference != null) {
-      factors.forEach(function(f){
-        var directional = (f.edge >= 0 ? 1 : -1) * scheduleStrengthDifference;
-        f.impact *= Math.max(0.9,Math.min(1.1,1+directional*0.2));
+
+    var rebS = s.rebounds != null ? s.rebounds : rs.rebounds;
+    var rebO = o.rebounds != null ? o.rebounds : ro.rebounds;
+    if (rebS != null && rebO != null) {
+      var rebEdge = rebS - rebO;
+      var rebDetail = (rebEdge >= 0 ? sName : oName) + " averages " + fmt(Math.max(rebS, rebO)) + " rebounds/G vs. " + fmt(Math.min(rebS, rebO)) + " (+" + fmt(Math.abs(rebEdge)) + " RPG edge" + (rs.rebounds != null && ro.rebounds != null ? "; last-5 glass: " + fmt(rs.rebounds) + " to " + fmt(ro.rebounds) : "") + ").";
+      factors.push(makeFactor(
+        "Rebounding and second chances", "rebounding", rebEdge, 5, 1.0, rebDetail,
+        rebEdge >= 0
+          ? "Convert the " + fmt(rebS) + "–" + fmt(rebO) + " rebounding advantage into offensive putbacks while keeping " + oName + " one-and-done."
+          : "Gang-rebound with all five defenders—losing the glass (" + fmt(rebS) + " vs. " + fmt(rebO) + ") hands " + oName + " extra trips.",
+        rebEdge >= 0
+          ? oName + " limits " + sName + " to single shots and steals defensive boards."
+          : sName + " matches " + oName + "'s physicality on the defensive glass.",
+        rs.rebounds != null && ro.rebounds != null ? rs.rebounds - ro.rebounds : null, sample
+      ));
+    }
+
+    var toS = s.turnovers != null ? s.turnovers : rs.turnovers;
+    var toO = o.turnovers != null ? o.turnovers : ro.turnovers;
+    if (toS != null && toO != null) {
+      var toEdge = toO - toS;
+      var toDetail = (toEdge >= 0 ? sName : oName) + " protects the ball better (" + sName + " " + fmt(toS) + " TO/G vs. " + oName + " " + fmt(toO) + " TO/G" + (s.steals != null && o.steals != null ? "; steals " + fmt(s.steals) + " vs. " + fmt(o.steals) : "") + ").";
+      factors.push(makeFactor(
+        "Ball security & turnover battle", "turnovers", toEdge, 3, 0.95, toDetail,
+        toEdge >= 0
+          ? "Press " + oName + "'s " + fmt(toO) + " TO/G ball-handlers into live-ball mistakes while keeping " + sName + " near " + fmt(toS) + " turnovers."
+          : "Keep spacing clean and outlets simple against " + oName + "'s pressure—trimming turnovers below " + fmt(toS) + " is critical.",
+        toEdge >= 0
+          ? oName + " cuts giveaways below " + fmt(toO) + " and wins the turnover margin."
+          : sName + " disrupts " + oName + "'s rhythm with early ball pressure.",
+        rs.turnovers != null && ro.turnovers != null ? ro.turnovers - rs.turnovers : null, sample
+      ));
+    }
+
+    if (s.three != null && o.three != null) {
+      var threeEdge = s.three - o.three;
+      var threeDetail = sName + " shoots " + fmt(s.three) + "% from three vs. " + oName + "'s " + fmt(o.three) + "% (" + signed(threeEdge) + "% gap).";
+      factors.push(makeFactor(
+        "Three-point shooting edge", "perimeter", threeEdge, 5, 0.9, threeDetail,
+        threeEdge >= 0
+          ? "Generate clean catch-and-shoot threes (" + fmt(s.three) + "% season clip) while running " + oName + " (" + fmt(o.three) + "%) off the arc."
+          : "Stay attached on closeouts against " + oName + "'s " + fmt(o.three) + "% three-point shooting and avoid uncontested kick-outs.",
+        threeEdge >= 0
+          ? oName + " closes out hard on the arc and cools " + sName + "'s perimeter spacing."
+          : sName + " stretches the defense by beating its " + fmt(s.three) + "% season three-point mark.",
+        rs.three != null && ro.three != null ? rs.three - ro.three : null, sample
+      ));
+    }
+
+    if (s.fg != null && o.fg != null) {
+      var fgEdge = s.fg - o.fg;
+      factors.push(makeFactor(
+        "Overall shooting efficiency", "shooting", fgEdge, 5, 0.85,
+        sName + " shoots " + fmt(s.fg) + "% FG vs. " + oName + "'s " + fmt(o.fg) + "% FG (" + signed(fgEdge) + "% difference).",
+        fgEdge >= 0
+          ? "Lean into high-percentage paint touches (" + fmt(s.fg) + "% FG) rather than settling early."
+          : "Contest in the lane to pull " + oName + " down from its " + fmt(o.fg) + "% FG mark without fouling.",
+        "Shot-making variance or early foul trouble flips the shooting efficiency gap.",
+        null, sample
+      ));
+    }
+
+    if (s.ortg != null && o.drtg != null && o.ortg != null && s.drtg != null) {
+      var effEdge = (s.ortg - o.drtg) - (o.ortg - s.drtg);
+      var effDetail = sName + " efficiency (" + fmt(s.ortg) + " ORtg / " + fmt(s.drtg) + " DRtg) vs. " + oName + " (" + fmt(o.ortg) + " ORtg / " + fmt(o.drtg) + " DRtg).";
+      factors.push(makeFactor(
+        "Offensive & defensive efficiency", "efficiency", effEdge, 8, 1.1, effDetail,
+        effEdge >= 0
+          ? "Play to " + sName + "'s " + fmt(s.ortg) + " ORtg efficiency against " + oName + "'s " + fmt(o.drtg) + " DRtg defense."
+          : "Disrupt " + oName + "'s " + fmt(o.ortg) + " ORtg half-court actions and protect the rim without fouling.",
+        "Whichever side holds the opposing offense under 1.00 point per possession controls the second half.",
+        null, sample
+      ));
+    }
+
+    if (rs.margin != null && ro.margin != null) {
+      var formEdge = rs.margin - ro.margin;
+      var formDetail = "Last 5 games: " + sName + " is " + (rs.record ? rs.record.wins + "-" + rs.record.losses : "") + " (" + signed(rs.margin) + " avg margin, " + fmt(rs.ppg) + " PPG) vs. " + oName + " " + (ro.record ? ro.record.wins + "-" + ro.record.losses : "") + " (" + signed(ro.margin) + " margin, " + fmt(ro.ppg) + " PPG).";
+      factors.push(makeFactor(
+        "Last-5 momentum & form", "form", formEdge, 8, 0.78, formDetail,
+        formEdge >= 0
+          ? "Carry " + sName + "'s recent " + signed(rs.margin) + " scoring margin into the opening 10 minutes."
+          : "Settle the game early against an " + oName + " squad averaging " + fmt(ro.ppg) + " PPG over its last five.",
+        "Recent five-game shooting or defensive stretches regress toward season baselines.",
+        null, sample
+      ));
+    }
+
+    var sosDiff = rs.opponentStrength != null && ro.opponentStrength != null ? rs.opponentStrength - ro.opponentStrength : null;
+    if (sosDiff != null) {
+      factors.forEach(function (f) {
+        var directional = (f.edge >= 0 ? 1 : -1) * sosDiff;
+        f.impact *= Math.max(0.9, Math.min(1.1, 1 + directional * 0.2));
         f.scheduleStrengthAdjusted = true;
       });
     }
-    return factors.filter(Boolean).sort(function(a,b){return b.impact-a.impact;});
+    return factors.filter(Boolean).sort(function (a, b) { return b.impact - a.impact; });
   }
+
   function factorText(f) {
     if (!f) return "The available statistics do not establish a clear deciding factor.";
-    var side = f.side === "Siena" ? "Siena" : "the opponent";
-    var base = f.name === "Rebounding and second chances" ? side + " has the stronger rebounding profile, which can create extra possessions and limit second chances." :
-      f.name === "Ball security" ? side + " has the ball-security edge, making possession control an important part of the matchup." :
-      f.name === "Perimeter shooting" ? side + " has the stronger perimeter shooting profile, making three-point shot quality and coverage important." :
-      f.name === "Offensive and defensive efficiency" ? side + " has the more favorable offensive-versus-defensive efficiency matchup." :
-      side + " has the more favorable " + f.name.toLowerCase() + " profile in the available data.";
-    return base.charAt(0).toUpperCase() + base.slice(1);
+    return f.detail || "Matchup comparison is pending.";
   }
   function buildRecentSummary(recent, metrics) {
     function one(label,r,season) {
