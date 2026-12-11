@@ -2724,87 +2724,116 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
       return "Not available in the current statistics.";
     }
 
-    const scoring = advantageText(
-      compare(siena, opponent, "avgPoints"),
-      `${sienaName} scores more points per game (${getValue(siena, "avgPoints")} vs. ${getValue(opponent, "avgPoints")}).`,
-      `${opponentName} scores more points per game (${getValue(opponent, "avgPoints")} vs. ${getValue(siena, "avgPoints")}).`,
-      "Both teams have the same scoring average."
-    );
+const sPpg = numberValue(getValue(siena, "avgPoints"));
+    const oPpg = numberValue(getValue(opponent, "avgPoints"));
+    const sPapg = numberValue(getValue(siena, "avgPointsAgainst"));
+    const oPapg = numberValue(getValue(opponent, "avgPointsAgainst"));
+    const sReb = numberValue(getValue(siena, "avgRebounds"));
+    const oReb = numberValue(getValue(opponent, "avgRebounds"));
+    const sFg = numberValue(getValue(siena, "fieldGoalPct"));
+    const oFg = numberValue(getValue(opponent, "fieldGoalPct"));
+    const s3 = numberValue(getValue(siena, "threePointFieldGoalPct"));
+    const o3 = numberValue(getValue(opponent, "threePointFieldGoalPct"));
+    const sTo = numberValue(getValue(siena, "avgTotalTurnovers"));
+    const oTo = numberValue(getValue(opponent, "avgTotalTurnovers"));
+    const sAst = numberValue(getValue(siena, "avgAssists"));
+    const oAst = numberValue(getValue(opponent, "avgAssists"));
+    const sStl = numberValue(getValue(siena, "avgSteals"));
+    const oStl = numberValue(getValue(opponent, "avgSteals"));
+    const sBlk = numberValue(getValue(siena, "avgBlocks"));
+    const oBlk = numberValue(getValue(opponent, "avgBlocks"));
 
+    const sNetScoring = Number.isFinite(sPpg) && Number.isFinite(sPapg) ? sPpg - sPapg : null;
+    const oNetScoring = Number.isFinite(oPpg) && Number.isFinite(oPapg) ? oPpg - oPapg : null;
+    const sMatchupDelta = Number.isFinite(sPpg) && Number.isFinite(oPapg) ? sPpg - oPapg : null;
+    const oMatchupDelta = Number.isFinite(oPpg) && Number.isFinite(sPapg) ? oPpg - sPapg : null;
+
+    let scoring = advantageText(
+      compare(siena, opponent, "avgPoints"),
+      `${sienaName} averages ${getValue(siena, "avgPoints")} PPG vs. ${opponentName}'s ${getValue(opponent, "avgPoints")} PPG (+${(sPpg - oPpg).toFixed(1)} scoring edge).`,
+      `${opponentName} averages ${getValue(opponent, "avgPoints")} PPG vs. ${sienaName}'s ${getValue(siena, "avgPoints")} PPG (+${(oPpg - sPpg).toFixed(1)} scoring edge).`,
+      `Both teams enter with identical scoring averages (${getValue(siena, "avgPoints")} PPG).`
+    );
+    if (sMatchupDelta != null && oMatchupDelta != null) {
+      scoring += ` Matchup clash: ${sienaName} (${getValue(siena, "avgPoints")} PPG) faces an ${opponentName} defense allowing ${getValue(opponent, "avgPointsAgainst")} PPG (${sMatchupDelta >= 0 ? "+" : ""}${sMatchupDelta.toFixed(1)}), while ${opponentName} faces ${sienaName}'s ${getValue(siena, "avgPointsAgainst")} PAPG (${oMatchupDelta >= 0 ? "+" : ""}${oMatchupDelta.toFixed(1)}).`;
+    }
+
+    const rebGap = Number.isFinite(sReb) && Number.isFinite(oReb) ? Math.abs(sReb - oReb).toFixed(1) : null;
     const rebounding = advantageText(
       compare(siena, opponent, "avgRebounds"),
-      `${sienaName} has the rebounding edge (${getValue(siena, "avgRebounds")} vs. ${getValue(opponent, "avgRebounds")} per game).`,
-      `${opponentName} has the rebounding edge (${getValue(opponent, "avgRebounds")} vs. ${getValue(siena, "avgRebounds")} per game).`,
-      "The teams are even in rebounds per game."
+      `${sienaName} holds a +${rebGap} RPG edge on the glass (${getValue(siena, "avgRebounds")} vs. ${getValue(opponent, "avgRebounds")}), creating extra-possession upside.`,
+      `${opponentName} holds a +${rebGap} RPG edge on the glass (${getValue(opponent, "avgRebounds")} vs. ${getValue(siena, "avgRebounds")}), putting a premium on ${sienaName} box-outs.`,
+      `Both teams are even on the boards (${getValue(siena, "avgRebounds")} RPG).`
     );
 
-    const shooting = [
-      `Field goal percentage: ${sienaName} ${getValue(siena, "fieldGoalPct")}, ${opponentName} ${getValue(opponent, "fieldGoalPct")}.`,
-      `Three-point percentage: ${sienaName} ${getValue(siena, "threePointFieldGoalPct")}, ${opponentName} ${getValue(opponent, "threePointFieldGoalPct")}.`
-    ].join(" ");
+    const shootingParts = [];
+    if (Number.isFinite(sFg) && Number.isFinite(oFg)) {
+      const fgLeader = sFg >= oFg ? sienaName : opponentName;
+      shootingParts.push(`FG%: ${sienaName} ${getValue(siena, "fieldGoalPct")} vs. ${opponentName} ${getValue(opponent, "fieldGoalPct")} (${fgLeader} +${Math.abs(sFg - oFg).toFixed(1)}%).`);
+    } else {
+      shootingParts.push(`FG%: ${sienaName} ${getValue(siena, "fieldGoalPct")}, ${opponentName} ${getValue(opponent, "fieldGoalPct")}.`);
+    }
+    if (Number.isFinite(s3) && Number.isFinite(o3)) {
+      const threeLeader = s3 >= o3 ? sienaName : opponentName;
+      shootingParts.push(`3PT%: ${sienaName} ${getValue(siena, "threePointFieldGoalPct")} vs. ${opponentName} ${getValue(opponent, "threePointFieldGoalPct")} (${threeLeader} +${Math.abs(s3 - o3).toFixed(1)}%).`);
+    }
+    if (Number.isFinite(sienaFT) && Number.isFinite(opponentFT)) {
+      shootingParts.push(`FT%: ${sienaName} ${sienaFT.toFixed(1)}% vs. ${opponentName} ${opponentFT.toFixed(1)}%.`);
+    }
+    const shooting = shootingParts.join(" ");
 
+    const toGap = Number.isFinite(sTo) && Number.isFinite(oTo) ? Math.abs(sTo - oTo).toFixed(1) : null;
+    const astContext = Number.isFinite(sAst) && Number.isFinite(oAst)
+      ? ` Ball movement: ${sienaName} ${sAst.toFixed(1)} APG vs. ${opponentName} ${oAst.toFixed(1)} APG.`
+      : "";
     const ballSecurity = advantageText(
       compare(siena, opponent, "avgTotalTurnovers"),
-      `${sienaName} averages fewer turnovers (${getValue(siena, "avgTotalTurnovers")} vs. ${getValue(opponent, "avgTotalTurnovers")}).`,
-      `${opponentName} averages fewer turnovers (${getValue(opponent, "avgTotalTurnovers")} vs. ${getValue(siena, "avgTotalTurnovers")}).`,
-      "The teams average the same number of turnovers."
+      `${sienaName} commits ${toGap} fewer turnovers per game (${getValue(siena, "avgTotalTurnovers")} vs. ${getValue(opponent, "avgTotalTurnovers")}).${astContext}`,
+      `${opponentName} commits ${toGap} fewer turnovers per game (${getValue(opponent, "avgTotalTurnovers")} vs. ${getValue(siena, "avgTotalTurnovers")}).${astContext}`,
+      `Turnovers are dead even at ${getValue(siena, "avgTotalTurnovers")} per game.${astContext}`
     );
 
-    const defense = [
-      `Points allowed: ${sienaName} ${getValue(siena, "avgPointsAgainst")}, ${opponentName} ${getValue(opponent, "avgPointsAgainst")}.`,
-      `Blocks: ${sienaName} ${getValue(siena, "avgBlocks")}, ${opponentName} ${getValue(opponent, "avgBlocks")}.`,
-      `Steals: ${sienaName} ${getValue(siena, "avgSteals")}, ${opponentName} ${getValue(opponent, "avgSteals")}.`
-    ].join(" ");
+    const defEdgeText = Number.isFinite(sPapg) && Number.isFinite(oPapg)
+      ? (sPapg <= oPapg
+        ? `${sienaName} allows ${(oPapg - sPapg).toFixed(1)} fewer PPG (${getValue(siena, "avgPointsAgainst")} vs. ${getValue(opponent, "avgPointsAgainst")}).`
+        : `${opponentName} allows ${(sPapg - oPapg).toFixed(1)} fewer PPG (${getValue(opponent, "avgPointsAgainst")} vs. ${getValue(siena, "avgPointsAgainst")}).`)
+      : `Points allowed: ${sienaName} ${getValue(siena, "avgPointsAgainst")}, ${opponentName} ${getValue(opponent, "avgPointsAgainst")}.`;
+    const disruptionText = Number.isFinite(sStl) && Number.isFinite(oStl) && Number.isFinite(sBlk) && Number.isFinite(oBlk)
+      ? ` Disruption: ${sienaName} ${sStl.toFixed(1)} STL / ${sBlk.toFixed(1)} BLK vs. ${opponentName} ${oStl.toFixed(1)} STL / ${oBlk.toFixed(1)} BLK.`
+      : ` Blocks: ${sienaName} ${getValue(siena, "avgBlocks")}, ${opponentName} ${getValue(opponent, "avgBlocks")}. Steals: ${sienaName} ${getValue(siena, "avgSteals")}, ${opponentName} ${getValue(opponent, "avgSteals")}.`;
+    const defense = defEdgeText + disruptionText;
 
     /* Offensive and defensive efficiency comparison. */
-    const sienaORtg = numberValue(
-      sienaAdvanced?.OffensiveRating
-    );
+    const sienaORtg = numberValue(sienaAdvanced?.OffensiveRating);
+    const opponentORtg = numberValue(opponentAdvanced?.OffensiveRating);
+    const sienaDRtg = numberValue(sienaAdvanced?.DefensiveRating);
+    const opponentDRtg = numberValue(opponentAdvanced?.DefensiveRating);
 
-    const opponentORtg = numberValue(
-      opponentAdvanced?.OffensiveRating
-    );
-
-    const sienaDRtg = numberValue(
-      sienaAdvanced?.DefensiveRating
-    );
-
-    const opponentDRtg = numberValue(
-      opponentAdvanced?.DefensiveRating
-    );
-
-    const offenseResult = compareValues(
-      sienaORtg,
-      opponentORtg,
-      "OffensiveRating"
-    );
-
-    const defenseResult = compareValues(
-      sienaDRtg,
-      opponentDRtg,
-      "DefensiveRating"
-    );
+    const offenseResult = compareValues(sienaORtg, opponentORtg, "OffensiveRating");
+    const defenseResult = compareValues(sienaDRtg, opponentDRtg, "DefensiveRating");
 
     const efficiencyParts = [];
-
     efficiencyParts.push(
       advantageText(
         offenseResult,
-        `${sienaName} has the better offensive efficiency (ORtg ${formatAdvanced(sienaAdvanced, "OffensiveRating")} vs. ${formatAdvanced(opponentAdvanced, "OffensiveRating")}).`,
-        `${opponentName} has the better offensive efficiency (ORtg ${formatAdvanced(opponentAdvanced, "OffensiveRating")} vs. ${formatAdvanced(sienaAdvanced, "OffensiveRating")}).`,
-        "The teams have matching offensive efficiency ratings."
+        `${sienaName} holds the offensive efficiency edge (ORtg ${formatAdvanced(sienaAdvanced, "OffensiveRating")} vs. ${formatAdvanced(opponentAdvanced, "OffensiveRating")}).`,
+        `${opponentName} holds the offensive efficiency edge (ORtg ${formatAdvanced(opponentAdvanced, "OffensiveRating")} vs. ${formatAdvanced(sienaAdvanced, "OffensiveRating")}).`,
+        "Matching offensive efficiency ratings."
       )
     );
-
     efficiencyParts.push(
       advantageText(
         defenseResult,
-        `${sienaName} has the better defensive efficiency (DRtg ${formatAdvanced(sienaAdvanced, "DefensiveRating")} vs. ${formatAdvanced(opponentAdvanced, "DefensiveRating")}).`,
-        `${opponentName} has the better defensive efficiency (DRtg ${formatAdvanced(opponentAdvanced, "DefensiveRating")} vs. ${formatAdvanced(sienaAdvanced, "DefensiveRating")}).`,
-        "The teams have matching defensive efficiency ratings."
+        `${sienaName} holds the defensive efficiency edge (DRtg ${formatAdvanced(sienaAdvanced, "DefensiveRating")} vs. ${formatAdvanced(opponentAdvanced, "DefensiveRating")}).`,
+        `${opponentName} holds the defensive efficiency edge (DRtg ${formatAdvanced(opponentAdvanced, "DefensiveRating")} vs. ${formatAdvanced(sienaAdvanced, "DefensiveRating")}).`,
+        "Matching defensive efficiency ratings."
       )
     );
-
+    if (Number.isFinite(sienaORtg) && Number.isFinite(sienaDRtg) && Number.isFinite(opponentORtg) && Number.isFinite(opponentDRtg)) {
+      const sNetEff = sienaORtg - sienaDRtg;
+      const oNetEff = opponentORtg - opponentDRtg;
+      efficiencyParts.push(`Net efficiency: ${sienaName} ${sNetEff >= 0 ? "+" : ""}${sNetEff.toFixed(1)} vs. ${opponentName} ${oNetEff >= 0 ? "+" : ""}${oNetEff.toFixed(1)}.`);
+    }
     const efficiency = efficiencyParts.join(" ");
 
     /* Pace is contextual, not a win/loss category. */
@@ -2812,62 +2841,28 @@ const allTableRows = tableRows.concat(advancedRows, streakRow);
     const opponentTempo = numberValue(opponentAdvanced?.Tempo);
 
     let pace = "Pace information is not available from the Advanced Stats feed.";
-
-    if (
-      Number.isFinite(sienaTempo) &&
-      Number.isFinite(opponentTempo)
-    ) {
+    if (Number.isFinite(sienaTempo) && Number.isFinite(opponentTempo)) {
       const difference = Math.abs(sienaTempo - opponentTempo);
-
-      if (difference < 0.5) {
-        pace = `The teams play at a similar pace: ${sienaName} ${formatAdvanced(sienaAdvanced, "Tempo")} and ${opponentName} ${formatAdvanced(opponentAdvanced, "Tempo")} possessions per 40 minutes.`;
+      const avgTempo = ((sienaTempo + opponentTempo) / 2).toFixed(1);
+      if (difference < 0.8) {
+        pace = `Similar preferred tempo (${sienaName} ${formatAdvanced(sienaAdvanced, "Tempo")} vs. ${opponentName} ${formatAdvanced(opponentAdvanced, "Tempo")} poss/40), pointing toward ~${avgTempo} possessions.`;
       } else if (sienaTempo > opponentTempo) {
-        pace = `${sienaName} plays at a faster pace (${formatAdvanced(sienaAdvanced, "Tempo")} vs. ${formatAdvanced(opponentAdvanced, "Tempo")} possessions per 40 minutes). The tempo of this game could be an important factor.`;
+        pace = `${sienaName} plays faster (${formatAdvanced(sienaAdvanced, "Tempo")} vs. ${formatAdvanced(opponentAdvanced, "Tempo")} poss/40). Expect a ~${avgTempo}-possession clash depending on who dictates tempo.`;
       } else {
-        pace = `${opponentName} plays at a faster pace (${formatAdvanced(opponentAdvanced, "Tempo")} vs. ${formatAdvanced(sienaAdvanced, "Tempo")} possessions per 40 minutes). Siena's ability to control the tempo could be important.`;
+        pace = `${opponentName} prefers a faster tempo (${formatAdvanced(opponentAdvanced, "Tempo")} vs. ${formatAdvanced(sienaAdvanced, "Tempo")} poss/40). ${sienaName}'s half-court control will steer a ~${avgTempo}-possession game.`;
       }
     }
 
-    /*
-     * Build a more useful verdict:
-     * - where Siena holds statistical advantages
-     * - where the opponent has an edge
-     * - what the efficiency and pace numbers suggest
-     */
-    const topSiena = sienaEdges
-      .slice(0, 4)
-      .map(item => item.label.toLowerCase());
+    const topSiena = sienaEdges.slice(0, 4).map(item => `${item.label.toLowerCase()} (${item.left} vs. ${item.right})`);
+    const topOpponent = opponentEdges.slice(0, 4).map(item => `${item.label.toLowerCase()} (${item.right} vs. ${item.left})`);
 
-    const topOpponent = opponentEdges
-      .slice(0, 4)
-      .map(item => item.label.toLowerCase());
-
-    let verdict = "";
-
+    let verdict = `${sienaName} leads ${sienaEdges.length} compared categories to ${opponentName}'s ${opponentEdges.length}${sNetScoring != null && oNetScoring != null ? ` (net scoring margin: ${sienaName} ${sNetScoring >= 0 ? "+" : ""}${sNetScoring.toFixed(1)} vs. ${opponentName} ${oNetScoring >= 0 ? "+" : ""}${oNetScoring.toFixed(1)})` : ""}. `;
     if (topSiena.length) {
-      verdict += `${sienaName}'s statistical strengths include ${topSiena.join(", ")}. `;
-    } else {
-      verdict += `The available numbers do not show a clear statistical advantage for ${sienaName}. `;
+      verdict += `${sienaName}'s clearest edges: ${topSiena.join("; ")}. `;
     }
-
     if (topOpponent.length) {
-      verdict += `${sienaName} will need to be especially aware of ${opponentName}'s advantages in ${topOpponent.join(", ")}. `;
-    } else {
-      verdict += `The available comparisons do not reveal a clear statistical advantage for ${opponentName}. `;
+      verdict += `Primary threats from ${opponentName}: ${topOpponent.join("; ")}. `;
     }
-
-    if (
-      offenseResult === "siena" ||
-      defenseResult === "siena"
-    ) {
-      verdict += `${sienaName}'s efficiency numbers provide an encouraging part of the matchup. `;
-    } else if (
-      offenseResult === "opponent" ||
-      defenseResult === "opponent"
-    ) {
-      verdict += `${opponentName}'s efficiency numbers identify an area Siena must address. `;
-    }
-
     verdict += pace;
 
     const breakdown = `
