@@ -727,8 +727,10 @@
                 });
             }
             if (haRows.length) parts.push(buildBBTable(["Split", "Record", "Averages"], haRows, "cc"));
-        } else if (config.kind === "pregame-suite") {
-            var suiteCards = panel.querySelectorAll(".sh-pi-suite-card");
+} else if (config.kind === "pregame-suite") {
+         var suiteHeadEl = panel.querySelector(".sh-pi-suite-header > div");
+         if (suiteHeadEl) title = nodeText(suiteHeadEl) || title;
+         var suiteCards = panel.querySelectorAll(".sh-pi-suite-card");
             for (var scI = 0; scI < suiteCards.length; scI++) {
                 var suiteRes = extractSuiteCardBB(suiteCards[scI]);
                 if (suiteRes.body) {
@@ -1186,7 +1188,7 @@
         }
 
         // 10. Pregame Intelligence Suite sub-panels (Factors, Verdict, Predictor)
-        var suiteCards = root.querySelectorAll("#sh-pregame-intelligence-suite .sh-pi-suite-card");
+        var suiteCards = root.querySelectorAll("#sh-pregame-intelligence-suite:not(.sh-pi-is-postgame) .sh-pi-suite-card");
         for (var sc = 0; sc < suiteCards.length; sc++) {
             (function (card) {
                 if (card.querySelector("." + SUB_BUTTON_CLASS)) return;
