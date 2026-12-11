@@ -2876,10 +2876,24 @@ const sPpg = numberValue(getValue(siena, "avgPoints"));
       }
     }
 
-    const topSiena = sienaEdges.slice(0, 4).map(item => `${item.label.toLowerCase()} (${item.left} vs. ${item.right})`);
+   const topSiena = sienaEdges.slice(0, 4).map(item => `${item.label.toLowerCase()} (${item.left} vs. ${item.right})`);
     const topOpponent = opponentEdges.slice(0, 4).map(item => `${item.label.toLowerCase()} (${item.right} vs. ${item.left})`);
 
+    const styleNotes = [];
+    if (Number.isFinite(s3) && Number.isFinite(o3) && Math.abs(s3 - o3) >= 2.5) {
+      styleNotes.push(s3 > o3 ? `${sienaName} holds a +${(s3 - o3).toFixed(1)}% 3PT edge` : `${opponentName} carries a +${(o3 - s3).toFixed(1)}% 3PT perimeter edge`);
+    }
+    if (Number.isFinite(sReb) && Number.isFinite(oReb) && Math.abs(sReb - oReb) >= 2.5) {
+      styleNotes.push(sReb > oReb ? `${sienaName} owns a +${(sReb - oReb).toFixed(1)} RPG glass advantage` : `${opponentName} owns a +${(oReb - sReb).toFixed(1)} RPG glass edge`);
+    }
+    if (Number.isFinite(sTo) && Number.isFinite(oTo) && Math.abs(sTo - oTo) >= 1.5) {
+      styleNotes.push(sTo < oTo ? `${sienaName} protects the ball better (${sTo.toFixed(1)} vs. ${oTo.toFixed(1)} TO/G)` : `${opponentName} commits fewer turnovers (${oTo.toFixed(1)} vs. ${sTo.toFixed(1)} TO/G)`);
+    }
+
     let verdict = `${sienaName} leads ${sienaEdges.length} compared categories to ${opponentName}'s ${opponentEdges.length}${sNetScoring != null && oNetScoring != null ? ` (net scoring margin: ${sienaName} ${sNetScoring >= 0 ? "+" : ""}${sNetScoring.toFixed(1)} vs. ${opponentName} ${oNetScoring >= 0 ? "+" : ""}${oNetScoring.toFixed(1)})` : ""}. `;
+    if (styleNotes.length) {
+      verdict += `Biggest stylistic gaps: ${styleNotes.join("; ")}. `;
+    }
     if (topSiena.length) {
       verdict += `${sienaName}'s clearest edges: ${topSiena.join("; ")}. `;
     }
@@ -2887,7 +2901,6 @@ const sPpg = numberValue(getValue(siena, "avgPoints"));
       verdict += `Primary threats from ${opponentName}: ${topOpponent.join("; ")}. `;
     }
     verdict += pace;
-
     const breakdown = `
       <div class="sh-breakdown">
         <div class="sh-stat-title">MATCHUP BREAKDOWN</div>
