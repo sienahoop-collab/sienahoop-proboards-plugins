@@ -864,8 +864,6 @@
                     '</div>' +
                     '<div class="metro-player-stat">' +
                     '<strong>' + this.escape(formatted) + '</strong>' +
-                    (item.rank && item.rank !== "-" ?
-                        '<span>Rank ' + this.escape(item.rank) + '</span>' : '') +
                     '</div>' +
                     '</div>';
             }
