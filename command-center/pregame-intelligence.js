@@ -165,6 +165,30 @@ if (window.SienaHoopPregameSuite &&
       .sort(function (a,b) { return new Date(b.date)-new Date(a.date); });
   }
 
+function summarizeSiteSplit(list) {
+    var arr = Array.isArray(list) ? list : [];
+    var wins = arr.filter(function (g) { return g.won; }).length;
+    return {
+      games: arr.length,
+      wins: wins,
+      losses: arr.length - wins,
+      ppg: avg(arr.map(function (g) { return g.score; })),
+      papg: avg(arr.map(function (g) { return g.against; })),
+      margin: avg(arr.map(function (g) { return g.margin; }))
+    };
+  }
+
+  function computeStreak(allCompleted) {
+    if (!allCompleted || !allCompleted.length) return "";
+    var firstWon = allCompleted[0].won;
+    var count = 0;
+    for (var i = 0; i < allCompleted.length; i++) {
+      if (allCompleted[i].won === firstWon) count++;
+      else break;
+    }
+    return (firstWon ? "W" : "L") + count;
+  }
+
 async function getRecentTeam(id, cutoffDate) {
     var schedule = await cacheFetch("schedule:"+id, scheduleUrl(id));
     var cutoff = easternDateKey(cutoffDate);
@@ -172,7 +196,7 @@ async function getRecentTeam(id, cutoffDate) {
       return !cutoff || easternDateKey(g.date) < cutoff;
     });
     var games = allCompleted.slice(0,5);
-  
+
     var detailed = await Promise.all(games.map(async function (g) {
       try {
         var summary = await cacheFetch("summary:"+g.id, summaryUrl(g.id));
@@ -184,16 +208,27 @@ async function getRecentTeam(id, cutoffDate) {
     }));
 
     var ownStats = detailed.map(function (g) { return g.gameStats; });
+    var seasonHomeList = allCompleted.filter(function (g) { return g.homeAway === "home"; });
+    var seasonAwayList = allCompleted.filter(function (g) { return g.homeAway === "away"; });
 
     return {
       teamId:String(id),
       games:detailed,
+      allGames:allCompleted.map(function (g) {
+        return {
+          id: g.id, date: g.date, opponentId: g.opponentId, opponent: g.opponent,
+          score: g.score, against: g.against, margin: g.margin, won: g.won, homeAway: g.homeAway
+        };
+      }),
       completedGames:allCompleted.length,
+      streak:computeStreak(allCompleted),
 
       seasonPpg:avg(allCompleted.map(function (g) { return g.score; })),
       seasonPapg:avg(allCompleted.map(function (g) { return g.against; })),
       seasonMargin:avg(allCompleted.map(function (g) { return g.margin; })),
       seasonGames:allCompleted.length,
+      seasonHome:summarizeSiteSplit(seasonHomeList),
+      seasonAway:summarizeSiteSplit(seasonAwayList),
 
       record:{
         wins:detailed.filter(function (g) { return g.won; }).length,
@@ -210,9 +245,7 @@ async function getRecentTeam(id, cutoffDate) {
       away:detailed.filter(function (g) { return g.homeAway === "away"; }),
       opponentStrength:avg(detailed.map(function(g){return g.opponentWinPct;}))
     };
-  }
-
-  
+  } 
 
 function easternDateKey(value) {
   if (!value) return "";
@@ -308,31 +341,186 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
       out[key] = { siena:num(vals[0].textContent), opponent:num(vals[1].textContent) };
     });
     return out;
-  }function readDomPlayersToWatch(sienaName, opponentName) {
+}
+
+  function readDomPlayersToWatch(sienaName, opponentName) {
     var panel = el("sh-command-players-to-watch");
     if (!panel) return [];
     var teams = panel.querySelectorAll(".sh-pw-team");
     var out = [];
     Array.prototype.forEach.call(teams, function (teamEl) {
       var tName = text(teamEl.querySelector(".sh-pw-team-name"));
-      var firstPlayer = teamEl.querySelector(".sh-pw-player");
-      if (!firstPlayer) return;
-      var pName = text(firstPlayer.querySelector(".sh-pw-player-name"));
-      if (!pName) return;
-      var statsText = text(firstPlayer.querySelector(".sh-pw-stats"));
-      var ppgM = statsText.match(/PPG:\s*([0-9.]+)/i);
-      var rpgM = statsText.match(/RPG:\s*([0-9.]+)/i);
-      var apgM = statsText.match(/APG:\s*([0-9.]+)/i);
-      out.push({
-        isSiena: /siena/i.test(tName),
-        team: tName || (/siena/i.test(tName) ? sienaName : opponentName),
-        player: pName,
-        points: ppgM ? Number(ppgM[1]) : null,
-        rebounds: rpgM ? Number(rpgM[1]) : null,
-        assists: apgM ? Number(apgM[1]) : null
+      var isSienaTeam = /siena/i.test(tName);
+      var rows = teamEl.querySelectorAll(".sh-pw-player");
+      Array.prototype.forEach.call(rows, function (playerEl) {
+        var pName = text(playerEl.querySelector(".sh-pw-player-name"));
+        if (!pName) return;
+        var posEl = playerEl.querySelector(".sh-pw-position");
+        var statsText = text(playerEl.querySelector(".sh-pw-stats"));
+        var ppgM = statsText.match(/PPG:\s*([0-9.]+)/i);
+        var rpgM = statsText.match(/RPG:\s*([0-9.]+)/i);
+        var apgM = statsText.match(/APG:\s*([0-9.]+)/i);
+        out.push({
+          isSiena: isSienaTeam,
+          team: tName || (isSienaTeam ? sienaName : opponentName),
+          player: pName,
+          position: posEl ? text(posEl) : "",
+          points: ppgM ? Number(ppgM[1]) : null,
+          rebounds: rpgM ? Number(rpgM[1]) : null,
+          assists: apgM ? Number(apgM[1]) : null
+        });
       });
     });
     return out;
+  }
+
+  function buildScoutingRoles(playerLeaders, sienaId) {
+    var sienaPlayers = [];
+    var oppPlayers = [];
+    (playerLeaders || []).forEach(function (p) {
+      if (p.isSiena || String(p.teamId || "") === String(sienaId)) sienaPlayers.push(p);
+      else oppPlayers.push(p);
+    });
+    function pickRoles(list) {
+      if (!list.length) return { scorer: null, rebounder: null, playmaker: null };
+      var byPts = list.slice().sort(function (a, b) { return (b.points || 0) - (a.points || 0); });
+      var scorer = byPts[0] || null;
+      var byReb = list.slice().sort(function (a, b) { return (b.rebounds || 0) - (a.rebounds || 0); });
+      var altReb = byReb.find(function (p) { return scorer && p.player !== scorer.player && (p.rebounds || 0) >= 3.5; });
+      var rebounder = altReb || ((byReb[0] && byReb[0].rebounds != null) ? byReb[0] : null);
+      var byAst = list.slice().sort(function (a, b) { return (b.assists || 0) - (a.assists || 0); });
+      var altAst = byAst.find(function (p) { return scorer && p.player !== scorer.player && (p.assists || 0) >= 2.0; });
+      var playmaker = altAst || ((byAst[0] && byAst[0].assists != null) ? byAst[0] : null);
+      return { scorer: scorer, rebounder: rebounder, playmaker: playmaker };
+    }
+    return { siena: pickRoles(sienaPlayers), opponent: pickRoles(oppPlayers) };
+  }
+
+  function readDomFourFactors() {
+    var tbl = document.querySelector("#sh-command-stat-comparison .sh-stat-ff-table");
+    if (!tbl) return null;
+    var rows = tbl.querySelectorAll("tbody tr");
+    var s = {}, o = {};
+    Array.prototype.forEach.call(rows, function (tr) {
+      var cells = tr.querySelectorAll("td");
+      if (cells.length < 3) return;
+      var label = text(cells[0]).toLowerCase();
+      var sv = num(cells[1].textContent);
+      var ov = num(cells[2].textContent);
+      if (/efg/.test(label)) { s.efg = sv; o.efg = ov; }
+      else if (/tov/.test(label)) { s.tovPct = sv; o.tovPct = ov; }
+      else if (/off\. rebounds/.test(label)) { s.orebAvg = sv; o.orebAvg = ov; }
+      else if (/free throw rate/.test(label)) { s.ftr = sv; o.ftr = ov; }
+      else if (/3pt shot rate/.test(label)) { s.threeRate = sv; o.threeRate = ov; }
+      else if (/2-point/.test(label)) { s.twoPct = sv; o.twoPct = ov; }
+    });
+    return (Object.keys(s).length || Object.keys(o).length) ? { siena: s, opponent: o } : null;
+  }
+
+  function classifyStyle(m, ff, teamNameLabel) {
+    m = m || {};
+    ff = ff || {};
+    var threeRate = ff.threeRate;
+    var ftr = ff.ftr;
+    var oreb = ff.orebAvg != null ? ff.orebAvg : m.offensiveRebounds;
+    var tempo = m.tempo;
+    var traits = [];
+    var primary = "balanced";
+    var tag = "Balanced Half-Court";
+    var attackHeader = "ATTACK " + String(teamNameLabel || "OPPONENT").toUpperCase() + "'S DEFENSE";
+    var defendHeader = "STOP " + String(teamNameLabel || "OPPONENT").toUpperCase() + "'S PRIMARY ACTION";
+
+    if ((threeRate != null && threeRate >= 37) || (m.three != null && m.three >= 35.5)) {
+      primary = "perimeter";
+      tag = "Perimeter-Oriented (" + (threeRate != null ? fmt(threeRate) + "% 3PA rate" : fmt(m.three) + "% 3PT") + ")";
+      defendHeader = "RUN " + String(teamNameLabel || "OPPONENT").toUpperCase() + " OFF THE 3PT ARC";
+      traits.push("lives from deep (" + (threeRate != null ? fmt(threeRate) + "% of shots are 3s, " : "") + fmt(m.three) + "% 3PT)");
+    }
+    if (ftr != null && ftr >= 34) {
+      if (primary === "balanced") {
+        primary = "foul";
+        tag = "Rim & Free-Throw Attack (" + fmt(ftr) + "% FTR)";
+        defendHeader = "PROTECT THE PAINT WITHOUT FOULING";
+      }
+      traits.push("pressures the rim and foul line (" + fmt(ftr) + " FTA per 100 FGA)");
+    }
+    if ((oreb != null && oreb >= 10.5) || (m.rebounds != null && m.rebounds >= 37)) {
+      if (primary === "balanced") {
+        primary = "glass";
+        tag = "Glass & Second-Chance Team (" + fmt(oreb != null ? oreb : m.rebounds) + (oreb != null ? " OREB/G" : " RPG") + ")";
+        defendHeader = "SEAL THE DEFENSIVE GLASS FIRST";
+      }
+      traits.push("crashes the offensive glass (" + (oreb != null ? fmt(oreb) + " OREB/G" : fmt(m.rebounds) + " RPG") + ")");
+    }
+    if (m.steals != null && m.steals >= 7.5) {
+      if (primary === "balanced") {
+        primary = "pressure";
+        tag = "Ball-Pressure Defense (" + fmt(m.steals) + " STL/G)";
+      }
+      traits.push("forces live-ball takeaways (" + fmt(m.steals) + " STL/G)");
+    }
+    if (tempo != null && tempo >= 70.5) {
+      traits.push("pushes an up-tempo pace (" + fmt(tempo) + " poss/40)");
+      if (primary === "balanced") tag = "Up-Tempo Transition (" + fmt(tempo) + " poss/40)";
+    } else if (tempo != null && tempo <= 65.5) {
+      traits.push("grinds possessions in the half court (" + fmt(tempo) + " poss/40)");
+      if (primary === "balanced") tag = "Half-Court Grinder (" + fmt(tempo) + " poss/40)";
+    }
+    if (m.papg != null && m.papg >= 74) {
+      attackHeader = "EXPLOIT " + String(teamNameLabel || "OPPONENT").toUpperCase() + "'S " + fmt(m.papg) + " PAPG DEFENSE";
+    } else if (m.papg != null && m.papg <= 67) {
+      attackHeader = "EXECUTE AGAINST " + String(teamNameLabel || "OPPONENT").toUpperCase() + "'S HALF-COURT WALL";
+    }
+    return {
+      primary: primary,
+      tag: tag,
+      traits: traits,
+      attackHeader: attackHeader,
+      defendHeader: defendHeader
+    };
+  }
+
+  function buildCommonOpponents(sGames, oGames) {
+    var sMap = Object.create(null);
+    (sGames || []).forEach(function (g) {
+      if (!g || !g.opponentId) return;
+      if (!sMap[g.opponentId]) sMap[g.opponentId] = [];
+      sMap[g.opponentId].push(g);
+    });
+    var shared = [];
+    var seen = Object.create(null);
+    (oGames || []).forEach(function (og) {
+      if (!og || !og.opponentId || !sMap[og.opponentId] || seen[og.opponentId]) return;
+      seen[og.opponentId] = true;
+      var sg = sMap[og.opponentId][0];
+      shared.push({
+        opponentId: og.opponentId,
+        opponent: sg.opponent || og.opponent || "Common Opponent",
+        sienaGame: sg,
+        oppGame: og,
+        netDiff: sg.margin - og.margin
+      });
+    });
+    return shared.slice(0, 3);
+  }
+
+  function buildVenueAngle(homeAway, recent, sName, oName) {
+    var rs = (recent && recent.siena) || {};
+    var ro = (recent && recent.opponent) || {};
+    var sSite = homeAway === "home" ? rs.seasonHome : (homeAway === "away" ? rs.seasonAway : null);
+    var oSite = homeAway === "home" ? ro.seasonAway : (homeAway === "away" ? ro.seasonHome : null);
+    var sSiteLabel = homeAway === "home" ? "at home" : "on the road";
+    var oSiteLabel = homeAway === "home" ? "on the road" : "at home";
+    if (!sSite || !oSite || sSite.games < 2 || oSite.games < 2) return null;
+    var edge = (sSite.margin != null && oSite.margin != null) ? (sSite.margin - oSite.margin) : null;
+    return {
+      edge: edge,
+      sSite: sSite,
+      oSite: oSite,
+      sSiteLabel: sSiteLabel,
+      oSiteLabel: oSiteLabel,
+      summary: sName + " is " + sSite.wins + "-" + sSite.losses + " " + sSiteLabel + " (" + fmt(sSite.ppg) + " PPG / " + fmt(sSite.papg) + " PAPG), while " + oName + " is " + oSite.wins + "-" + oSite.losses + " " + oSiteLabel + " (" + fmt(oSite.ppg) + " PPG / " + fmt(oSite.papg) + " PAPG)."
+    };
   }
 
   function currentSeasonMetrics(summary, sienaId, opponentId, isPregame) {
@@ -379,45 +567,43 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
     };
   }
 
-  function buildFactors(metrics, recent, names) {
+  function buildFactors(metrics, recent, names, fourFactors, venueAngle) {
     var sName = (names && names.siena) || "Siena";
     var oName = (names && names.opponent) || "Opponent";
     var s = metrics.siena || {}, o = metrics.opponent || {}, rs = recent.siena || {}, ro = recent.opponent || {};
+    var ffS = (fourFactors && fourFactors.siena) || {}, ffO = (fourFactors && fourFactors.opponent) || {};
     var factors = [];
     var sample = Math.min(rs.completedGames || 0, ro.completedGames || 0);
 
     var sienaOffVsDef = s.ppg != null && o.papg != null ? s.ppg - o.papg : null;
     var oppOffVsDef = o.ppg != null && s.papg != null ? o.ppg - s.papg : null;
-    var offenseEdge = sienaOffVsDef != null && oppOffVsDef != null ? sienaOffVsDef - oppOffVsDef : null;
-    if (Number.isFinite(offenseEdge)) {
-      var offDetail = offenseEdge >= 0
-        ? sName + " (" + fmt(s.ppg) + " PPG) faces an " + oName + " defense allowing " + fmt(o.papg) + " PPG, while " + oName + " (" + fmt(o.ppg) + " PPG) meets " + sName + "'s " + fmt(s.papg) + " PAPG."
-        : oName + " (" + fmt(o.ppg) + " PPG) carries the scoring-vs-defense edge against " + sName + " (" + fmt(s.papg) + " PAPG), compared with " + sName + " (" + fmt(s.ppg) + " PPG) vs. " + oName + " (" + fmt(o.papg) + " PAPG).";
+    if (sienaOffVsDef != null && oppOffVsDef != null) {
+      var netOffDef = sienaOffVsDef - oppOffVsDef;
+      var scoringDetail = sName + " (" + fmt(s.ppg) + " PPG vs. " + oName + "'s " + fmt(o.papg) + " PAPG defense) against " + oName + " (" + fmt(o.ppg) + " PPG vs. " + sName + "'s " + fmt(s.papg) + " PAPG).";
       factors.push(makeFactor(
-        "Scoring vs. opposing defense", "offense", offenseEdge, 10, 1.05, offDetail,
-        offenseEdge >= 0
-          ? "Attack " + oName + "'s " + fmt(o.papg) + " PAPG defense early in the clock" + (ro.papg != null ? " (allowing " + fmt(ro.papg) + " PPG over its last 5)." : ".")
-          : "Slow " + oName + "'s " + fmt(o.ppg) + " PPG attack in the half court and limit transition runouts.",
-        offenseEdge >= 0
-          ? oName + " forces " + sName + " into late-clock jumpers and slows tempo below " + fmt(s.tempo || 67) + " poss/40."
-          : sName + " exploits " + oName + "'s defensive lapses to push past " + fmt(o.papg) + " points.",
-        rs.margin != null && ro.margin != null ? rs.margin - ro.margin : null, sample
+        "Scoring vs. opposing defense", "offense", netOffDef, 8, 1.05, scoringDetail,
+        netOffDef >= 0
+          ? "Attack " + oName + "'s " + fmt(o.papg) + " PAPG defense early before its half-court shell settles."
+          : "Slow " + oName + "'s " + fmt(o.ppg) + " PPG attack and force late-clock contested shots against " + sName + "'s " + fmt(s.papg) + " PAPG defense.",
+        netOffDef >= 0
+          ? oName + " drags the tempo down and turns possessions into tough contested jumpers."
+          : "Transition buckets or early foul trouble open up " + oName + "'s scoring rhythm.",
+        (rs.ppg != null && ro.papg != null ? rs.ppg - ro.papg : 0), sample
       ));
     }
 
-    var rebS = s.rebounds != null ? s.rebounds : rs.rebounds;
-    var rebO = o.rebounds != null ? o.rebounds : ro.rebounds;
-    if (rebS != null && rebO != null) {
-      var rebEdge = rebS - rebO;
-      var rebDetail = (rebEdge >= 0 ? sName : oName) + " averages " + fmt(Math.max(rebS, rebO)) + " rebounds/G vs. " + fmt(Math.min(rebS, rebO)) + " (+" + fmt(Math.abs(rebEdge)) + " RPG edge" + (rs.rebounds != null && ro.rebounds != null ? "; last-5 glass: " + fmt(rs.rebounds) + " to " + fmt(ro.rebounds) : "") + ").";
+    if (s.rebounds != null && o.rebounds != null) {
+      var rebEdge = s.rebounds - o.rebounds;
+      var orebNote = ffS.orebAvg != null && ffO.orebAvg != null ? " (offensive glass: " + fmt(ffS.orebAvg) + " vs. " + fmt(ffO.orebAvg) + " OREB/G)" : "";
       factors.push(makeFactor(
-        "Rebounding and second chances", "rebounding", rebEdge, 5, 1.0, rebDetail,
+        "Rebounding & second-chance control", "rebounding", rebEdge, 4.5, 1.0,
+        sName + " averages " + fmt(s.rebounds) + " RPG vs. " + oName + "'s " + fmt(o.rebounds) + " RPG" + orebNote + ".",
         rebEdge >= 0
-          ? "Convert the " + fmt(rebS) + "–" + fmt(rebO) + " rebounding advantage into offensive putbacks while keeping " + oName + " one-and-done."
-          : "Gang-rebound with all five defenders—losing the glass (" + fmt(rebS) + " vs. " + fmt(rebO) + ") hands " + oName + " extra trips.",
+          ? "Press the +" + fmt(rebEdge) + " RPG glass edge and convert extra offensive boards into putbacks."
+          : "Put five bodies on the defensive glass to offset " + oName + "'s " + fmt(o.rebounds) + " RPG advantage.",
         rebEdge >= 0
-          ? oName + " limits " + sName + " to single shots and steals defensive boards."
-          : sName + " matches " + oName + "'s physicality on the defensive glass.",
+          ? "Long three-point rebounds or early foul trouble on the frontline erase the glass edge."
+          : oName + " turns second-chance tips into back-breaking momentum runs.",
         rs.rebounds != null && ro.rebounds != null ? rs.rebounds - ro.rebounds : null, sample
       ));
     }
@@ -426,31 +612,44 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
     var toO = o.turnovers != null ? o.turnovers : ro.turnovers;
     if (toS != null && toO != null) {
       var toEdge = toO - toS;
-      var toDetail = (toEdge >= 0 ? sName : oName) + " protects the ball better (" + sName + " " + fmt(toS) + " TO/G vs. " + oName + " " + fmt(toO) + " TO/G" + (s.steals != null && o.steals != null ? "; steals " + fmt(s.steals) + " vs. " + fmt(o.steals) : "") + ").";
+      var toPctNote = ffS.tovPct != null && ffO.tovPct != null ? " (" + fmt(ffS.tovPct) + "% vs. " + fmt(ffO.tovPct) + "% TOV rate)" : "";
+      var toDetail = (toEdge >= 0 ? sName : oName) + " protects the ball better (" + sName + " " + fmt(toS) + " TO/G vs. " + oName + " " + fmt(toO) + " TO/G" + toPctNote + ").";
       factors.push(makeFactor(
         "Ball security & turnover battle", "turnovers", toEdge, 3, 0.95, toDetail,
         toEdge >= 0
           ? "Press " + oName + "'s " + fmt(toO) + " TO/G ball-handlers into live-ball mistakes while keeping " + sName + " near " + fmt(toS) + " turnovers."
           : "Keep spacing clean and outlets simple against " + oName + "'s pressure—trimming turnovers below " + fmt(toS) + " is critical.",
         toEdge >= 0
-          ? oName + " cuts giveaways below " + fmt(toO) + " and wins the turnover margin."
-          : sName + " disrupts " + oName + "'s rhythm with early ball pressure.",
+          ? "Careless perimeter passes hand " + oName + " easy runouts."
+          : "Early ball pressure disrupts entry passes and stalls half-court sets.",
         rs.turnovers != null && ro.turnovers != null ? ro.turnovers - rs.turnovers : null, sample
       ));
     }
 
     if (s.three != null && o.three != null) {
       var threeEdge = s.three - o.three;
-      var threeDetail = sName + " shoots " + fmt(s.three) + "% from three vs. " + oName + "'s " + fmt(o.three) + "% (" + signed(threeEdge) + "% gap).";
+      var rateNote = ffS.threeRate != null && ffO.threeRate != null ? " (3PT volume: " + fmt(ffS.threeRate) + "% vs. " + fmt(ffO.threeRate) + "% of FGA)" : "";
       factors.push(makeFactor(
-        "Three-point shooting edge", "perimeter", threeEdge, 5, 0.9, threeDetail,
+        "Three-point shooting & perimeter arc", "perimeter", threeEdge, 4.5, 0.95,
+        sName + " shoots " + fmt(s.three) + "% from three vs. " + oName + "'s " + fmt(o.three) + "%" + rateNote + ".",
         threeEdge >= 0
-          ? "Generate clean catch-and-shoot threes (" + fmt(s.three) + "% season clip) while running " + oName + " (" + fmt(o.three) + "%) off the arc."
-          : "Stay attached on closeouts against " + oName + "'s " + fmt(o.three) + "% three-point shooting and avoid uncontested kick-outs.",
-        threeEdge >= 0
-          ? oName + " closes out hard on the arc and cools " + sName + "'s perimeter spacing."
-          : sName + " stretches the defense by beating its " + fmt(s.three) + "% season three-point mark.",
-        rs.three != null && ro.three != null ? rs.three - ro.three : null, sample
+          ? "Create kickout threes to maximize Siena's " + fmt(s.three) + "% perimeter edge while staying home on shooters."
+          : "Run " + oName + " (" + fmt(o.three) + "% 3PT) off the arc and force contested mid-range pull-ups.",
+        "Hot perimeter shooting swings a 9–12 point stretch quickly if closeouts arrive late.",
+        null, sample
+      ));
+    }
+
+    if (ffS.ftr != null && ffO.ftr != null && Math.abs(ffS.ftr - ffO.ftr) >= 4) {
+      var ftrEdge = ffS.ftr - ffO.ftr;
+      factors.push(makeFactor(
+        "Free-throw rate & whistle discipline", "foul", ftrEdge, 7, 0.85,
+        sName + " draws fouls at " + fmt(ffS.ftr) + "% FTR (" + fmt(s.ft) + "% FT) vs. " + oName + "'s " + fmt(ffO.ftr) + "% FTR (" + fmt(o.ft) + "% FT).",
+        ftrEdge >= 0
+          ? "Attack downhill to put " + oName + " in early bonus trouble and cash in at the stripe."
+          : "Wall up vertically in the paint—keep " + oName + " (" + fmt(ffO.ftr) + "% FTR) off the free-throw line.",
+        "Early whistles on primary defenders force bench lineups before the second media timeout.",
+        null, sample
       ));
     }
 
@@ -480,9 +679,21 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
       ));
     }
 
+    if (venueAngle && venueAngle.edge != null && Math.abs(venueAngle.edge) >= 3.5) {
+      factors.push(makeFactor(
+        "Home / road performance split", "venue", venueAngle.edge, 9, 0.88,
+        venueAngle.summary,
+        venueAngle.edge >= 0
+          ? "Carry " + sName + "'s " + venueAngle.sSite.wins + "-" + venueAngle.sSite.losses + " " + venueAngle.sSiteLabel + " form directly into the opening stretch."
+          : "Weather the early atmosphere against an " + oName + " squad that is " + venueAngle.oSite.wins + "-" + venueAngle.oSite.losses + " " + venueAngle.oSiteLabel + ".",
+        "Venue shooting splits regress if either team controls the pace early.",
+        null, sample
+      ));
+    }
+
     if (rs.margin != null && ro.margin != null) {
       var formEdge = rs.margin - ro.margin;
-      var formDetail = "Last 5 games: " + sName + " is " + (rs.record ? rs.record.wins + "-" + rs.record.losses : "") + " (" + signed(rs.margin) + " avg margin, " + fmt(rs.ppg) + " PPG) vs. " + oName + " " + (ro.record ? ro.record.wins + "-" + ro.record.losses : "") + " (" + signed(ro.margin) + " margin, " + fmt(ro.ppg) + " PPG).";
+      var formDetail = "Last 5 games: " + sName + " is " + (rs.record ? rs.record.wins + "-" + rs.record.losses : "") + (rs.streak ? " (" + rs.streak + " streak, " : " (") + signed(rs.margin) + " avg margin, " + fmt(rs.ppg) + " PPG) vs. " + oName + " " + (ro.record ? ro.record.wins + "-" + ro.record.losses : "") + (ro.streak ? " (" + ro.streak + " streak, " : " (") + signed(ro.margin) + " margin, " + fmt(ro.ppg) + " PPG).";
       factors.push(makeFactor(
         "Last-5 momentum & form", "form", formEdge, 8, 0.78, formDetail,
         formEdge >= 0
@@ -518,9 +729,17 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
         seasonPpg=seasonPpg != null ? seasonPpg : avg(all.map(function(g){return num(g.sienaScore);}));
         seasonPapg=seasonPapg != null ? seasonPapg : avg(all.map(function(g){return num(g.opponentScore);}));
       }
-      var home=r.home||[], away=r.away||[];
-      var homeAwayText=(home.length>=2||away.length>=2)?('Home '+home.filter(function(g){return g.won;}).length+'-'+home.filter(function(g){return !g.won;}).length+' across '+home.length+' games; away '+away.filter(function(g){return g.won;}).length+'-'+away.filter(function(g){return !g.won;}).length+' across '+away.length+' games.') : '';
-      return {label:label,record:r.record,ppg:r.ppg,papg:r.papg,margin:r.margin,games:games,seasonPpg:seasonPpg,seasonPapg:seasonPapg,rebounds:r.rebounds,turnovers:r.turnovers,homeAwayText:homeAwayText,opponentStrength:r.opponentStrength};
+      var sH = r.seasonHome, sA = r.seasonAway;
+      var homeAwayText = "";
+      if (sH && sA && (sH.games >= 1 || sA.games >= 1)) {
+        homeAwayText =
+          "Season splits: Home " + sH.wins + "-" + sH.losses + (sH.games ? " (" + fmt(sH.ppg) + " PPG / " + fmt(sH.papg) + " PAPG)" : "") +
+          "; Away " + sA.wins + "-" + sA.losses + (sA.games ? " (" + fmt(sA.ppg) + " PPG / " + fmt(sA.papg) + " PAPG)" : "") + ".";
+      } else {
+        var home=r.home||[], away=r.away||[];
+        homeAwayText=(home.length>=2||away.length>=2)?('Home '+home.filter(function(g){return g.won;}).length+'-'+home.filter(function(g){return !g.won;}).length+' across '+home.length+' games; away '+away.filter(function(g){return g.won;}).length+'-'+away.filter(function(g){return !g.won;}).length+' across '+away.length+' games.') : '';
+      }
+      return {label:label,record:r.record,streak:r.streak,ppg:r.ppg,papg:r.papg,margin:r.margin,games:games,seasonPpg:seasonPpg,seasonPapg:seasonPapg,rebounds:r.rebounds,turnovers:r.turnovers,homeAwayText:homeAwayText,opponentStrength:r.opponentStrength};
     }
     return [one("Siena",recent.siena,metrics.siena),one(recent.opponentName,recent.opponent,metrics.opponent)];
   }
@@ -531,14 +750,21 @@ async function getPregameScheduleStrength(teamIdValue, targetDate) {
     var html='<div class="sh-pi-recent-tendencies"><div class="sh-pi-redesign-heading">RECENT TEAM TENDENCIES</div><div class="sh-pi-trend-grid">';
     data.recentSummary.forEach(function(t){
       var delta=t.seasonPpg!=null && t.ppg!=null ? t.ppg-t.seasonPpg : null;
-      html+='<article class="sh-pi-trend-team"><h4>'+esc(t.label)+'</h4><div class="sh-pi-trend-record">'+(t.record.wins+'-'+t.record.losses)+' <span>LAST FIVE</span></div><div class="sh-pi-trend-stats"><div><b>'+fmt(t.ppg)+'</b><span>PPG</span></div><div><b>'+fmt(t.papg)+'</b><span>POINTS ALLOWED</span></div><div><b>'+signed(t.margin)+'</b><span>SCORING MARGIN</span></div></div>';
+      var streakTag = t.streak ? (' · ' + esc(t.streak)) : '';
+      html+='<article class="sh-pi-trend-team"><h4>'+esc(t.label)+'</h4><div class="sh-pi-trend-record">'+(t.record.wins+'-'+t.record.losses)+' <span>LAST FIVE'+streakTag+'</span></div><div class="sh-pi-trend-stats"><div><b>'+fmt(t.ppg)+'</b><span>PPG</span></div><div><b>'+fmt(t.papg)+'</b><span>POINTS ALLOWED</span></div><div><b>'+signed(t.margin)+'</b><span>SCORING MARGIN</span></div></div>';
       if(delta!=null) html+='<p class="sh-pi-trend-note">Recent scoring is '+(Math.abs(delta)<1.5?'close to':delta>0?'above':'below')+' this team’s season baseline by '+fmt(Math.abs(delta))+' points per game.</p>';
       if(t.seasonPapg!=null && t.papg!=null) html+='<p class="sh-pi-trend-note">Recent points allowed: '+fmt(t.papg)+' per game versus a season baseline of '+fmt(t.seasonPapg)+'.</p>';
       if(t.rebounds!=null || t.turnovers!=null) html+='<div class="sh-pi-trend-extra">'+(t.rebounds!=null?'<span>Recent rebounds: <b>'+fmt(t.rebounds)+'</b></span>':'')+(t.turnovers!=null?'<span>Recent turnovers: <b>'+fmt(t.turnovers)+'</b></span>':'')+'</div>';
       if(t.homeAwayText) html+='<p class="sh-pi-trend-note">'+esc(t.homeAwayText)+'</p>';
       html+='</article>';
     });
-    html+='</div><p class="sh-pi-analysis-note">Recent averages are calculated from completed game scores. Rebounding and turnover trends are shown only when ESPN game summaries provide those statistics.</p></div>';
+    if (data.commonOpponents && data.commonOpponents.length) {
+      var coLines = data.commonOpponents.map(function (c) {
+        return c.opponent + " (" + data.sienaName + " " + (c.sienaGame.won ? "W " : "L ") + c.sienaGame.score + "–" + c.sienaGame.against + " vs. " + data.opponentName + " " + (c.oppGame.won ? "W " : "L ") + c.oppGame.score + "–" + c.oppGame.against + ")";
+      });
+      html += '<p class="sh-pi-trend-note" style="margin-top:10px;"><b>Common opponents:</b> ' + esc(coLines.join("; ")) + '.</p>';
+    }
+    html+='</div><p class="sh-pi-analysis-note">Recent averages and season home/road splits are calculated from completed game results. Rebounding and turnover trends appear when ESPN game summaries provide those statistics.</p></div>';
     host.insertAdjacentHTML("beforeend",html);
   }
 function renderFactors(data) {
@@ -553,36 +779,61 @@ function renderFactors(data) {
     var f = data.factors[0];
     if (!f) return '<div class="sh-pi-analysis-kicker">THE DECIDING FACTOR</div><p class="sh-pi-analysis-note">A deciding factor will appear when comparable team statistics are available.</p>';
     var s = data.metrics.siena || {}, o = data.metrics.opponent || {};
-    var oppLeader = (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
+    var oppScout = (data.scouting && data.scouting.opponent) || {};
+    var oppLeader = oppScout.scorer || (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
+    var oppStyle = data.styles && data.styles.opponent;
     var headline =
       f.category === "rebounding" ? (f.side === "Siena" ? "Press Siena's " + fmt(s.rebounds) + " RPG glass edge" : "Survive " + data.opponentName + "'s " + fmt(o.rebounds) + " RPG rebounding") :
       f.category === "turnovers" ? (f.side === "Siena" ? "Win possession count vs. " + data.opponentName + " (" + fmt(o.turnovers) + " TO/G)" : "Protect the ball vs. " + data.opponentName) :
       f.category === "perimeter" ? (f.side === "Siena" ? "Leverage Siena's " + fmt(s.three) + "% 3PT edge" : "Run " + data.opponentName + " (" + fmt(o.three) + "% 3PT) off the arc") :
+      f.category === "foul" ? (f.side === "Siena" ? "Attack the rim and get to the stripe" : "Stay disciplined against " + data.opponentName + "'s whistle rate") :
+      f.category === "venue" ? (f.side === "Siena" ? "Leverage Siena's venue split edge" : "Handle " + data.opponentName + "'s strong site split") :
       f.category === "efficiency" ? (f.side === "Siena" ? "Siena's " + fmt(s.ortg) + " ORtg vs. " + data.opponentName + " defense" : "Solve " + data.opponentName + "'s " + fmt(o.ortg) + " ORtg efficiency") :
       f.category === "offense" ? (f.side === "Siena" ? "Attack " + data.opponentName + "'s " + fmt(o.papg) + " PAPG defense" : "Slow " + data.opponentName + "'s " + fmt(o.ppg) + " PPG attack") :
       f.category === "form" ? "Momentum clash: last-5 form edge" : "Win the efficiency & shot-quality battle";
-    var leaderNote = oppLeader && oppLeader.points != null ? " Scouting focus: limit top scorer " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)." : "";
-    return '<div class="sh-pi-analysis-kicker">THE DECIDING FACTOR</div><h3>' + esc(headline) + '</h3><p>' + esc(factorText(f) + leaderNote) + '</p><div class="sh-pi-verdict-columns"><div><b>WHAT SIENA MUST DO</b><p>' + esc(f.action) + '</p></div><div><b>WHAT COULD CHANGE THE MATCHUP</b><p>' + esc(f.counter) + '</p></div></div>';
+
+    var extras = [];
+    if (oppStyle && oppStyle.tag) extras.push(data.opponentName + " profile: " + oppStyle.tag + ".");
+    if (oppLeader && oppLeader.points != null) {
+      var scoutBits = [oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)"];
+      if (oppScout.rebounder && oppScout.rebounder.player !== oppLeader.player && oppScout.rebounder.rebounds != null) {
+        scoutBits.push(oppScout.rebounder.player + " (" + fmt(oppScout.rebounder.rebounds) + " RPG)");
+      }
+      if (oppScout.playmaker && oppScout.playmaker.player !== oppLeader.player && oppScout.playmaker.assists != null) {
+        scoutBits.push(oppScout.playmaker.player + " (" + fmt(oppScout.playmaker.assists) + " APG)");
+      }
+      extras.push("Scouting focus: " + scoutBits.join(", ") + ".");
+    }
+    if (data.commonOpponents && data.commonOpponents.length) {
+      var c0 = data.commonOpponents[0];
+      extras.push("Common-opponent benchmark vs. " + c0.opponent + ": " + data.sienaName + " " + (c0.sienaGame.won ? "W " : "L ") + c0.sienaGame.score + "–" + c0.sienaGame.against + ", " + data.opponentName + " " + (c0.oppGame.won ? "W " : "L ") + c0.oppGame.score + "–" + c0.oppGame.against + ".");
+    }
+    return '<div class="sh-pi-analysis-kicker">THE DECIDING FACTOR</div><h3>' + esc(headline) + '</h3><p>' + esc(factorText(f) + (extras.length ? " " + extras.join(" ") : "")) + '</p><div class="sh-pi-verdict-columns"><div><b>WHAT SIENA MUST DO</b><p>' + esc(f.action) + '</p></div><div><b>WHAT COULD CHANGE THE MATCHUP</b><p>' + esc(f.counter) + '</p></div></div>';
   }
 
   function buildThreeKeys(data) {
     var s = data.metrics && data.metrics.siena || {};
     var o = data.metrics && data.metrics.opponent || {};
     var ro = data.recent && data.recent.opponent || {};
+    var ffO = data.fourFactors && data.fourFactors.opponent || {};
     var sName = data.sienaName || "Siena";
     var oName = data.opponentName || "Opponent";
-    var oppLeader = (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
-    var sienaLeader = (data.playerLeaders || []).find(function (p) { return p.isSiena || String(p.teamId || "") === String(data.sienaId); });
+    var sScout = (data.scouting && data.scouting.siena) || {};
+    var oScout = (data.scouting && data.scouting.opponent) || {};
+    var sienaLeader = sScout.scorer || (data.playerLeaders || []).find(function (p) { return p.isSiena || String(p.teamId || "") === String(data.sienaId); });
+    var oppLeader = oScout.scorer || (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
+    var oppStyle = data.styles && data.styles.opponent;
 
     var k1Title, k1Body;
     if (s.ppg != null && o.papg != null) {
       var oRecentDef = ro.papg != null ? " (" + fmt(ro.papg) + " PAPG over its last 5)" : "";
+      var venueExtra = data.venueAngle && data.venueAngle.oSite ? " " + oName + " is " + data.venueAngle.oSite.wins + "-" + data.venueAngle.oSite.losses + " " + data.venueAngle.oSiteLabel + " allowing " + fmt(data.venueAngle.oSite.papg) + " PPG." : "";
       if (o.papg >= 73) {
         k1Title = "Attack " + oName + "'s " + fmt(o.papg) + " PAPG defense";
-        k1Body = oName + " enters allowing " + fmt(o.papg) + " PPG" + oRecentDef + ". " + sName + " (" + fmt(s.ppg) + " PPG, " + fmt(s.fg) + "% FG) should push inside early" + (sienaLeader && sienaLeader.points != null ? " through " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG)" : "") + " before " + oName + "'s half-court shell can set.";
+        k1Body = oName + " enters allowing " + fmt(o.papg) + " PPG" + oRecentDef + "." + venueExtra + " " + sName + " (" + fmt(s.ppg) + " PPG, " + fmt(s.fg) + "% FG) should push inside early" + (sienaLeader && sienaLeader.points != null ? " through " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG)" : "") + " before " + oName + "'s half-court shell sets.";
       } else {
         k1Title = "Solve " + oName + "'s " + fmt(o.papg) + " PAPG half-court defense";
-        k1Body = oName + " holds opponents to " + fmt(o.papg) + " PPG" + oRecentDef + ". " + sName + " (" + fmt(s.fg) + "% FG" + (s.assists != null ? ", " + fmt(s.assists) + " APG" : "") + ") needs second-side ball movement" + (sienaLeader && sienaLeader.points != null ? " to create clean looks for " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG)" : "") + " instead of late-clock isolation.";
+        k1Body = oName + " holds opponents to " + fmt(o.papg) + " PPG" + oRecentDef + "." + venueExtra + " " + sName + " (" + fmt(s.fg) + "% FG" + (s.assists != null ? ", " + fmt(s.assists) + " APG" : "") + ") needs second-side ball movement" + (sScout.playmaker && sScout.playmaker.assists != null ? " led by " + sScout.playmaker.player + " (" + fmt(sScout.playmaker.assists) + " APG)" : "") + (sienaLeader && sienaLeader.points != null ? " to free " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG)" : "") + ".";
       }
     } else {
       k1Title = "Execute efficiently against " + oName;
@@ -590,15 +841,21 @@ function renderFactors(data) {
     }
 
     var k2Title, k2Body;
-    if (o.three != null && (o.three >= 34 || (s.three != null && o.three > s.three))) {
+    var playmakerBit = (oScout.playmaker && (!oppLeader || oScout.playmaker.player !== oppLeader.player) && oScout.playmaker.assists != null)
+      ? " while cutting off " + oScout.playmaker.player + "'s playmaking (" + fmt(oScout.playmaker.assists) + " APG)"
+      : "";
+    if (oppStyle && oppStyle.primary === "perimeter") {
       k2Title = "Run " + oName + " (" + fmt(o.three) + "% 3PT) off the arc";
-      k2Body = oName + " knocks down " + fmt(o.three) + "% from three (vs. " + sName + "'s " + fmt(s.three) + "%)" + (oppLeader && oppLeader.points != null ? " led by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Run shooters off the line without giving up straight-line drives.";
+      k2Body = oName + " leans on the perimeter" + (ffO.threeRate != null ? " (" + fmt(ffO.threeRate) + "% of FGA from three, " + fmt(o.three) + "% 3PT)" : " (" + fmt(o.three) + "% 3PT)") + (oppLeader && oppLeader.points != null ? " behind " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Run shooters off the line" + playmakerBit + ".";
+    } else if (oppStyle && oppStyle.primary === "foul") {
+      k2Title = "Wall up without fouling (" + fmt(ffO.ftr) + "% FTR)";
+      k2Body = oName + " lives at the foul line (" + fmt(ffO.ftr) + "% FTA/FGA, " + fmt(o.ft) + "% FT)" + (oppLeader && oppLeader.points != null ? ", led by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Keep chest in front of drives" + playmakerBit + ".";
     } else if (ro.ppg != null && o.ppg != null && ro.ppg - o.ppg >= 3) {
-      k2Title = "Cool off " + oName + "'s surging offense (" + fmt(ro.ppg) + " PPG last 5)";
-      k2Body = oName + " has jumped to " + fmt(ro.ppg) + " PPG over its last five games (+" + fmt(ro.ppg - o.ppg) + " above its " + fmt(o.ppg) + " season average)" + (oppLeader && oppLeader.points != null ? ", sparked by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". " + sName + "'s " + fmt(s.papg) + " PAPG defense must contest early.";
+      k2Title = "Cool off " + oName + "'s " + fmt(ro.ppg) + " PPG last-5 surge";
+      k2Body = oName + " has jumped +" + fmt(ro.ppg - o.ppg) + " PPG over its last five games" + (ro.streak ? " (" + ro.streak + " streak)" : "") + (oppLeader && oppLeader.points != null ? ", led by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Set the half-court shell early" + playmakerBit + ".";
     } else {
-      k2Title = oppLeader && oppLeader.points != null ? "Contain " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "Hold " + oName + " under its " + fmt(o.ppg) + " PPG average";
-      k2Body = oName + " averages " + fmt(o.ppg) + " PPG on " + fmt(o.fg) + "% FG" + (oppLeader && oppLeader.points != null ? ", paced by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Force tough twos against " + sName + "'s " + fmt(s.papg) + " PAPG defense.";
+      k2Title = "Contain " + oName + " below its " + fmt(o.ppg) + " PPG average";
+      k2Body = oName + " averages " + fmt(o.ppg) + " PPG on " + fmt(o.fg) + "% FG" + (oppLeader && oppLeader.points != null ? ", paced by " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + ". Force tough contested twos against " + sName + "'s " + fmt(s.papg) + " PAPG defense" + playmakerBit + ".";
     }
 
     var k3Title, k3Body;
@@ -608,8 +865,9 @@ function renderFactors(data) {
       k3Title = toEdge >= 0 ? "Cash in the turnover edge (" + fmt(s.turnovers) + " vs. " + fmt(o.turnovers) + " TO/G)" : "Value the ball against " + oName + " pressure";
       k3Body = sName + " averages " + fmt(s.turnovers) + " turnovers per game compared with " + oName + "'s " + fmt(o.turnovers) + (s.steals != null && o.steals != null ? " (steals: " + fmt(s.steals) + " vs. " + fmt(o.steals) + ")" : "") + ". Turning extra possessions into clean transition points swings this matchup.";
     } else if (rebGap != null) {
+      var glassNote = oScout.rebounder && oScout.rebounder.rebounds != null ? " Watch " + oScout.rebounder.player + " (" + fmt(oScout.rebounder.rebounds) + " RPG) on the glass." : "";
       k3Title = rebGap >= 0 ? "Convert the +" + fmt(rebGap) + " RPG glass edge" : "Match " + oName + "'s " + fmt(o.rebounds) + " RPG on the boards";
-      k3Body = sName + " pulls down " + fmt(s.rebounds) + " rebounds/G vs. " + oName + "'s " + fmt(o.rebounds) + (s.tempo != null && o.tempo != null ? " in a projected ~" + (((s.tempo + o.tempo) / 2).toFixed(1)) + "-possession game." : ".") + " Controlling defensive rebounds denies " + oName + " cheap second-chance points.";
+      k3Body = sName + " pulls down " + fmt(s.rebounds) + " rebounds/G vs. " + oName + "'s " + fmt(o.rebounds) + (s.tempo != null && o.tempo != null ? " in a projected ~" + (((s.tempo + o.tempo) / 2).toFixed(1)) + "-possession game." : ".") + glassNote + " Finishing defensive possessions denies cheap second chances.";
     } else {
       k3Title = "Control pace & late-game free throws";
       k3Body = (data.homeAway === "away" ? "On the road at " + oName + ", " : "On home court, ") + sName + " (" + fmt(s.ft != null ? s.ft : 72) + "% FT) must limit live-ball giveaways and close possessions cleanly.";
@@ -637,25 +895,36 @@ function renderFactors(data) {
       var ro = data.recent && data.recent.opponent || {};
       var sName = data.sienaName || "Siena";
       var oName = data.opponentName || "Opponent";
-      var sienaLeader = (data.playerLeaders || []).find(function (p) { return p.isSiena || String(p.teamId || "") === String(data.sienaId); });
-      var oppLeader = (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
+      var sScout = (data.scouting && data.scouting.siena) || {};
+      var oScout = (data.scouting && data.scouting.opponent) || {};
+      var sienaLeader = sScout.scorer || (data.playerLeaders || []).find(function (p) { return p.isSiena || String(p.teamId || "") === String(data.sienaId); });
+      var oppLeader = oScout.scorer || (data.playerLeaders || []).find(function (p) { return !p.isSiena && String(p.teamId || "") !== String(data.sienaId); });
+      var oppStyle = data.styles && data.styles.opponent;
 
       var avgTempo = s.tempo != null && o.tempo != null ? (s.tempo + o.tempo) / 2 : (s.tempo || o.tempo || null);
+      var offLabel = oppStyle ? oppStyle.attackHeader : ("ATTACK " + oName.toUpperCase() + "'S DEFENSE");
+      var defLabel = oppStyle ? oppStyle.defendHeader : ("CONTAIN " + oName.toUpperCase() + "'S PRIMARY ACTION");
+      var tempoLabel = avgTempo != null
+        ? (avgTempo >= 70 ? "MATCH THE UP-TEMPO PACE (~" + fmt(avgTempo) + " POSS)" : "CONTROL HALF-COURT TEMPO (~" + fmt(avgTempo) + " POSS)")
+        : "EARLY TEMPO & POSSESSIONS";
+
       var offense = (s.ppg != null && o.papg != null)
         ? (sienaLeader && sienaLeader.points != null
-            ? "Get " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG) involved in the opening three sets against an " + oName + " defense yielding " + fmt(o.papg) + " PPG" + (ro.papg != null ? " (" + fmt(ro.papg) + " PAPG in its last 5)" : "") + "."
+            ? "Get " + sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG) involved in the opening three sets against an " + oName + " defense yielding " + fmt(o.papg) + " PPG" + (ro.papg != null ? " (" + fmt(ro.papg) + " PAPG in its last 5)" : "") + (data.venueAngle && data.venueAngle.oSite ? " and " + fmt(data.venueAngle.oSite.papg) + " PAPG " + data.venueAngle.oSiteLabel : "") + "."
             : "Test " + oName + "'s " + fmt(o.papg) + " PAPG defense early—Siena's " + fmt(s.ppg) + " PPG attack (" + fmt(s.fg) + "% FG) should hunt paint touches before the first media timeout.")
         : "Use crisp opening spacing to get Siena's top scorers clean early touches against " + oName + ".";
 
-      var defense = (o.three != null && o.three >= 34)
-        ? "Tag " + oName + "'s perimeter threats right from the opening tip—" + oName + " shoots " + fmt(o.three) + "% from deep" + (oppLeader && oppLeader.points != null ? " and looks to establish " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG) early." : ".")
-        : (oppLeader && oppLeader.points != null
-            ? "Set the tone on " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG) from possession one—force " + oName + " (" + fmt(o.fg) + "% FG) into contested half-court shots."
-            : "Force " + oName + " (" + fmt(o.ppg) + " PPG, " + fmt(o.fg) + "% FG) to beat Siena's " + fmt(s.papg) + " PAPG defense late in the shot clock.");
+      var defense = (oppStyle && oppStyle.primary === "perimeter")
+        ? "Tag " + oName + "'s shooters right from the tip—" + oName + " knocks down " + fmt(o.three) + "% from three" + (oppLeader && oppLeader.points != null ? " with " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + "."
+        : (oppStyle && oppStyle.primary === "foul")
+          ? "Play vertical in the paint early—" + oName + " attacks the rim for fouls" + (oppLeader && oppLeader.points != null ? " through " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)" : "") + "."
+          : (oppLeader && oppLeader.points != null
+              ? "Set the tone on " + oppLeader.player + " (" + fmt(oppLeader.points) + " PPG) from possession one—force " + oName + " (" + fmt(o.fg) + "% FG) into contested half-court shots."
+              : "Force " + oName + " (" + fmt(o.ppg) + " PPG, " + fmt(o.fg) + "% FG) to beat Siena's " + fmt(s.papg) + " PAPG defense late in the shot clock.");
 
       var venueNote = data.homeAway === "away"
-        ? "On the road at " + oName + ", quiet the opening crowd with clean ball security"
-        : (data.homeAway === "home" ? "Feed off the home opener energy while staying disciplined" : "Establish early half-court control");
+        ? "On the road at " + oName + (data.venueAngle && data.venueAngle.oSite ? " (" + data.venueAngle.oSite.wins + "-" + data.venueAngle.oSite.losses + " at home)" : "") + ", quiet the opening crowd with clean ball security"
+        : (data.homeAway === "home" ? "Feed off the home energy while staying disciplined" : "Establish early half-court control");
       var possession = venueNote + (s.turnovers != null && o.turnovers != null
         ? " (" + sName + " " + fmt(s.turnovers) + " TO/G vs. " + oName + " " + fmt(o.turnovers) + " TO/G" + (s.rebounds != null && o.rebounds != null ? "; glass " + fmt(s.rebounds) + "–" + fmt(o.rebounds) + " RPG" : "") + ")."
         : ".") + (avgTempo != null ? " Projected tempo sits near " + fmt(avgTempo) + " poss/40 (~8–9 trips before the first U16 media timeout)." : "");
@@ -675,21 +944,30 @@ function renderFactors(data) {
       } else {
         indicators.push("Does " + sName + " score efficiently on its opening four possessions?");
       }
-      if (s.rebounds != null && o.rebounds != null) {
+      if (oScout.rebounder && oScout.rebounder.rebounds != null) {
+        indicators.push("Is " + sName + " boxing out " + oScout.rebounder.player + " (" + fmt(oScout.rebounder.rebounds) + " RPG) to finish opening defensive possessions?");
+      } else if (s.rebounds != null && o.rebounds != null) {
         indicators.push("Who controls the early glass—can " + sName + " (" + fmt(s.rebounds) + " RPG) out-rebound " + oName + " (" + fmt(o.rebounds) + " RPG) to start?");
       } else {
         indicators.push("Does " + sName + " finish defensive possessions without fouling or giving up second chances?");
       }
 
-      var playerNote = (sienaLeader || oppLeader)
-        ? '<div class="sh-pi-player-matchup"><b>KEY OPENING SCORERS</b><p>' +
-          (sienaLeader ? esc(sienaLeader.player + " (" + sName + ", " + fmt(sienaLeader.points) + " PPG)") : esc(sName + " balanced attack")) +
+      var sBits = [];
+      if (sienaLeader && sienaLeader.points != null) sBits.push(sienaLeader.player + " (" + fmt(sienaLeader.points) + " PPG)");
+      if (sScout.playmaker && (!sienaLeader || sScout.playmaker.player !== sienaLeader.player) && sScout.playmaker.assists != null) sBits.push(sScout.playmaker.player + " (" + fmt(sScout.playmaker.assists) + " APG)");
+      var oBits = [];
+      if (oppLeader && oppLeader.points != null) oBits.push(oppLeader.player + " (" + fmt(oppLeader.points) + " PPG)");
+      if (oScout.rebounder && (!oppLeader || oScout.rebounder.player !== oppLeader.player) && oScout.rebounder.rebounds != null) oBits.push(oScout.rebounder.player + " (" + fmt(oScout.rebounder.rebounds) + " RPG)");
+
+      var playerNote = (sBits.length || oBits.length)
+        ? '<div class="sh-pi-player-matchup"><b>KEY OPENING PERSONNEL</b><p>' +
+          esc(sName + ": " + (sBits.length ? sBits.join(" · ") : "balanced rotation")) +
           ' vs. ' +
-          (oppLeader ? esc(oppLeader.player + " (" + oName + ", " + fmt(oppLeader.points) + " PPG)") : esc(oName + " balanced attack")) +
+          esc(oName + ": " + (oBits.length ? oBits.join(" · ") : "balanced rotation")) +
           '.</p></div>'
         : "";
 
-      opening.innerHTML = '<div class="sh-pi-redesign-heading">FIRST FIVE MINUTES</div><p class="sh-pi-redesign-subtitle">' + esc("OPENING U16 CHECKLIST · " + sName.toUpperCase() + " VS. " + oName.toUpperCase()) + '</p><div class="sh-pi-opening-grid"><article><span>FIRST OFFENSIVE PRIORITY</span><p>' + esc(offense) + '</p></article><article><span>FIRST DEFENSIVE PRIORITY</span><p>' + esc(defense) + '</p></article><article><span>EARLY TEMPO & POSSESSIONS</span><p>' + esc(possession) + '</p></article></div>' + playerNote + '<div class="sh-pi-early-indicators"><b>U16 MEDIA TIMEOUT CHECKPOINTS</b><ul>' + indicators.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+      opening.innerHTML = '<div class="sh-pi-redesign-heading">FIRST FIVE MINUTES</div><p class="sh-pi-redesign-subtitle">' + esc("OPENING U16 CHECKLIST · " + sName.toUpperCase() + " VS. " + oName.toUpperCase() + (oppStyle ? " · VS. " + oppStyle.tag.toUpperCase() : "")) + '</p><div class="sh-pi-opening-grid"><article><span>' + esc(offLabel) + '</span><p>' + esc(offense) + '</p></article><article><span>' + esc(defLabel) + '</span><p>' + esc(defense) + '</p></article><article><span>' + esc(tempoLabel) + '</span><p>' + esc(possession) + '</p></article></div>' + playerNote + '<div class="sh-pi-early-indicators"><b>U16 MEDIA TIMEOUT CHECKPOINTS</b><ul>' + indicators.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
     }
   }
 
@@ -1218,7 +1496,14 @@ existing.classList.remove("sh-pi-is-postgame");
     ]);
 
    var metrics = currentSeasonMetrics(currentSummary, sienaId, opponentId, st === "pre");
-    var factors = buildFactors(metrics, recent, { siena: teamName(siena), opponent: teamName(opponent) });
+    var fourFactors = st === "pre" ? readDomFourFactors() : null;
+    var venueAngle = buildVenueAngle(siena.homeAway || "unknown", recent, teamName(siena), teamName(opponent));
+    var commonOpponents = buildCommonOpponents(recent.siena && recent.siena.allGames, recent.opponent && recent.opponent.allGames);
+    var styles = {
+      siena: classifyStyle(metrics.siena, fourFactors && fourFactors.siena, teamName(siena)),
+      opponent: classifyStyle(metrics.opponent, fourFactors && fourFactors.opponent, teamName(opponent))
+    };
+    var factors = buildFactors(metrics, recent, { siena: teamName(siena), opponent: teamName(opponent) }, fourFactors, venueAngle);
     var h2h=extractHeadToHead(schedules[2],opponentId).concat(extractHeadToHead(schedules[3],opponentId))
       .sort(function(a,b){return new Date(b.date)-new Date(a.date);}).slice(0,5);
     var players=currentSummary.boxscore && currentSummary.boxscore.players || [];
@@ -1240,9 +1525,12 @@ if(best) playerLeaders.push({isSiena:teamIdValue===String(sienaId),teamId:teamId
     if (!playerLeaders.length) {
       playerLeaders = readDomPlayersToWatch(teamName(siena), teamName(opponent));
     }
+    var scouting = buildScoutingRoles(playerLeaders, sienaId);
 return {
   game:game, sienaId:sienaId, opponentId:opponentId, sienaName:teamName(siena), opponentName:teamName(opponent),
-  homeAway:siena.homeAway||"unknown", metrics:metrics,recent:recent,recentSummary:buildRecentSummary(recent,metrics),
+  homeAway:siena.homeAway||"unknown", metrics:metrics,fourFactors:fourFactors,styles:styles,
+  venueAngle:venueAngle,commonOpponents:commonOpponents,scouting:scouting,
+  recent:recent,recentSummary:buildRecentSummary(recent,metrics),
   seasonSOS:{siena:seasonSOS[0],opponent:seasonSOS[1]},
   factors:factors,headToHead:h2h,playerLeaders:playerLeaders,
   gameId:String(game.id), summary:currentSummary, status:(stateOf(game)||"pre").toLowerCase()
@@ -1290,7 +1578,7 @@ var state=(stateOf(game)||"pre").toLowerCase();
         attempts=0;
       }
       else if(attempts++<20){setTimeout(refresh,1500);}
-      if (data && latestState === "pre" && (!data.playerLeaders.length || data.metrics.siena.ppg == null) && attempts++ < 6) {
+      if (data && latestState === "pre" && (!data.playerLeaders.length || !data.fourFactors || data.metrics.siena.ppg == null) && attempts++ < 6) {
         setTimeout(refresh, 1600);
       }
       return DATA;
@@ -1344,7 +1632,7 @@ var state=(stateOf(game)||"pre").toLowerCase();
       return {Siena:{recent:DATA.recent.siena,season:DATA.metrics.siena},Opponent:{recent:DATA.recent.opponent,season:DATA.metrics.opponent}};
     }
   };
-  window.SienaHoopPregameSuite={version:"2.0.6",refresh:refresh,getData:function(){return DATA;},collect:collect,isMounted:function(){return !!el("sh-pregame-intelligence-suite");}};
+  window.SienaHoopPregameSuite={version:"2.0.8",refresh:refresh,getData:function(){return DATA;},collect:collect,isMounted:function(){return !!el("sh-pregame-intelligence-suite");}};
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();
