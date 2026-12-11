@@ -610,7 +610,7 @@
         style.id = STYLE_ID;
         style.textContent = [
             ".sh-modern-emoji-button { margin-left: 6px; cursor: pointer; }",
-            "#" + POPUP_ID + " { position: absolute; z-index: 99999; width: " + POPUP_WIDTH + "px; max-width: calc(100vw - 16px); box-sizing: border-box; background: #ffffff; border: 1px solid #b99a45; border-radius: 8px; box-shadow: 0 12px 28px rgba(3, 30, 22, 0.28); font-family: Arial, Helvetica, sans-serif; color: #23372d; overflow: hidden; }",
+            "#" + POPUP_ID + " { position: fixed; z-index: 99999; width: " + POPUP_WIDTH + "px; max-width: calc(100vw - 16px); box-sizing: border-box; background: #ffffff; border: 1px solid #b99a45; border-radius: 8px; box-shadow: 0 12px 28px rgba(3, 30, 22, 0.28); font-family: Arial, Helvetica, sans-serif; color: #23372d; overflow: hidden; }",
             "#" + POPUP_ID + " * { box-sizing: border-box; }",
             "#" + POPUP_ID + " .sh-emoji-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #062f22; border-bottom: 2px solid #e8c75a; color: #ffffff; }",
             "#" + POPUP_ID + " .sh-emoji-heading { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: #e8c75a; }",
@@ -624,8 +624,8 @@
             "#" + POPUP_ID + " .sh-emoji-tab:hover { background: #e3ece6; }",
             "#" + POPUP_ID + " .sh-emoji-tab.is-active { background: #006b3f; border-color: #e8c75a; box-shadow: inset 0 -2px 0 #e8c75a; }",
             "#" + POPUP_ID + " .sh-emoji-group-bar { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px 3px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: #54665c; }",
-            "#" + POPUP_ID + " .sh-emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-height: 232px; overflow-y: auto; padding: 4px 8px 8px; }",
-            "#" + POPUP_ID + " .sh-emoji-choice { display: flex; align-items: center; justify-content: center; width: 100%; height: 34px; padding: 0; margin: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; }",
+            "#" + POPUP_ID + " .sh-emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-height: 232px; overflow-y: auto; overflow-x: hidden; padding: 4px 8px 8px; }",
+            "#" + POPUP_ID + " .sh-emoji-choice { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; height: 34px; padding: 0; margin: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; font-size: 20px; line-height: 1; overflow: hidden; cursor: pointer; }",
             "#" + POPUP_ID + " .sh-emoji-choice:hover { background: #e8f0eb; border-color: #b7cbc0; }",
             "#" + POPUP_ID + " .sh-emoji-empty { padding: 18px 12px; text-align: center; font-size: 12.5px; color: #647169; }",
             "#" + POPUP_ID + " .sh-emoji-admin-toggle { background: transparent; border: none; padding: 0; color: #006b3f; font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; text-transform: none; letter-spacing: 0; }",
@@ -748,18 +748,22 @@
         return group.id === "siena" && saintsDraft ? saintsDraft : group.items;
     }
 
-    function positionPopup(popup, button) {
+function positionPopup(popup, button) {
         if (!popup || !button) return;
         var rect = button.getBoundingClientRect();
-        var popupWidth = popup.offsetWidth || POPUP_WIDTH;
+        var vw = document.documentElement.clientWidth || window.innerWidth;
+        var vh = document.documentElement.clientHeight || window.innerHeight;
+        var popupWidth = Math.min(popup.offsetWidth || POPUP_WIDTH, vw - 16);
         var popupHeight = popup.offsetHeight || 360;
-        var left = Math.max(8, Math.min(window.scrollX + rect.left, window.scrollX + window.innerWidth - popupWidth - 8));
-        var spaceBelow = window.innerHeight - rect.bottom;
+        var preferredLeft = rect.left + popupWidth > vw - 8 ? rect.right - popupWidth : rect.left;
+        var left = Math.max(8, Math.min(preferredLeft, vw - popupWidth - 8));
+        var spaceBelow = vh - rect.bottom;
         var top = spaceBelow < popupHeight + 12 && rect.top > popupHeight + 12
-            ? window.scrollY + rect.top - popupHeight - 6
-            : window.scrollY + rect.bottom + 6;
-        popup.style.top = Math.max(8, top) + "px";
-        popup.style.left = left + "px";
+            ? rect.top - popupHeight - 6
+            : rect.bottom + 6;
+        top = Math.max(8, Math.min(top, Math.max(8, vh - popupHeight - 8)));
+        popup.style.top = Math.round(top) + "px";
+        popup.style.left = Math.round(left) + "px";
     }
 
     function renderChoices(popup, form, groupId, query) {
@@ -1139,11 +1143,13 @@
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") closePopup();
     });
-    window.addEventListener("resize", function () {
+function syncPopupPosition() {
         if (state.popup && state.activeButton) {
             positionPopup(state.popup, state.activeButton);
         }
-    });
+    }
+    window.addEventListener("resize", syncPopupPosition);
+    window.addEventListener("scroll", syncPopupPosition, { passive: true });
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initialize);
