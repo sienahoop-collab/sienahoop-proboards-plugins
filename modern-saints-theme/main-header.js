@@ -6,9 +6,7 @@
     '  <div class="sh-home-feature__heading">',
     '    <span>THE SAINTS FAN ZONE</span>',
     '    <div class="sh-home-feature__actions">',
-    '      <a href="https://sienahoop.proboards.com/thread/9769/siena-ualbany-12-7pm?page=999">',
-    '        <span class="sh-home-feature__label">GAME DAY CENTRAL</span>',
-    '      </a>',
+'__GAME_DAY_BUTTON__',
     '      <div class="sh-home-carousel-controls">',
     '        <button type="button" class="sh-home-carousel-arrow" data-sh-prev aria-label="Previous cards">&#8592;</button>',
     '        <button type="button" class="sh-home-carousel-arrow" data-sh-next aria-label="Next cards">&#8594;</button>',
@@ -80,26 +78,49 @@
     return false;
   }
 
+function escapeAttr(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function resolveGameDayUrl(root) {
+    var attrUrl = root && root.getAttribute ? root.getAttribute("data-game-day-url") : "";
+    var globalUrl = typeof window.SH_GAME_DAY_URL === "string" ? window.SH_GAME_DAY_URL : "";
+    var raw = (attrUrl || globalUrl || "").trim();
+    if (!raw || !/^(https?:\/\/|\/)/i.test(raw)) {
+      return "";
+    }
+    return raw;
+  }
+
   function mountFanZone(inlineAnchor) {
     if (document.querySelector(".sh-home-feature[data-sh-carousel]")) return;
 
     var root = document.getElementById("sh-fan-zone-root");
+    var gameDayUrl = resolveGameDayUrl(root);
+    var buttonHtml = gameDayUrl
+      ? '      <a href="' + escapeAttr(gameDayUrl) + '">\n        <span class="sh-home-feature__label">GAME DAY CENTRAL</span>\n      </a>'
+      : "";
+    var html = FAN_ZONE_HTML.replace("__GAME_DAY_BUTTON__", buttonHtml);
+
     if (root) {
-      root.innerHTML = FAN_ZONE_HTML;
+      root.innerHTML = html;
     } else if (inlineAnchor && inlineAnchor.parentNode) {
-      inlineAnchor.insertAdjacentHTML("beforebegin", FAN_ZONE_HTML);
+      inlineAnchor.insertAdjacentHTML("beforebegin", html);
     } else {
       if (!isHomePage()) return;
       var content = document.getElementById("content") || document.body;
       if (!content) return;
       var firstContainer = content.querySelector(".container");
       if (firstContainer && firstContainer.parentNode) {
-        firstContainer.insertAdjacentHTML("beforebegin", FAN_ZONE_HTML);
+        firstContainer.insertAdjacentHTML("beforebegin", html);
       } else {
-        content.insertAdjacentHTML("afterbegin", FAN_ZONE_HTML);
+        content.insertAdjacentHTML("afterbegin", html);
       }
     }
-
     if (typeof window.initSaintsFanZoneCarousel === "function") {
       window.initSaintsFanZoneCarousel();
     }
