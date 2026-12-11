@@ -1,11 +1,11 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.1.0") {
+    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.2.0") {
         return;
     }
 
-    var VERSION = "2.1.0";
+    var VERSION = "2.2.0";
     var BUTTON_CLASS = "shdq-copy-btn";
     var SUB_BUTTON_CLASS = "shdq-sub-btn";
     var MODAL_ID = "shdq-fallback-modal";
@@ -23,10 +23,18 @@
         "metro-section-9": "prediction-accuracy"
     };
 
+    // Metro sections that ONLY use sub-section buttons (no top-level button) or are excluded completely
+    var METRO_NO_MAIN_BUTTON = {
+        "metro-section-2": true,
+        "metro-section-3": true,
+        "metro-section-5": true,
+        "metro-section-7": true,
+        "metro-section-10": true
+    };
+
     var CC_PANELS = [
         { id: "sh-command-scoreboard", title: "GAME SCOREBOARD", kind: "scoreboard" },
         { id: "sh-live-situation-panel", title: "LIVE GAME SITUATION", kind: "live-situation" },
-        { id: "sh-command-team-stats", title: "TEAM STATISTICS", kind: "cc-team-stats" },
         { id: "sh-command-period-stats", title: "SCORING & SHOOTING BY PERIOD", kind: "tables" },
         { id: "sh-command-game-flow", title: "GAME FLOW", kind: "game-flow" },
         { id: "sh-command-game-leaders", title: "GAME LEADERS", kind: "game-leaders" },
@@ -36,13 +44,10 @@
         { id: "sh-command-pregame-rotation", title: "LAST GAME ROTATION & STARTERS", kind: "rotations" },
         { id: "sh-command-pregame", title: "PREGAME MATCHUP", kind: "generic" },
         { id: "sh-pregame-overview", title: "PREGAME OVERVIEW", kind: "generic" },
-        { id: "sh-pregame-keys", title: "THREE KEYS TO VICTORY", kind: "generic" },
         { id: "sh-pregame-first-five", title: "FIRST FIVE MINUTES", kind: "generic" },
-        { id: "sh-pregame-series", title: "THE REMATCH FACTOR", kind: "generic" },
-        { id: "sh-pregame-last-five", title: "RECENT TEAM TENDENCIES", kind: "generic" },
+        { id: "sh-pregame-last-five", title: "LAST FIVE GAMES", kind: "generic" },
         { id: "sh-pregame-intelligence-suite", title: "SIENAHOOP PREGAME INTELLIGENCE", kind: "pregame-suite" },
-        { id: "sh-home-away", title: "HOME & AWAY PERFORMANCE", kind: "home-away" },
-        { id: "sh-command-season-results", title: "SEASON OVERVIEW & RECENT FORM", kind: "season-results" }
+        { id: "sh-home-away", title: "HOME & AWAY PERFORMANCE", kind: "home-away" }
     ];
 
     /* --------------------------------------------------
@@ -240,6 +245,27 @@
         return (includeHeading && catTitle ? "[b]" + escapeBB(catTitle) + "[/b]\n" : "") + tbl;
     }
 
+    function extractMetroSienaCardBB(card) {
+        var rows = [];
+        var statRows = card.querySelectorAll(".metro-siena-stat-row");
+        for (var r = 0; r < statRows.length; r++) {
+            rows.push({
+                cells: [
+                    nodeText(statRows[r].querySelector(".metro-siena-stat-name")),
+                    nodeText(statRows[r].querySelector(".metro-siena-stat-value")),
+                    nodeText(statRows[r].querySelector(".metro-siena-stat-rank")) || "—"
+                ]
+            });
+        }
+        if (!rows.length) {
+            var name = nodeText(card.querySelector(".metro-siena-stat-name"));
+            var val = nodeText(card.querySelector(".metro-siena-stat-value"));
+            var rank = nodeText(card.querySelector(".metro-siena-stat-rank")) || "—";
+            if (name || val) rows.push({ cells: [name || "Stat", val || "—", rank] });
+        }
+        return rows.length ? buildBBTable(["Statistic", "Siena", "Rank"], rows, "metro") : "";
+    }
+
     function extractMetroTeamRankCardBB(rc, includeHeading) {
         var rTitle = nodeText(rc.querySelector("h3"));
         var rRows = [];
@@ -260,81 +286,6 @@
         return (includeHeading && rTitle ? "[b]" + escapeBB(rTitle) + "[/b]\n" : "") + tbl;
     }
 
-    function extractMetroGameGridBB(grid) {
-        var gameCards = grid.querySelectorAll(".metro-game-card");
-        var gRows = [];
-        for (var gc = 0; gc < gameCards.length; gc++) {
-            var gameCard = gameCards[gc];
-            var teams = gameCard.querySelectorAll(".metro-game-team");
-            var status = nodeText(gameCard.querySelector(".metro-game-status")) || "—";
-            var lineParts = [];
-            for (var tm = 0; tm < teams.length; tm++) {
-                var tName = nodeText(teams[tm].querySelector(".metro-game-team-name"));
-                var tScore = nodeText(teams[tm].querySelector(".metro-game-score"));
-                lineParts.push(tScore ? (tName + " " + tScore) : tName);
-            }
-            gRows.push({
-                cells: [lineParts.join(" vs. "), status],
-                highlight: gameCard.classList.contains("metro-game-siena") || /siena/i.test(lineParts.join(" "))
-            });
-        }
-        return gRows.length ? buildBBTable(["Matchup", "Status"], gRows, "metro") : "";
-    }
-
-    function extractMetroGameDetailsBB(detailContent, gameCard) {
-        var parts = [];
-        var matchupTitle = "GAME DETAILS";
-        if (gameCard) {
-            var teams = gameCard.querySelectorAll(".metro-game-team");
-            var status = nodeText(gameCard.querySelector(".metro-game-status"));
-            var bits = [];
-            for (var i = 0; i < teams.length; i++) {
-                var nm = nodeText(teams[i].querySelector(".metro-game-team-name"));
-                var sc = nodeText(teams[i].querySelector(".metro-game-score"));
-                bits.push(sc ? (nm + " " + sc) : nm);
-            }
-            if (bits.length) matchupTitle = bits.join(" vs. ") + (status ? " (" + status + ")" : "");
-        }
-
-        var scoring = detailContent.querySelector(".metro-game-detail-scoring");
-        if (scoring) {
-            var sRows = scoring.querySelectorAll(".metro-game-detail-row");
-            var lines = [];
-            for (var r = 0; r < sRows.length; r++) {
-                lines.push("• " + escapeBB(nodeText(sRows[r])));
-            }
-            if (lines.length) parts.push("[b]SCORING BY HALF[/b]\n" + lines.join("\n"));
-        }
-
-        var detailTeams = detailContent.querySelectorAll(".metro-game-detail-stats .metro-game-detail-team");
-        if (detailTeams.length) {
-            for (var dt = 0; dt < detailTeams.length; dt++) {
-                var dtHead = nodeText(detailTeams[dt].querySelector("h5, strong"));
-                var dtStats = detailTeams[dt].querySelectorAll(".metro-game-detail-stat");
-                var statRows = [];
-                for (var ds = 0; ds < dtStats.length; ds++) {
-                    var lbl = nodeText(dtStats[ds].querySelector("span"));
-                    var val = nodeText(dtStats[ds].querySelector("strong"));
-                    statRows.push({ cells: [lbl || nodeText(dtStats[ds]), val || "—"] });
-                }
-                if (statRows.length) {
-                    parts.push((dtHead ? "[b]" + escapeBB(dtHead) + " — Team Stats[/b]\n" : "") + buildBBTable(["Stat", "Value"], statRows, "metro"));
-                }
-            }
-        }
-
-        var tables = detailContent.querySelectorAll("table");
-        for (var tb = 0; tb < tables.length; tb++) {
-            var boxGroup = tables[tb].closest ? tables[tb].closest(".metro-game-detail-boxscore-team") : null;
-            var boxHead = boxGroup ? nodeText(boxGroup.querySelector("h5, h4")) : "";
-            var tblBB = tableElementToBB(tables[tb], "metro");
-            if (tblBB) parts.push((boxHead ? "[b]" + escapeBB(boxHead) + "[/b]\n" : "") + tblBB);
-        }
-
-        if (!parts.length) return "";
-        return wrapBBPost(matchupTitle, "Metro Center Game Details", parts.join("\n\n"), "metro", "metro-section-7");
-    }
-
     function extractMetroPanel(section) {
         var headingEl = section.querySelector(".metro-section-heading h2");
         var title = headingEl ? cleanText(headingEl.textContent) : "METRO CENTER";
@@ -343,35 +294,7 @@
         var id = section.id || "";
         var parts = [];
 
-        if (id === "metro-section-2") {
-            var leaderCards = section.querySelectorAll(".metro-leader-card");
-            for (var i = 0; i < leaderCards.length; i++) {
-                var lbb = extractMetroLeaderCardBB(leaderCards[i], true);
-                if (lbb) parts.push(lbb);
-            }
-        } else if (id === "metro-section-3") {
-            var statCards = section.querySelectorAll(".metro-siena-stat-card");
-            var statRows = [];
-            for (var s = 0; s < statCards.length; s++) {
-                var sc = statCards[s];
-                statRows.push({
-                    cells: [
-                        nodeText(sc.querySelector(".metro-siena-stat-name")),
-                        nodeText(sc.querySelector(".metro-siena-stat-value")),
-                        nodeText(sc.querySelector(".metro-siena-stat-rank")) || "—"
-                    ]
-                });
-            }
-            if (statRows.length) {
-                parts.push(buildBBTable(["Statistic", "Siena", "Rank"], statRows, "metro"));
-            }
-        } else if (id === "metro-section-5") {
-            var rankCards = section.querySelectorAll(".metro-team-rank-card");
-            for (var c = 0; c < rankCards.length; c++) {
-                var rbb = extractMetroTeamRankCardBB(rankCards[c], true);
-                if (rbb) parts.push(rbb);
-            }
-        } else if (id === "metro-section-6") {
+        if (id === "metro-section-6") {
             var trackerCards = section.querySelectorAll(".metro-siena-rank-card");
             var trackerRows = [];
             for (var t = 0; t < trackerCards.length; t++) {
@@ -387,17 +310,6 @@
             }
             if (trackerRows.length) {
                 parts.push(buildBBTable(["Category", "MAAC Rank", "Value", "Move"], trackerRows, "metro"));
-            }
-        } else if (id === "metro-section-7") {
-            var children = section.querySelectorAll(".metro-games-subheading, .metro-games-grid");
-            for (var g = 0; g < children.length; g++) {
-                var child = children[g];
-                if (child.classList.contains("metro-games-subheading")) {
-                    parts.push("[b]" + escapeBB(nodeText(child)) + "[/b]");
-                } else {
-                    var gbb = extractMetroGameGridBB(child);
-                    if (gbb) parts.push(gbb);
-                }
             }
         } else if (id === "metro-section-9") {
             var outlets = section.querySelectorAll(".metro-prediction-outlet");
@@ -485,6 +397,78 @@
             if (raw) subParts.push(escapeBB(raw));
         }
         return subParts.join("\n\n");
+    }
+
+    function extractRecentTendenciesBB(container) {
+        var teamEls = container.querySelectorAll(".sh-pi-trend-team");
+        var rows = [];
+        var notes = [];
+        for (var i = 0; i < teamEls.length; i++) {
+            var teamEl = teamEls[i];
+            var tName = nodeText(teamEl.querySelector("h4"));
+            var rec = nodeText(teamEl.querySelector(".sh-pi-trend-record"));
+            var statDivs = teamEl.querySelectorAll(".sh-pi-trend-stats > div");
+            var ppg = statDivs[0] ? nodeText(statDivs[0].querySelector("b")) : "—";
+            var papg = statDivs[1] ? nodeText(statDivs[1].querySelector("b")) : "—";
+            var margin = statDivs[2] ? nodeText(statDivs[2].querySelector("b")) : "—";
+            rows.push({
+                cells: [tName || "Team", rec || "—", ppg || "—", papg || "—", margin || "—"],
+                highlight: /siena/i.test(tName)
+            });
+
+            var pNotes = teamEl.querySelectorAll("p.sh-pi-trend-note");
+            for (var n = 0; n < pNotes.length; n++) {
+                var nt = nodeText(pNotes[n]);
+                if (nt) notes.push("• [b]" + escapeBB(tName) + ":[/b] " + escapeBB(nt));
+            }
+        }
+        var parts = [];
+        if (rows.length) {
+            parts.push(buildBBTable(["Team", "Record", "PPG", "Pts Allowed", "Margin"], rows, "cc"));
+        }
+        if (notes.length) {
+            parts.push(notes.join("\n"));
+        }
+        if (!parts.length) {
+            var heading = nodeText(container.querySelector(".sh-pi-redesign-heading"));
+            var raw = cleanText(nodeText(container).replace(heading, ""));
+            if (raw) parts.push(escapeBB(raw));
+        }
+        return parts.join("\n\n");
+    }
+
+    function extractRematchFactorBB(container) {
+        var parts = [];
+        var sub = nodeText(container.querySelector(".sh-pi-rematch-subtitle"));
+        var dt = nodeText(container.querySelector(".sh-pi-rematch-date"));
+        if (sub || dt) {
+            parts.push("[b]" + escapeBB([sub, dt].filter(Boolean).join(" — ")) + "[/b]");
+        }
+        var teams = container.querySelectorAll(".sh-pi-rematch-team");
+        if (teams.length >= 2) {
+            var rows = [];
+            for (var i = 0; i < teams.length; i++) {
+                var tName = nodeText(teams[i].querySelector("span"));
+                var tScore = nodeText(teams[i].querySelector("strong"));
+                var tTag = nodeText(teams[i].querySelector("small"));
+                rows.push({
+                    cells: [tName || "Team", tScore || "—", tTag || "—"],
+                    highlight: /siena/i.test(tName)
+                });
+            }
+            parts.push(buildBBTable(["Team", "Score", "Result"], rows, "cc"));
+        }
+        var paras = container.querySelectorAll("p");
+        for (var p = 0; p < paras.length; p++) {
+            var pt = nodeText(paras[p]);
+            if (pt) parts.push(escapeBB(pt));
+        }
+        if (!parts.length) {
+            var kicker = nodeText(container.querySelector(".sh-pi-analysis-kicker"));
+            var raw = cleanText(nodeText(container).replace(kicker, ""));
+            if (raw) parts.push(escapeBB(raw));
+        }
+        return parts.join("\n\n");
     }
 
     function extractSuiteCardBB(suiteCard) {
@@ -623,14 +607,6 @@
             if (lastPlay) {
                 parts.push("[b]Last Play:[/b] " + escapeBB(lastPlay));
             }
-        } else if (config.kind === "cc-team-stats") {
-            var cats = panel.querySelectorAll(".sh-cc-stat-category");
-            for (var c = 0; c < cats.length; c++) {
-                var catTitle = nodeText(cats[c].querySelector(".sh-cc-stat-category-title"));
-                var catTable = cats[c].querySelector("table");
-                if (catTitle) parts.push("[b]" + escapeBB(catTitle) + "[/b]");
-                if (catTable) parts.push(tableElementToBB(catTable, "cc"));
-            }
         } else if (config.kind === "game-flow") {
             var flowStats = panel.querySelectorAll(".sh-cc-flow-stat");
             var flowRows = [];
@@ -751,28 +727,6 @@
                 });
             }
             if (haRows.length) parts.push(buildBBTable(["Split", "Record", "Averages"], haRows, "cc"));
-        } else if (config.kind === "season-results") {
-            var gridDivs = panel.querySelectorAll(".sh-cc-record-grid > div");
-            var sumParts = [];
-            for (var gd = 0; gd < gridDivs.length; gd++) {
-                sumParts.push(nodeText(gridDivs[gd].querySelector("span")) + ": [b]" + escapeBB(nodeText(gridDivs[gd].querySelector("strong"))) + "[/b]");
-            }
-            if (sumParts.length) parts.push(sumParts.join("  |  "));
-            var trendRows = panel.querySelectorAll(".sh-cc-trend-row");
-            if (trendRows.length) {
-                var recentRows = [];
-                for (var trI = 0; trI < trendRows.length; trI++) {
-                    var opp = nodeText(trendRows[trI].querySelector(".sh-cc-trend-label"));
-                    var res = nodeText(trendRows[trI].querySelector("strong"));
-                    if (opp || res) {
-                        recentRows.push({ cells: [opp || "—", res || "—"] });
-                    }
-                }
-                if (recentRows.length) {
-                    parts.push("[b]Recent Games[/b]");
-                    parts.push(buildBBTable(["Opponent", "Result"], recentRows, "cc"));
-                }
-            }
         } else if (config.kind === "pregame-suite") {
             var suiteCards = panel.querySelectorAll(".sh-pi-suite-card");
             for (var scI = 0; scI < suiteCards.length; scI++) {
@@ -789,7 +743,7 @@
             }
 
             if (!parts.length) {
-                var cardSelectors = ".sh-pi-key-card, .sh-pi-opening-card article, .sh-pi-trend-team, .sh-pi-team-block, .sh-pi-rematch-insight, .sh-pi-game-row";
+                var cardSelectors = ".sh-pi-opening-card article, .sh-pi-trend-team, .sh-pi-team-block, .sh-pi-game-row";
                 var cards = panel.querySelectorAll(cardSelectors);
                 if (cards.length) {
                     for (var ci = 0; ci < cards.length; ci++) {
@@ -933,11 +887,11 @@
         if (!el || (el.style && el.style.display === "none")) return false;
         if (el.querySelector(
             "table, .metro-leader-card, .metro-siena-stat-card, .metro-team-rank-card, " +
-            ".metro-siena-rank-card, .metro-game-card, .metro-prediction-outlet, " +
+            ".metro-siena-rank-card, .metro-prediction-outlet, " +
             ".sh-cc-scorecard, .sh-ls-team, .sh-cc-stat-category, .sh-cc-flow-stat, " +
             ".sh-cc-leader-team, .sh-stat-row, .sh-pw-player, .sh-cc-split-grid, " +
-            ".sh-cc-record-grid, .sh-pi-factor, .sh-pi-key-card, .sh-pi-opening-card, " +
-            ".sh-pi-trend-team, .sh-pi-team-block, .sh-pi-rematch-insight, .sh-pi-game-row, " +
+            ".sh-pi-factor, .sh-pi-opening-card, .sh-pi-trend-team, .sh-pi-team-block, " +
+            ".sh-pi-recent-tendencies, .sh-pi-rematch-insight, .sh-pi-game-row, " +
             ".sh-pi-suite-card, .sh-rot-card, .sh-breakdown, .sh-stat-ff-wrap"
         )) {
             return true;
@@ -968,7 +922,22 @@
             })(leaderCards[i]);
         }
 
-        // 2. Team Statistical Rankings cards (#metro-section-5)
+        // 2. Siena Team Statistics category cards (#metro-section-3)
+        var sienaCards = root.querySelectorAll("#metro-section-3 .metro-siena-stat-card");
+        for (var s = 0; s < sienaCards.length; s++) {
+            (function (card) {
+                var h3 = card.querySelector("h3");
+                if (!h3 || h3.querySelector("." + SUB_BUTTON_CLASS)) return;
+                h3.classList.add("shdq-sub-host");
+                h3.appendChild(createCopyButton("metro", "", function (btn) {
+                    var title = "SIENA TEAM STATS — " + (nodeText(h3) || "CATEGORY");
+                    var bb = extractMetroSienaCardBB(card);
+                    if (bb) copyText(wrapBBPost(title, "Siena Team Statistics", bb, "metro", "metro-section-3"), btn);
+                }, "Copy", true));
+            })(sienaCards[s]);
+        }
+
+        // 3. Team Statistical Rankings cards (#metro-section-5)
         var rankCards = root.querySelectorAll("#metro-section-5 .metro-team-rank-card");
         for (var r = 0; r < rankCards.length; r++) {
             (function (card) {
@@ -983,39 +952,7 @@
             })(rankCards[r]);
         }
 
-        // 3. Game Results & Schedule sub-groups (#metro-section-7)
-        var gameHeadings = root.querySelectorAll("#metro-section-7 .metro-games-subheading");
-        for (var g = 0; g < gameHeadings.length; g++) {
-            (function (subHead) {
-                var next = subHead.nextElementSibling;
-                if (!next || !next.classList.contains("metro-games-grid")) return;
-                if (subHead.querySelector("." + SUB_BUTTON_CLASS)) return;
-                subHead.classList.add("shdq-sub-host");
-                subHead.appendChild(createCopyButton("metro", "", function (btn) {
-                    var groupName = nodeText(subHead) || "GAMES";
-                    var bb = extractMetroGameGridBB(next);
-                    if (bb) copyText(wrapBBPost("METRO SCHEDULE — " + groupName, "Metro Game Results & Schedule", bb, "metro", "metro-section-7"), btn);
-                }, "Copy", true));
-            })(gameHeadings[g]);
-        }
-
-        // 4. Expanded individual game boxscore inside #metro-section-7
-        var gameDetails = root.querySelectorAll("#metro-section-7 .metro-game-detail-content");
-        for (var d = 0; d < gameDetails.length; d++) {
-            (function (det) {
-                if (det.querySelector("." + SUB_BUTTON_CLASS)) return;
-                var card = det.closest ? det.closest(".metro-game-card") : null;
-                var wrap = document.createElement("div");
-                wrap.className = "shdq-detail-bar";
-                wrap.appendChild(createCopyButton("metro", "", function (btn) {
-                    var bb = extractMetroGameDetailsBB(det, card);
-                    if (bb) copyText(bb, btn);
-                }, "Copy Game Box", true));
-                det.insertBefore(wrap, det.firstChild);
-            })(gameDetails[d]);
-        }
-
-        // 5. Prediction Accuracy individual outlets (#metro-section-9)
+        // 4. Prediction Accuracy individual outlets (#metro-section-9)
         var outlets = root.querySelectorAll("#metro-section-9 .metro-prediction-outlet");
         for (var o = 0; o < outlets.length; o++) {
             (function (outlet) {
@@ -1041,12 +978,14 @@
         var sections = root.querySelectorAll(".metro-section");
         for (var i = 0; i < sections.length; i++) {
             var section = sections[i];
-            if (section.classList.contains("metro-data-sources") || section.id === "metro-section-10") {
+            if (section.classList.contains("metro-data-sources") || METRO_NO_MAIN_BUTTON[section.id]) {
+                var stale = section.querySelector(".metro-section-heading ." + BUTTON_CLASS);
+                if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
                 continue;
             }
             var heading = section.querySelector(".metro-section-heading");
             if (!heading) continue;
-            if (/DATA SOURCES/i.test(heading.textContent || "")) continue;
+            if (/DATA SOURCES|GAME RESULTS/i.test(heading.textContent || "")) continue;
 
             var existing = heading.querySelector("." + BUTTON_CLASS);
             if (!hasRealContent(section)) {
@@ -1208,7 +1147,45 @@
             })(rotCards[rc]);
         }
 
-        // 8. Pregame Intelligence Suite sub-panels (Factors, Verdict, Predictor)
+        // 8. Recent Team Tendencies (.sh-pi-recent-tendencies inside #sh-pregame-last-five or anywhere)
+        var tendencies = root.querySelectorAll(".sh-pi-recent-tendencies");
+        for (var rt = 0; rt < tendencies.length; rt++) {
+            (function (tend) {
+                if (tend.querySelector("." + SUB_BUTTON_CLASS)) return;
+                tend.classList.add("shdq-cc-subhost");
+                var rtBtn = createCopyButton("cc", "", function (btn) {
+                    var bb = extractRecentTendenciesBB(tend);
+                    if (bb) copyText(wrapBBPost("RECENT TEAM TENDENCIES", matchup, bb, "cc", "sh-pregame-last-five"), btn);
+                }, "Copy", true);
+                var rtHead = tend.querySelector(".sh-pi-redesign-heading");
+                if (rtHead && rtHead.parentNode === tend) {
+                    tend.insertBefore(rtBtn, rtHead.nextSibling);
+                } else {
+                    tend.appendChild(rtBtn);
+                }
+            })(tendencies[rt]);
+        }
+
+        // 9. The Rematch Factor (.sh-pi-rematch-insight inside #sh-pregame-series or anywhere)
+        var rematches = root.querySelectorAll(".sh-pi-rematch-insight");
+        for (var rm = 0; rm < rematches.length; rm++) {
+            (function (rem) {
+                if (rem.querySelector("." + SUB_BUTTON_CLASS)) return;
+                rem.classList.add("shdq-cc-subhost");
+                var rmBtn = createCopyButton("cc", "", function (btn) {
+                    var bb = extractRematchFactorBB(rem);
+                    if (bb) copyText(wrapBBPost("THE REMATCH FACTOR", matchup, bb, "cc", "sh-pregame-series"), btn);
+                }, "Copy", true);
+                var rmHead = rem.querySelector(".sh-pi-analysis-kicker");
+                if (rmHead && rmHead.parentNode === rem) {
+                    rem.insertBefore(rmBtn, rmHead.nextSibling);
+                } else {
+                    rem.appendChild(rmBtn);
+                }
+            })(rematches[rm]);
+        }
+
+        // 10. Pregame Intelligence Suite sub-panels (Factors, Verdict, Predictor)
         var suiteCards = root.querySelectorAll("#sh-pregame-intelligence-suite .sh-pi-suite-card");
         for (var sc = 0; sc < suiteCards.length; sc++) {
             (function (card) {
