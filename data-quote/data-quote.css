@@ -1,92 +1,90 @@
 /* =========================================================
-   SIENAHOOP DATA QUOTE — COPY FOR THREAD BUTTONS & MODAL
-========================================================= */
+   SIENAHOOP DATA QUOTE — BBCode Snapshot Buttons & Modal
+   ========================================================= */
+
+.shdq-metro-btn-wrap {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    flex: 0 0 auto;
+}
 
 .shdq-copy-btn,
 .shdq-sub-btn {
-    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    border-radius: 4px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: inherit;
     font-weight: 800;
-    line-height: 1.2;
+    letter-spacing: 0.45px;
     text-transform: uppercase;
-    white-space: nowrap;
+    border-radius: 4px;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    flex: 0 0 auto;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
 }
 
 .shdq-copy-btn {
-    padding: 5px 11px;
+    padding: 6px 11px;
     font-size: 11px;
-    letter-spacing: 0.6px;
 }
 
 .shdq-sub-btn {
-    padding: 3px 8px;
+    padding: 4px 9px;
     font-size: 10px;
-    letter-spacing: 0.5px;
 }
 
-.shdq-copy-btn:focus-visible,
-.shdq-sub-btn:focus-visible {
-    outline: 2px solid #E8C75A;
-    outline-offset: 2px;
+.shdq-copy-btn:active,
+.shdq-sub-btn:active {
+    transform: translateY(1px);
 }
 
-/* Metro Center section heading button */
+/* Metro Center Header Theme (Siena Gold + Navy/Crimson) */
 .shdq-copy-btn--metro {
     margin-left: auto;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: #003A70;
     color: #ffffff;
-}
-
-.shdq-copy-btn--metro:hover {
-    background: #C8102E;
-    border-color: #ffffff;
-    color: #ffffff;
+    border: 1px solid #C8102E;
+    flex: 0 0 auto;
 }
 
 .shdq-copy-btn--metro + .metro-section-toggle {
     margin-left: 8px !important;
 }
 
-/* Metro Center sub-card button */
-.shdq-sub-btn--metro {
-    background: #003A70;
-    border: 1px solid #003A70;
-    color: #ffffff;
-}
-
-.shdq-sub-btn--metro:hover {
+.shdq-copy-btn--metro:hover,
+.shdq-copy-btn--metro:focus-visible {
     background: #C8102E;
-    border-color: #C8102E;
     color: #ffffff;
+    border-color: #ffffff;
 }
 
-.shdq-sub-host {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    flex-wrap: wrap;
+.shdq-sub-btn--metro {
+    background: #ffffff;
+    color: #003A70;
+    border: 1px solid #003A70;
+    margin-left: 8px;
+    flex: 0 0 auto;
 }
 
-.shdq-detail-bar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 8px;
+.shdq-sub-btn--metro:hover,
+.shdq-sub-btn--metro:focus-visible {
+    background: #003A70;
+    color: #ffffff;
+    border-color: #C8102E;
 }
 
-/* Command Center panel action button */
-.shdq-cc-host,
+/* Command Center Panel Theme (Siena Deep Green + Gold) */
+.shdq-cc-host {
+    position: relative;
+    scroll-margin-top: 16px;
+}
+
 .shdq-cc-subhost {
     position: relative;
+    scroll-margin-top: 16px;
 }
 
 .shdq-cc-host > .sh-pw-title,
@@ -94,152 +92,230 @@
 .shdq-cc-host > .sh-pi-heading,
 .shdq-cc-host > .sh-pi-redesign-heading,
 .shdq-cc-host > .sh-pi-suite-header {
-    padding-left: 120px !important;
-    padding-right: 120px !important;
+    padding-left: 120px;
+    padding-right: 120px;
+    box-sizing: border-box;
 }
 
 .shdq-cc-subhost > .sh-stat-title,
 .shdq-cc-subhost > .sh-pi-analysis-kicker,
 .shdq-cc-subhost > .sh-pi-redesign-heading,
 .shdq-cc-subhost > .sh-pw-team-name {
-    padding-left: 64px !important;
-    padding-right: 64px !important;
-}
-
-.shdq-copy-btn--cc,
-.shdq-sub-btn--cc {
-    background: #0b2c1c;
-    border: 1px solid #b99a45;
-    color: #f0d477;
+    padding-right: 76px;
+    box-sizing: border-box;
 }
 
 .shdq-copy-btn--cc {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    z-index: 5;
+    background: #062F22;
+    color: #E8C75A;
+    border: 1px solid #E8C75A;
 }
 
-.shdq-cc-subhost > .shdq-sub-btn--cc {
+.shdq-copy-btn--cc:not(.shdq-copy-btn--inline) {
     position: absolute;
-    top: 10px;
-    right: 12px;
-    z-index: 5;
-}
-
-.shdq-copy-btn--cc:hover,
-.shdq-sub-btn--cc:hover {
-    background: #147B4E;
-    border-color: #f0d477;
-    color: #ffffff;
+    top: 12px;
+    right: 14px;
+    z-index: 4;
 }
 
 .shdq-copy-btn--cc.shdq-copy-btn--inline {
-    position: static;
     margin-left: auto;
+    margin-right: 8px;
 }
 
-/* Copied confirmation state */
+.shdq-sub-btn--cc {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 4;
+    background: #0b3d2c;
+    color: #E8C75A;
+    border: 1px solid #b99a45;
+}
+
+.shdq-copy-btn--cc:hover,
+.shdq-copy-btn--cc:focus-visible,
+.shdq-sub-btn--cc:hover,
+.shdq-sub-btn--cc:focus-visible {
+    background: #E8C75A;
+    color: #062F22;
+    border-color: #062F22;
+}
+
 .shdq-copy-btn.is-copied,
 .shdq-sub-btn.is-copied {
     background: #147B4E !important;
-    border-color: #E8C75A !important;
     color: #ffffff !important;
+    border-color: #E8C75A !important;
 }
 
-/* Clipboard fallback modal */
+/* Metro sub-header layout helpers */
+.metro-leader-card h3,
+.metro-siena-stat-card h3,
+.metro-team-rank-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.metro-prediction-outlet summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Command Center sub-header layout helpers */
+.sh-cc-subtitle,
+.sh-cc-box-header,
+.sh-cc-leader-heading,
+.sh-cc-period-heading,
+.sh-cc-stat-category h3,
+.sh-rot-team-head,
+.sh-stat-ff-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Responsive table wrapper inside ProBoards forum posts */
+.shdq-post-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin: 6px 0;
+}
+
+.shdq-post-table-wrap > table {
+    min-width: 100%;
+    margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+    .shdq-post-table-wrap > table th,
+    .shdq-post-table-wrap > table td {
+        font-size: 11px !important;
+        padding: 4px 5px !important;
+    }
+}
+
+/* Fallback Modal (no window.alert) */
 .shdq-modal-overlay {
     position: fixed;
     inset: 0;
     z-index: 99999;
+    background: rgba(3, 30, 22, 0.72);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(3, 20, 14, 0.72);
 }
 
 .shdq-modal {
-    box-sizing: border-box;
     width: 100%;
-    max-width: 560px;
-    padding: 16px;
-    border-radius: 8px;
-    border: 2px solid #E8C75A;
+    max-width: 640px;
     background: #ffffff;
+    border: 2px solid #062F22;
+    border-top: 5px solid #E8C75A;
+    border-radius: 6px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    padding: 16px;
     color: #17231d;
     font-family: Arial, Helvetica, sans-serif;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
-.shdq-modal-head {
+.shdq-modal__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.shdq-modal__title {
+    margin: 0;
     font-size: 15px;
     font-weight: 800;
     color: #062F22;
 }
 
-.shdq-modal-close {
-    width: 28px;
-    height: 28px;
-    border: 1px solid #cfd8d3;
-    border-radius: 4px;
+.shdq-modal__close {
     background: #f4f6f4;
-    color: #17231d;
-    font-size: 18px;
-    line-height: 1;
+    border: 1px solid #cbd5cf;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
+    color: #062F22;
 }
 
-.shdq-modal-note {
+.shdq-modal__hint {
     margin: 0 0 10px;
     font-size: 12px;
-    color: #46574f;
+    color: #4b5d53;
 }
 
-.shdq-modal-text {
-    box-sizing: border-box;
+.shdq-modal__textarea {
     width: 100%;
-    height: 200px;
+    min-height: 220px;
+    box-sizing: border-box;
     padding: 10px;
-    border: 1px solid #b9c7c0;
-    border-radius: 5px;
+    border: 1px solid #b9c7be;
+    border-radius: 4px;
+    background: #f9fbfa;
+    color: #17231d;
     font-family: Consolas, Monaco, monospace;
     font-size: 12px;
-    color: #17231d;
+    line-height: 1.45;
     resize: vertical;
 }
 
-@media (max-width: 640px) {
-    .metro-section-heading {
-        flex-wrap: wrap;
-    }
+.shdq-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
 
+@media (max-width: 640px) {
     .shdq-copy-btn {
         font-size: 10px;
-        padding: 4px 8px;
+        padding: 5px 8px;
     }
-
+    .shdq-sub-btn {
+        font-size: 9px;
+        padding: 3px 7px;
+    }
     .shdq-cc-host > .sh-pw-title,
     .shdq-cc-host > .sh-stat-title,
     .shdq-cc-host > .sh-pi-heading,
     .shdq-cc-host > .sh-pi-redesign-heading,
-    .shdq-cc-host > .sh-pi-suite-header,
+    .shdq-cc-host > .sh-pi-suite-header {
+        padding-left: 0;
+        padding-right: 0;
+    }
     .shdq-cc-subhost > .sh-stat-title,
     .shdq-cc-subhost > .sh-pi-analysis-kicker,
     .shdq-cc-subhost > .sh-pi-redesign-heading,
     .shdq-cc-subhost > .sh-pw-team-name {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
+        padding-right: 0;
     }
-
-    .shdq-copy-btn--cc:not(.shdq-copy-btn--inline),
-    .shdq-cc-subhost > .shdq-sub-btn--cc {
+    .shdq-copy-btn--cc:not(.shdq-copy-btn--inline) {
         position: static;
-        display: flex;
-        margin: 0 auto 12px;
+        display: inline-flex;
+        margin: 6px auto 8px;
+    }
+    .shdq-sub-btn--cc {
+        position: static;
+        display: inline-flex;
+        margin: 4px 0 6px;
     }
 }
