@@ -100,6 +100,7 @@
 
 .shdq-cc-subhost > .sh-stat-title,
 .shdq-cc-subhost > .sh-pi-analysis-kicker,
+.shdq-cc-subhost > .sh-pi-redesign-heading,
 .shdq-cc-subhost > .sh-pw-team-name {
     padding-left: 64px !important;
     padding-right: 64px !important;
@@ -229,6 +230,7 @@
     .shdq-cc-host > .sh-pi-suite-header,
     .shdq-cc-subhost > .sh-stat-title,
     .shdq-cc-subhost > .sh-pi-analysis-kicker,
+    .shdq-cc-subhost > .sh-pi-redesign-heading,
     .shdq-cc-subhost > .sh-pw-team-name {
         padding-left: 0 !important;
         padding-right: 0 !important;
