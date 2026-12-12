@@ -762,40 +762,65 @@ body.className = "";
 var hashScrollWindowEndsAt = 0;
   var hashScrollDidFirst = false;
   var hashScrollAborted = false;
-  var hashScrollTimer = null;
+  var hashLastOffsetTop = null;
+  var hashResizeObserver = null;
+
+  function getDocOffsetTop(el) {
+    var top = 0;
+    var cur = el;
+    while (cur && typeof cur.offsetTop === "number") {
+      top += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return top;
+  }
 
   function scrollToHashTargetIfNeeded() {
     if (hashScrollAborted) return;
     var hash = String((window.location && window.location.hash) || "").replace(/^#/, "");
     if (hash !== "sh-cc-news-panel" && hash !== "sh-cc-thread-ticker") return;
     if (!hashScrollWindowEndsAt) {
-      hashScrollWindowEndsAt = Date.now() + 3500;
+      hashScrollWindowEndsAt = Date.now() + 8000;
     }
     if (Date.now() > hashScrollWindowEndsAt) return;
+
     var target = document.getElementById(hash);
     if (!target || (target.style && target.style.display === "none")) return;
-    var rect = typeof target.getBoundingClientRect === "function" ? target.getBoundingClientRect() : null;
-    if (rect && Math.abs(rect.top - 12) <= 24 && hashScrollDidFirst) return;
-    if (typeof target.scrollIntoView === "function") {
-      try {
-        target.scrollIntoView({
-          behavior: hashScrollDidFirst ? "auto" : "smooth",
-          block: "start"
-        });
-      } catch (e) {
-        target.scrollIntoView(true);
-      }
+    if (hash === "sh-cc-news-panel" && !state.newsLoaded) return;
+
+    var absTop = getDocOffsetTop(target);
+    if (!hashScrollDidFirst) {
+      window.scrollTo({ top: Math.max(0, absTop - 16), behavior: "auto" });
+      hashLastOffsetTop = absTop;
       hashScrollDidFirst = true;
+      return;
+    }
+
+    if (hashLastOffsetTop !== null && absTop !== hashLastOffsetTop) {
+      var delta = absTop - hashLastOffsetTop;
+      hashLastOffsetTop = absTop;
+      var curY = window.scrollY || window.pageYOffset || 0;
+      window.scrollTo({ top: Math.max(0, curY + delta), behavior: "auto" });
+      return;
+    }
+
+    var rect = typeof target.getBoundingClientRect === "function" ? target.getBoundingClientRect() : null;
+    if (rect && Math.abs(rect.top - 16) > 40) {
+      window.scrollTo({ top: Math.max(0, absTop - 16), behavior: "auto" });
+      hashLastOffsetTop = absTop;
     }
   }
 
-  function queueHashScrollResync() {
-    if (hashScrollAborted) return;
+  function attachHashResizeObserver() {
+    if (hashResizeObserver || typeof ResizeObserver !== "function") return;
     var hash = String((window.location && window.location.hash) || "").replace(/^#/, "");
     if (hash !== "sh-cc-news-panel" && hash !== "sh-cc-thread-ticker") return;
-    if (hashScrollWindowEndsAt && Date.now() > hashScrollWindowEndsAt) return;
-    if (hashScrollTimer) window.clearTimeout(hashScrollTimer);
-    hashScrollTimer = window.setTimeout(scrollToHashTargetIfNeeded, 80);
+    var root = document.getElementById("sh-command-center");
+    if (!root) return;
+    hashResizeObserver = new ResizeObserver(function () {
+      scrollToHashTargetIfNeeded();
+    });
+    hashResizeObserver.observe(root);
   }
 
   function scheduleMount() {
@@ -806,19 +831,26 @@ var hashScrollWindowEndsAt = 0;
       if (!ensureAnchors()) return;
       renderTicker();
       renderNewsPanel();
-      queueHashScrollResync();
+      attachHashResizeObserver();
+      scrollToHashTargetIfNeeded();
     }, 60);
   }
 
   function init() {
-    var abortHashScroll = function () { hashScrollAborted = true; };
+    var abortHashScroll = function () {
+      hashScrollAborted = true;
+      if (hashResizeObserver) {
+        hashResizeObserver.disconnect();
+      }
+    };
     window.addEventListener("wheel", abortHashScroll, { passive: true, once: true });
     window.addEventListener("touchstart", abortHashScroll, { passive: true, once: true });
     window.addEventListener("keydown", function (e) {
       if (e && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "PageUp" || e.key === "PageDown" || e.key === " ")) {
-        hashScrollAborted = true;
+        abortHashScroll();
       }
     }, { passive: true });
+    window.addEventListener("load", scrollToHashTargetIfNeeded);
 
     if (ensureAnchors()) {
       renderTicker();
@@ -826,7 +858,8 @@ var hashScrollWindowEndsAt = 0;
       fetchThreadPosts();
       fetchNewsFeed();
       startTimers();
-      queueHashScrollResync();
+      attachHashResizeObserver();
+      scrollToHashTargetIfNeeded();
     }
 
     if (!observerAttached && document.body && typeof MutationObserver === "function") {
@@ -841,10 +874,12 @@ var hashScrollWindowEndsAt = 0;
           if (!state.lastThreadPollAt) fetchThreadPosts();
           if (!state.newsLoaded) fetchNewsFeed();
           startTimers();
-          queueHashScrollResync();
+          attachHashResizeObserver();
+          scrollToHashTargetIfNeeded();
         } else {
           syncNewsPanelVisibility();
-          queueHashScrollResync();
+          attachHashResizeObserver();
+          scrollToHashTargetIfNeeded();
           var nextOpp = detectOpponentFromScoreboard();
           if (nextOpp && nextOpp !== state.opponentKey && state.newsLoaded) {
             scheduleMount();
