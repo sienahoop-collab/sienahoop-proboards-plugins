@@ -1,5 +1,5 @@
 /* =========================================================
-   SIENAHOOP DATA QUOTE — BBCode Snapshot Buttons & Modal
+   SIENAHOOP DATA QUOTE — Metro Center BBCode Snapshot & Modal
    ========================================================= */
 
 .shdq-metro-btn-wrap {
@@ -41,7 +41,7 @@
     transform: translateY(1px);
 }
 
-/* Metro Center Header Theme (Siena Gold + Navy/Crimson) */
+/* Metro Center Header Theme (Siena Navy + Crimson) */
 .shdq-copy-btn--metro {
     margin-left: auto;
     background: #003A70;
@@ -76,72 +76,6 @@
     border-color: #C8102E;
 }
 
-/* Command Center Panel Theme (Siena Deep Green + Gold) */
-.shdq-cc-host {
-    position: relative;
-    scroll-margin-top: 16px;
-}
-
-.shdq-cc-subhost {
-    position: relative;
-    scroll-margin-top: 16px;
-}
-
-.shdq-cc-host > .sh-pw-title,
-.shdq-cc-host > .sh-stat-title,
-.shdq-cc-host > .sh-pi-heading,
-.shdq-cc-host > .sh-pi-redesign-heading,
-.shdq-cc-host > .sh-pi-suite-header {
-    padding-left: 120px;
-    padding-right: 120px;
-    box-sizing: border-box;
-}
-
-.shdq-cc-subhost > .sh-stat-title,
-.shdq-cc-subhost > .sh-pi-analysis-kicker,
-.shdq-cc-subhost > .sh-pi-redesign-heading,
-.shdq-cc-subhost > .sh-pw-team-name {
-    padding-right: 76px;
-    box-sizing: border-box;
-}
-
-.shdq-copy-btn--cc {
-    background: #062F22;
-    color: #E8C75A;
-    border: 1px solid #E8C75A;
-}
-
-.shdq-copy-btn--cc:not(.shdq-copy-btn--inline) {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    z-index: 4;
-}
-
-.shdq-copy-btn--cc.shdq-copy-btn--inline {
-    margin-left: auto;
-    margin-right: 8px;
-}
-
-.shdq-sub-btn--cc {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    z-index: 4;
-    background: #0b3d2c;
-    color: #E8C75A;
-    border: 1px solid #b99a45;
-}
-
-.shdq-copy-btn--cc:hover,
-.shdq-copy-btn--cc:focus-visible,
-.shdq-sub-btn--cc:hover,
-.shdq-sub-btn--cc:focus-visible {
-    background: #E8C75A;
-    color: #062F22;
-    border-color: #062F22;
-}
-
 .shdq-copy-btn.is-copied,
 .shdq-sub-btn.is-copied {
     background: #147B4E !important;
@@ -161,21 +95,6 @@
 }
 
 .metro-prediction-outlet summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-/* Command Center sub-header layout helpers */
-.sh-cc-subtitle,
-.sh-cc-box-header,
-.sh-cc-leader-heading,
-.sh-cc-period-heading,
-.sh-cc-stat-category h3,
-.sh-rot-team-head,
-.sh-stat-ff-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -222,8 +141,8 @@
     width: 100%;
     max-width: 640px;
     background: #ffffff;
-    border: 2px solid #062F22;
-    border-top: 5px solid #E8C75A;
+    border: 2px solid #003A70;
+    border-top: 5px solid #C8102E;
     border-radius: 6px;
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
     padding: 16px;
@@ -243,7 +162,7 @@
     margin: 0;
     font-size: 15px;
     font-weight: 800;
-    color: #062F22;
+    color: #003A70;
 }
 
 .shdq-modal__close {
@@ -254,7 +173,7 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    color: #062F22;
+    color: #003A70;
 }
 
 .shdq-modal__hint {
@@ -285,6 +204,10 @@
     margin-top: 10px;
 }
 
+.shdq-modal__copy {
+    margin-left: 0;
+}
+
 @media (max-width: 640px) {
     .shdq-copy-btn {
         font-size: 10px;
@@ -293,29 +216,5 @@
     .shdq-sub-btn {
         font-size: 9px;
         padding: 3px 7px;
-    }
-    .shdq-cc-host > .sh-pw-title,
-    .shdq-cc-host > .sh-stat-title,
-    .shdq-cc-host > .sh-pi-heading,
-    .shdq-cc-host > .sh-pi-redesign-heading,
-    .shdq-cc-host > .sh-pi-suite-header {
-        padding-left: 0;
-        padding-right: 0;
-    }
-    .shdq-cc-subhost > .sh-stat-title,
-    .shdq-cc-subhost > .sh-pi-analysis-kicker,
-    .shdq-cc-subhost > .sh-pi-redesign-heading,
-    .shdq-cc-subhost > .sh-pw-team-name {
-        padding-right: 0;
-    }
-    .shdq-copy-btn--cc:not(.shdq-copy-btn--inline) {
-        position: static;
-        display: inline-flex;
-        margin: 6px auto 8px;
-    }
-    .shdq-sub-btn--cc {
-        position: static;
-        display: inline-flex;
-        margin: 4px 0 6px;
     }
 }
