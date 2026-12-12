@@ -22,7 +22,7 @@
     '        <div class="sh-home-card__body">',
     '          <h3>SHAKEDOWN STREET</h3>',
     '          <p>Get the beat from the street. RSS Intel Feed - All your sports news in one place</p>',
-    '          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/live-command-center">EXPLORE SHAKEDOWN STREET &rarr;</a>',
+    '          <a class="sh-home-card__link" href="https://sienahoop.proboards.com/page/live-game-center#sh-cc-news-panel">EXPLORE SHAKEDOWN STREET &rarr;</a>',
     '        </div>',
     '      </div>',
     '      <div class="sh-home-card sh-home-card--tnt">',
