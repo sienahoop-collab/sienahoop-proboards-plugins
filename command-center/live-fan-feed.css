@@ -1,6 +1,6 @@
 /* =========================================================
    SIENAHOOP COMMAND CENTER - LIVE FAN FEED (TICKER & NEWS)
-   v1.0.0
+   v1.1.0
    ========================================================= */
 
 #sh-command-center .sh-cc-ticker-bar {
@@ -10,9 +10,21 @@
   border-radius: 6px;
   padding: 10px 14px;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+#sh-command-center .sh-cc-ticker-bar.is-muted {
+  border-color: #3c5340;
+  padding: 8px 14px;
+}
+
+#sh-command-center .sh-cc-ticker-main {
+  display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  min-width: 0;
 }
 
 #sh-command-center .sh-cc-ticker-label {
@@ -29,6 +41,11 @@
   border-radius: 4px;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+#sh-command-center .sh-cc-ticker-bar.is-muted .sh-cc-ticker-label {
+  border-color: #5b715f;
+  color: #b7c4ba;
 }
 
 #sh-command-center .sh-cc-ticker-dot {
@@ -51,16 +68,15 @@
 }
 
 #sh-command-center .sh-cc-ticker-post {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #e6ece7;
   text-decoration: none;
+  word-break: break-word;
 }
 
 #sh-command-center .sh-cc-ticker-post:hover .sh-cc-ticker-snippet {
@@ -71,29 +87,23 @@
 #sh-command-center .sh-cc-ticker-author {
   color: #d6b75e;
   font-weight: bold;
-  flex-shrink: 0;
+  margin-right: 6px;
 }
 
 #sh-command-center .sh-cc-ticker-time {
   color: #93a899;
   font-size: 11px;
-  flex-shrink: 0;
+  margin-right: 8px;
 }
 
 #sh-command-center .sh-cc-ticker-snippet {
   color: #e6ece7;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
 }
 
 #sh-command-center .sh-cc-ticker-empty {
   color: #b7c4ba;
   font-size: 12.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.4;
 }
 
 #sh-command-center .sh-cc-ticker-actions {
@@ -101,6 +111,7 @@
   align-items: center;
   gap: 5px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 #sh-command-center .sh-cc-ticker-btn {
@@ -112,12 +123,26 @@
   line-height: 1;
   padding: 5px 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 #sh-command-center .sh-cc-ticker-btn:hover {
   background: #213426;
   border-color: #d6b75e;
+}
+
+#sh-command-center .sh-cc-ticker-btn.is-active {
+  background: #2a4331;
+  border-color: #d6b75e;
+  color: #ffffff;
+}
+
+#sh-command-center .sh-cc-ticker-text-btn {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  padding: 5px 9px;
 }
 
 #sh-command-center .sh-cc-ticker-join {
@@ -143,6 +168,57 @@
   font-size: 11px;
   margin-right: 3px;
   white-space: nowrap;
+}
+
+/* Full Post Expanded Reader Drawer */
+#sh-command-center .sh-cc-ticker-expanded {
+  border-top: 1px solid #344735;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-link {
+  color: #d6b75e;
+  font-size: 11.5px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-link:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-body {
+  background: #0d1510;
+  border: 1px solid #2b3c2d;
+  border-radius: 5px;
+  padding: 10px 12px;
+  color: #eef3ef;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow-y: auto;
 }
 
 /* Beat Coverage & Siena News Section */
@@ -277,10 +353,9 @@
 }
 
 @media (max-width: 720px) {
-  #sh-command-center .sh-cc-ticker-bar {
+  #sh-command-center .sh-cc-ticker-main {
     flex-wrap: wrap;
     gap: 8px;
-    padding: 10px 12px;
   }
 
   #sh-command-center .sh-cc-ticker-stage {
