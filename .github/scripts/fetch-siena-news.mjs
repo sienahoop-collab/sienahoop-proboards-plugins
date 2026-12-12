@@ -19,32 +19,55 @@ const FEEDS = [
     official: true
   },
   {
+    id: "troyrecord_direct",
+    source: "Troy Record",
+    url: "https://www.troyrecord.com/sports/feed/",
+    directRss: true
+  },
+  {
+    id: "news10_direct",
+    source: "WTEN / NEWS10 (WNYA/WXXA)",
+    url: "https://www.news10.com/sports/feed/",
+    directRss: true
+  },
+  {
+    id: "wnyt_direct",
+    source: "WNYT NewsChannel 13",
+    url: "https://wnyt.com/feed/",
+    directRss: true
+  },
+  {
+    id: "troyrecord",
+    source: "Troy Record",
+    url: "https://news.google.com/rss/search?q=site:troyrecord.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
     id: "timesunion",
     source: "Times Union",
-    url: "https://news.google.com/rss/search?q=site:timesunion.com+%22Siena%22+(basketball+OR+Saints+OR+McNamara)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=site:timesunion.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "dailygazette",
     source: "Daily Gazette",
-    url: "https://news.google.com/rss/search?q=site:dailygazette.com+%22Siena%22+(basketball+OR+Saints+OR+McNamara)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=site:dailygazette.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "capitaltv",
     source: "Capital Region TV",
-    url: "https://news.google.com/rss/search?q=(site:news10.com+OR+site:wnyt.com+OR+site:cbs6albany.com+OR+site:spectrumlocalnews.com)+%22Siena%22+(basketball+OR+Saints+OR+McNamara)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=(site:cbs6albany.com+OR+site:spectrumlocalnews.com+OR+site:wnyt.com+OR+site:news10.com)+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "sienambb",
     source: "Beat & National",
-    url: "https://news.google.com/rss/search?q=(%22Siena+Saints%22+%22men%27s+basketball%22)+OR+(%22Siena%22+%22MAAC%22+basketball+-women+-%22women%27s%22)+OR+(%22Gerry+McNamara%22+Siena)&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=(%22Siena+Saints%22+%22men%27s+basketball%22)+OR+(%22Siena%22+%22MAAC%22+basketball+-women+-%22women%27s%22)+OR+(%22Nevada+Smith%22+Siena)&hl=en-US&gl=US&ceid=US:en"
   }
 ];
 
 const BLOCKED_SOURCE_RE = /(peradaban|demokratis|\.(id|xyz|top|tk|ml|cf)\b)/i;
 const EXCLUDE_TOPIC_RE =
-  /\b(women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|syracuse\s+football)\b/i;
+  /\b(women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2))\b/i;
 const REQUIRE_MBB_RE =
-  /(\bsiena\b.*\b(basketball|saints|maac|mcnamara|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|preview|recap|halftime|overtime|buzzer|cup)\b|\b(gerry\s*mcnamara|siena\s*saints|siena\s*men|siena\s*hoops)\b)/i;
+  /(\bsiena\b.*\b(basketball|saints|maac|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|preview|recap|halftime|overtime|buzzer|cup|watchlist|all-america)\b|\b(siena\s*saints|siena\s*men|siena\s*hoops)\b)/i;
 
 function decodeEntities(str) {
   return String(str || "")
@@ -56,6 +79,7 @@ function decodeEntities(str) {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;|&#39;/g, "'")
+    .replace(/&#8217;/g, "’")
     .replace(/&nbsp;/g, " ");
 }
 
@@ -103,28 +127,44 @@ function cleanSnippet(rawDesc, title) {
   return text;
 }
 
-async function fetchWbbExcludeRegex() {
+async function fetchRosterSignals() {
   try {
     const [wbbRes, mbbRes] = await Promise.all([
       fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/2561/roster"),
       fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2561/roster")
     ]);
-    if (!wbbRes.ok) return null;
-    const wbb = await wbbRes.json();
+    const wbb = wbbRes.ok ? await wbbRes.json() : {};
     const mbb = mbbRes.ok ? await mbbRes.json() : {};
-    const mNames = new Set((mbb.athletes || []).map((a) => String(a.lastName || "").toLowerCase()));
-    const exclude = []
-      .concat((wbb.athletes || []).map((a) => String(a.lastName || "").toLowerCase()))
+
+    const mLastNames = (mbb.athletes || []).map((a) => String(a.lastName || "").toLowerCase());
+    const mNamesSet = new Set(mLastNames);
+    const wLastNames = new Set((wbb.athletes || []).map((a) => String(a.lastName || "").toLowerCase()));
+
+    const wbbExclude = []
+      .concat(Array.from(wLastNames))
       .concat((wbb.coach || []).map((c) => String(c.lastName || "").toLowerCase()))
-      .filter((n) => n.length >= 5 && !mNames.has(n) && /^[a-z]+$/.test(n));
-    if (!exclude.length) return null;
-    return new RegExp("\\b(" + exclude.join("|") + ")\\b", "i");
+      .filter((n) => n.length >= 5 && !mNamesSet.has(n) && /^[a-z]+$/.test(n));
+
+    const mbbBoost = []
+      .concat(mLastNames.filter((n) => n.length >= 5 && !wLastNames.has(n) && /^[a-z]+$/.test(n)))
+      .concat(
+        (mbb.coach || [])
+          .map((c) => (String(c.firstName || "") + " " + String(c.lastName || "")).trim().toLowerCase())
+          .filter(Boolean)
+      );
+
+    return {
+      wbbExcludeRe: wbbExclude.length ? new RegExp("\\b(" + wbbExclude.join("|") + ")\\b", "i") : null,
+      mbbRosterRe: mbbBoost.length
+        ? new RegExp("\\bsiena\\b.*\\b(" + mbbBoost.map((s) => s.replace(/[.*+?^$()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "i")
+        : null
+    };
   } catch (_) {
-    return null;
+    return { wbbExcludeRe: null, mbbRosterRe: null };
   }
 }
 
-function parseRssItems(xml, feed, wbbRe) {
+function parseRssItems(xml, feed, signals) {
   const items = [];
   const itemMatches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
   for (const rawItem of itemMatches) {
@@ -142,7 +182,7 @@ function parseRssItems(xml, feed, wbbRe) {
       if (title.endsWith(suffix)) {
         title = title.slice(0, -suffix.length).trim();
       }
-    } else if (!feed.official) {
+    } else if (!feed.official && !feed.directRss) {
       const dashIdx = title.lastIndexOf(" - ");
       if (dashIdx > 25 && title.length - dashIdx < 40) {
         sourceName = title.slice(dashIdx + 3).trim();
@@ -156,8 +196,14 @@ function parseRssItems(xml, feed, wbbRe) {
     const combined = `${title} ${snippet}`;
 
     if (EXCLUDE_TOPIC_RE.test(combined)) continue;
-    if (!feed.official && wbbRe && wbbRe.test(combined)) continue;
-    if (!feed.official && !REQUIRE_MBB_RE.test(combined)) continue;
+    if (!feed.official && signals.wbbExcludeRe && signals.wbbExcludeRe.test(combined)) continue;
+    if (
+      !feed.official &&
+      !REQUIRE_MBB_RE.test(combined) &&
+      !(signals.mbbRosterRe && signals.mbbRosterRe.test(combined))
+    ) {
+      continue;
+    }
 
     const ts = Date.parse(pubRaw);
     const publishedAt = Number.isFinite(ts) ? new Date(ts).toISOString() : null;
@@ -175,7 +221,7 @@ function parseRssItems(xml, feed, wbbRe) {
   return items;
 }
 
-async function fetchFeed(feed, wbbRe) {
+async function fetchFeed(feed, signals) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
@@ -183,21 +229,23 @@ async function fetchFeed(feed, wbbRe) {
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "User-Agent": "SienaHoopNewsBot/1.0 (+https://github.com/sienahoop-collab/sienahoop-proboards-plugins)",
+        "User-Agent": feed.directRss
+          ? "Mozilla/5.0 (compatible; SienaHoopNewsBot/1.0)"
+          : "SienaHoopNewsBot/1.0 (+https://github.com/sienahoop-collab/sienahoop-proboards-plugins)",
         Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
-    return parseRssItems(xml, feed, wbbRe);
+    return parseRssItems(xml, feed, signals);
   } finally {
     clearTimeout(timer);
   }
 }
 
 async function main() {
-  const wbbRe = await fetchWbbExcludeRegex();
-  const results = await Promise.allSettled(FEEDS.map((feed) => fetchFeed(feed, wbbRe)));
+  const signals = await fetchRosterSignals();
+  const results = await Promise.allSettled(FEEDS.map((feed) => fetchFeed(feed, signals)));
   const collected = [];
   const activeSources = [];
 
