@@ -538,12 +538,12 @@ body.siena-modern img {
   border-bottom: 4px solid var(--sh-gold);
 }
 
-.sh-home-card__visual--shakedown img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
+body.siena-modern .sh-home-card__visual--shakedown img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
 }
 
 @media (max-width: 650px) {
