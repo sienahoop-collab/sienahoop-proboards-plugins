@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.2";
+  var VERSION = "1.1.0";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
@@ -11,10 +11,12 @@
   var NEWS_CDN_URL =
     "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
   var LS_GAME_DAY_KEY = "sh_cc_game_day_url_v1";
+  var LS_TICKER_MUTED_KEY = "sh_cc_ticker_muted_v1";
 
   var THREAD_POLL_MS = 45000;
   var TICKER_CYCLE_MS = 6000;
   var MAX_TICKER_POSTS = 8;
+  var MAX_SNIPPET_CHARS = 280;
   var INITIAL_NEWS_LIMIT = 6;
 
   var state = {
@@ -25,6 +27,8 @@
     tickerIdx: 0,
     paused: false,
     hovered: false,
+    expanded: false,
+    muted: false,
     lastThreadPollAt: 0,
     threadError: "",
     newsItems: [],
@@ -97,6 +101,25 @@
         window.localStorage.setItem(LS_GAME_DAY_KEY, JSON.stringify({ path: path, ts: Date.now() }));
       } else {
         window.localStorage.removeItem(LS_GAME_DAY_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function readMutedPref() {
+    try {
+      return Boolean(window.localStorage && window.localStorage.getItem(LS_TICKER_MUTED_KEY) === "1");
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeMutedPref(muted) {
+    try {
+      if (!window.localStorage) return;
+      if (muted) {
+        window.localStorage.setItem(LS_TICKER_MUTED_KEY, "1");
+      } else {
+        window.localStorage.removeItem(LS_TICKER_MUTED_KEY);
       }
     } catch (e) {}
   }
@@ -176,8 +199,8 @@
         /data-game-day-url\s*=\s*\\"((?:\\.|[^"\\])+)\\"/i,
         /data-game-day-url\s*=\s*\\'((?:\\.|[^'\\])+)\\'/i,
         /data-game-day-url\s*=\s*&quot;([^&<>]+)&quot;/i,
-        /data-game-day-url\s*=\s*(["'])([^"'<>]+)\1/i,
-        /SH_GAME_DAY_URL\s*=\s*(["'])([^"'<>]+)\1/i
+        /data-game-day-url\s*=\s*(["'])([^"'\<>]+)\1/i,
+        /SH_GAME_DAY_URL\s*=\s*(["'])([^"'\<>]+)\1/i
       ];
       for (var p = 0; p < patterns.length; p++) {
         var m = rawHtml.match(patterns[p]);
@@ -272,13 +295,33 @@
     return 0;
   }
 
-  function extractSnippet(postEl) {
+  function extractFormattedText(node) {
+    if (!node) return "";
+    if (node.nodeType === 3) {
+      return String(node.nodeValue || "").replace(/[ \t\r\n]+/g, " ");
+    }
+    if (node.nodeType !== 1) return "";
+    var tag = String(node.tagName || "").toUpperCase();
+    if (tag === "BR") return "\n";
+    var isBlock = tag === "P" || tag === "DIV" || tag === "LI" || tag === "H1" || tag === "H2" || tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6" || tag === "BLOCKQUOTE";
+    var out = "";
+    var children = node.childNodes || [];
+    for (var i = 0; i < children.length; i++) {
+      out += extractFormattedText(children[i]);
+    }
+    if (tag === "LI" && out.trim()) {
+      out = "• " + out.trim();
+    }
+    return isBlock ? "\n" + out + "\n" : out;
+  }
+
+  function extractPostContent(postEl) {
     var msg =
       postEl.querySelector(".message") ||
       postEl.querySelector(".post-content") ||
       postEl.querySelector("td.content article") ||
       postEl.querySelector("article");
-    if (!msg) return "";
+    if (!msg) return { snippet: "", fullText: "" };
     var clone = msg.cloneNode(true);
     var garbage = clone.querySelectorAll(
       ".quote, blockquote, .quote_header, .quote_body, .shdq-post-table-wrap, .edited_by, .signature, script, style"
@@ -286,11 +329,28 @@
     for (var i = 0; i < garbage.length; i++) {
       if (garbage[i].parentNode) garbage[i].parentNode.removeChild(garbage[i]);
     }
-    var txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
-    if (txt.length > 145) {
-      txt = txt.slice(0, 142).replace(/\s+\S*$/, "") + "...";
+    var rawStructured = extractFormattedText(clone) || clone.textContent || "";
+    var lines = rawStructured.replace(/\r/g, "").split("\n");
+    var cleanedLines = [];
+    for (var l = 0; l < lines.length; l++) {
+      cleanedLines.push(lines[l].replace(/[ \t]+/g, " ").trim());
     }
-    return txt;
+    var fullText = cleanedLines
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    if (!fullText) {
+      fullText = String(clone.textContent || "").replace(/\s+/g, " ").trim();
+    }
+    var compact = fullText.replace(/\s+/g, " ").trim();
+    var snippet = compact;
+    if (snippet.length > MAX_SNIPPET_CHARS) {
+      snippet = snippet.slice(0, MAX_SNIPPET_CHARS - 3).replace(/\s+\S*$/, "") + "...";
+    }
+    return {
+      snippet: snippet,
+      fullText: fullText
+    };
   }
 
   function parseThreadDoc(html, currentPath) {
@@ -345,8 +405,8 @@
         el.querySelector(".user-link, .js-user-link, .o-user-link, .post-author a, td.left-panel a[href*='/user/']") ||
         el.querySelector(".post-author, .user_name");
       var author = authorEl ? authorEl.textContent.replace(/\s+/g, " ").trim() : "Fan";
-      var snippet = extractSnippet(el);
-      if (!snippet) continue;
+      var content = extractPostContent(el);
+      if (!content.snippet) continue;
 
       var ts = parseProBoardsTimestamp(el);
       var abbrText = "";
@@ -360,7 +420,8 @@
       posts.push({
         id: postId || String(i),
         author: author,
-        snippet: snippet,
+        snippet: content.snippet,
+        fullText: content.fullText,
         timeLabel: ts ? formatRelativeTime(ts) : abbrText,
         url: postHref
       });
@@ -375,7 +436,13 @@
     };
   }
 
-  function fetchThreadPosts() {
+  function fetchThreadPosts(force) {
+    if (state.muted && !force) {
+      return resolveThreadUrl().then(function (resolvedPath) {
+        state.threadUrl = resolvedPath;
+        renderTicker();
+      });
+    }
     state.lastThreadPollAt = Date.now();
     return resolveThreadUrl().then(function (resolvedPath) {
       state.threadUrl = resolvedPath;
@@ -562,6 +629,7 @@
     tickerEl.addEventListener("click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest("[data-ticker-action]") : null;
       if (!btn) return;
+      hashScrollAborted = true;
       var action = btn.getAttribute("data-ticker-action");
       if (action === "prev" && state.posts.length) {
         state.tickerIdx = (state.tickerIdx - 1 + state.posts.length) % state.posts.length;
@@ -572,8 +640,21 @@
       } else if (action === "pause") {
         state.paused = !state.paused;
         renderTicker();
+      } else if (action === "expand" && state.posts.length) {
+        state.expanded = !state.expanded;
+        renderTicker();
+      } else if (action === "mute") {
+        state.muted = !state.muted;
+        if (state.muted) {
+          state.expanded = false;
+        }
+        writeMutedPref(state.muted);
+        renderTicker();
+        if (!state.muted && (!state.posts.length || Date.now() - state.lastThreadPollAt > 15000)) {
+          fetchThreadPosts(true);
+        }
       } else if (action === "refresh") {
-        fetchThreadPosts();
+        fetchThreadPosts(true);
       }
     });
   }
@@ -582,6 +663,7 @@
     newsSec.addEventListener("click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest("[data-news-toggle]") : null;
       if (!btn) return;
+      hashScrollAborted = true;
       state.showAllNews = !state.showAllNews;
       renderNewsPanel();
     });
@@ -595,6 +677,29 @@
     var hasPosts = state.posts.length > 0;
     var active = hasPosts ? state.posts[state.tickerIdx % state.posts.length] : null;
     var targetThreadUrl = state.lastPagePath || state.threadUrl || "/";
+
+    if (state.muted) {
+      el.className = "sh-cc-ticker-bar is-muted";
+      el.innerHTML =
+        '<div class="sh-cc-ticker-main">' +
+        '  <div class="sh-cc-ticker-label">' +
+        '    <span class="sh-cc-ticker-dot is-idle"></span>' +
+        '    <span>GAME THREAD</span>' +
+        '  </div>' +
+        '  <div class="sh-cc-ticker-stage">' +
+        '    <div class="sh-cc-ticker-empty">Posts muted — click Show Posts to resume live thread updates.</div>' +
+        '  </div>' +
+        '  <div class="sh-cc-ticker-actions">' +
+        '    <button type="button" class="sh-cc-ticker-btn sh-cc-ticker-text-btn is-active" data-ticker-action="mute" title="Show game thread posts" aria-label="Show game thread posts">Show Posts</button>' +
+        (state.threadUrl
+          ? '<a class="sh-cc-ticker-join" href="' + esc(targetThreadUrl) + '">Join Thread &rarr;</a>'
+          : '<a class="sh-cc-ticker-join" href="/">Forum &rarr;</a>') +
+        '  </div>' +
+        '</div>';
+      return;
+    }
+
+    el.className = "sh-cc-ticker-bar";
 
     var stageHtml = "";
     if (!state.threadUrl) {
@@ -623,15 +728,31 @@
       ? '<span class="sh-cc-ticker-counter">' + ((state.tickerIdx % state.posts.length) + 1) + "/" + state.posts.length + "</span>"
       : "";
 
+    var expandedHtml = "";
+    if (hasPosts && state.expanded && active) {
+      expandedHtml =
+        '<div class="sh-cc-ticker-expanded">' +
+        '  <div class="sh-cc-ticker-expanded-head">' +
+        '    <div class="sh-cc-ticker-expanded-meta">' +
+        '      <span class="sh-cc-ticker-author">' + esc(active.author) + "</span>" +
+        (active.timeLabel ? '<span class="sh-cc-ticker-time">' + esc(active.timeLabel) + "</span>" : "") +
+        '    </div>' +
+        '    <a class="sh-cc-ticker-expanded-link" href="' + esc(active.url) + '">Open Post in Thread &rarr;</a>' +
+        '  </div>' +
+        '  <div class="sh-cc-ticker-expanded-body">' + esc(active.fullText || active.snippet) + "</div>" +
+        '</div>';
+    }
+
     el.innerHTML =
-      '<div class="sh-cc-ticker-label">' +
-      '  <span class="sh-cc-ticker-dot' + (hasPosts ? "" : " is-idle") + '"></span>' +
-      '  <span>GAME THREAD</span>' +
-      '</div>' +
-      '<div class="sh-cc-ticker-stage">' +
+      '<div class="sh-cc-ticker-main">' +
+      '  <div class="sh-cc-ticker-label">' +
+      '    <span class="sh-cc-ticker-dot' + (hasPosts ? "" : " is-idle") + '"></span>' +
+      '    <span>GAME THREAD</span>' +
+      '  </div>' +
+      '  <div class="sh-cc-ticker-stage">' +
       stageHtml +
-      '</div>' +
-      '<div class="sh-cc-ticker-actions">' +
+      '  </div>' +
+      '  <div class="sh-cc-ticker-actions">' +
       counterHtml +
       (hasPosts
         ? '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="prev" title="Previous reply" aria-label="Previous reply">&lsaquo;</button>' +
@@ -640,13 +761,21 @@
           '" aria-label="Toggle auto-scroll">' +
           (state.paused ? "&#9654;" : "&#10074;&#10074;") +
           "</button>" +
-          '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="next" title="Next reply" aria-label="Next reply">&rsaquo;</button>'
+          '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="next" title="Next reply" aria-label="Next reply">&rsaquo;</button>' +
+          '<button type="button" class="sh-cc-ticker-btn sh-cc-ticker-text-btn' + (state.expanded ? " is-active" : "") + '" data-ticker-action="expand" title="' +
+          (state.expanded ? "Collapse full post" : "Read full post") +
+          '" aria-label="Toggle full post" aria-expanded="' + (state.expanded ? "true" : "false") + '">' +
+          (state.expanded ? "Less" : "Full Post") +
+          "</button>"
         : "") +
       '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="refresh" title="Refresh thread replies" aria-label="Refresh thread replies">&#8635;</button>' +
+      '<button type="button" class="sh-cc-ticker-btn sh-cc-ticker-text-btn" data-ticker-action="mute" title="Mute game thread posts" aria-label="Mute game thread posts">Mute</button>' +
       (state.threadUrl
         ? '<a class="sh-cc-ticker-join" href="' + esc(targetThreadUrl) + '">Join Thread &rarr;</a>'
         : '<a class="sh-cc-ticker-join" href="/">Forum &rarr;</a>') +
-      '</div>';
+      '  </div>' +
+      '</div>' +
+      expandedHtml;
   }
 
   function renderNewsPanel() {
@@ -737,7 +866,7 @@
           '</button></div>'
         : "";
 
-body.className = "";
+    body.className = "";
     body.innerHTML = '<div class="sh-cc-news-grid">' + cards.join("") + "</div>" + toggleHtml;
     window.setTimeout(scrollToHashTargetIfNeeded, 150);
   }
@@ -745,21 +874,21 @@ body.className = "";
   function startTimers() {
     if (!cycleTimer) {
       cycleTimer = window.setInterval(function () {
-        if (state.paused || state.hovered || state.posts.length <= 1) return;
+        if (state.muted || state.paused || state.hovered || state.expanded || state.posts.length <= 1) return;
         state.tickerIdx = (state.tickerIdx + 1) % state.posts.length;
         renderTicker();
       }, TICKER_CYCLE_MS);
     }
     if (!pollTimer) {
       pollTimer = window.setInterval(function () {
-        if (document.visibilityState === "visible") {
+        if (!state.muted && document.visibilityState === "visible") {
           fetchThreadPosts();
         }
       }, THREAD_POLL_MS);
     }
   }
 
-var hashScrollWindowEndsAt = 0;
+  var hashScrollWindowEndsAt = 0;
   var hashScrollDidFirst = false;
   var hashScrollAborted = false;
   var hashLastOffsetTop = null;
@@ -837,6 +966,8 @@ var hashScrollWindowEndsAt = 0;
   }
 
   function init() {
+    state.muted = readMutedPref();
+
     var abortHashScroll = function () {
       hashScrollAborted = true;
       if (hashResizeObserver) {
@@ -895,7 +1026,7 @@ var hashScrollWindowEndsAt = 0;
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && Date.now() - state.lastThreadPollAt > 20000) {
+      if (!state.muted && document.visibilityState === "visible" && Date.now() - state.lastThreadPollAt > 20000) {
         fetchThreadPosts();
       }
     });
