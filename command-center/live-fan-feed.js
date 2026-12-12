@@ -737,8 +737,9 @@
           '</button></div>'
         : "";
 
-    body.className = "";
+body.className = "";
     body.innerHTML = '<div class="sh-cc-news-grid">' + cards.join("") + "</div>" + toggleHtml;
+    window.setTimeout(scrollToHashTargetIfNeeded, 150);
   }
 
   function startTimers() {
@@ -758,6 +759,27 @@
     }
   }
 
+var hashScrollDone = false;
+  var hashScrollAborted = false;
+
+  function scrollToHashTargetIfNeeded() {
+    if (hashScrollDone || hashScrollAborted) return;
+    var hash = String((window.location && window.location.hash) || "").replace(/^#/, "");
+    if (hash !== "sh-cc-news-panel" && hash !== "sh-cc-thread-ticker") return;
+    var target = document.getElementById(hash);
+    if (!target || (target.style && target.style.display === "none")) return;
+    if (typeof target.scrollIntoView === "function") {
+      try {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {
+        target.scrollIntoView(true);
+      }
+    }
+    if ((hash === "sh-cc-news-panel" && state.newsLoaded) || hash === "sh-cc-thread-ticker") {
+      hashScrollDone = true;
+    }
+  }
+
   function scheduleMount() {
     if (renderQueued) return;
     renderQueued = true;
@@ -766,10 +788,15 @@
       if (!ensureAnchors()) return;
       renderTicker();
       renderNewsPanel();
+      scrollToHashTargetIfNeeded();
     }, 60);
   }
 
-  function init() {
+function init() {
+    var abortHashScroll = function () { hashScrollAborted = true; };
+    window.addEventListener("wheel", abortHashScroll, { passive: true, once: true });
+    window.addEventListener("touchstart", abortHashScroll, { passive: true, once: true });
+
     if (ensureAnchors()) {
       renderTicker();
       renderNewsPanel();
