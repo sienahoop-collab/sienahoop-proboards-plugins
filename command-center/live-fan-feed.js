@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.1.1";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
@@ -79,6 +79,39 @@
     } catch (e) {
       return "";
     }
+  }
+
+  function sanitizeLinkHref(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^https?:\/\//i.test(s)) return s;
+    if (s.charAt(0) === "/" && s.charAt(1) !== "/") return s;
+    return "";
+  }
+
+  function isSafeCssColor(val) {
+    var v = String(val || "").trim();
+    return /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/i.test(v);
+  }
+
+  function sanitizeCellStyle(rawStyle) {
+    if (!rawStyle) return "";
+    var out = [];
+    var decls = String(rawStyle).split(";");
+    for (var i = 0; i < decls.length; i++) {
+      var parts = decls[i].split(":");
+      if (parts.length !== 2) continue;
+      var prop = parts[0].trim().toLowerCase();
+      var val = parts[1].trim();
+      if ((prop === "background-color" || prop === "color") && isSafeCssColor(val)) {
+        out.push(prop + ":" + val);
+      } else if (prop === "font-weight" && /^(bold|normal|[1-9]00)$/i.test(val)) {
+        out.push("font-weight:" + val);
+      } else if (prop === "text-align" && /^(left|center|right)$/i.test(val)) {
+        out.push("text-align:" + val);
+      }
+    }
+    return out.join(";");
   }
 
   function readCachedThreadPath() {
@@ -199,8 +232,8 @@
         /data-game-day-url\s*=\s*\\"((?:\\.|[^"\\])+)\\"/i,
         /data-game-day-url\s*=\s*\\'((?:\\.|[^'\\])+)\\'/i,
         /data-game-day-url\s*=\s*&quot;([^&<>]+)&quot;/i,
-        /data-game-day-url\s*=\s*(["'])([^"'\<>]+)\1/i,
-        /SH_GAME_DAY_URL\s*=\s*(["'])([^"'\<>]+)\1/i
+        /data-game-day-url\s*=\s*(["'])([^"'<>]+)\1/i,
+        /SH_GAME_DAY_URL\s*=\s*(["'])([^"'<>]+)\1/i
       ];
       for (var p = 0; p < patterns.length; p++) {
         var m = rawHtml.match(patterns[p]);
@@ -303,9 +336,22 @@
     if (node.nodeType !== 1) return "";
     var tag = String(node.tagName || "").toUpperCase();
     if (tag === "BR") return "\n";
-    var isBlock = tag === "P" || tag === "DIV" || tag === "LI" || tag === "H1" || tag === "H2" || tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6" || tag === "BLOCKQUOTE";
-    var out = "";
     var children = node.childNodes || [];
+    if (tag === "TR") {
+      var cellParts = [];
+      for (var c = 0; c < children.length; c++) {
+        var cTag = children[c].nodeType === 1 ? String(children[c].tagName || "").toUpperCase() : "";
+        if (cTag === "TH" || cTag === "TD") {
+          var cellTxt = extractFormattedText(children[c]).replace(/\s+/g, " ").trim();
+          if (cellTxt) cellParts.push(cellTxt);
+        }
+      }
+      return cellParts.length ? "\n" + cellParts.join(" | ") + "\n" : "";
+    }
+    var isBlock =
+      tag === "P" || tag === "DIV" || tag === "LI" || tag === "TABLE" ||
+      tag === "H1" || tag === "H2" || tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6";
+    var out = "";
     for (var i = 0; i < children.length; i++) {
       out += extractFormattedText(children[i]);
     }
@@ -315,41 +361,117 @@
     return isBlock ? "\n" + out + "\n" : out;
   }
 
+  function sanitizeNodeChildrenToHtml(parent) {
+    var html = "";
+    var children = parent.childNodes || [];
+    for (var i = 0; i < children.length; i++) {
+      html += sanitizeNodeToHtml(children[i]);
+    }
+    return html;
+  }
+
+  function sanitizeNodeToHtml(node) {
+    if (!node) return "";
+    if (node.nodeType === 3) {
+      return esc(String(node.nodeValue || "").replace(/\r/g, ""));
+    }
+    if (node.nodeType !== 1) return "";
+
+    var tag = String(node.tagName || "").toUpperCase();
+    if (
+      tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" ||
+      tag === "OBJECT" || tag === "EMBED" || tag === "SVG" ||
+      tag === "FORM" || tag === "INPUT" || tag === "BUTTON"
+    ) {
+      return "";
+    }
+    if (tag === "BR") return "<br>";
+    if (tag === "HR") return "<hr>";
+
+    var inner = sanitizeNodeChildrenToHtml(node);
+
+    if (tag === "B" || tag === "STRONG") return "<strong>" + inner + "</strong>";
+    if (tag === "I" || tag === "EM") return "<em>" + inner + "</em>";
+    if (tag === "U") return "<u>" + inner + "</u>";
+    if (tag === "S" || tag === "STRIKE") return "<s>" + inner + "</s>";
+    if (tag === "SMALL" || tag === "SUB" || tag === "SUP") {
+      return "<" + tag.toLowerCase() + ">" + inner + "</" + tag.toLowerCase() + ">";
+    }
+    if (tag === "P") return inner.trim() ? "<p>" + inner + "</p>" : "";
+    if (tag === "DIV") return inner.trim() ? "<div>" + inner + "</div>" : "";
+    if (tag === "UL" || tag === "OL" || tag === "LI") {
+      return "<" + tag.toLowerCase() + ">" + inner + "</" + tag.toLowerCase() + ">";
+    }
+    if (tag === "H1" || tag === "H2" || tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6") {
+      return inner.trim() ? "<p><strong>" + inner + "</strong></p>" : "";
+    }
+    if (tag === "A") {
+      var href = sanitizeLinkHref(node.getAttribute && node.getAttribute("href"));
+      if (!href) return inner;
+      var ext = /^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return '<a href="' + esc(href) + '"' + ext + ">" + inner + "</a>";
+    }
+    if (tag === "TABLE") {
+      return '<div class="sh-cc-ticker-table-wrap"><table class="sh-cc-ticker-table"><tbody>' +
+        inner +
+        "</tbody></table></div>";
+    }
+    if (tag === "THEAD" || tag === "TBODY" || tag === "TFOOT") {
+      return inner;
+    }
+    if (tag === "TR") {
+      return "<tr>" + inner + "</tr>";
+    }
+    if (tag === "TH" || tag === "TD") {
+      var lower = tag.toLowerCase();
+      var attrs = "";
+      var cs = parseInt(node.getAttribute && node.getAttribute("colspan"), 10);
+      var rs = parseInt(node.getAttribute && node.getAttribute("rowspan"), 10);
+      if (cs > 1 && cs <= 20) attrs += ' colspan="' + cs + '"';
+      if (rs > 1 && rs <= 20) attrs += ' rowspan="' + rs + '"';
+      var safeStyle = sanitizeCellStyle(node.getAttribute && node.getAttribute("style"));
+      if (safeStyle) attrs += ' style="' + esc(safeStyle) + '"';
+      return "<" + lower + attrs + ">" + inner + "</" + lower + ">";
+    }
+
+    return inner;
+  }
+
   function extractPostContent(postEl) {
     var msg =
       postEl.querySelector(".message") ||
       postEl.querySelector(".post-content") ||
       postEl.querySelector("td.content article") ||
       postEl.querySelector("article");
-    if (!msg) return { snippet: "", fullText: "" };
+    if (!msg) return { snippet: "", fullHtml: "", hasTable: false };
     var clone = msg.cloneNode(true);
     var garbage = clone.querySelectorAll(
-      ".quote, blockquote, .quote_header, .quote_body, .shdq-post-table-wrap, .edited_by, .signature, script, style"
+      ".quote, blockquote, .quote_header, .quote_body, .edited_by, .signature, script, style, iframe, object, embed, form, input, button, svg"
     );
     for (var i = 0; i < garbage.length; i++) {
       if (garbage[i].parentNode) garbage[i].parentNode.removeChild(garbage[i]);
     }
+    var hasTable = Boolean(clone.querySelector("table"));
+    var fullHtml = sanitizeNodeChildrenToHtml(clone).trim();
     var rawStructured = extractFormattedText(clone) || clone.textContent || "";
     var lines = rawStructured.replace(/\r/g, "").split("\n");
     var cleanedLines = [];
     for (var l = 0; l < lines.length; l++) {
-      cleanedLines.push(lines[l].replace(/[ \t]+/g, " ").trim());
+      var ln = lines[l].replace(/[ \t]+/g, " ").trim();
+      if (ln) cleanedLines.push(ln);
     }
-    var fullText = cleanedLines
-      .join("\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
-    if (!fullText) {
-      fullText = String(clone.textContent || "").replace(/\s+/g, " ").trim();
+    var compact = cleanedLines.join(" · ").replace(/\s+/g, " ").trim();
+    if (!compact) {
+      compact = String(clone.textContent || "").replace(/\s+/g, " ").trim();
     }
-    var compact = fullText.replace(/\s+/g, " ").trim();
     var snippet = compact;
     if (snippet.length > MAX_SNIPPET_CHARS) {
       snippet = snippet.slice(0, MAX_SNIPPET_CHARS - 3).replace(/\s+\S*$/, "") + "...";
     }
     return {
       snippet: snippet,
-      fullText: fullText
+      fullHtml: fullHtml,
+      hasTable: hasTable
     };
   }
 
@@ -406,7 +528,7 @@
         el.querySelector(".post-author, .user_name");
       var author = authorEl ? authorEl.textContent.replace(/\s+/g, " ").trim() : "Fan";
       var content = extractPostContent(el);
-      if (!content.snippet) continue;
+      if (!content.snippet && !content.fullHtml) continue;
 
       var ts = parseProBoardsTimestamp(el);
       var abbrText = "";
@@ -420,8 +542,9 @@
       posts.push({
         id: postId || String(i),
         author: author,
-        snippet: content.snippet,
-        fullText: content.fullText,
+        snippet: content.snippet || "View table post",
+        fullHtml: content.fullHtml || esc(content.snippet),
+        hasTable: content.hasTable,
         timeLabel: ts ? formatRelativeTime(ts) : abbrText,
         url: postHref
       });
@@ -728,6 +851,8 @@
       ? '<span class="sh-cc-ticker-counter">' + ((state.tickerIdx % state.posts.length) + 1) + "/" + state.posts.length + "</span>"
       : "";
 
+    var expandLabel = state.expanded ? "Less" : (active && active.hasTable ? "Full Table" : "Full Post");
+
     var expandedHtml = "";
     if (hasPosts && state.expanded && active) {
       expandedHtml =
@@ -739,7 +864,7 @@
         '    </div>' +
         '    <a class="sh-cc-ticker-expanded-link" href="' + esc(active.url) + '">Open Post in Thread &rarr;</a>' +
         '  </div>' +
-        '  <div class="sh-cc-ticker-expanded-body">' + esc(active.fullText || active.snippet) + "</div>" +
+        '  <div class="sh-cc-ticker-expanded-body">' + (active.fullHtml || esc(active.snippet)) + "</div>" +
         '</div>';
     }
 
@@ -765,7 +890,7 @@
           '<button type="button" class="sh-cc-ticker-btn sh-cc-ticker-text-btn' + (state.expanded ? " is-active" : "") + '" data-ticker-action="expand" title="' +
           (state.expanded ? "Collapse full post" : "Read full post") +
           '" aria-label="Toggle full post" aria-expanded="' + (state.expanded ? "true" : "false") + '">' +
-          (state.expanded ? "Less" : "Full Post") +
+          expandLabel +
           "</button>"
         : "") +
       '<button type="button" class="sh-cc-ticker-btn" data-ticker-action="refresh" title="Refresh thread replies" aria-label="Refresh thread replies">&#8635;</button>' +
