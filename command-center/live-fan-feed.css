@@ -1,6 +1,6 @@
 /* =========================================================
    SIENAHOOP COMMAND CENTER - LIVE FAN FEED (TICKER & NEWS)
-   v1.1.0
+   v1.1.1
    ========================================================= */
 
 #sh-command-center .sh-cc-ticker-bar {
@@ -215,10 +215,71 @@
   color: #eef3ef;
   font-size: 13px;
   line-height: 1.55;
-  white-space: pre-wrap;
+  white-space: normal;
   word-break: break-word;
-  max-height: 240px;
+  max-height: 360px;
   overflow-y: auto;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-body p {
+  margin: 0 0 8px;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-body p:last-child {
+  margin-bottom: 0;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-body a {
+  color: #d6b75e;
+  text-decoration: underline;
+}
+
+#sh-command-center .sh-cc-ticker-expanded-body ul,
+#sh-command-center .sh-cc-ticker-expanded-body ol {
+  margin: 6px 0 8px 18px;
+  padding: 0;
+}
+
+#sh-command-center .sh-cc-ticker-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0;
+}
+
+#sh-command-center .sh-cc-ticker-table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #ffffff;
+  color: #17231d;
+}
+
+#sh-command-center .sh-cc-ticker-table th {
+  background-color: #003A70;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 5px 8px;
+  border: 1px solid #cfd8d3;
+  white-space: nowrap;
+}
+
+#sh-command-center .sh-cc-ticker-table td {
+  padding: 4px 8px;
+  border: 1px solid #d9e2dc;
+}
+
+@media (max-width: 640px) {
+  #sh-command-center .sh-cc-ticker-table th,
+  #sh-command-center .sh-cc-ticker-table td {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
 }
 
 /* Beat Coverage & Siena News Section */
