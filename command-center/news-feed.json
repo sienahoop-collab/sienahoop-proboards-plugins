@@ -1,10 +1,9 @@
 {
-  "generatedAt": "2026-12-12T19:45:49.178Z",
+  "generatedAt": "2026-12-12T23:26:39.043Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
     "WTEN / NEWS10 (WNYA/WXXA)",
-    "WNYT NewsChannel 13",
     "Troy Record",
     "Daily Gazette",
     "Capital Region TV",
@@ -34,14 +33,6 @@
       "publishedAt": "2026-12-11T20:03:00.000Z",
       "snippet": "Siena Basketball standouts Tim Ibukunoluwa and Pace Prosser have been named to the Mid-Major Madness Midseason All-America Watchlist.",
       "official": true
-    },
-    {
-      "title": "Siena Saints prepare for Albany Cup on Saturday",
-      "url": "https://wnyt.com/crl/siena-saints-prepare-for-albany-cup-on-saturday/",
-      "source": "WNYT NewsChannel 13",
-      "publishedAt": "2026-12-11T16:26:19.000Z",
-      "snippet": "Albany Cup UAlbany The 2026 Men’s Albany Cup between the the Siena Saints and UAlbany Great Danes tips off this Saturday, Dec. 12 at 7:00 p.m. at UAlbany’s Broadview Center....",
-      "official": false
     },
     {
       "title": "Siena faces Albany (NY) following Egbiremolen's 32-point game",
@@ -170,6 +161,14 @@
       "publishedAt": "2026-12-05T02:50:00.000Z",
       "snippet": "The Daily Gazette",
       "official": false
+    },
+    {
+      "title": "Siena to Host St. Bonaventure in Annual Br. Ed Coughlin Franciscan Cup Presented by Catholic Charities",
+      "url": "https://sienasaints.com/news/2026/12/2/mens-basketball-siena-to-host-st-bonaventure-in-annual-br-ed-coughlin-franciscan-cup-presented-by-catholic-charities.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-02T22:22:00.000Z",
+      "snippet": "Catholic Charities of the Diocese of Albany will serve as the presenting sponsor of the 2026 Br. Ed Coughlin Franciscan Cup, highlighting a shared commitment to service,...",
+      "official": true
     }
   ]
 }
