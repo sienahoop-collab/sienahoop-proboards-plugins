@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
@@ -10,6 +10,7 @@
     "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/command-center/news-feed.json";
   var NEWS_CDN_URL =
     "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
+  var LS_GAME_DAY_KEY = "sh_cc_game_day_url_v1";
 
   var THREAD_POLL_MS = 45000;
   var TICKER_CYCLE_MS = 6000;
@@ -50,18 +51,54 @@
     return /^https?:\/\//i.test(s) ? s : "";
   }
 
+  function unescapeAttrUrl(raw) {
+    return String(raw || "")
+      .replace(/\\\//g, "/")
+      .replace(/\\"/g, '"')
+      .replace(/\\'/g, "'")
+      .replace(/&amp;/g, "&")
+      .trim();
+  }
+
   function normalizeSameOriginPath(raw, basePath) {
-    var s = String(raw || "").trim();
+    var s = unescapeAttrUrl(raw);
     if (!s) return "";
     try {
       var origin = window.location.origin;
       var base = basePath ? origin + (basePath.charAt(0) === "/" ? basePath : "/" + basePath) : origin + "/";
       var parsed = new URL(s, base);
-      if (parsed.origin !== origin) return "";
+      var isSameOrigin = parsed.origin === origin;
+      var isProBoardsThread =
+        /\.proboards\.com$/i.test(parsed.hostname) && /^\/(thread|post)\//i.test(parsed.pathname);
+      if (!isSameOrigin && !isProBoardsThread) return "";
       return parsed.pathname + parsed.search;
     } catch (e) {
       return "";
     }
+  }
+
+  function readCachedThreadPath() {
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(LS_GAME_DAY_KEY);
+      if (!raw) return "";
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.path || !obj.ts) return "";
+      if (Date.now() - Number(obj.ts) > 24 * 60 * 60 * 1000) return "";
+      return normalizeSameOriginPath(obj.path);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function writeCachedThreadPath(path) {
+    try {
+      if (!window.localStorage) return;
+      if (path) {
+        window.localStorage.setItem(LS_GAME_DAY_KEY, JSON.stringify({ path: path, ts: Date.now() }));
+      } else {
+        window.localStorage.removeItem(LS_GAME_DAY_KEY);
+      }
+    } catch (e) {}
   }
 
   function formatRelativeTime(ms) {
@@ -88,56 +125,130 @@
     return formatRelativeTime(ms);
   }
 
-  function extractGameDayUrlFromDoc(doc, rawHtml) {
-    if (doc) {
-      var el = doc.getElementById("sh-fan-zone-root");
-      if (el) {
-        var attr = el.getAttribute("data-game-day-url");
-        if (attr && attr.trim()) return attr.trim();
+  function extractFromProBoardsPlugins() {
+    try {
+      var pbObj = window.pb || window.proboards;
+      var plugins = pbObj && pbObj.plugin && pbObj.plugin._plugins;
+      if (!plugins || typeof plugins !== "object") return "";
+      var names = Object.keys(plugins);
+      for (var i = 0; i < names.length; i++) {
+        var pl = plugins[names[i]];
+        var settings = pl && pl.settings;
+        if (!settings || typeof settings !== "object") continue;
+        var keys = Object.keys(settings);
+        for (var k = 0; k < keys.length; k++) {
+          if (!/game.?day|thread.?url/i.test(keys[k])) continue;
+          var val = String(settings[keys[k]] || "").trim();
+          if (/\/thread\/\d+/i.test(val)) return val;
+        }
       }
-      var anyRoot = doc.querySelector("[data-game-day-url]");
-      if (anyRoot) {
-        var anyAttr = anyRoot.getAttribute("data-game-day-url");
-        if (anyAttr && anyAttr.trim()) return anyAttr.trim();
-      }
-    }
-    if (rawHtml) {
-      var m =
-        rawHtml.match(/id=["']sh-fan-zone-root["'][^>]*data-game-day-url=["']([^"']+)["']/i) ||
-        rawHtml.match(/data-game-day-url=["']([^"']+)["'][^>]*id=["']sh-fan-zone-root["']/i) ||
-        rawHtml.match(/SH_GAME_DAY_URL\s*=\s*["']([^"']+)["']/i);
-      if (m && m[1]) return m[1].trim();
-    }
+    } catch (e) {}
     return "";
   }
 
+  function extractGameDayUrlFromDoc(doc, rawHtml) {
+    var rootPresent = false;
+    if (doc) {
+      var el = doc.getElementById ? doc.getElementById("sh-fan-zone-root") : null;
+      if (el) {
+        rootPresent = true;
+        var attr = el.getAttribute("data-game-day-url");
+        if (attr && attr.trim()) return { url: attr.trim(), rootPresent: true };
+      }
+      var anyRoot = doc.querySelector ? doc.querySelector("[data-game-day-url]") : null;
+      if (anyRoot) {
+        rootPresent = true;
+        var anyAttr = anyRoot.getAttribute("data-game-day-url");
+        if (anyAttr && anyAttr.trim()) return { url: anyAttr.trim(), rootPresent: true };
+      }
+      var links = doc.querySelectorAll ? doc.querySelectorAll("a[href]") : [];
+      for (var i = 0; i < links.length; i++) {
+        var txt = (links[i].textContent || "").trim();
+        if (/^GAME DAY CENTRAL$/i.test(txt)) {
+          var href = links[i].getAttribute("href");
+          if (href && href.trim()) return { url: href.trim(), rootPresent: true };
+        }
+      }
+    }
+    if (rawHtml) {
+      if (/sh-fan-zone-root/i.test(rawHtml)) rootPresent = true;
+      var patterns = [
+        /data-game-day-url\s*=\s*\\"((?:\\.|[^"\\])+)\\"/i,
+        /data-game-day-url\s*=\s*\\'((?:\\.|[^'\\])+)\\'/i,
+        /data-game-day-url\s*=\s*&quot;([^&<>]+)&quot;/i,
+        /data-game-day-url\s*=\s*(["'])([^"'<>]+)\1/i,
+        /SH_GAME_DAY_URL\s*=\s*(["'])([^"'<>]+)\1/i
+      ];
+      for (var p = 0; p < patterns.length; p++) {
+        var m = rawHtml.match(patterns[p]);
+        var rawMatch = m ? (m[2] != null ? m[2] : m[1]) : "";
+        if (rawMatch) {
+          var cleaned = unescapeAttrUrl(rawMatch);
+          if (cleaned) return { url: cleaned, rootPresent: rootPresent };
+        }
+      }
+    }
+    return { url: "", rootPresent: rootPresent };
+  }
+
+  function checkHomeCandidate(path) {
+    return fetch(path, { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) return { url: "", rootPresent: false };
+        return res.text().then(function (html) {
+          if (!html) return { url: "", rootPresent: false };
+          var doc = null;
+          try {
+            doc = new DOMParser().parseFromString(html, "text/html");
+          } catch (e) {}
+          return extractGameDayUrlFromDoc(doc, html);
+        });
+      })
+      .catch(function () {
+        return { url: "", rootPresent: false };
+      });
+  }
+
   function resolveThreadUrl() {
-    var local = extractGameDayUrlFromDoc(document, "");
+    var localRes = extractGameDayUrlFromDoc(document, "");
+    var local = localRes.url;
     if (!local && typeof window.SH_GAME_DAY_URL === "string" && window.SH_GAME_DAY_URL.trim()) {
       local = window.SH_GAME_DAY_URL.trim();
     }
+    if (!local) {
+      local = extractFromProBoardsPlugins();
+    }
     if (local) {
       var normLocal = normalizeSameOriginPath(local);
-      if (normLocal) return Promise.resolve(normLocal);
+      if (normLocal) {
+        writeCachedThreadPath(normLocal);
+        return Promise.resolve(normLocal);
+      }
     }
 
-    return fetch("/", { credentials: "same-origin", cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) return "";
-        return res.text();
-      })
-      .then(function (html) {
-        if (!html) return "";
-        var doc = null;
-        try {
-          doc = new DOMParser().parseFromString(html, "text/html");
-        } catch (e) {}
-        var found = extractGameDayUrlFromDoc(doc, html);
-        return found ? normalizeSameOriginPath(found) : "";
-      })
-      .catch(function () {
-        return "";
+    return checkHomeCandidate("/").then(function (homeRes) {
+      if (homeRes.url) {
+        var normHome = normalizeSameOriginPath(homeRes.url);
+        if (normHome) {
+          writeCachedThreadPath(normHome);
+          return normHome;
+        }
+      }
+      return checkHomeCandidate("/forum").then(function (forumRes) {
+        if (forumRes.url) {
+          var normForum = normalizeSameOriginPath(forumRes.url);
+          if (normForum) {
+            writeCachedThreadPath(normForum);
+            return normForum;
+          }
+        }
+        if (homeRes.rootPresent || forumRes.rootPresent) {
+          writeCachedThreadPath("");
+          return "";
+        }
+        return readCachedThreadPath();
       });
+    });
   }
 
   function parseProBoardsTimestamp(postEl) {
@@ -300,6 +411,27 @@
     });
   }
 
+  function isLiveGameMode() {
+    var seasonEl = document.getElementById("sh-command-season-results");
+    if (seasonEl && seasonEl.style && seasonEl.style.display === "none") {
+      return true;
+    }
+    var sb = document.getElementById("sh-command-scoreboard");
+    if (sb) {
+      var kicker = sb.querySelector(".sh-cc-kicker");
+      if (kicker && /^\s*LIVE\b/i.test(kicker.textContent || "")) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function syncNewsPanelVisibility() {
+    var newsSec = document.getElementById("sh-cc-news-panel");
+    if (!newsSec) return;
+    newsSec.style.display = isLiveGameMode() ? "none" : "";
+  }
+
   function detectOpponentFromScoreboard() {
     var sb = document.getElementById("sh-command-scoreboard");
     if (!sb) return "";
@@ -395,6 +527,7 @@
       bindNewsEvents(newsSec);
     }
 
+    syncNewsPanelVisibility();
     return true;
   }
 
@@ -497,6 +630,7 @@
 
   function renderNewsPanel() {
     if (!ensureAnchors()) return;
+    syncNewsPanelVisibility();
     var body = document.getElementById("sh-cc-news-body");
     var meta = document.getElementById("sh-cc-news-meta");
     if (!body) return;
@@ -636,13 +770,19 @@
           if (!state.newsLoaded) fetchNewsFeed();
           startTimers();
         } else {
+          syncNewsPanelVisibility();
           var nextOpp = detectOpponentFromScoreboard();
           if (nextOpp && nextOpp !== state.opponentKey && state.newsLoaded) {
             scheduleMount();
           }
         }
       });
-      obs.observe(document.body, { childList: true, subtree: true });
+      obs.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style"]
+      });
     }
 
     document.addEventListener("visibilitychange", function () {
@@ -656,6 +796,8 @@
     version: VERSION,
     refreshTicker: fetchThreadPosts,
     refreshNews: fetchNewsFeed,
+    syncVisibility: syncNewsPanelVisibility,
+    _extractGameDayUrlFromDoc: extractGameDayUrlFromDoc,
     _parseThreadDoc: parseThreadDoc,
     _normalizeSameOriginPath: normalizeSameOriginPath
   };
