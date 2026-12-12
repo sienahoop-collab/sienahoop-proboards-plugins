@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.1";
+  var VERSION = "1.0.2";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
@@ -296,7 +296,20 @@
   function parseThreadDoc(html, currentPath) {
     var doc = new DOMParser().parseFromString(html, "text/html");
     var titleEl = doc.querySelector(".title-bar h1, .title-bar h2, h1.thread-title, title");
-    var title = titleEl ? titleEl.textContent.replace(/\s*\|\s*SienaHoop.*$/i, "").trim() : "Game Day Thread";
+    var rawTitle = titleEl ? titleEl.textContent.trim() : "";
+    var isErrorPage =
+      /oops,\s*there was an error/i.test(rawTitle) ||
+      Boolean(doc.querySelector(".container.error, #error-message"));
+    var title = rawTitle ? rawTitle.replace(/\s*\|.*$/, "").trim() : "Game Day Thread";
+    if (isErrorPage) {
+      return {
+        title: title,
+        isErrorPage: true,
+        maxPage: 1,
+        lastPagePath: "",
+        posts: []
+      };
+    }
 
     var maxPage = 1;
     var lastPageHref = "";
@@ -355,6 +368,7 @@
 
     return {
       title: title,
+      isErrorPage: false,
       maxPage: maxPage,
       lastPagePath: lastPageHref ? normalizeSameOriginPath(lastPageHref, currentPath) : "",
       posts: posts
@@ -380,6 +394,7 @@
         })
         .then(function (html) {
           var first = parseThreadDoc(html, resolvedPath);
+          if (first.isErrorPage) return first;
           state.threadTitle = first.title || "Game Day Thread";
           if (first.maxPage > 1 && first.lastPagePath && first.lastPagePath !== resolvedPath) {
             state.lastPagePath = first.lastPagePath;
@@ -398,6 +413,12 @@
           return first;
         })
         .then(function (finalDoc) {
+          if (finalDoc && finalDoc.isErrorPage) {
+            state.posts = [];
+            state.threadError = "Thread unavailable on this forum — verify the Game Day Thread link.";
+            renderTicker();
+            return;
+          }
           var list = (finalDoc.posts || []).slice(-MAX_TICKER_POSTS).reverse();
           state.posts = list;
           state.threadError = "";
