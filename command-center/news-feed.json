@@ -1,9 +1,8 @@
 {
-  "generatedAt": "2026-12-12T16:57:54.952Z",
+  "generatedAt": "2026-12-12T19:45:49.178Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
-    "Troy Record",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "WNYT NewsChannel 13",
     "Troy Record",
@@ -19,22 +18,6 @@
       "publishedAt": "2026-12-12T01:05:00.000Z",
       "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
       "official": true
-    },
-    {
-      "title": "Siena looks to sweep Cup week against crosstown rival UAlbany",
-      "url": "https://www.troyrecord.com/2026/12/11/siena-looks-to-sweep-cup-week-against-crosstown-rival-ualbany/",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-11T22:45:02.000Z",
-      "snippet": "ALBANY, N.Y. — With one piece of hardware already secured this week, the Siena University men’s basketball team has its sights set on another. Fresh off a thrilling 92-90...",
-      "official": false
-    },
-    {
-      "title": "Siena’s Ibukunoluwa, Prosser named to mid-major All-America watchlist",
-      "url": "https://www.troyrecord.com/2026/12/11/sienas-ibukunoluwa-prosser-named-to-mid-major-all-america-watchlist/",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-11T21:22:59.000Z",
-      "snippet": "LOUDONVILLE, N.Y. — A pair of Siena men’s basketball players are garnering national attention for their performances through the first five weeks of the season. Freshman Tim...",
-      "official": false
     },
     {
       "title": "Siena, UAlbany heading in different directions",
@@ -170,6 +153,22 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-05T05:37:05.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Ibukunoluwa, Saints Power Past Merrimack in Metro Opener",
+      "url": "https://sienasaints.com/news/2026/12/4/mens-basketball-ibukunoluwa-saints-power-past-merrimack-in-metro-opener.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-05T04:30:00.000Z",
+      "snippet": "Non-conference opposition hasn't been able to slow down Tim Ibukunoluwa and, for at least the first night, Metro Conference competition didn't fare much better. The freshman...",
+      "official": true
+    },
+    {
+      "title": "Tim Ibukunoluwa unstoppable again as Siena beats Merrimack",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNempZOVNiUVdPM21wdkVRa1ZucU5naDkwSFpTRXpjN0NIeGtWY3I5eXhsdlY1RFJhNWo2MkY1cUZOVU1tOWRCcTY4WExrTzl5MnlSNWZBejdXX0tPSGh6dldiT0RSMzBqcUFNb2VvNzlyQkQ3QTZ2S2x2ZnhhZVd0Um5SNTYwMmVrbFktdUF6TlFzTGVWRlF1RFBRejZLZzZtQnB4VkllNlFPSUxrT3lobUcxdUo3U1N0WUhFdGJ0a3VKVjFfeThrOUdHcFZXbUVkV1g2Y2RQUXU?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-05T02:50:00.000Z",
+      "snippet": "The Daily Gazette",
       "official": false
     }
   ]
