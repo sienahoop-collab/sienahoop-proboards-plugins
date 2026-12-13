@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-12T23:26:39.043Z",
+  "generatedAt": "2026-12-13T04:41:48.414Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
+    "Troy Record",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
     "Daily Gazette",
@@ -10,6 +11,46 @@
     "Beat & National"
   ],
   "items": [
+    {
+      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
+      "url": "https://www.troyrecord.com/2026/12/12/ducharme-dazzles-as-siena-mens-basketball-tops-ualbany-for-second-straight-albany-cup/",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-13T04:24:57.000Z",
+      "snippet": "ALBANY, N.Y. — With big names like Tim Ibukunoluwa, Trent Egbiremolen and Pace Prosser dominating the scoresheet on a nightly basis, Reid Ducharme was a star for the Siena...",
+      "official": false
+    },
+    {
+      "title": "Capital Gains",
+      "url": "https://sienasaints.com/news/2026/12/12/mens-basketball-capital-gains.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-13T04:05:00.000Z",
+      "snippet": "The Saints cup runneth over. Following a last-second Franciscan Cup victory Wednesday, Siena Basketball punctuated a Cup Week sweep by slamming crosstown rival UAlbany 104-72...",
+      "official": true
+    },
+    {
+      "title": "Red Panda wows crowd with halftime show! (PHOTO GALLERY)",
+      "url": "https://www.troyrecord.com/2026/12/12/red-panda-wows-crowd-with-halftime-show-photo-gallery/",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-13T03:54:24.000Z",
+      "snippet": "ALBANY, N.Y. — Red Panda wowed the crowd with her balancing act at halftime of the Siena vs. UAlbany Albany Cup game on Saturday evening at Broadview Center.",
+      "official": false
+    },
+    {
+      "title": "NCAA MEN’S BASKETBALL: Siena vs. UAlbany; Albany Cup (PHOTO GALLERY)",
+      "url": "https://www.troyrecord.com/2026/12/12/ncaa-mens-basketball-siena-vs-ualbany-albany-cup-photo-gallery/",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-13T03:17:35.000Z",
+      "snippet": "ALBANY, N.Y. — Siena defeated UAlbany, 104-72, in an NCAA men’s basketball game on Saturday at Broadview Center.",
+      "official": false
+    },
+    {
+      "title": "Siena runs UAlbany off the floor in Albany Cup rout",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT3diQVhqWWxTZW4wc1RBcmE3aXIwbHNsS2hpMWI5QUtUdkpxbXRGejdtRTB3YUZVTF9wMmNVVzVyTE4yYW9hanlCZHJqbUxNXzM0OThZUk5tczcxNGF4OUtmTlBMa2FHSzJ4Wk1iUmd2RzlaTk01QjR3MEh1Qjg3bkpoLWhSNjdtSlJPVVdxRnVQLUZwaGxCOGV2amNqMXhUS3RyNXVZOG5iSElYNjRma2VQYzdZalZILUJsNlVzak5paG5EbHRCMy1n?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-13T02:36:00.000Z",
+      "snippet": "The Daily Gazette",
+      "official": false
+    },
     {
       "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
       "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
@@ -123,52 +164,12 @@
       "official": true
     },
     {
-      "title": "Siena Concludes Conference Opening Weekend at Quinnipiac",
-      "url": "https://sienasaints.com/news/2026/12/5/mens-basketball-siena-concludes-conference-opening-weekend-at-quinnipiac.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-06T02:58:00.000Z",
-      "snippet": "Siena Basketball looks to complete the sweep of the annual Metro Conference December opening weekend for the second straight year when the reigning champions face Quinnipiac...",
-      "official": true
-    },
-    {
       "title": "NCAA MEN’S BASKETBALL: Siena takes high-scoring offense to Quinnipiac for Metro road opener",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOM1JvRDRTWTRnemlnNjZFdExTZTBLc1h2SjRET3dodi1Zcnljd2xaZ2FMRkdoTk9Pd2pWSkFnaEl2dkJnTWVISjVXbi1KRW9kQXUtaGx5ZXZhVGhJemlSR0NVQjN1aWJ3XzFPVElzLWV1RFJQX0xuSDFPS3JfV1dQWmxLTmVrb0lKTjFLbkREell5eXd5eEptOEZ1T3BnVThkOF9mUzVoWTRhbWVRMmlmdlBCMkRxXy1FTDdQN3QwNFpvVW5mcVEw?oc=5",
       "source": "Troy Record",
       "publishedAt": "2026-12-06T02:28:41.000Z",
       "snippet": "Troy Record",
       "official": false
-    },
-    {
-      "title": "NCAA MEN’S BASKETBALL: Ibukunoluwa’s 33 points help Siena hold off Merrimack in conference opener",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVFFMZDI2MVVDcFBFZkx4UTJfQ1JwNkVnUkowU1hfZ3pkMXY1RkF0a0NTUnJSSkxqa1JraURuV3pHWHZxb0k5ejh6amFKc0Q3aHhXdnZ2c2FpY0ljaTJidlNMVmFJdW85cURpZHQ3cG8wem1tQ0pody1adkZlZzlMS3pDRHJic0wtREtyMlhoSm84OFJrdTBIaTVuTTZGMDBkY0ZMbHZaT0lGSEN2VjhfQmlYTXVKVUNzWVR3Unkta29EZF9jNWozMktSNGN5Zw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-05T05:37:05.000Z",
-      "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "Ibukunoluwa, Saints Power Past Merrimack in Metro Opener",
-      "url": "https://sienasaints.com/news/2026/12/4/mens-basketball-ibukunoluwa-saints-power-past-merrimack-in-metro-opener.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-05T04:30:00.000Z",
-      "snippet": "Non-conference opposition hasn't been able to slow down Tim Ibukunoluwa and, for at least the first night, Metro Conference competition didn't fare much better. The freshman...",
-      "official": true
-    },
-    {
-      "title": "Tim Ibukunoluwa unstoppable again as Siena beats Merrimack",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNempZOVNiUVdPM21wdkVRa1ZucU5naDkwSFpTRXpjN0NIeGtWY3I5eXhsdlY1RFJhNWo2MkY1cUZOVU1tOWRCcTY4WExrTzl5MnlSNWZBejdXX0tPSGh6dldiT0RSMzBqcUFNb2VvNzlyQkQ3QTZ2S2x2ZnhhZVd0Um5SNTYwMmVrbFktdUF6TlFzTGVWRlF1RFBRejZLZzZtQnB4VkllNlFPSUxrT3lobUcxdUo3U1N0WUhFdGJ0a3VKVjFfeThrOUdHcFZXbUVkV1g2Y2RQUXU?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-05T02:50:00.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Siena to Host St. Bonaventure in Annual Br. Ed Coughlin Franciscan Cup Presented by Catholic Charities",
-      "url": "https://sienasaints.com/news/2026/12/2/mens-basketball-siena-to-host-st-bonaventure-in-annual-br-ed-coughlin-franciscan-cup-presented-by-catholic-charities.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-02T22:22:00.000Z",
-      "snippet": "Catholic Charities of the Diocese of Albany will serve as the presenting sponsor of the 2026 Br. Ed Coughlin Franciscan Cup, highlighting a shared commitment to service,...",
-      "official": true
     }
   ]
 }
