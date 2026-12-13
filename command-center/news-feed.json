@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:41:48.414Z",
+  "generatedAt": "2026-12-13T06:58:26.173Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
@@ -11,6 +11,14 @@
     "Beat & National"
   ],
   "items": [
+    {
+      "title": "Siena reaches triple digits in dominant Albany Cup win",
+      "url": "https://www.news10.com/sports/saints-and-danes/siena-reaches-triple-digits-in-dominant-albany-cup-win/",
+      "source": "WTEN / NEWS10 (WNYA/WXXA)",
+      "publishedAt": "2026-12-13T06:39:25.000Z",
+      "snippet": "ALBANY, N.Y. (NEWS10) — Siena men's basketball manhandled UAlbany Saturday night, dropping a 104-72 victory to win the Albany Cup on the Great Danes' home turf. In the highest...",
+      "official": false
+    },
     {
       "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
       "url": "https://www.troyrecord.com/2026/12/12/ducharme-dazzles-as-siena-mens-basketball-tops-ualbany-for-second-straight-albany-cup/",
@@ -162,14 +170,6 @@
       "publishedAt": "2026-12-06T22:55:00.000Z",
       "snippet": "Pace Prosser poured in 25 points as defending champion Siena Basketball put a stamp on its second straight Metro Conference December opening weekend sweep with a 99-78 rout of...",
       "official": true
-    },
-    {
-      "title": "NCAA MEN’S BASKETBALL: Siena takes high-scoring offense to Quinnipiac for Metro road opener",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOM1JvRDRTWTRnemlnNjZFdExTZTBLc1h2SjRET3dodi1Zcnljd2xaZ2FMRkdoTk9Pd2pWSkFnaEl2dkJnTWVISjVXbi1KRW9kQXUtaGx5ZXZhVGhJemlSR0NVQjN1aWJ3XzFPVElzLWV1RFJQX0xuSDFPS3JfV1dQWmxLTmVrb0lKTjFLbkREell5eXd5eEptOEZ1T3BnVThkOF9mUzVoWTRhbWVRMmlmdlBCMkRxXy1FTDdQN3QwNFpvVW5mcVEw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-06T02:28:41.000Z",
-      "snippet": "Troy Record",
-      "official": false
     }
   ]
 }
