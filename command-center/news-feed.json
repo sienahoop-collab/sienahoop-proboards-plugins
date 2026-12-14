@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:22:01.315Z",
+  "generatedAt": "2026-12-14T20:47:59.085Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
@@ -7,10 +7,27 @@
     "WTEN / NEWS10 (WNYA/WXXA)",
     "WNYT NewsChannel 13",
     "Troy Record",
+    "Daily Gazette",
     "Capital Region TV",
     "Beat & National"
   ],
   "items": [
+    {
+      "title": "Siena’s Diaz named Metro Rookie of the Week",
+      "url": "https://www.troyrecord.com/2026/12/14/sienas-diaz-named-metro-rookie-of-the-week/",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-14T20:30:51.000Z",
+      "snippet": "LOUDONVILLE, N.Y. — Siena freshman Dany Diaz was named the Metro Conference women’s basketball Rookie of the Week after scoring a career-high 25 points in the Saints’ 83-51...",
+      "official": false
+    },
+    {
+      "title": "Siena’s Egbiremolen sweeps Metro weekly awards",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ0RpdzNkckRIZWk0cU1yanZhczdWWXMyRW11MzlmTjFDN09nODN6ZkgxRlQwOG5FNGVHUVdxellwUERCdnhlejFrekJlUlRzcGkwUmRaNURYTWJpY2JOVkpHOW5FZGx6dEttU0VMUTNaaG1INHRkUVA2ZW1IZVk2V1dEaXc0M3p2YVBFZw?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-14T20:29:07.000Z",
+      "snippet": "Troy Record",
+      "official": false
+    },
     {
       "title": "Trent’s Turn: Egbiremolen Sweeps Metro Weekly Awards",
       "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-trents-turn-egbiremolen-sweeps-metro-weekly-awards.aspx",
@@ -25,6 +42,14 @@
       "source": "WNYT NewsChannel 13",
       "publishedAt": "2026-12-14T02:33:07.000Z",
       "snippet": "ALBANY, N.Y. (WNYT) — The Saints (9-3) walked out of the Broadview Center on Saturday night with a convincing victory and some hardware. Siena beat UAlbany 104-72 in the Albany...",
+      "official": false
+    },
+    {
+      "title": "Siena fully in sync; UAlbany just disjointed pieces",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWk43VjRHQmxma3JHcHF3OTRaTVBZUGZkTXdaSTA4cGhPS0NwalBDRklCZU8wTjgwQlVSUmtGd2RvUS11S1VHRDZFUG81R3lRVDdMdU0tNjBEYlhPamtRTjNxUVFrYlM4OTcwX0ZlaTd6TnRoMk9Xd1NaOHhldmxiVmNlX0NRYUdNczVVLTZ6YnhoaFhKNlhUOXA3M1Z1cEZrQVEyTEZKVXJCamxVRTYzMFlSOFJ0dzk4VkowNi1uVm5weHl0VWdFSUNlMkZ1dHM?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-13T19:15:00.000Z",
+      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -60,6 +85,14 @@
       "official": false
     },
     {
+      "title": "Siena runs UAlbany off the floor in Albany Cup rout",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT3diQVhqWWxTZW4wc1RBcmE3aXIwbHNsS2hpMWI5QUtUdkpxbXRGejdtRTB3YUZVTF9wMmNVVzVyTE4yYW9hanlCZHJqbUxNXzM0OThZUk5tczcxNGF4OUtmTlBMa2FHSzJ4Wk1iUmd2RzlaTk01QjR3MEh1Qjg3bkpoLWhSNjdtSlJPVVdxRnVQLUZwaGxCOGV2amNqMXhUS3RyNXVZOG5iSElYNjRma2VQYzdZalZILUJsNlVzak5paG5EbHRCMy1n?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-13T02:36:00.000Z",
+      "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
       "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
       "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
       "source": "SienaSaints.com",
@@ -73,6 +106,14 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-11T21:26:22.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Siena, UAlbany heading in different directions",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOT2V5VWp0NWlQSVdRcEpEcm1NZzZpbk9vQXZjRnF3WUNxbVRTTWJpUnlwaDJlTFRIa2RnNGpJSzhOc2VXMXhxYlhYNHQ1TnhuX21rd0pPZ1VOTlhuTU51OTE1a3FET19TLWM3X0ZoQzVpNk5ZQVUzY3RYUHVWMjlYVnJHbXFrLTRyUk5OQ3ZPSi12OXdYZDFTVGxXRGJ4UzRSRklEVEdBMzdVY181MXNDYk1JaEo4QWxnaXNIN3QzMnViWnVoNWZfQkVsbw?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-11T20:35:00.000Z",
+      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -116,59 +157,19 @@
       "official": false
     },
     {
+      "title": "Siena wins thriller over St. Bonaventure to regain Cup",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPR1FHSTF4UUE3MmZTdEc1b2U3UkVYeDEtMGhyVk9ZbTIzMl90RlNGSTl4ODlzelNTT3NOYy1qYlVGYnhBSEFRQWdKb2t1TGJzQ05Qb2FJeTVlajJwbW5KN0pzM2pyZC1SSXpkZDRKM1duM3d1NDlnTjFSUWMxT1dMNEN6SmxVSmtDaWh6eElEc2p6Z3UzMDlnRzNxT2tWeUpDQ0xHVmx5ZEpNLTVoNERlYXBna1AyWmZWMTFMdlNwckxWNHBiUkV0cHhn?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-10T02:59:00.000Z",
+      "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
       "title": "Siena Battles St. Bonaventure For Franciscan Cup Wednesday at MVP Arena",
       "url": "https://sienasaints.com/news/2026/12/8/mens-basketball-siena-battles-st-bonaventure-for-franciscan-cup-wednesday-at-mvp-arena.aspx",
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-09T01:05:00.000Z",
       "snippet": "Siena Basketball squares off with sister school St. Bonaventure in the annual battle for the Br. Ed Coughlin Franciscan Cup presented by Catholic Charities Wednesday at 7 p.m....",
-      "official": true
-    },
-    {
-      "title": "High Five!",
-      "url": "https://sienasaints.com/news/2026/12/7/mens-basketball-high-five.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-07T17:57:00.000Z",
-      "snippet": "Him. For an expanding conference record fifth consecutive week, Siena Basketball freshman phenom Tim Ibukunoluwa has swept Metro Player and Rookie of the Week honors. The...",
-      "official": true
-    },
-    {
-      "title": "Saints Blitz Bobcats",
-      "url": "https://sienasaints.com/news/2026/12/6/mens-basketball-saints-blitz-bobcats.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-06T22:55:00.000Z",
-      "snippet": "Pace Prosser poured in 25 points as defending champion Siena Basketball put a stamp on its second straight Metro Conference December opening weekend sweep with a 99-78 rout of...",
-      "official": true
-    },
-    {
-      "title": "NCAA MEN’S BASKETBALL: Siena takes high-scoring offense to Quinnipiac for Metro road opener",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOM1JvRDRTWTRnemlnNjZFdExTZTBLc1h2SjRET3dodi1Zcnljd2xaZ2FMRkdoTk9Pd2pWSkFnaEl2dkJnTWVISjVXbi1KRW9kQXUtaGx5ZXZhVGhJemlSR0NVQjN1aWJ3XzFPVElzLWV1RFJQX0xuSDFPS3JfV1dQWmxLTmVrb0lKTjFLbkREell5eXd5eEptOEZ1T3BnVThkOF9mUzVoWTRhbWVRMmlmdlBCMkRxXy1FTDdQN3QwNFpvVW5mcVEw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-06T02:28:41.000Z",
-      "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "NCAA MEN’S BASKETBALL: Ibukunoluwa’s 33 points help Siena hold off Merrimack in conference opener",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVFFMZDI2MVVDcFBFZkx4UTJfQ1JwNkVnUkowU1hfZ3pkMXY1RkF0a0NTUnJSSkxqa1JraURuV3pHWHZxb0k5ejh6amFKc0Q3aHhXdnZ2c2FpY0ljaTJidlNMVmFJdW85cURpZHQ3cG8wem1tQ0pody1adkZlZzlMS3pDRHJic0wtREtyMlhoSm84OFJrdTBIaTVuTTZGMDBkY0ZMbHZaT0lGSEN2VjhfQmlYTXVKVUNzWVR3Unkta29EZF9jNWozMktSNGN5Zw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-05T05:37:05.000Z",
-      "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "Ibukunoluwa, Saints Power Past Merrimack in Metro Opener",
-      "url": "https://sienasaints.com/news/2026/12/4/mens-basketball-ibukunoluwa-saints-power-past-merrimack-in-metro-opener.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-05T04:30:00.000Z",
-      "snippet": "Non-conference opposition hasn't been able to slow down Tim Ibukunoluwa and, for at least the first night, Metro Conference competition didn't fare much better. The freshman...",
-      "official": true
-    },
-    {
-      "title": "Siena to Host St. Bonaventure in Annual Br. Ed Coughlin Franciscan Cup Presented by Catholic Charities",
-      "url": "https://sienasaints.com/news/2026/12/2/mens-basketball-siena-to-host-st-bonaventure-in-annual-br-ed-coughlin-franciscan-cup-presented-by-catholic-charities.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-02T22:22:00.000Z",
-      "snippet": "Catholic Charities of the Diocese of Albany will serve as the presenting sponsor of the 2026 Br. Ed Coughlin Franciscan Cup, highlighting a shared commitment to service,...",
       "official": true
     }
   ]
