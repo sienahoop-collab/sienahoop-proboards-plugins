@@ -3,7 +3,7 @@
   "name": "SienaHoop Radio Sync",
   "version": "1.0.0",
   "description": "Delay a live radio stream tab or auto-pause a streaming video tab to keep broadcasts in sync.",
-  "author": "Your Name / SienaHoop",
+  "author": "Timothy Rogers / SienaHoop",
   "homepage_url": "https://sienahoop.proboards.com",
   "icons": {
     "16": "icons/icon16.png",
