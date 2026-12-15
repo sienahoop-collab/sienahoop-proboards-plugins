@@ -1,11 +1,11 @@
 (function () {
     "use strict";
 
-    if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.0") {
+if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.1") {
         return;
     }
 
-    var VERSION = "2.4.0";
+    var VERSION = "2.4.1";
     var BUTTON_CLASS = "shdq-copy-btn";
     var SUB_BUTTON_CLASS = "shdq-sub-btn";
     var MODAL_ID = "shdq-fallback-modal";
@@ -464,7 +464,7 @@
         if (isSub) {
             btn.setAttribute("data-shdq-sub", "1");
         }
-        btn.textContent = label || (isSub ? "Copy" : "Copy for Thread");
+        btn.textContent = label || "Copy";
         btn.title = "Copy this data as formatted BBCode for a forum thread";
         btn.setAttribute("aria-label", btn.title);
         btn.addEventListener("click", function (ev) {
@@ -544,31 +544,16 @@
             }
         }
 
-        // Section 9: Per-outlet Preseason Prediction Accuracy sub-buttons
+// Section 9: Remove any Team-by-Team Comparison outlet copy buttons
         var sec9 = root.querySelector("#metro-section-9");
         if (sec9) {
-            var outlets = sec9.querySelectorAll(".metro-prediction-outlet");
-            for (var o = 0; o < outlets.length; o++) {
-                (function (outlet) {
-                    var sum = outlet.querySelector("summary, h3, h4");
-                    if (!sum || sum.querySelector("." + SUB_BUTTON_CLASS)) return;
-                    var oTitle = nodeText(sum) || "PREDICTION OUTLET";
-                    var btn = createCopyButton("", function (button) {
-                        var tables = outlet.querySelectorAll("table");
-                        var parts = [];
-                        for (var t = 0; t < tables.length; t++) {
-                            var bb = tableElementToBB(tables[t]);
-                            if (bb) parts.push(bb);
-                        }
-                        if (parts.length) {
-                            copyText(wrapBBPost("PRESEASON PREDICTION ACCURACY — " + oTitle, "Metro Center", parts.join("\n\n"), "metro-section-9"), button);
-                        }
-                    }, "Copy Table", true);
-                    sum.appendChild(btn);
-                })(outlets[o]);
+            var sec9SubBtns = sec9.querySelectorAll("." + SUB_BUTTON_CLASS);
+            for (var o = 0; o < sec9SubBtns.length; o++) {
+                if (sec9SubBtns[o].parentNode) {
+                    sec9SubBtns[o].parentNode.removeChild(sec9SubBtns[o]);
+                }
             }
         }
-    }
 
     function attachMetroButtons() {
         var root = document.getElementById("metro-center-sections");
@@ -593,7 +578,7 @@
                 var btn = createCopyButton(sid, function (button) {
                     var bb = extractMetroPanel(sectionEl);
                     copyText(bb, button);
-                }, "Copy for Thread", false);
+                }, "Copy", false);
 
                 var toggle = headingEl.querySelector(".metro-section-toggle");
                 if (toggle && toggle.parentNode === headingEl) {
