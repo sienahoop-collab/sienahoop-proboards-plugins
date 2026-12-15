@@ -2,7 +2,14 @@
   "manifest_version": 3,
   "name": "SienaHoop Radio Sync",
   "version": "1.0.0",
-  "description": "Delay JAMZ 96.3 FM audio or nudge ESPN+ video so Siena Saints basketball broadcasts stay in sync.",
+  "description": "Delay a live radio stream tab or auto-pause a streaming video tab to keep broadcasts in sync.",
+  "author": "Your Name / SienaHoop",
+  "homepage_url": "https://sienahoop.proboards.com",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "tabCapture",
     "offscreen",
@@ -11,14 +18,18 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://*.espn.com/*",
-    "https://*.jamz963.com/*"
+    "https://*.espn.com/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_title": "SienaHoop Radio Sync",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
