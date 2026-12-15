@@ -1,14 +1,13 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+var VERSION = "1.0.1";
   var NEWS_RAW_URL =
     "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/command-center/news-feed.json";
   var NEWS_CDN_URL =
     "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
-  var ESPN_TEAM_URL =
-    "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2561";
-
+  var ESPN_SCHEDULE_URL =
+    "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2561/schedule";
   var state = {
     items: [],
     generatedAt: "",
@@ -150,18 +149,32 @@
     }
   }
 
-  function fetchNextOpponent() {
-    return fetch(ESPN_TEAM_URL, { credentials: "omit", cache: "no-store" })
+function fetchNextOpponent() {
+    return fetch(ESPN_SCHEDULE_URL, { credentials: "omit", cache: "no-store" })
       .then(function (res) {
-        if (!res.ok) return "";
+        if (!res.ok) return null;
         return res.json();
       })
       .then(function (data) {
-        var ev = data && data.team && data.team.nextEvent && data.team.nextEvent[0];
-        var comps = ev && ev.competitions && ev.competitions[0] && ev.competitions[0].competitors;
+        var events = data && Array.isArray(data.events) ? data.events : [];
+        var comp = null;
+        for (var i = 0; i < events.length; i++) {
+          var c = events[i] && events[i].competitions && events[i].competitions[0];
+          var completed = c && c.status && c.status.type && c.status.type.completed;
+          if (!completed) {
+            comp = c;
+            break;
+          }
+        }
+        if (!comp && events.length) {
+          var lastEv = events[events.length - 1];
+          comp = lastEv && lastEv.competitions && lastEv.competitions[0];
+        }
+        var comps = comp && comp.competitors;
         if (!Array.isArray(comps)) return;
-        for (var i = 0; i < comps.length; i++) {
-          var name = comps[i] && comps[i].team && (comps[i].team.displayName || comps[i].team.shortDisplayName || "");
+        for (var j = 0; j < comps.length; j++) {
+          var team = comps[j] && comps[j].team;
+          var name = team && (team.displayName || team.shortDisplayName || team.name || "");
           if (name && !/siena/i.test(name)) {
             state.opponentKey = name.toLowerCase();
             render();
