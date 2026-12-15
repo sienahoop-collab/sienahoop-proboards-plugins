@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:16:13.916Z",
+  "generatedAt": "2026-12-15T08:35:17.706Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
@@ -9,9 +9,18 @@
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
-    "Beat & National"
+    "Beat & National",
+    "Metro & National"
   ],
   "items": [
+    {
+      "title": "Surging Saints Face Former Conference Rival Monmouth Tuesday",
+      "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-surging-saints-face-former-conference-rival-monmouth-tuesday.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-15T05:48:00.000Z",
+      "snippet": "Winners of four straight, surging Siena Basketball continues its season-long, four-game road trip at former conference rival Monmouth Tuesday at 5 p.m. at Hackensack Meridian...",
+      "official": true
+    },
     {
       "title": "How to Watch Siena Saints vs. Monmouth Hawks: Live Stream or on TV",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZ0piLVpLYTA3QmVya0RHNzc3dTBIc0pUTko5aW9hd096SExucmVWWThicDBta1E5MTZ2WDhXQlZCdDBHb0ZKZnVRdXFkTmwxZ2dnNGdKeUljMEdMOE1rRUE0b1YtbURieEhpV3ZiWG9qbDhjZW4ycmlZd1FCVmJNYkNjNHBpRDdISlhIMU4zckNkSG9WVjgyU3o3TW5zOFlHQ2R1WTFZd3VSRC1kR3FWRmRlN0lVVDBsR0taVw?oc=5",
@@ -46,10 +55,10 @@
     },
     {
       "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdmxXWnNpcnVFaExSNnBNcFlVc2pSVTdscFhnZEZpVzJYdl80eG94bFdFem5xcEFRemltM2F0U2dhZWVQOTRoTnA4TXpPMXlfZUJnUWk3NFZrWDgzemVFeklabHdyVFB6eXdJUk9veTIyaEhDS0xrY2dZdTBKNm9QbmwyTGpXOTlCUm9ZSkpNTnZaNE9GSVNBekVveUdwUzBjSTBhLXNLakI?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-14T19:00:12.000Z",
-      "snippet": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdnlYWlFUTVJxUDF1aHI3VWtTNGdSWllJZzExMFhBRDl3SFdoNUNweUQwVUJXbkhOMm1wNkxOWXljUGF6VlNpOUxzV2ZvTHV4V3dpMGs1SnV6SmJNNjloMUxGVk9WS012ZkEwS2dJaW1TandWRGFiMnNaMWNDRS16MW5BejIwa2tUNS1kYmZJaU1fVk1rY0JZbEZ2dTVYcVN5azA5QWtEUHNSQk1iZWF4NFRhTzV5dw?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-14T19:51:12.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -142,10 +151,10 @@
     },
     {
       "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPalVqeVZwaEtsY1FCamVIMnJoOHExR0N0TW9SVndxbzBwR3Nzbjg2YTkzYzAtN3ZTRXNmdEsybExpWnBZeWVLcVpyMVJxNlBKbmtzaUFVRml0cEV0UTZpVFRUZjBHdkNnTnd4ckZ0S19BX1JSYlBRWUlucmRFUWNXckRtdzczOHA2bGJ4ME5jT1FzcTRIZ191VFNvN0txdm8?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-12T11:03:07.000Z",
-      "snippet": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWJPSHB0ZVdnb3ltZFVTMmRlOG9SVFMwWkxBV09ZUzh5MTFZaDc4LUFzazFFZ3FMRUxPMHlKZUllMzJzYklHcV82Nm40RFRmZnk2dmluMVRnd3RDbjdVdDNDWDFxcTlodUtQRW1ycWdXZlg3OWRXTjBaY2VNNl9mNDMweWFlNXJINUQ0X3k2Tmd5UjYwNWs4dlJhcjJIUUxLaVlLdWdvTQ?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-12T12:00:00.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -163,14 +172,6 @@
       "publishedAt": "2026-12-12T01:05:00.000Z",
       "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
       "official": true
-    },
-    {
-      "title": "Siena looks to sweep Cup week against crosstown rival UAlbany",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZFZqaW44bjRZZE1xYkhnZFI4bDhQUVlwejNfbjNNMEU2MjFMSGkycGVuaW9TWG1rQlNKVmY2bEFRTDBZVnFsMGtlS3VwMXk4c0NvN2Z1YWpwdWlTM1B6YmJRcUUwb3FHZ1ZWNG9hSlhabXpCYW9UWTlMMnNOVkplc2lJUy1wQVlfY0pTUTJ4NVdfVkZMU3E3SGhwbWh0bTJ0WVE?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-11T22:49:13.000Z",
-      "snippet": "Troy Record",
-      "official": false
     }
   ]
 }
