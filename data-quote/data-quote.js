@@ -1,11 +1,11 @@
 (function () {
     "use strict";
 
-if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.1") {
+if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.2") {
         return;
     }
 
-    var VERSION = "2.4.1";
+    var VERSION = "2.4.2";
     var BUTTON_CLASS = "shdq-copy-btn";
     var SUB_BUTTON_CLASS = "shdq-sub-btn";
     var MODAL_ID = "shdq-fallback-modal";
@@ -320,7 +320,7 @@ if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.1") 
                 });
             }
             if (trackerRows.length) {
-                parts.push(buildBBTable(["Category", "MAAC Rank", "Value", "Move"], trackerRows));
+                parts.push(buildBBTable(["Category", "Metro Rank", "Value", "Move"], trackerRows));
             }
         } else if (id === "metro-section-9") {
             var outlets = section.querySelectorAll(".metro-prediction-outlet");
@@ -536,7 +536,7 @@ if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.1") 
                     var btn = createCopyButton("", function (button) {
                         var bb = extractMetroTeamRankCardBB(rc, false);
                         if (bb) {
-                            copyText(wrapBBPost("MAAC TEAM RANKINGS — " + title, s5Note, bb, "metro-section-5"), button);
+                            copyText(wrapBBPost("METRO TEAM RANKINGS — " + title, s5Note, bb, "metro-section-5"), button);
                         }
                     }, "Copy", true);
                     h3.appendChild(btn);
