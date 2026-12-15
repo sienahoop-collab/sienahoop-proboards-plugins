@@ -17,7 +17,7 @@
     '    <div class="sh-home-feature__grid" data-sh-track>',
     '      <div class="sh-home-card sh-home-card--shakedown">',
     '        <div class="sh-home-card__visual sh-home-card__visual--shakedown">',
-    '          <img src="https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/images/shakedownstreet.png" referrerpolicy="no-referrer" alt="Shakedown Street">',
+    '          <img src="https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@v1.4.5/images/shakedownstreet.png" referrerpolicy="no-referrer" alt="Shakedown Street">',
     '        </div>',
     '        <div class="sh-home-card__body">',
     '          <h3>SHAKEDOWN STREET</h3>',
