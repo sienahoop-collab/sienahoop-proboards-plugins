@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-15T16:01:11.105Z",
+  "generatedAt": "2026-12-15T17:54:13.018Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "Troy Record",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
@@ -12,11 +13,35 @@
   ],
   "items": [
     {
+      "title": "Facing the champs: How UAlbany and Siena basketball teams have fared against coaches with national titles",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeldsb3kwMDdJekJVR3IwSHBpS1BsZnF2R0VJUmFfaG9rOUowU3pZVHY0VmNsbW5tYnZlcU1sZDN3amF2NVY5N2pwYXNpY2hBdHNmV215eG5PQ0dhZjVRRERjME1FMmlHZUVqcmQ2SGFfVVRSNXdUVnFoQmJQSDJVdUloeG5ZNzg5UlFHczZhV3NpMV9sT2lTQTFrdkNTX2pvdFpTUl9icWM?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-15T16:06:35.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Monmouth vs. Siena Preview: Saints Face Struggling Hawks With Four-Game Win Streak",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWEx4bzVCNVJISTFQaUh6MHBqZ3lyVzlYaVJlaG9GODFHdzFZV2xQWEdZMmNBN2lHZnJ4dTM4VlhSNmxvdG5mdEFGYTZ1M0VDWUV6bzJZeW5LTVBWbWtEQzVuODRuVDlKOGtKNHViUWt5R25ISDlLeFMycElWcDh5eHhIYUhRWVowLVdudURyRUwtZHZ6UmVBbXFyNGJrcTJsZUJyMHRXdS1zV1pEczZOeEJzVQ?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "snippet": "Athlon Sports",
+      "official": false
+    },
+    {
       "title": "Siena vs Monmouth Prediction, Pick, College Basketball Odds for Tuesday, Dec. 15",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb3BwdU1rSmJ5VThvZC04V1ZuWV92eUlJN21zZnQybkVMeGY2RXRfT1ZWdjh5dEs1Q0tYVkZoVktCOTVQT20xclAzR3VKT2g0WnJKM3BpMUtMSHRlZFlwYVBlWmpWQm53MlNoOWJFUWFXVlpyaEhjcHk0aGxKMFdRdEU4cTZKU0RuU1BjZ0gyM1BJVHpSX1pxTlVDRzBydkJPSGE0UWE1Z0w2Nll3djZGRkJlY1hFeUkzQ3BOajc0b2Q5ZVFk?oc=5",
       "source": "Action Network",
       "publishedAt": "2026-12-15T10:01:00.000Z",
       "snippet": "Action Network",
+      "official": false
+    },
+    {
+      "title": "Siena Saints 2026-27 Men's College Basketball Stats",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTUkxQVBNYUhDNGRaenI0RV92U1NWRUoyLWNoVjlrOERaZndLSktYeVJqUTdLLU9wRnA4RTdLLUE4SWxMRDBmQnBqWXVVTjlvVXB3OXdNTS1EeHpHbzJqeXN6anZ6YWlSQmJGSE4zUlZWUVNSU0Y3OUdacHZXMEI3Rk5ZLUJGX0tIc1E?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-15T06:49:01.000Z",
+      "snippet": "ESPN",
       "official": false
     },
     {
@@ -92,6 +117,14 @@
       "official": false
     },
     {
+      "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWw5Y3N2ejZvTUFiQkxIVlF6cHg5M3lNOHBlSmpWaVdyQTBra2dLX2VzWVRlY2RHaDVDTGhOQWYyaG1NdnZjaVNnVUVabmlYLWFVUnptLUJOWHBkZ0xEeThOM2tpbnd2N2I0TGY5ekpXOFRoRExaYmFFOERnVFJocHBwYmxLR3NIbE80R3hPWEJBbEFxeDF6NWVTZW9RSTNPcTlv?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-13T08:11:48.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Siena reaches triple digits in dominant Albany Cup win",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
       "source": "NEWS10 ABC",
@@ -124,14 +157,6 @@
       "official": false
     },
     {
-      "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOb2JRRHNBY0N2NVZiRVpQVHZfM3RsN3MtZkNLMThFRVFuYm40eTQ2YzQxdkJVX3J1d1VaMFA5aTNFZG9RZ2MwaEhGSXA2UlBSMGdRU25OR0trN1VUR2YxOVBINDIzZnFUZWRrWGFJY2tkYm5yd0h6VUN1VG5CWENNVjlTYi0yUndqeGxnNzJkbXJJNzRpdjB2QmttT3ZlblRpUUZhN28xSnhLVTdNc2c?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-13T03:09:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
       "title": "Siena runs UAlbany off the floor in Albany Cup rout",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT3diQVhqWWxTZW4wc1RBcmE3aXIwbHNsS2hpMWI5QUtUdkpxbXRGejdtRTB3YUZVTF9wMmNVVzVyTE4yYW9hanlCZHJqbUxNXzM0OThZUk5tczcxNGF4OUtmTlBMa2FHSzJ4Wk1iUmd2RzlaTk01QjR3MEh1Qjg3bkpoLWhSNjdtSlJPVVdxRnVQLUZwaGxCOGV2amNqMXhUS3RyNXVZOG5iSElYNjRma2VQYzdZalZILUJsNlVzak5paG5EbHRCMy1n?oc=5",
       "source": "The Daily Gazette",
@@ -146,30 +171,6 @@
       "publishedAt": "2026-12-13T02:32:21.000Z",
       "snippet": "FOX Sports",
       "official": false
-    },
-    {
-      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
-      "source": "Athlon Sports",
-      "publishedAt": "2026-12-12T19:06:35.000Z",
-      "snippet": "Athlon Sports",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWJPSHB0ZVdnb3ltZFVTMmRlOG9SVFMwWkxBV09ZUzh5MTFZaDc4LUFzazFFZ3FMRUxPMHlKZUllMzJzYklHcV82Nm40RFRmZnk2dmluMVRnd3RDbjdVdDNDWDFxcTlodUtQRW1ycWdXZlg3OWRXTjBaY2VNNl9mNDMweWFlNXJINUQ0X3k2Tmd5UjYwNWs4dlJhcjJIUUxLaVlLdWdvTQ?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-12T12:00:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
-      "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
-      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-12T01:05:00.000Z",
-      "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
-      "official": true
     }
   ]
 }
