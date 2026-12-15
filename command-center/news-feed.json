@@ -1,16 +1,25 @@
 {
-  "generatedAt": "2026-12-15T02:36:31.613Z",
+  "generatedAt": "2026-12-15T04:07:09.758Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National"
   ],
   "items": [
+    {
+      "title": "Siena Basketball Ranked 22nd in Latest CollegeInsider.Com Mid-Major Top-25 Poll",
+      "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-siena-basketball-ranked-22nd-in-latest-collegeinsider-com-mid-major-top-25-poll.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-15T02:40:00.000Z",
+      "snippet": "Winners of four straight and off to a stellar 9-3 start, surging Siena Basketball has secured national recognition. The Saints have been ranked No. 22 nationally according to...",
+      "official": true
+    },
     {
       "title": "Greenamyre named Siena Assistant Strength & Conditioning Coach",
       "url": "https://www.troyrecord.com/2026/12/14/greenamyre-named-siena-assistant-strength-conditioning-coach/",
@@ -28,6 +37,14 @@
       "official": false
     },
     {
+      "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdmxXWnNpcnVFaExSNnBNcFlVc2pSVTdscFhnZEZpVzJYdl80eG94bFdFem5xcEFRemltM2F0U2dhZWVQOTRoTnA4TXpPMXlfZUJnUWk3NFZrWDgzemVFeklabHdyVFB6eXdJUk9veTIyaEhDS0xrY2dZdTBKNm9QbmwyTGpXOTlCUm9ZSkpNTnZaNE9GSVNBekVveUdwUzBjSTBhLXNLakI?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-14T19:00:12.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Trent’s Turn: Egbiremolen Sweeps Metro Weekly Awards",
       "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-trents-turn-egbiremolen-sweeps-metro-weekly-awards.aspx",
       "source": "SienaSaints.com",
@@ -41,6 +58,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-13T19:15:00.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWw5Y3N2ejZvTUFiQkxIVlF6cHg5M3lNOHBlSmpWaVdyQTBra2dLX2VzWVRlY2RHaDVDTGhOQWYyaG1NdnZjaVNnVUVabmlYLWFVUnptLUJOWHBkZ0xEeThOM2tpbnd2N2I0TGY5ekpXOFRoRExaYmFFOERnVFJocHBwYmxLR3NIbE80R3hPWEJBbEFxeDF6NWVTZW9RSTNPcTlv?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-13T08:11:48.000Z",
+      "snippet": "Times Union",
       "official": false
     },
     {
@@ -84,12 +109,28 @@
       "official": false
     },
     {
+      "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPalVqeVZwaEtsY1FCamVIMnJoOHExR0N0TW9SVndxbzBwR3Nzbjg2YTkzYzAtN3ZTRXNmdEsybExpWnBZeWVLcVpyMVJxNlBKbmtzaUFVRml0cEV0UTZpVFRUZjBHdkNnTnd4ckZ0S19BX1JSYlBRWUlucmRFUWNXckRtdzczOHA2bGJ4ME5jT1FzcTRIZ191VFNvN0txdm8?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-12T11:03:07.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
       "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-12T01:05:00.000Z",
       "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
       "official": true
+    },
+    {
+      "title": "Siena looks to sweep Cup week against crosstown rival UAlbany",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZFZqaW44bjRZZE1xYkhnZFI4bDhQUVlwejNfbjNNMEU2MjFMSGkycGVuaW9TWG1rQlNKVmY2bEFRTDBZVnFsMGtlS3VwMXk4c0NvN2Z1YWpwdWlTM1B6YmJRcUUwb3FHZ1ZWNG9hSlhabXpCYW9UWTlMMnNOVkplc2lJUy1wQVlfY0pTUTJ4NVdfVkZMU3E3SGhwbWh0bTJ0WVE?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-11T22:49:13.000Z",
+      "snippet": "Troy Record",
+      "official": false
     },
     {
       "title": "Siena’s Ibukunoluwa, Prosser named to mid-major All-America watchlist",
@@ -130,46 +171,6 @@
       "publishedAt": "2026-12-10T22:42:02.000Z",
       "snippet": "WRGB",
       "official": false
-    },
-    {
-      "title": "Providential Pace",
-      "url": "https://sienasaints.com/news/2026/12/9/mens-basketball-providential-pace.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-10T04:45:00.000Z",
-      "snippet": "The Siena seven founding friars could not have prayed for a better script for the latest installment of the Br. Ed Coughlin Franciscan Cup. Pace Prosser etched his name in...",
-      "official": true
-    },
-    {
-      "title": "Pace Prosser's last second heroics lifts Siena to first Franciscan Cup win since 2022",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWVU2U3VjOG1vdTRqa08xTF9yeTVMb3MyaW44VDZxeXBGbnZOOVU5YzVSZU5zY2YzbEZMZUVpcjJOa2FnWmdwMHlmNnVKclNjM1AzRGpBUVNsMXNXaFdfOE9LU2xlUmVaMGZHOTdFZW45SElvY210amVlSTB2alVCdGFUNWd4X19aQVh1cHl5XzVUTkgweDV5SGxnc1FNa0Z0THhmOWVEbXlscnFXMXZNQmlCODRPX3hoLW1TOXlEZw?oc=5",
-      "source": "WRGB",
-      "publishedAt": "2026-12-10T04:17:04.000Z",
-      "snippet": "WRGB",
-      "official": false
-    },
-    {
-      "title": "Siena Battles St. Bonaventure For Franciscan Cup Wednesday at MVP Arena",
-      "url": "https://sienasaints.com/news/2026/12/8/mens-basketball-siena-battles-st-bonaventure-for-franciscan-cup-wednesday-at-mvp-arena.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-09T01:05:00.000Z",
-      "snippet": "Siena Basketball squares off with sister school St. Bonaventure in the annual battle for the Br. Ed Coughlin Franciscan Cup presented by Catholic Charities Wednesday at 7 p.m....",
-      "official": true
-    },
-    {
-      "title": "High Five!",
-      "url": "https://sienasaints.com/news/2026/12/7/mens-basketball-high-five.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-07T17:57:00.000Z",
-      "snippet": "Him. For an expanding conference record fifth consecutive week, Siena Basketball freshman phenom Tim Ibukunoluwa has swept Metro Player and Rookie of the Week honors. The...",
-      "official": true
-    },
-    {
-      "title": "Saints Blitz Bobcats",
-      "url": "https://sienasaints.com/news/2026/12/6/mens-basketball-saints-blitz-bobcats.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-06T22:55:00.000Z",
-      "snippet": "Pace Prosser poured in 25 points as defending champion Siena Basketball put a stamp on its second straight Metro Conference December opening weekend sweep with a 99-78 rout of...",
-      "official": true
     }
   ]
 }
