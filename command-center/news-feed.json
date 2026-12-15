@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:07:09.758Z",
+  "generatedAt": "2026-12-15T04:16:27.074Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
@@ -9,7 +9,8 @@
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
-    "Beat & National"
+    "Beat & National",
+    "Metro & National"
   ],
   "items": [
     {
@@ -38,10 +39,10 @@
     },
     {
       "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdmxXWnNpcnVFaExSNnBNcFlVc2pSVTdscFhnZEZpVzJYdl80eG94bFdFem5xcEFRemltM2F0U2dhZWVQOTRoTnA4TXpPMXlfZUJnUWk3NFZrWDgzemVFeklabHdyVFB6eXdJUk9veTIyaEhDS0xrY2dZdTBKNm9QbmwyTGpXOTlCUm9ZSkpNTnZaNE9GSVNBekVveUdwUzBjSTBhLXNLakI?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-14T19:00:12.000Z",
-      "snippet": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdnlYWlFUTVJxUDF1aHI3VWtTNGdSWllJZzExMFhBRDl3SFdoNUNweUQwVUJXbkhOMm1wNkxOWXljUGF6VlNpOUxzV2ZvTHV4V3dpMGs1SnV6SmJNNjloMUxGVk9WS012ZkEwS2dJaW1TandWRGFiMnNaMWNDRS16MW5BejIwa2tUNS1kYmZJaU1fVk1rY0JZbEZ2dTVYcVN5azA5QWtEUHNSQk1iZWF4NFRhTzV5dw?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-14T19:51:12.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -51,6 +52,14 @@
       "publishedAt": "2026-12-14T17:56:00.000Z",
       "snippet": "For a remarkable sixth consecutive week to open the 2026-27 season, a Siena Basketball freshman has swept Metro Conference weekly awards. Following a conference-record five...",
       "official": true
+    },
+    {
+      "title": "Siena blows out UAlbany to retain Albany Cup",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQ0RxQWo4eGVRX21URk14dEJ0MTlDWFJfMzlaV1dpeWNSZzd2QXZBLVJERWVza1NJQVVGR1hxXzBBLVd4cmV4Vzk3d0ZBUUw2Z2c4VVFJLVlmd3pjb2tiUXBRU0pMRHNhdFBiS3p3VGdmSzg0UXN0dFpvVDhWZ3c5S1V1Vk9Jdw?oc=5",
+      "source": "WNYT.com",
+      "publishedAt": "2026-12-14T12:01:11.000Z",
+      "snippet": "WNYT.com",
+      "official": false
     },
     {
       "title": "Siena fully in sync; UAlbany just disjointed pieces",
@@ -109,11 +118,35 @@
       "official": false
     },
     {
+      "title": "Egbiremolen scores 25 as Siena defeats Albany (NY) 104-72",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbmZTVHJ3Yl8wTUZiLURJOGNiY1I1VldjUHR2WGNyTW90alJWMlk4cUdreS1wV21kZDhhN1BucmRReVFiNURQeHIydVJFTEFKR3F1TGp2TEw0LWcwWXZuT3dBdUYxTEZjeEluY0lub2hQM0R6ME1Ob053SE1NNHdRdXBlMWJwMENCZDZ4NmZvTm41NzJ3OE8zZw?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-13T02:32:21.000Z",
+      "snippet": "FOX Sports",
+      "official": false
+    },
+    {
+      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-12T19:06:35.000Z",
+      "snippet": "Athlon Sports",
+      "official": false
+    },
+    {
       "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPalVqeVZwaEtsY1FCamVIMnJoOHExR0N0TW9SVndxbzBwR3Nzbjg2YTkzYzAtN3ZTRXNmdEsybExpWnBZeWVLcVpyMVJxNlBKbmtzaUFVRml0cEV0UTZpVFRUZjBHdkNnTnd4ckZ0S19BX1JSYlBRWUlucmRFUWNXckRtdzczOHA2bGJ4ME5jT1FzcTRIZ191VFNvN0txdm8?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-12T11:03:07.000Z",
-      "snippet": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWJPSHB0ZVdnb3ltZFVTMmRlOG9SVFMwWkxBV09ZUzh5MTFZaDc4LUFzazFFZ3FMRUxPMHlKZUllMzJzYklHcV82Nm40RFRmZnk2dmluMVRnd3RDbjdVdDNDWDFxcTlodUtQRW1ycWdXZlg3OWRXTjBaY2VNNl9mNDMweWFlNXJINUQ0X3k2Tmd5UjYwNWs4dlJhcjJIUUxLaVlLdWdvTQ?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-12T12:00:00.000Z",
+      "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Siena 104-72 UAlbany (Dec 12, 2026) Final Score",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeThhLUtjMFlwVlB1QkdKLUl4MnpybGpqZjBSWVJNQUhBeUVJaHJsRVdrb2lvYjUtbzVpeVRlajZqZE9WZW5BUjBoYWZkSmFub0EzZk1qUENLVk1HREIxREROQm1fQ3M0a0otOHBudG1MS3l2dTBZbE5peHJUNnJabXlIeXBkd1lwckE?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "snippet": "ESPN",
       "official": false
     },
     {
@@ -138,38 +171,6 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-11T21:26:22.000Z",
       "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "Siena, UAlbany heading in different directions",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOT2V5VWp0NWlQSVdRcEpEcm1NZzZpbk9vQXZjRnF3WUNxbVRTTWJpUnlwaDJlTFRIa2RnNGpJSzhOc2VXMXhxYlhYNHQ1TnhuX21rd0pPZ1VOTlhuTU51OTE1a3FET19TLWM3X0ZoQzVpNk5ZQVUzY3RYUHVWMjlYVnJHbXFrLTRyUk5OQ3ZPSi12OXdYZDFTVGxXRGJ4UzRSRklEVEdBMzdVY181MXNDYk1JaEo4QWxnaXNIN3QzMnViWnVoNWZfQkVsbw?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-11T20:35:00.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Ibukunoluwa, Prosser Named to Mid-Major Madness Midseason All-America Watchlist",
-      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-ibukunoluwa-prosser-named-to-mid-major-madness-midseason-all-america-watchlist.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-11T20:03:00.000Z",
-      "snippet": "Siena Basketball standouts Tim Ibukunoluwa and Pace Prosser have been named to the Mid-Major Madness Midseason All-America Watchlist.",
-      "official": true
-    },
-    {
-      "title": "Siena faces Albany (NY) following Egbiremolen's 32-point game",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbXFnc05GYTVFWlBIRVc3S01PajJWdmwxTHk5UUZtSnJSTmhOakw5bHFFSV8zVkhXVHczSVNmdVNmbHV6YWZPaWJKRlBWSC0wS1hfaHhkNDhYYWZITTk5NmZWTUxSWnp5ZUNQUUlkWDRZU28wMlJkYUJWZEtTbzd3ZlBQcWV2d1BrVzBXVzBtVVZkYU1JWEZHS192N0I?oc=5",
-      "source": "FOX Sports",
-      "publishedAt": "2026-12-11T09:26:53.000Z",
-      "snippet": "FOX Sports",
-      "official": false
-    },
-    {
-      "title": "Rivalry week rolls on: Siena and UAlbany set to square off for the Albany Cup on Saturday",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUEpibXRoc2pCU3YzRGgtR2lFOHhDMUdLZlNha1dFbV9sTXE0TEdPVTBsYXN3c0llbXIzWTdjYnBkUG56ZFpYQjNubG1CY2JuWFRkNWVqUk1UTHpqUWlKMDJhYUllQ3ZLQ29oVndzR3NUeVFLQzZKUjFwMUVtdGdJSGxPVHJ4SThtcEtmcVZLX1pERThoUDhYcnI5WVh4WEMxbkttenF4RVJIc0JMQjlpVUJqUE8tU1FIRHBqR0hIRDhBTEtz?oc=5",
-      "source": "WRGB",
-      "publishedAt": "2026-12-10T22:42:02.000Z",
-      "snippet": "WRGB",
       "official": false
     }
   ]
