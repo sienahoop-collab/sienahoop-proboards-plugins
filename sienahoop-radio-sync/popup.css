@@ -209,3 +209,30 @@ body {
   color: #e8c75a;
   text-align: center;
 }
+
+.sh-sync-footer {
+  border-top: 1px solid #2b4235;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #9eb5a8;
+  text-align: center;
+}
+
+.sh-sync-footer a {
+  color: #e8c75a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sh-sync-footer a:hover {
+  text-decoration: underline;
+}
+
+.sh-sync-disclaimer {
+  font-size: 10px;
+  color: #7d9688;
+  line-height: 1.35;
+}
