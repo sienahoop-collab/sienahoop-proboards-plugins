@@ -554,6 +554,7 @@ if (window.SienaHoopDataQuote && window.SienaHoopDataQuote.version === "2.4.1") 
                 }
             }
         }
+    }
 
     function attachMetroButtons() {
         var root = document.getElementById("metro-center-sections");
