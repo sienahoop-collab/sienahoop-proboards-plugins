@@ -1,11 +1,14 @@
 (function () {
   "use strict";
 
-var VERSION = "1.0.1";
+var VERSION = "1.0.2";
+
   var NEWS_RAW_URL =
     "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/command-center/news-feed.json";
   var NEWS_CDN_URL =
     "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
+  var NEWS_API_URL =
+    "https://api.github.com/repos/sienahoop-collab/sienahoop-proboards-plugins/contents/command-center/news-feed.json";
   var ESPN_SCHEDULE_URL =
     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2561/schedule";
   var state = {
@@ -185,14 +188,36 @@ function fetchNextOpponent() {
       .catch(function () {});
   }
 
+function setRefreshingUi(active) {
+    var btn = document.getElementById("sh-news-refresh");
+    if (!btn) return;
+    btn.disabled = Boolean(active);
+    btn.innerHTML = active ? "Refreshing..." : "&#8635; Refresh";
+  }
+
   function fetchNewsFeed(bypassCache) {
     var bucket = bypassCache ? Date.now() : Math.floor(Date.now() / 300000);
-    var url = NEWS_RAW_URL + "?t=" + bucket;
-    return fetch(url, { credentials: "omit", cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    if (bypassCache) setRefreshingUi(true);
+    var primaryPromise = bypassCache
+      ? fetch(NEWS_API_URL, {
+          credentials: "omit",
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw+json" }
+        }).then(function (rApi) {
+          if (!rApi.ok) throw new Error("HTTP " + rApi.status);
+          return rApi.json();
+        }).catch(function () {
+          return fetch(NEWS_RAW_URL + "?t=" + bucket, { credentials: "omit", cache: "no-store" }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          });
+        })
+      : fetch(NEWS_RAW_URL + "?t=" + bucket, { credentials: "omit", cache: "no-store" }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+
+    return primaryPromise
       .catch(function () {
         return fetch(NEWS_CDN_URL + "?t=" + bucket, { credentials: "omit", cache: "no-store" }).then(function (r2) {
           if (!r2.ok) throw new Error("HTTP " + r2.status);
@@ -210,6 +235,9 @@ function fetchNextOpponent() {
         state.loaded = true;
         state.error = "News feed is initializing or temporarily unavailable.";
         render();
+      })
+      .then(function () {
+        if (bypassCache) setRefreshingUi(false);
       });
   }
 
