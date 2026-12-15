@@ -1,6 +1,6 @@
 /* =========================================================
-   SIENAHOOP COMMAND CENTER - LIVE FAN FEED (TICKER & NEWS)
-   v1.1.1
+   SIENAHOOP COMMAND CENTER - LIVE GAME THREAD TICKER
+   v1.2.0
    ========================================================= */
 
 #sh-command-center .sh-cc-ticker-bar {
@@ -274,145 +274,6 @@
   border: 1px solid #d9e2dc;
 }
 
-@media (max-width: 640px) {
-  #sh-command-center .sh-cc-ticker-table th,
-  #sh-command-center .sh-cc-ticker-table td {
-    font-size: 11px;
-    padding: 4px 5px;
-  }
-}
-
-/* Beat Coverage & Siena News Section */
-#sh-command-center .sh-cc-news-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-#sh-command-center .sh-cc-news-meta {
-  font-size: 11px;
-  color: #9eb0a3;
-  letter-spacing: 0.4px;
-}
-
-#sh-command-center .sh-cc-news-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-#sh-command-center .sh-cc-news-card {
-  background: #101812;
-  border: 1px solid #344735;
-  border-radius: 6px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: border-color 0.15s ease;
-}
-
-#sh-command-center .sh-cc-news-card:hover {
-  border-color: #b99a45;
-}
-
-#sh-command-center .sh-cc-news-card.is-matchup {
-  border-color: #b99a45;
-  background: linear-gradient(180deg, #162219 0%, #101812 100%);
-}
-
-#sh-command-center .sh-cc-news-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-}
-
-#sh-command-center .sh-cc-news-source-wrap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-#sh-command-center .sh-cc-news-source {
-  color: #d6b75e;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#sh-command-center .sh-cc-news-tag {
-  background: #b99a45;
-  color: #101812;
-  font-size: 9.5px;
-  font-weight: bold;
-  letter-spacing: 0.7px;
-  padding: 2px 5px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-
-#sh-command-center .sh-cc-news-tag.is-official {
-  background: #23402c;
-  color: #d6b75e;
-  border: 1px solid #66572e;
-}
-
-#sh-command-center .sh-cc-news-date {
-  color: #93a899;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-#sh-command-center .sh-cc-news-title {
-  color: #f3f5f3;
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-#sh-command-center .sh-cc-news-title:hover {
-  color: #d6b75e;
-  text-decoration: underline;
-}
-
-#sh-command-center .sh-cc-news-snippet {
-  color: #b7c4ba;
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-#sh-command-center .sh-cc-news-footer {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-}
-
-#sh-command-center .sh-cc-news-toggle {
-  background: #101812;
-  border: 1px solid #66572e;
-  color: #d6b75e;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.6px;
-  padding: 6px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-#sh-command-center .sh-cc-news-toggle:hover {
-  border-color: #d6b75e;
-  background: #18251c;
-}
-
 @media (max-width: 720px) {
   #sh-command-center .sh-cc-ticker-main {
     flex-wrap: wrap;
@@ -428,8 +289,12 @@
   #sh-command-center .sh-cc-ticker-actions {
     margin-left: auto;
   }
+}
 
-  #sh-command-center .sh-cc-news-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  #sh-command-center .sh-cc-ticker-table th,
+  #sh-command-center .sh-cc-ticker-table td {
+    font-size: 11px;
+    padding: 4px 5px;
   }
 }
