@@ -51,23 +51,28 @@ const FEEDS = [
     source: "Daily Gazette",
     url: "https://news.google.com/rss/search?q=site:dailygazette.com+%22Siena%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   },
-  {
+{
     id: "capitaltv",
     source: "Capital Region TV",
-    url: "https://news.google.com/rss/search?q=(site:cbs6albany.com+OR+site:spectrumlocalnews.com+OR+site:wnyt.com+OR+site:news10.com)+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=(site:cbs6albany.com+OR+site:spectrumlocalnews.com+OR+site:wnyt.com+OR+site:news10.com)+%22Siena%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "sienambb",
     source: "Beat & National",
-    url: "https://news.google.com/rss/search?q=(%22Siena+Saints%22+%22men%27s+basketball%22)+OR+(%22Siena%22+%22MAAC%22+basketball+-women+-%22women%27s%22)+OR+(%22Nevada+Smith%22+Siena)&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=%22Siena+Saints%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    id: "metro_national",
+    source: "Metro & National",
+    url: "https://news.google.com/rss/search?q=%22Siena%22+(%22Metro+Conference%22+OR+%22men%27s+basketball%22+OR+%22Nevada+Smith%22)+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   }
 ];
 
-const BLOCKED_SOURCE_RE = /(peradaban|demokratis|\.(id|xyz|top|tk|ml|cf)\b)/i;
+const BLOCKED_SOURCE_RE = /(peradaban|demokratis|pickdawgz|doc'?s\s*sports|docsports|covers\.com|dimers|sportsgambler|sportytrader|predictem|ats\.io|bangthebook|bang\s*the\s*book|knup|robinhood|nfhs\s*network|maxpreps|\.(id|xyz|top|tk|ml|cf)\b)/i;
 const EXCLUDE_TOPIC_RE =
-  /\b(women|women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2))\b/i;
+  /\b(justin-siena|women|women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2))\b/i;
 const REQUIRE_MBB_RE =
-  /(\bsiena\b.*\b(basketball|saints|maac|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|preview|recap|halftime|overtime|buzzer|cup|watchlist|all-america)\b|\b(siena\s*saints|siena\s*men|siena\s*hoops)\b)/i;
+  /(\bsiena\b.*\b(basketball|saints|metro\s*conference|maac|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|preview|recap|halftime|overtime|buzzer|cup|watchlist|all-america)\b|\b(siena\s*saints|siena\s*men|siena\s*hoops)\b)/i;
 
 function decodeEntities(str) {
   return String(str || "")
@@ -191,7 +196,7 @@ function parseRssItems(xml, feed, signals) {
     }
 
     if (BLOCKED_SOURCE_RE.test(sourceName) || BLOCKED_SOURCE_RE.test(link)) continue;
-
+if (!feed.official && /siena\s+university\s+athletics|sienasaints\.com/i.test(sourceName)) continue;
     const snippet = cleanSnippet(descRaw, title);
     const combined = `${title} ${snippet}`;
 
