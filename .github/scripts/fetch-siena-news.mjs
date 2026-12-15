@@ -39,17 +39,17 @@ const FEEDS = [
   {
     id: "troyrecord",
     source: "Troy Record",
-    url: "https://news.google.com/rss/search?q=site:troyrecord.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=site:troyrecord.com+%22Siena%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "timesunion",
     source: "Times Union",
-    url: "https://news.google.com/rss/search?q=site:timesunion.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=site:timesunion.com+%22Siena%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "dailygazette",
     source: "Daily Gazette",
-    url: "https://news.google.com/rss/search?q=site:dailygazette.com+%22Siena%22+(basketball+OR+Saints)+-women+-%22women%27s%22+-wbb&hl=en-US&gl=US&ceid=US:en"
+    url: "https://news.google.com/rss/search?q=site:dailygazette.com+%22Siena%22+basketball+when:30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     id: "capitaltv",
@@ -65,7 +65,7 @@ const FEEDS = [
 
 const BLOCKED_SOURCE_RE = /(peradaban|demokratis|\.(id|xyz|top|tk|ml|cf)\b)/i;
 const EXCLUDE_TOPIC_RE =
-  /\b(women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2))\b/i;
+  /\b(women|women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2))\b/i;
 const REQUIRE_MBB_RE =
   /(\bsiena\b.*\b(basketball|saints|maac|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|preview|recap|halftime|overtime|buzzer|cup|watchlist|all-america)\b|\b(siena\s*saints|siena\s*men|siena\s*hoops)\b)/i;
 
