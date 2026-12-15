@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.2.0";
+  var VERSION = "1.2.1";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
@@ -535,7 +535,39 @@
     };
   }
 
+function isLiveModeActive() {
+    var root = document.getElementById("sh-command-center");
+    var sb = document.getElementById("sh-command-scoreboard");
+    if (!root || !sb) return false;
+    return Boolean(sb.querySelector(".sh-cc-scorecard.sh-cc-state-in"));
+  }
+
+  function stopTimers() {
+    if (cycleTimer) {
+      window.clearInterval(cycleTimer);
+      cycleTimer = null;
+    }
+    if (pollTimer) {
+      window.clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  }
+
+  function removeTicker() {
+    var el = document.getElementById("sh-cc-thread-ticker");
+    if (el && el.parentNode) {
+      el.parentNode.removeChild(el);
+    }
+    state.expanded = false;
+    state.hovered = false;
+    stopTimers();
+  }
+
   function fetchThreadPosts(force) {
+    if (!isLiveModeActive()) {
+      removeTicker();
+      return Promise.resolve();
+    }
     if (state.muted && !force) {
       return resolveThreadUrl().then(function (resolvedPath) {
         state.threadUrl = resolvedPath;
@@ -598,7 +630,8 @@
     });
   }
 
-  function ensureTickerAnchor() {
+function ensureTickerAnchor() {
+    if (!isLiveModeActive()) return false;
     var root = document.getElementById("sh-command-center");
     if (!root) return false;
 
@@ -657,8 +690,11 @@
     });
   }
 
-  function renderTicker() {
-    if (!ensureTickerAnchor()) return;
+function renderTicker() {
+    if (!isLiveModeActive() || !ensureTickerAnchor()) {
+      removeTicker();
+      return;
+    }
     var el = document.getElementById("sh-cc-thread-ticker");
     if (!el) return;
 
@@ -768,9 +804,14 @@
       expandedHtml;
   }
 
-  function startTimers() {
+ function startTimers() {
+    if (!isLiveModeActive()) return;
     if (!cycleTimer) {
       cycleTimer = window.setInterval(function () {
+        if (!isLiveModeActive()) {
+          removeTicker();
+          return;
+        }
         if (state.muted || state.paused || state.hovered || state.expanded || state.posts.length <= 1) return;
         state.tickerIdx = (state.tickerIdx + 1) % state.posts.length;
         renderTicker();
@@ -778,6 +819,10 @@
     }
     if (!pollTimer) {
       pollTimer = window.setInterval(function () {
+        if (!isLiveModeActive()) {
+          removeTicker();
+          return;
+        }
         if (!state.muted && document.visibilityState === "visible") {
           fetchThreadPosts();
         }
@@ -785,27 +830,28 @@
     }
   }
 
+  function syncTickerMode() {
+    var existing = document.getElementById("sh-cc-thread-ticker");
+    if (isLiveModeActive()) {
+      if (!existing && ensureTickerAnchor()) {
+        renderTicker();
+        if (!state.lastThreadPollAt || Date.now() - state.lastThreadPollAt > 20000) {
+          fetchThreadPosts();
+        }
+        startTimers();
+      }
+    } else if (existing || cycleTimer || pollTimer) {
+      removeTicker();
+    }
+  }
+
   function init() {
     state.muted = readMutedPref();
-
-    if (ensureTickerAnchor()) {
-      renderTicker();
-      fetchThreadPosts();
-      startTimers();
-    }
+    syncTickerMode();
 
     if (!observerAttached && document.body && typeof MutationObserver === "function") {
       observerAttached = true;
-      var obs = new MutationObserver(function () {
-        var root = document.getElementById("sh-command-center");
-        if (!root) return;
-        if (!document.getElementById("sh-cc-thread-ticker")) {
-          ensureTickerAnchor();
-          renderTicker();
-          if (!state.lastThreadPollAt) fetchThreadPosts();
-          startTimers();
-        }
-      });
+      var obs = new MutationObserver(syncTickerMode);
       obs.observe(document.body, {
         childList: true,
         subtree: true
@@ -813,7 +859,7 @@
     }
 
     document.addEventListener("visibilitychange", function () {
-      if (!state.muted && document.visibilityState === "visible" && Date.now() - state.lastThreadPollAt > 20000) {
+      if (isLiveModeActive() && !state.muted && document.visibilityState === "visible" && Date.now() - state.lastThreadPollAt > 20000) {
         fetchThreadPosts();
       }
     });
@@ -821,6 +867,7 @@
 
   window.SienaHoopLiveFanFeed = {
     version: VERSION,
+    syncMode: syncTickerMode,
     refreshTicker: fetchThreadPosts,
     _extractGameDayUrlFromDoc: extractGameDayUrlFromDoc,
     _parseThreadDoc: parseThreadDoc,
