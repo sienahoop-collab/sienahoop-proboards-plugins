@@ -94,13 +94,6 @@
     flex-wrap: wrap;
 }
 
-.metro-prediction-outlet summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-}
 
 /* Responsive table wrapper inside ProBoards forum posts */
 .shdq-post-table-wrap {
