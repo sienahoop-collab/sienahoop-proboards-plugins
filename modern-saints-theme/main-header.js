@@ -21,7 +21,7 @@
     '        </div>',
     '        <div class="sh-home-card__body">',
     '          <h3>SHAKEDOWN STREET</h3>',
-    '          <p>Get the beat from the street. RSS Intel Feed - All your sports news in one place</p>',
+    '          <p>Get the beat from the street. RSS Intel Feed - All your Siena Basketball news in one place</p>',
     '          <a class="sh-home-card__link" href="/page/shakedown-street">EXPLORE SHAKEDOWN STREET &rarr;</a>',
     '        </div>',
     '      </div>',
