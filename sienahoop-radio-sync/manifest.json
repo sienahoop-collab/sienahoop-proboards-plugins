@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SienaHoop Radio Sync",
+  "version": "1.0.0",
+  "description": "Delay JAMZ 96.3 FM audio or nudge ESPN+ video so Siena Saints basketball broadcasts stay in sync.",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.espn.com/*",
+    "https://*.jamz963.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SienaHoop Radio Sync",
+    "default_popup": "popup.html"
+  }
+}
