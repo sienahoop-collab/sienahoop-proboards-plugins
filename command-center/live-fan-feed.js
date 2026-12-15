@@ -1,15 +1,11 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.1.1";
+  var VERSION = "1.2.0";
   if (window.location.pathname.replace(/\/+$/, "") !== "/page/live-game-center") {
     return;
   }
 
-  var NEWS_RAW_URL =
-    "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/command-center/news-feed.json";
-  var NEWS_CDN_URL =
-    "https://cdn.jsdelivr.net/gh/sienahoop-collab/sienahoop-proboards-plugins@main/command-center/news-feed.json";
   var LS_GAME_DAY_KEY = "sh_cc_game_day_url_v1";
   var LS_TICKER_MUTED_KEY = "sh_cc_ticker_muted_v1";
 
@@ -17,7 +13,6 @@
   var TICKER_CYCLE_MS = 6000;
   var MAX_TICKER_POSTS = 8;
   var MAX_SNIPPET_CHARS = 280;
-  var INITIAL_NEWS_LIMIT = 6;
 
   var state = {
     threadUrl: "",
@@ -30,29 +25,17 @@
     expanded: false,
     muted: false,
     lastThreadPollAt: 0,
-    threadError: "",
-    newsItems: [],
-    newsGeneratedAt: "",
-    newsLoaded: false,
-    newsError: "",
-    showAllNews: false,
-    opponentKey: ""
+    threadError: ""
   };
 
   var cycleTimer = null;
   var pollTimer = null;
   var observerAttached = false;
-  var renderQueued = false;
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
-  }
-
-  function safeHttpUrl(raw) {
-    var s = String(raw || "").trim();
-    return /^https?:\/\//i.test(s) ? s : "";
   }
 
   function unescapeAttrUrl(raw) {
@@ -172,13 +155,6 @@
     } catch (e) {
       return "";
     }
-  }
-
-  function formatNewsDate(isoStr) {
-    if (!isoStr) return "";
-    var ms = Date.parse(isoStr);
-    if (!isFinite(ms)) return "";
-    return formatRelativeTime(ms);
   }
 
   function extractFromProBoardsPlugins() {
@@ -622,85 +598,7 @@
     });
   }
 
-  function isLiveGameMode() {
-    var seasonEl = document.getElementById("sh-command-season-results");
-    if (seasonEl && seasonEl.style && seasonEl.style.display === "none") {
-      return true;
-    }
-    var sb = document.getElementById("sh-command-scoreboard");
-    if (sb) {
-      var kicker = sb.querySelector(".sh-cc-kicker");
-      if (kicker && /^\s*LIVE\b/i.test(kicker.textContent || "")) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function syncNewsPanelVisibility() {
-    var newsSec = document.getElementById("sh-cc-news-panel");
-    if (!newsSec) return;
-    newsSec.style.display = isLiveGameMode() ? "none" : "";
-  }
-
-  function detectOpponentFromScoreboard() {
-    var sb = document.getElementById("sh-command-scoreboard");
-    if (!sb) return "";
-    var names = sb.querySelectorAll(".sh-cc-team-name");
-    for (var i = 0; i < names.length; i++) {
-      var txt = (names[i].textContent || "").trim();
-      if (txt && !/siena/i.test(txt)) {
-        return txt.toLowerCase();
-      }
-    }
-    return "";
-  }
-
-  function isOpponentMatch(item, opp) {
-    if (!opp) return false;
-    var tokens = opp
-      .replace(/[^a-z0-9\s]/g, " ")
-      .split(/\s+/)
-      .filter(function (t) {
-        return t.length >= 4 && !/^(state|university|college|saints|hawks|gaels|stags|peacocks|bobcats|jaspers|broncs|griffins|purple|red|gold|blue|great|danes)$/i.test(t);
-      });
-    if (!tokens.length) tokens = [opp];
-    var haystack = ((item.title || "") + " " + (item.snippet || "")).toLowerCase();
-    for (var i = 0; i < tokens.length; i++) {
-      if (haystack.indexOf(tokens[i]) !== -1) return true;
-    }
-    return false;
-  }
-
-  function fetchNewsFeed() {
-    var bucket = Math.floor(Date.now() / 300000);
-    var url = NEWS_RAW_URL + "?t=" + bucket;
-    return fetch(url, { credentials: "omit", cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .catch(function () {
-        return fetch(NEWS_CDN_URL + "?t=" + bucket, { credentials: "omit", cache: "no-store" }).then(function (r2) {
-          if (!r2.ok) throw new Error("HTTP " + r2.status);
-          return r2.json();
-        });
-      })
-      .then(function (data) {
-        state.newsItems = Array.isArray(data && data.items) ? data.items : [];
-        state.newsGeneratedAt = (data && data.generatedAt) || "";
-        state.newsLoaded = true;
-        state.newsError = "";
-        renderNewsPanel();
-      })
-      .catch(function () {
-        state.newsLoaded = true;
-        state.newsError = "News feed is initializing or temporarily unavailable.";
-        renderNewsPanel();
-      });
-  }
-
-  function ensureAnchors() {
+  function ensureTickerAnchor() {
     var root = document.getElementById("sh-command-center");
     if (!root) return false;
 
@@ -717,28 +615,6 @@
       bindTickerEvents(tickerEl);
     }
 
-    if (!document.getElementById("sh-cc-news-panel")) {
-      var seasonSec = document.getElementById("sh-command-season-results");
-      var newsSec = document.createElement("section");
-      newsSec.id = "sh-cc-news-panel";
-      newsSec.className = "sh-cc-section";
-      newsSec.innerHTML =
-        '<div class="sh-cc-section-title sh-cc-news-header">' +
-        '  <span>BEAT COVERAGE &amp; SIENA NEWS</span>' +
-        '  <span class="sh-cc-news-meta" id="sh-cc-news-meta">Loading coverage...</span>' +
-        '</div>' +
-        '<div id="sh-cc-news-body" class="sh-cc-empty">Loading latest Siena basketball articles...</div>';
-
-      var seasonWrapper = seasonSec && seasonSec.closest ? seasonSec.closest(".sh-cc-section") : null;
-      if (seasonWrapper && seasonWrapper.parentNode) {
-        seasonWrapper.insertAdjacentElement("beforebegin", newsSec);
-      } else {
-        root.appendChild(newsSec);
-      }
-      bindNewsEvents(newsSec);
-    }
-
-    syncNewsPanelVisibility();
     return true;
   }
 
@@ -752,7 +628,6 @@
     tickerEl.addEventListener("click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest("[data-ticker-action]") : null;
       if (!btn) return;
-      hashScrollAborted = true;
       var action = btn.getAttribute("data-ticker-action");
       if (action === "prev" && state.posts.length) {
         state.tickerIdx = (state.tickerIdx - 1 + state.posts.length) % state.posts.length;
@@ -782,18 +657,8 @@
     });
   }
 
-  function bindNewsEvents(newsSec) {
-    newsSec.addEventListener("click", function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest("[data-news-toggle]") : null;
-      if (!btn) return;
-      hashScrollAborted = true;
-      state.showAllNews = !state.showAllNews;
-      renderNewsPanel();
-    });
-  }
-
   function renderTicker() {
-    if (!ensureAnchors()) return;
+    if (!ensureTickerAnchor()) return;
     var el = document.getElementById("sh-cc-thread-ticker");
     if (!el) return;
 
@@ -903,99 +768,6 @@
       expandedHtml;
   }
 
-  function renderNewsPanel() {
-    if (!ensureAnchors()) return;
-    syncNewsPanelVisibility();
-    var body = document.getElementById("sh-cc-news-body");
-    var meta = document.getElementById("sh-cc-news-meta");
-    if (!body) return;
-
-    state.opponentKey = detectOpponentFromScoreboard();
-
-    if (meta) {
-      if (state.newsGeneratedAt) {
-        meta.textContent = "Updated " + formatNewsDate(state.newsGeneratedAt);
-      } else if (state.newsLoaded) {
-        meta.textContent = "RSS Digest";
-      }
-    }
-
-    if (!state.newsLoaded) {
-      body.className = "sh-cc-empty";
-      body.textContent = "Loading latest Siena basketball articles...";
-      return;
-    }
-
-    if (!state.newsItems.length) {
-      body.className = "sh-cc-empty";
-      body.textContent = state.newsError || "No recent Siena basketball articles found.";
-      return;
-    }
-
-    var sorted = state.newsItems
-      .map(function (item, idx) {
-        return {
-          item: item,
-          idx: idx,
-          matchup: isOpponentMatch(item, state.opponentKey)
-        };
-      })
-      .sort(function (a, b) {
-        if (a.matchup !== b.matchup) return a.matchup ? -1 : 1;
-        return a.idx - b.idx;
-      });
-
-    var limit = state.showAllNews ? sorted.length : Math.min(INITIAL_NEWS_LIMIT, sorted.length);
-    var cards = [];
-    for (var i = 0; i < limit; i++) {
-      var entry = sorted[i];
-      var art = entry.item;
-      var href = safeHttpUrl(art.url);
-      if (!href) continue;
-
-      var badgeHtml = entry.matchup
-        ? '<span class="sh-cc-news-tag">MATCHUP</span>'
-        : art.official
-        ? '<span class="sh-cc-news-tag is-official">OFFICIAL</span>'
-        : "";
-
-      cards.push(
-        '<article class="sh-cc-news-card' +
-          (entry.matchup ? " is-matchup" : "") +
-          '">' +
-          '  <div class="sh-cc-news-top">' +
-          '    <div class="sh-cc-news-source-wrap">' +
-          '      <span class="sh-cc-news-source">' +
-          esc(art.source || "Siena News") +
-          '</span>' +
-          badgeHtml +
-          '    </div>' +
-          '    <span class="sh-cc-news-date">' +
-          esc(formatNewsDate(art.publishedAt)) +
-          '</span>' +
-          '  </div>' +
-          '  <a class="sh-cc-news-title" href="' +
-          esc(href) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          esc(art.title) +
-          '</a>' +
-          (art.snippet ? '  <div class="sh-cc-news-snippet">' + esc(art.snippet) + '</div>' : "") +
-          '</article>'
-      );
-    }
-
-    var toggleHtml =
-      sorted.length > INITIAL_NEWS_LIMIT
-        ? '<div class="sh-cc-news-footer"><button type="button" class="sh-cc-news-toggle" data-news-toggle="1">' +
-          (state.showAllNews ? "Show fewer articles" : "Show all " + sorted.length + " articles") +
-          '</button></div>'
-        : "";
-
-    body.className = "";
-    body.innerHTML = '<div class="sh-cc-news-grid">' + cards.join("") + "</div>" + toggleHtml;
-    window.setTimeout(scrollToHashTargetIfNeeded, 150);
-  }
-
   function startTimers() {
     if (!cycleTimer) {
       cycleTimer = window.setInterval(function () {
@@ -1013,109 +785,13 @@
     }
   }
 
-  var hashScrollWindowEndsAt = 0;
-  var hashScrollDidFirst = false;
-  var hashScrollAborted = false;
-  var hashLastOffsetTop = null;
-  var hashResizeObserver = null;
-
-  function getDocOffsetTop(el) {
-    var top = 0;
-    var cur = el;
-    while (cur && typeof cur.offsetTop === "number") {
-      top += cur.offsetTop;
-      cur = cur.offsetParent;
-    }
-    return top;
-  }
-
-  function scrollToHashTargetIfNeeded() {
-    if (hashScrollAborted) return;
-    var hash = String((window.location && window.location.hash) || "").replace(/^#/, "");
-    if (hash !== "sh-cc-news-panel" && hash !== "sh-cc-thread-ticker") return;
-    if (!hashScrollWindowEndsAt) {
-      hashScrollWindowEndsAt = Date.now() + 8000;
-    }
-    if (Date.now() > hashScrollWindowEndsAt) return;
-
-    var target = document.getElementById(hash);
-    if (!target || (target.style && target.style.display === "none")) return;
-    if (hash === "sh-cc-news-panel" && !state.newsLoaded) return;
-
-    var absTop = getDocOffsetTop(target);
-    if (!hashScrollDidFirst) {
-      window.scrollTo({ top: Math.max(0, absTop - 16), behavior: "auto" });
-      hashLastOffsetTop = absTop;
-      hashScrollDidFirst = true;
-      return;
-    }
-
-    if (hashLastOffsetTop !== null && absTop !== hashLastOffsetTop) {
-      var delta = absTop - hashLastOffsetTop;
-      hashLastOffsetTop = absTop;
-      var curY = window.scrollY || window.pageYOffset || 0;
-      window.scrollTo({ top: Math.max(0, curY + delta), behavior: "auto" });
-      return;
-    }
-
-    var rect = typeof target.getBoundingClientRect === "function" ? target.getBoundingClientRect() : null;
-    if (rect && Math.abs(rect.top - 16) > 40) {
-      window.scrollTo({ top: Math.max(0, absTop - 16), behavior: "auto" });
-      hashLastOffsetTop = absTop;
-    }
-  }
-
-  function attachHashResizeObserver() {
-    if (hashResizeObserver || typeof ResizeObserver !== "function") return;
-    var hash = String((window.location && window.location.hash) || "").replace(/^#/, "");
-    if (hash !== "sh-cc-news-panel" && hash !== "sh-cc-thread-ticker") return;
-    var root = document.getElementById("sh-command-center");
-    if (!root) return;
-    hashResizeObserver = new ResizeObserver(function () {
-      scrollToHashTargetIfNeeded();
-    });
-    hashResizeObserver.observe(root);
-  }
-
-  function scheduleMount() {
-    if (renderQueued) return;
-    renderQueued = true;
-    window.setTimeout(function () {
-      renderQueued = false;
-      if (!ensureAnchors()) return;
-      renderTicker();
-      renderNewsPanel();
-      attachHashResizeObserver();
-      scrollToHashTargetIfNeeded();
-    }, 60);
-  }
-
   function init() {
     state.muted = readMutedPref();
 
-    var abortHashScroll = function () {
-      hashScrollAborted = true;
-      if (hashResizeObserver) {
-        hashResizeObserver.disconnect();
-      }
-    };
-    window.addEventListener("wheel", abortHashScroll, { passive: true, once: true });
-    window.addEventListener("touchstart", abortHashScroll, { passive: true, once: true });
-    window.addEventListener("keydown", function (e) {
-      if (e && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "PageUp" || e.key === "PageDown" || e.key === " ")) {
-        abortHashScroll();
-      }
-    }, { passive: true });
-    window.addEventListener("load", scrollToHashTargetIfNeeded);
-
-    if (ensureAnchors()) {
+    if (ensureTickerAnchor()) {
       renderTicker();
-      renderNewsPanel();
       fetchThreadPosts();
-      fetchNewsFeed();
       startTimers();
-      attachHashResizeObserver();
-      scrollToHashTargetIfNeeded();
     }
 
     if (!observerAttached && document.body && typeof MutationObserver === "function") {
@@ -1123,30 +799,16 @@
       var obs = new MutationObserver(function () {
         var root = document.getElementById("sh-command-center");
         if (!root) return;
-        if (!document.getElementById("sh-cc-thread-ticker") || !document.getElementById("sh-cc-news-panel")) {
-          ensureAnchors();
+        if (!document.getElementById("sh-cc-thread-ticker")) {
+          ensureTickerAnchor();
           renderTicker();
-          renderNewsPanel();
           if (!state.lastThreadPollAt) fetchThreadPosts();
-          if (!state.newsLoaded) fetchNewsFeed();
           startTimers();
-          attachHashResizeObserver();
-          scrollToHashTargetIfNeeded();
-        } else {
-          syncNewsPanelVisibility();
-          attachHashResizeObserver();
-          scrollToHashTargetIfNeeded();
-          var nextOpp = detectOpponentFromScoreboard();
-          if (nextOpp && nextOpp !== state.opponentKey && state.newsLoaded) {
-            scheduleMount();
-          }
         }
       });
       obs.observe(document.body, {
         childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["style"]
+        subtree: true
       });
     }
 
@@ -1160,8 +822,6 @@
   window.SienaHoopLiveFanFeed = {
     version: VERSION,
     refreshTicker: fetchThreadPosts,
-    refreshNews: fetchNewsFeed,
-    syncVisibility: syncNewsPanelVisibility,
     _extractGameDayUrlFromDoc: extractGameDayUrlFromDoc,
     _parseThreadDoc: parseThreadDoc,
     _normalizeSameOriginPath: normalizeSameOriginPath
