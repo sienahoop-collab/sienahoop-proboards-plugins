@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T00:46:00.789Z",
+  "generatedAt": "2026-12-16T04:38:07.383Z",
   "count": 20,
   "sources": [
     "SienaSaints.com",
@@ -11,6 +11,14 @@
     "Metro & National"
   ],
   "items": [
+    {
+      "title": "Egbiremolen Saints, Ice Out Monmouth",
+      "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-16T02:53:00.000Z",
+      "snippet": "Ice cold. The Iceman Trent Egbiremolen punctuated a career-best performance with the game-saving block on the final play of the game as Siena Basketball escaped Hackensack...",
+      "official": true
+    },
     {
       "title": "Trent Egbiremolen 33 points, late blocked shot lift Siena basketball over Monmouth",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY0gzSjh6dExBeTk2NXhKamdvcDFha0ZNTEwxNVhqdHZDeTM0WjliNkdPWlhyMUpFZjkwUXB6cXE0aC1hNk9KVGlhQTl1cmttTUZUVUw2eUhGVkVLVWJBUjJPZlFrSkE2SXZwWDRTQnBHWUgzQU82RENPNnJIOXB2eDNwLTd4X1ZnWGc3U0JYRnFWWjB6ejNsMjl0MktYcDhjaTRZ?oc=5",
@@ -161,14 +169,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-13T02:55:48.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Siena runs UAlbany off the floor in Albany Cup rout",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT3diQVhqWWxTZW4wc1RBcmE3aXIwbHNsS2hpMWI5QUtUdkpxbXRGejdtRTB3YUZVTF9wMmNVVzVyTE4yYW9hanlCZHJqbUxNXzM0OThZUk5tczcxNGF4OUtmTlBMa2FHSzJ4Wk1iUmd2RzlaTk01QjR3MEh1Qjg3bkpoLWhSNjdtSlJPVVdxRnVQLUZwaGxCOGV2amNqMXhUS3RyNXVZOG5iSElYNjRma2VQYzdZalZILUJsNlVzak5paG5EbHRCMy1n?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-13T02:36:00.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     }
   ]
