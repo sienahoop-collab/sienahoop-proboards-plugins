@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-17T13:32:07.462Z",
+  "generatedAt": "2026-12-17T14:40:12.049Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
@@ -43,6 +44,14 @@
       "official": false
     },
     {
+      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUEloRTdqWkpVTW9JVU1lRGF5VzhabVlUR0dKTXpKMEdwdTh0LXVRTE5VcjV3YnYtSVFKRmhTcWpLaWpIb2NYa0Z3R1ozeXZRNmlaMnd4NW5pTW51OVkwaUtrbVlUN0dfQUk2MFY1OEQ1ZHkwbGl6VXVKZmpsMXBtVHVCbnlfRVctMDlEdXNVQWU4dkJpQnFUTHpCRVFvZ2xES1BzMg?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-16T01:20:14.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMFAxd3pFMzZyNy1HTkV4U2ZRMVZFYzAxR2tPcU5BbnpwWjZKTU94UzlzTlhld0pOX3VHMFhFb09TaTYyOTNoUU5kT0JteTdmVjFyY3hybFNZclJQQ1ZaM0o5NTBZOEdTTjRUdVFWcTYyU0k4Y19CdDBVbnBJWDBsWGk2QU1yZFpWc1FMdW1UVVYzdmNrcEE?oc=5",
       "source": "Yahoo Sports",
@@ -56,14 +65,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNT2w2UFplQVhiS2NxSTBXajJCejltUlZxNndzTXYzVzBrTmtjNlNxLXU3aTZ5azRiOGw3Q3dJQm1YUm1kUWpIVHFhLUZBQ3dDQ3dyMTVrZkQwY2hUemNOQk1sdlFZRG1ncWxGSkVON3NlZ3Eya0hDMlA3Um9ydmhLLTUxdHFaa1BaZ3puSWhjZkRVWFVFekJKVVh1V2tLeTR6MFdjQ05YWGVteGRLdlRBa21vdzNQVVZpT3Z6eG5uNGpNd18zWHUzTnNvd0VZejl2U09XdmMyTUpNM2tlYTln?oc=5",
-      "source": "Daily Jefferson County Union",
-      "publishedAt": "2026-12-16T00:57:31.000Z",
-      "snippet": "Daily Jefferson County Union",
       "official": false
     },
     {
@@ -86,7 +87,7 @@
       "title": "Facing the champs: How UAlbany and Siena basketball teams have fared against coaches with national titles",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeldsb3kwMDdJekJVR3IwSHBpS1BsZnF2R0VJUmFfaG9rOUowU3pZVHY0VmNsbW5tYnZlcU1sZDN3amF2NVY5N2pwYXNpY2hBdHNmV215eG5PQ0dhZjVRRERjME1FMmlHZUVqcmQ2SGFfVVRSNXdUVnFoQmJQSDJVdUloeG5ZNzg5UlFHczZhV3NpMV9sT2lTQTFrdkNTX2pvdFpTUl9icWM?oc=5",
       "source": "Times Union",
-      "publishedAt": "2026-12-15T16:06:35.000Z",
+      "publishedAt": "2026-12-15T16:07:52.000Z",
       "snippet": "Times Union",
       "official": false
     },
@@ -187,6 +188,14 @@
       "official": false
     },
     {
+      "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWw5Y3N2ejZvTUFiQkxIVlF6cHg5M3lNOHBlSmpWaVdyQTBra2dLX2VzWVRlY2RHaDVDTGhOQWYyaG1NdnZjaVNnVUVabmlYLWFVUnptLUJOWHBkZ0xEeThOM2tpbnd2N2I0TGY5ekpXOFRoRExaYmFFOERnVFJocHBwYmxLR3NIbE80R3hPWEJBbEFxeDF6NWVTZW9RSTNPcTlv?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-13T08:11:48.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Siena reaches triple digits in dominant Albany Cup win",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
       "source": "NEWS10 ABC",
@@ -211,19 +220,19 @@
       "official": false
     },
     {
-      "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOb2JRRHNBY0N2NVZiRVpQVHZfM3RsN3MtZkNLMThFRVFuYm40eTQ2YzQxdkJVX3J1d1VaMFA5aTNFZG9RZ2MwaEhGSXA2UlBSMGdRU25OR0trN1VUR2YxOVBINDIzZnFUZWRrWGFJY2tkYm5yd0h6VUN1VG5CWENNVjlTYi0yUndqeGxnNzJkbXJJNzRpdjB2QmttT3ZlblRpUUZhN28xSnhLVTdNc2c?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-13T03:09:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
       "title": "Siena 104-72 UAlbany (Dec 12, 2026) Game Recap",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1naUxPTjRrZlJUSVN3aGVHQnNuQjdDVUtCNk9kWVNSejZwOFV2b3M5aGczU1N5NzVCRFRnNVd1MkF6RF9tcDJXZmV3Zlp5UDhiSzE3ZTU0dnJNbWtpbGM2QXE3NjVNQ3FpNzZlMC1YUF9ZQk0zUUE?oc=5",
       "source": "ESPN",
       "publishedAt": "2026-12-13T03:08:07.000Z",
       "snippet": "ESPN",
+      "official": false
+    },
+    {
+      "title": "Egbiremolen scores 25 as Siena defeats Albany (NY) 104-72",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPejNHX3FmRnBLSzFwMDI2dklYNUVVcHhEUVJINWJ1dlY0a0VrYW5aZk4wMWtrU1lsWXVkYmxWZEdXT2NqR1MxcU5YTERvOHV4dHM5bEM3VVIzWWRnRmpseXBWbzNwbGN3YnEwTVVDdXhlTk82ZGEzVTZvamN0a25CMzhFdlI2WG5LcE0taE11c3NuVFhjY3NPZUZYOVNyRThxUVE?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-13T02:55:48.000Z",
+      "snippet": "Times Union",
       "official": false
     },
     {
@@ -240,14 +249,6 @@
       "source": "Athlon Sports",
       "publishedAt": "2026-12-12T19:06:35.000Z",
       "snippet": "Athlon Sports",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWJPSHB0ZVdnb3ltZFVTMmRlOG9SVFMwWkxBV09ZUzh5MTFZaDc4LUFzazFFZ3FMRUxPMHlKZUllMzJzYklHcV82Nm40RFRmZnk2dmluMVRnd3RDbjdVdDNDWDFxcTlodUtQRW1ycWdXZlg3OWRXTjBaY2VNNl9mNDMweWFlNXJINUQ0X3k2Tmd5UjYwNWs4dlJhcjJIUUxLaVlLdWdvTQ?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-12T12:00:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     }
   ]
