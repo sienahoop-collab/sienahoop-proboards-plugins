@@ -20,8 +20,7 @@
   var CORE_ODDS_BASE =
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/";
   var RSS2JSON_BASE = "https://api.rss2json.com/v1/api.json?rss_url=";
-  var CHALK_DOG_FEED_URL =
-    "https://raw.githubusercontent.com/sienahoop-collab/sienahoop-proboards-plugins/main/the-chalk-and-the-dog/chalk-dog-news.json";
+  var CHALK_DOG_FEED_URL = (typeof window !== "undefined" && window.SH_CHALK_DOG_NEWS_URL) || "";
 
   var ODDS_CACHE_KEY = "sh_chalk_dog_odds_v1_" + SEASON;
   var NEWS_CACHE_KEY = "sh_chalk_dog_news_v1";
@@ -671,9 +670,11 @@
         });
     }
 
-    var pCustomFeed = fetchJson(CHALK_DOG_FEED_URL + "?t=" + Date.now())
-      .then(function (d) { return Array.isArray(d && d.items) ? d.items : []; })
-      .catch(function () { return []; });
+    var pCustomFeed = CHALK_DOG_FEED_URL
+      ? fetchJson(CHALK_DOG_FEED_URL + (CHALK_DOG_FEED_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now())
+          .then(function (d) { return Array.isArray(d && d.items) ? d.items : []; })
+          .catch(function () { return []; })
+      : Promise.resolve([]);
 
     var pSienaRss = fetchJson(RSS2JSON_BASE + encodeURIComponent(rssSiena))
       .then(function (d) { return cleanItems(d && d.items, "siena"); })
