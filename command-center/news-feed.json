@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-17T15:32:04.072Z",
+  "generatedAt": "2026-12-17T17:27:23.575Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "Times Union",
+    "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
     "Metro & National",
@@ -188,14 +189,6 @@
       "official": false
     },
     {
-      "title": "Siena fully in sync; UAlbany just disjointed pieces",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWk43VjRHQmxma3JHcHF3OTRaTVBZUGZkTXdaSTA4cGhPS0NwalBDRklCZU8wTjgwQlVSUmtGd2RvUS11S1VHRDZFUG81R3lRVDdMdU0tNjBEYlhPamtRTjNxUVFrYlM4OTcwX0ZlaTd6TnRoMk9Xd1NaOHhldmxiVmNlX0NRYUdNczVVLTZ6YnhoaFhKNlhUOXA3M1Z1cEZrQVEyTEZKVXJCamxVRTYzMFlSOFJ0dzk4VkowNi1uVm5weHl0VWdFSUNlMkZ1dHM?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-13T19:15:00.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
       "title": "Siena men's basketball retains Albany Cup with easy win over UAlbany",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWw5Y3N2ejZvTUFiQkxIVlF6cHg5M3lNOHBlSmpWaVdyQTBra2dLX2VzWVRlY2RHaDVDTGhOQWYyaG1NdnZjaVNnVUVabmlYLWFVUnptLUJOWHBkZ0xEeThOM2tpbnd2N2I0TGY5ekpXOFRoRExaYmFFOERnVFJocHBwYmxLR3NIbE80R3hPWEJBbEFxeDF6NWVTZW9RSTNPcTlv?oc=5",
       "source": "Times Union",
@@ -249,6 +242,14 @@
       "source": "B95.5",
       "publishedAt": "2026-12-13T02:15:52.000Z",
       "snippet": "B95.5",
+      "official": false
+    },
+    {
+      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-12T19:06:35.000Z",
+      "snippet": "Athlon Sports",
       "official": false
     }
   ]
