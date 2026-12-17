@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:36:10.055Z",
+  "generatedAt": "2026-12-17T21:29:27.043Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -66,6 +66,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Replay: Siena vs Monmouth | Dec 15 @ 5 PM",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWVlmb0dzLU40bC1tWU9rYmJwSExCc0hpUFdvd1FrYldNOEMxWDV0WkZINFJWdm1tWEUzOElnX2o1eTBvdmN6T3lHSjBJZUNaTjJlY0dQQ2ppd2c0WFl1U1E0emwxeFRoSTdEcklfZlpaTmFWWGVXRzJTTFJNdWRDQWhB?oc=5",
+      "source": "FloHoops",
+      "publishedAt": "2026-12-16T00:18:28.000Z",
+      "snippet": "FloHoops",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "Athlon Sports",
       "publishedAt": "2026-12-12T19:06:35.000Z",
       "snippet": "Athlon Sports",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball seeks 2nd straight win against 'team down the street' in 2026 Albany Cup game",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPalVqeVZwaEtsY1FCamVIMnJoOHExR0N0TW9SVndxbzBwR3Nzbjg2YTkzYzAtN3ZTRXNmdEsybExpWnBZeWVLcVpyMVJxNlBKbmtzaUFVRml0cEV0UTZpVFRUZjBHdkNnTnd4ckZ0S19BX1JSYlBRWUlucmRFUWNXckRtdzczOHA2bGJ4ME5jT1FzcTRIZ191VFNvN0txdm8?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-12T11:03:07.000Z",
-      "snippet": "Times Union",
       "official": false
     }
   ]
