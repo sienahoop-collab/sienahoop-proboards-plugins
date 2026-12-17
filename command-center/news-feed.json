@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:38:47.500Z",
+  "generatedAt": "2026-12-17T04:17:58.174Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -12,14 +12,6 @@
     "Game Coverage"
   ],
   "items": [
-    {
-      "title": "Elijah Lewis nails the 3 vs. Siena Saints",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE42RzAya21zN2xrNXlVMVMtb1RUZWMxcG1kTHd6ZUlHam9rZDlnQkk1YV90V0JmQVBKQXhPSDB1TmQ4b3M3NEN5a25Fdlk1N2QtcU1GVTRYSms?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2026-12-16T12:50:30.000Z",
-      "snippet": "ESPN",
-      "official": false
-    },
     {
       "title": "Trent Egbiremolen's 33 points, late blocked shot lift Siena basketball over Monmouth",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY0gzSjh6dExBeTk2NXhKamdvcDFha0ZNTEwxNVhqdHZDeTM0WjliNkdPWlhyMUpFZjkwUXB6cXE0aC1hNk9KVGlhQTl1cmttTUZUVUw2eUhGVkVLVWJBUjJPZlFrSkE2SXZwWDRTQnBHWUgzQU82RENPNnJIOXB2eDNwLTd4X1ZnWGc3U0JYRnFWWjB6ejNsMjl0MktYcDhjaTRZ?oc=5",
@@ -250,6 +242,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-13T02:55:48.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Siena Dominates UAlbany to Keep the Albany Cup",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWkt5MkJTVklvSXRwVXRFcE5QZUExNzItRzVQbVpMaGw4dzdwZnlyUHJkSVozUkpjdVllRjFqbEJjNmN0cDdxTzF2VlZnTTVBT0F2NER1SkluY1lENU5SV2pndzF0ZG43aXpEWUl3aV90UWdWNkliVWlGSXFnU2NVRTZTMVUyczNlMTlqc3RSNUU?oc=5",
+      "source": "B95.5",
+      "publishedAt": "2026-12-13T02:15:52.000Z",
+      "snippet": "B95.5",
       "official": false
     }
   ]
