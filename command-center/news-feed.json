@@ -1,12 +1,14 @@
 {
-  "generatedAt": "2026-12-17T22:07:28.805Z",
+  "generatedAt": "2026-12-17T22:57:55.801Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
+    "Troy Record",
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
+    "Metro & National",
     "Game Coverage"
   ],
   "items": [
@@ -107,6 +109,14 @@
       "official": true
     },
     {
+      "title": "Siena's Egbiremolen sweeps week 6 #MetroHoops men's Player and Rookie of the Week",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQS08zYTZlQWIzZFZSMEN4MTg4YnZMbk5SNmUyYkNhS0ZTY2JjcXRwdjRGNDFlVmVuaHNmbDNaLXk0Nlc2ckxXRWtLOHl2Wlc1emZHczFIVVotRkdRTm83eV9uN2dxUUFnUzZuNGJXcmNzOGQwcDBDSjIyV3B1WFdvTUVyYmhVNDRweVVSc3A3R3YzS1RuUEl2eUIwdkFISlp2dkloZFFhUU5lUUtNbXd5UDRoVUV4c0lzeVJJUnlCV284OHhYSFRuallycklqQ3U1T3c?oc=5",
+      "source": "Metro Atlantic Athletic Conference",
+      "publishedAt": "2026-12-15T05:08:04.000Z",
+      "snippet": "Metro Atlantic Athletic Conference",
+      "official": false
+    },
+    {
       "title": "Siena Basketball Ranked 22nd in Latest CollegeInsider.Com Mid-Major Top-25 Poll",
       "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-siena-basketball-ranked-22nd-in-latest-collegeinsider-com-mid-major-top-25-poll.aspx",
       "source": "SienaSaints.com",
@@ -120,6 +130,14 @@
       "source": "WRGB",
       "publishedAt": "2026-12-15T01:57:30.000Z",
       "snippet": "WRGB",
+      "official": false
+    },
+    {
+      "title": "Siena’s Egbiremolen sweeps Metro weekly awards",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ0RpdzNkckRIZWk0cU1yanZhczdWWXMyRW11MzlmTjFDN09nODN6ZkgxRlQwOG5FNGVHUVdxellwUERCdnhlejFrekJlUlRzcGkwUmRaNURYTWJpY2JOVkpHOW5FZGx6dEttU0VMUTNaaG1INHRkUVA2ZW1IZVk2V1dEaXc0M3p2YVBFZw?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-14T20:29:44.000Z",
+      "snippet": "Troy Record",
       "official": false
     },
     {
@@ -233,22 +251,6 @@
       "publishedAt": "2026-12-12T11:03:07.000Z",
       "snippet": "Times Union",
       "official": false
-    },
-    {
-      "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
-      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-12T01:05:00.000Z",
-      "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
-      "official": true
-    },
-    {
-      "title": "Ibukunoluwa, Prosser Named to Mid-Major Madness Midseason All-America Watchlist",
-      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-ibukunoluwa-prosser-named-to-mid-major-madness-midseason-all-america-watchlist.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-11T20:03:00.000Z",
-      "snippet": "Siena Basketball standouts Tim Ibukunoluwa and Pace Prosser have been named to the Mid-Major Madness Midseason All-America Watchlist.",
-      "official": true
     }
   ]
 }
