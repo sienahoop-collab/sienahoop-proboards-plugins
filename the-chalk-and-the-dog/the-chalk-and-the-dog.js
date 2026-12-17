@@ -572,6 +572,42 @@
     return { primary: nextPre || recentPost, alt: nextPre ? recentPost : null };
   }
 
+  function currentSpotlightState() {
+    var sum = state.sienaSummary;
+    var sumComp = sum && sum.header && sum.header.competitions && sum.header.competitions[0];
+    if (sumComp && sumComp.status && sumComp.status.type && sumComp.status.type.state) {
+      return sumComp.status.type.state;
+    }
+    return state.sienaGame ? compState(state.sienaGame) : "pre";
+  }
+
+  function hasLiveOrImminentSienaGame() {
+    var events = state.schedules[SIENA_ID] || [];
+    var now = Date.now();
+    return events.some(function (ev) {
+      var st = compState(ev);
+      if (st === "in") return true;
+      if (st === "pre") {
+        var ts = Date.parse(ev.date || "");
+        if (isFinite(ts) && now >= ts - 15 * 60000 && now <= ts + 4 * 3600000) return true;
+      }
+      return false;
+    });
+  }
+
+  function refreshSienaScheduleAndSpotlight() {
+    return fetchJson(SCHED_BASE + encodeURIComponent(SIENA_ID) + "/schedule")
+      .then(function (sc) {
+        if (sc && Array.isArray(sc.events)) {
+          state.schedules[SIENA_ID] = sc.events;
+        }
+        return refreshSienaSpotlight();
+      })
+      .catch(function () {
+        return refreshSienaSpotlight();
+      });
+  }
+
   function refreshSienaSpotlight() {
     var picked = pickSienaGames();
     state.sienaGame = picked.primary;
@@ -581,6 +617,10 @@
     return fetchJson(SUMMARY_BASE + encodeURIComponent(state.sienaGame.id))
       .then(function (sum) {
         state.sienaSummary = sum;
+        var sumComp = sum && sum.header && sum.header.competitions && sum.header.competitions[0];
+        if (sumComp && state.sienaGame && state.sienaGame.competitions && state.sienaGame.competitions[0]) {
+          state.sienaGame.competitions[0].status = sumComp.status || state.sienaGame.competitions[0].status;
+        }
         if (sum && sum.pickcenter && sum.pickcenter[0]) {
           state.oddsByEvent[state.sienaGame.id] = normalizePick(sum.pickcenter[0]);
         }
@@ -786,15 +826,18 @@
 
     if (st === "in" && sScore != null && oScore != null) {
       var elSec = elapsedSecFromComp(comp, sum);
+      var curPer = Number(comp && comp.status && comp.status.period) || 1;
+      var targetSec = curPer <= 2 ? 2400 : 2400 + (curPer - 2) * 300;
       c3Label = "CURRENT SCORE";
       c3Val = "SIE " + sScore + " – " + oppName + " " + oScore;
       c3Sub = statusDesc;
 
-      if (elSec >= 120 && elSec < 2400) {
-        var sProj = Math.round((sScore / elSec) * 2400);
-        var oProj = Math.round((oScore / elSec) * 2400);
+      var curTot = sScore + oScore;
+      if (elSec >= 120 && targetSec > 0) {
+        var sProj = Math.round((sScore / elSec) * targetSec);
+        var oProj = Math.round((oScore / elSec) * targetSec);
         var totProj = sProj + oProj;
-        c4Label = "LIVE PACE VS. LINE";
+        c4Label = curPer > 2 ? "LIVE OT PACE VS. LINE" : "LIVE PACE VS. LINE";
         c4Val = "Proj " + sProj + "–" + oProj + " (" + totProj + ")";
 
         var paceNotes = [];
@@ -806,7 +849,6 @@
         if (ouClose != null) {
           var ouDelta = totProj - ouClose;
           paceNotes.push((ouDelta >= 0 ? "OVER +" : "UNDER ") + ouDelta.toFixed(1) + " vs " + ouClose.toFixed(1));
-          var curTot = sScore + oScore;
           var pctFill = Math.min(100, Math.max(4, (curTot / ouClose) * 100));
           barHtml =
             '<div class="cd-pace-bar-wrap">' +
@@ -821,7 +863,18 @@
           var liveCover = (sScore - oScore) + sSpread;
           c4Val = (liveCover >= 0 ? "COVERING +" : "FADING ") + liveCover.toFixed(1);
           c4Cls = liveCover >= 0 ? "is-green" : "is-red";
-          c4Sub = "Live Total: " + (sScore + oScore) + (ouClose != null ? " vs O/U " + ouClose.toFixed(1) : "");
+          c4Sub = "Live Total: " + curTot + (ouClose != null ? " vs O/U " + ouClose.toFixed(1) : "");
+        } else {
+          c4Val = "Total: " + curTot;
+          c4Sub = ouClose != null ? "Live Total vs O/U " + ouClose.toFixed(1) : "Opening 2:00 of play";
+        }
+        if (ouClose != null) {
+          var earlyFill = Math.min(100, Math.max(4, (curTot / ouClose) * 100));
+          barHtml =
+            '<div class="cd-pace-bar-wrap">' +
+            '  <div class="cd-pace-bar-head"><span>Live Total: ' + curTot + ' pts</span><span>O/U Line: ' + ouClose.toFixed(1) + '</span></div>' +
+            '  <div class="cd-pace-bar-track"><div class="cd-pace-bar-fill" style="width:' + earlyFill.toFixed(1) + '%"></div></div>' +
+            '</div>';
         }
       }
     } else if (st === "post" && sScore != null && oScore != null) {
@@ -1177,9 +1230,28 @@
     loadGamblingNews();
 
     window.setInterval(function () {
-      var st = state.sienaGame && compState(state.sienaGame);
-      if (st === "in") {
-        refreshSienaSpotlight().then(renderPaceStrip);
+      var prevSt = currentSpotlightState();
+      if (prevSt === "in") {
+        refreshSienaSpotlight().then(function () {
+          var nextSt = currentSpotlightState();
+          if (nextSt === "post") {
+            refreshAll();
+          } else {
+            renderPaceStrip();
+          }
+        });
+      } else if (hasLiveOrImminentSienaGame()) {
+        refreshSienaScheduleAndSpotlight().then(function () {
+          var nextSt = currentSpotlightState();
+          if (nextSt === "in") {
+            state.sienaSpotlightMode = "auto";
+            renderPaceStrip();
+          } else if (prevSt === "pre" && nextSt === "post") {
+            refreshAll();
+          } else {
+            renderPaceStrip();
+          }
+        });
       }
     }, 25000);
   }
