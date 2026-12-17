@@ -1,12 +1,14 @@
 {
-  "generatedAt": "2026-12-17T01:46:18.084Z",
+  "generatedAt": "2026-12-17T02:38:47.500Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
+    "Troy Record",
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
+    "Metro & National",
     "Game Coverage"
   ],
   "items": [
@@ -123,6 +125,14 @@
       "official": true
     },
     {
+      "title": "Siena's Egbiremolen sweeps week 6 #MetroHoops men's Player and Rookie of the Week",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQS08zYTZlQWIzZFZSMEN4MTg4YnZMbk5SNmUyYkNhS0ZTY2JjcXRwdjRGNDFlVmVuaHNmbDNaLXk0Nlc2ckxXRWtLOHl2Wlc1emZHczFIVVotRkdRTm83eV9uN2dxUUFnUzZuNGJXcmNzOGQwcDBDSjIyV3B1WFdvTUVyYmhVNDRweVVSc3A3R3YzS1RuUEl2eUIwdkFISlp2dkloZFFhUU5lUUtNbXd5UDRoVUV4c0lzeVJJUnlCV284OHhYSFRuallycklqQ3U1T3c?oc=5",
+      "source": "Metro Atlantic Athletic Conference",
+      "publishedAt": "2026-12-15T05:08:04.000Z",
+      "snippet": "Metro Atlantic Athletic Conference",
+      "official": false
+    },
+    {
       "title": "Siena Basketball Ranked 22nd in Latest CollegeInsider.Com Mid-Major Top-25 Poll",
       "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-siena-basketball-ranked-22nd-in-latest-collegeinsider-com-mid-major-top-25-poll.aspx",
       "source": "SienaSaints.com",
@@ -136,6 +146,14 @@
       "source": "WRGB",
       "publishedAt": "2026-12-15T01:57:30.000Z",
       "snippet": "WRGB",
+      "official": false
+    },
+    {
+      "title": "Siena’s Egbiremolen sweeps Metro weekly awards",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ0RpdzNkckRIZWk0cU1yanZhczdWWXMyRW11MzlmTjFDN09nODN6ZkgxRlQwOG5FNGVHUVdxellwUERCdnhlejFrekJlUlRzcGkwUmRaNURYTWJpY2JOVkpHOW5FZGx6dEttU0VMUTNaaG1INHRkUVA2ZW1IZVk2V1dEaXc0M3p2YVBFZw?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-14T20:29:44.000Z",
+      "snippet": "Troy Record",
       "official": false
     },
     {
@@ -232,22 +250,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-13T02:55:48.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Siena Dominates UAlbany to Keep the Albany Cup",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWkt5MkJTVklvSXRwVXRFcE5QZUExNzItRzVQbVpMaGw4dzdwZnlyUHJkSVozUkpjdVllRjFqbEJjNmN0cDdxTzF2VlZnTTVBT0F2NER1SkluY1lENU5SV2pndzF0ZG43aXpEWUl3aV90UWdWNkliVWlGSXFnU2NVRTZTMVUyczNlMTlqc3RSNUU?oc=5",
-      "source": "B95.5",
-      "publishedAt": "2026-12-13T02:15:52.000Z",
-      "snippet": "B95.5",
-      "official": false
-    },
-    {
-      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
-      "source": "Athlon Sports",
-      "publishedAt": "2026-12-12T19:06:35.000Z",
-      "snippet": "Athlon Sports",
       "official": false
     }
   ]
