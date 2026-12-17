@@ -69,10 +69,10 @@ const BASE_FEEDS = [
 ];
 
 const BLOCKED_SOURCE_RE =
-  /(peradaban|demokratis|pickdawgz|doc'?s\s*sports|docsports|covers\.com|dimers|sportsgambler|sportytrader|predictem|ats\.io|bangthebook|bang\s*the\s*book|knup|robinhood|action\s*network|sports\s*betting\s*dime|winners\s*and\s*whiners|wagertalk|oddsshark|betmgm|draftkings|fanduel|caesars|sofascore|ssbcrack|newsbreak|bleacher\s*nation|realgm|oskaloosa\s*herald|black\s*hills\s*pioneer|bluefield\s*daily\s*telegraph|espn\s*deportes|nfhs\s*network|maxpreps|\.(id|xyz|top|tk|ml|cf)\b)/i;
+  /(peradaban|demokratis|pickdawgz|doc'?s\s*sports|docsports|covers\.com|dimers|sportsgambler|sportytrader|predictem|ats\.io|bangthebook|bang\s*the\s*book|knup|robinhood|action\s*network|sports\s*betting\s*dime|winners\s*and\s*whiners|wagertalk|oddsshark|betmgm|draftkings|fanduel|caesars|sofascore|ssbcrack|newsbreak|bleacher\s*nation|realgm|oskaloosa\s*herald|black\s*hills\s*pioneer|bluefield\s*daily\s*telegraph|espn\s*deportes|espn\.(co\.uk|ph|in|com\.au|nl)|espndeportes\.com|nfhs\s*network|maxpreps|\.(id|xyz|top|tk|ml|cf)\b)/i;
 
 const EXCLUDE_TOPIC_RE =
-  /\b(justin-siena|women|women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2)|foreverfranzy|prediction\s+market|live\s+stream\s+or\s+on\s+tv|where\s+to\s+watch|how\s+to\s+watch\b.*\blive\s+stream|expert\s+college\s+basketball\s+picks|college\s+basketball\s+odds|picks\s*&\s*betting\s*splits|betting\s+odds|time,\s*tv\s*&\s*stream|play-by-play|live\s+game\s+updates|live\s+score|game\s+highlights|full\s+highlights|h2h\s+and\s+lineups|mira\s+juego\s+en\s+vivo|college\s+basketball\s+stats|espn\s+(philippines|india|uk|australia))\b/i;
+  /\b(justin-siena|women|women's|wbb|lady\s+saints|softball|baseball|lacrosse|volleyball|soccer|hockey|swimming|water\s*polo|track\s*&?\s*field|cross\s*country|golf|tennis|field\s*hockey|rugby|high\s+school|boys\s+basketball|girls\s+basketball|section\s+(ii|2)|foreverfranzy|prediction\s+market|live\s+stream\s+or\s+on\s+tv|where\s+to\s+watch|how\s+to\s+watch\b.*\blive\s+stream|expert\s+college\s+basketball\s+picks|college\s+basketball\s+odds|picks\s*&\s*betting\s*splits|betting\s+odds|time,\s*tv\s*&\s*stream|play-by-play|live\s+game\s+updates|live\s+score|game\s+highlights|full\s+highlights|h2h\s+and\s+lineups|mira\s+juego\s+en\s+vivo|nails\s+the\s+(3|three|jumper|shot|bucket)|hits\s+the\s+(3|three|bucket|shot|jumper|layup|free\s+throw)|throws\s+down|lays\s+it\s+in|biography|college\s+basketball\s+stats|espn\s+(philippines|india|uk|australia))\b/i;
 
 const REQUIRE_MBB_RE =
   /(\bsiena\b.*\b(basketball|saints|metro\s*conference|metrohoops|metro\s+honors|maac|mid-major|mvp\s*arena|ualbany|albany|canisius|niagara|marist|iona|manhattan|rider|fairfield|quinnipiac|merrimack|sacred\s*heart|mount\s*st\.?\s*mary|saint\s*peter|monmouth|st\.?\s*bonaventure|hoops|tourney|ncaa|nit|cbi|win|wins|loss|defeat|beats|falls|edges|survives|tops|downs|routs|rallies|upsets|escapes|outlasts|knocks\s+off|holds\s+off|falls\s+short|pulls\s+away|stuns|sweeps|preview|recap|final\s*score|box\s*score|halftime|overtime|buzzer|cup|watchlist|all-america|\d{2,3}\s*[-–]\s*\d{2,3})\b|\b(siena\s*saints|siena\s*men|siena\s*hoops|siena\s*basketball)\b|\b(ualbany|albany\s*cup|franciscan\s*cup|mid-major\s*top\s*25|metrohoops)\b.*\bsiena\b)/i;
@@ -213,6 +213,7 @@ function parseRssItems(xml, feed, signals) {
     const link = extractLink(rawItem);
     const pubRaw = stripTags(extractTag(rawItem, "pubDate"));
     const sourceTag = stripTags(extractTag(rawItem, "source"));
+    const sourceUrl = decodeEntities((rawItem.match(/<source\b[^>]*\burl=["']([^"']+)["']/i) || [])[1] || "");
     const descRaw = extractTag(rawItem, "description");
     if (!title || !link) continue;
 
@@ -230,7 +231,7 @@ function parseRssItems(xml, feed, signals) {
       }
     }
 
-    if (BLOCKED_SOURCE_RE.test(sourceName) || BLOCKED_SOURCE_RE.test(link)) continue;
+    if (BLOCKED_SOURCE_RE.test(sourceName) || BLOCKED_SOURCE_RE.test(sourceUrl) || BLOCKED_SOURCE_RE.test(link)) continue;
     if (!feed.official && /siena\s+university\s+athletics|sienasaints\.com/i.test(sourceName)) continue;
 
     const snippet = cleanSnippet(descRaw, title);
