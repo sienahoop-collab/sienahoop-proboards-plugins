@@ -1,0 +1,724 @@
+/* =====================================================================
+   SIENAHOOP — THE CHALK & THE DOG (METRO / MAAC BETTING INTEL HUB)
+   Version 1.0.0 — Scoped safely under #sh-chalk-dog for ProBoards
+   ===================================================================== */
+
+#sh-chalk-dog,
+#sh-chalk-dog *,
+#sh-chalk-dog *::before,
+#sh-chalk-dog *::after {
+  box-sizing: border-box;
+}
+
+#sh-chalk-dog {
+  width: 100%;
+  max-width: 1200px;
+  margin: 18px auto;
+  background: #08150f;
+  border: 2px solid #c5a44d;
+  border-radius: 12px;
+  color: #edf4ef;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+/* ---------- HERO HEADER ---------- */
+#sh-chalk-dog .cd-hero {
+  background: linear-gradient(125deg, #062519 0%, #0d442d 55%, #193123 100%);
+  border-bottom: 3px solid #e8c75a;
+  padding: 24px 26px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#sh-chalk-dog .cd-kicker {
+  color: #e8c75a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#sh-chalk-dog .cd-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+#sh-chalk-dog .cd-title span {
+  color: #e8c75a;
+}
+
+#sh-chalk-dog .cd-subtitle {
+  margin: 6px 0 0;
+  color: #c3d6ca;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+#sh-chalk-dog .cd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#sh-chalk-dog .cd-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #39614b;
+  background: rgba(8, 22, 16, 0.82);
+  color: #e8c75a;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#sh-chalk-dog .cd-nav-btn:hover {
+  border-color: #e8c75a;
+  background: #0d4b31;
+  color: #ffffff;
+}
+
+#sh-chalk-dog .cd-nav-btn.is-primary {
+  background: #e8c75a;
+  border-color: #f4da7d;
+  color: #08150f;
+}
+
+#sh-chalk-dog .cd-nav-btn.is-primary:hover {
+  background: #f5da7d;
+  color: #06120c;
+}
+
+/* ---------- INNER BODY ---------- */
+#sh-chalk-dog .cd-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- LIVE PACE VS. LINE STRIP ---------- */
+#sh-chalk-dog .cd-pace-strip {
+  background: linear-gradient(135deg, #0b261a 0%, #102a1d 100%);
+  border: 1px solid #d6b75e;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#sh-chalk-dog .cd-pace-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #264836;
+  padding-bottom: 10px;
+}
+
+#sh-chalk-dog .cd-pace-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#sh-chalk-dog .cd-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  background: #173526;
+  border: 1px solid #38624b;
+  color: #cde0d4;
+}
+
+#sh-chalk-dog .cd-pill.is-live {
+  background: #007d49;
+  border-color: #46e39b;
+  color: #ffffff;
+}
+
+#sh-chalk-dog .cd-pill.is-chalk {
+  background: rgba(232, 199, 90, 0.18);
+  border-color: #d6b75e;
+  color: #e8c75a;
+}
+
+#sh-chalk-dog .cd-pill.is-dog {
+  background: rgba(94, 179, 255, 0.16);
+  border-color: #5eb3ff;
+  color: #93ccff;
+}
+
+#sh-chalk-dog .cd-pill.is-win {
+  background: rgba(34, 179, 108, 0.2);
+  border-color: #42da8f;
+  color: #59ee9f;
+}
+
+#sh-chalk-dog .cd-pill.is-loss {
+  background: rgba(235, 87, 87, 0.18);
+  border-color: #eb5757;
+  color: #ff9494;
+}
+
+#sh-chalk-dog .cd-pill.is-push {
+  background: #1c2f26;
+  border-color: #537161;
+  color: #b8ccc0;
+}
+
+#sh-chalk-dog .cd-pace-matchup {
+  font-size: 17px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+#sh-chalk-dog .cd-pace-meta {
+  font-size: 11px;
+  color: #9ec0ae;
+}
+
+#sh-chalk-dog .cd-pace-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#sh-chalk-dog .cd-metric-card {
+  background: #081811;
+  border: 1px solid #244433;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-chalk-dog .cd-metric-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #92b2a0;
+  text-transform: uppercase;
+}
+
+#sh-chalk-dog .cd-metric-val {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+#sh-chalk-dog .cd-metric-val.is-gold {
+  color: #e8c75a;
+}
+
+#sh-chalk-dog .cd-metric-val.is-green {
+  color: #59ee9f;
+}
+
+#sh-chalk-dog .cd-metric-val.is-red {
+  color: #ff9494;
+}
+
+#sh-chalk-dog .cd-metric-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #adc5b7;
+}
+
+#sh-chalk-dog .cd-pace-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sh-chalk-dog .cd-pace-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cde0d4;
+}
+
+#sh-chalk-dog .cd-pace-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #173024;
+  overflow: hidden;
+  border: 1px solid #284c3a;
+}
+
+#sh-chalk-dog .cd-pace-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #008b53, #e8c75a);
+}
+
+/* ---------- SECTION CARDS ---------- */
+#sh-chalk-dog .cd-section {
+  background: #0c1d15;
+  border: 1px solid #254333;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#sh-chalk-dog .cd-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #203b2d;
+  padding-bottom: 10px;
+}
+
+#sh-chalk-dog .cd-sec-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  color: #e8c75a;
+  text-transform: uppercase;
+}
+
+#sh-chalk-dog .cd-sec-sub {
+  font-size: 11px;
+  color: #9cb9a9;
+}
+
+/* ---------- TWO-COLUMN LAYOUTS ---------- */
+#sh-chalk-dog .cd-two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+/* ---------- SIENA SPLITS STRIP ---------- */
+#sh-chalk-dog .cd-splits-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#sh-chalk-dog .cd-split-box {
+  background: #08150f;
+  border: 1px solid #223f30;
+  border-radius: 7px;
+  padding: 9px 10px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-chalk-dog .cd-split-box span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #8fb09d;
+  text-transform: uppercase;
+}
+
+#sh-chalk-dog .cd-split-box strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+#sh-chalk-dog .cd-split-box small {
+  display: block;
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: #a9c3b4;
+}
+
+/* ---------- TABLES ---------- */
+#sh-chalk-dog .cd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#sh-chalk-dog .cd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-chalk-dog .cd-table th {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #93b3a1;
+  text-transform: uppercase;
+  text-align: right;
+  padding: 8px 8px;
+  border-bottom: 1px solid #2b4c3b;
+  white-space: nowrap;
+}
+
+#sh-chalk-dog .cd-table th:first-child,
+#sh-chalk-dog .cd-table td:first-child {
+  text-align: left;
+}
+
+#sh-chalk-dog .cd-table td {
+  padding: 8px 8px;
+  text-align: right;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(38, 69, 53, 0.55);
+  white-space: nowrap;
+}
+
+#sh-chalk-dog .cd-table tbody tr {
+  transition: background 0.12s ease;
+}
+
+#sh-chalk-dog .cd-table tbody tr:hover {
+  background: rgba(25, 65, 45, 0.45);
+}
+
+#sh-chalk-dog .cd-table tbody tr.is-siena {
+  background: linear-gradient(90deg, rgba(232, 199, 90, 0.16), rgba(0, 118, 68, 0.14));
+  border-left: 3px solid #e8c75a;
+}
+
+#sh-chalk-dog .cd-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+#sh-chalk-dog .cd-team-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #f2f7f4;
+}
+
+#sh-chalk-dog .cd-team-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#sh-chalk-dog .cd-siena-tag {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e8c75a;
+  color: #08150f;
+  letter-spacing: 0.4px;
+}
+
+#sh-chalk-dog .cd-streak {
+  display: inline-flex;
+  gap: 3px;
+}
+
+#sh-chalk-dog .cd-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+#sh-chalk-dog .cd-dot.W {
+  background: rgba(34, 179, 108, 0.24);
+  color: #59ee9f;
+  border: 1px solid rgba(66, 218, 143, 0.45);
+}
+
+#sh-chalk-dog .cd-dot.L {
+  background: rgba(235, 87, 87, 0.2);
+  color: #ff9494;
+  border: 1px solid rgba(235, 87, 87, 0.4);
+}
+
+#sh-chalk-dog .cd-dot.P {
+  background: #1b2e25;
+  color: #b7cbc0;
+  border: 1px solid #415e4f;
+}
+
+/* ---------- FILTER & SORT CONTROLS ---------- */
+#sh-chalk-dog .cd-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#sh-chalk-dog .cd-filter-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #2c4e3c;
+  background: #08150f;
+  color: #a8c3b3;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#sh-chalk-dog .cd-filter-btn:hover {
+  border-color: #e8c75a;
+  color: #ffffff;
+}
+
+#sh-chalk-dog .cd-filter-btn.is-active {
+  background: #006b3f;
+  border-color: #e8c75a;
+  color: #ffffff;
+}
+
+/* ---------- SLATE BOARD CARDS ---------- */
+#sh-chalk-dog .cd-slate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#sh-chalk-dog .cd-slate-card {
+  background: #08150f;
+  border: 1px solid #244333;
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#sh-chalk-dog .cd-slate-card.is-siena {
+  border-color: #e8c75a;
+  background: linear-gradient(155deg, #0b2418, #08150f);
+}
+
+#sh-chalk-dog .cd-slate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #9cb9a9;
+}
+
+#sh-chalk-dog .cd-slate-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sh-chalk-dog .cd-slate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+#sh-chalk-dog .cd-slate-odds {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #1e382b;
+  font-size: 11px;
+  color: #d7e7dd;
+}
+
+#sh-chalk-dog .cd-ext-link {
+  color: #e8c75a;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+#sh-chalk-dog .cd-ext-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- NEWS & LINKS ---------- */
+#sh-chalk-dog .cd-news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+#sh-chalk-dog .cd-news-card {
+  display: block;
+  text-decoration: none;
+  background: #08150f;
+  border: 1px solid #234132;
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: #edf4ef;
+  transition: border-color 0.14s ease;
+}
+
+#sh-chalk-dog .cd-news-card:hover {
+  border-color: #e8c75a;
+}
+
+#sh-chalk-dog .cd-news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #e8c75a;
+  text-transform: uppercase;
+}
+
+#sh-chalk-dog .cd-news-title {
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#sh-chalk-dog .cd-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#sh-chalk-dog .cd-link-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  background: #08150f;
+  border: 1px solid #264635;
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: #eef5f0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#sh-chalk-dog .cd-link-tile:hover {
+  border-color: #e8c75a;
+  background: #0f291c;
+}
+
+#sh-chalk-dog .cd-link-tile strong {
+  color: #e8c75a;
+  font-size: 12px;
+}
+
+#sh-chalk-dog .cd-link-tile span {
+  font-size: 11px;
+  color: #a4bfb0;
+}
+
+/* ---------- TEAM DRILLDOWN DRAWER ---------- */
+#sh-chalk-dog .cd-drilldown {
+  background: #081610;
+  border: 1px solid #d6b75e;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sh-chalk-dog .cd-loading {
+  padding: 20px;
+  text-align: center;
+  color: #9ebca9;
+  font-size: 12px;
+}
+
+/* ---------- FOOTER ---------- */
+#sh-chalk-dog .cd-footer {
+  border-top: 1px solid #223f30;
+  padding: 14px 22px;
+  background: #06120c;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #8ca898;
+}
+
+#sh-chalk-dog .cd-footer a {
+  color: #e8c75a;
+  text-decoration: none;
+}
+
+#sh-chalk-dog .cd-rg {
+  font-size: 10.5px;
+  color: #7c9788;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  #sh-chalk-dog .cd-two-col {
+    grid-template-columns: 1fr;
+  }
+  #sh-chalk-dog .cd-pace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #sh-chalk-dog .cd-splits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #sh-chalk-dog .cd-slate-grid,
+  #sh-chalk-dog .cd-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #sh-chalk-dog .cd-hero {
+    padding: 18px 16px;
+  }
+  #sh-chalk-dog .cd-title {
+    font-size: 22px;
+  }
+  #sh-chalk-dog .cd-body {
+    padding: 14px;
+  }
+  #sh-chalk-dog .cd-pace-grid,
+  #sh-chalk-dog .cd-splits-grid,
+  #sh-chalk-dog .cd-slate-grid,
+  #sh-chalk-dog .cd-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
