@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:42:38.452Z",
+  "generatedAt": "2026-12-17T09:39:30.995Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -66,14 +66,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Siena edges Monmouth behind Trent Egbiremolen's 33 points",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN2xUeXRkSWlqNGhySWdVVjdfeE5mLXZvczM4bjFvcFFzNEt5N2dBelBmdlp6WmRhMGk1cnF0RXBQcXN4WEM2YXJuZ1lWWlpoa2I3b0ZINGVhb2VFRERUTTh5WkJCTVZMQ0VZQWRXNXJTam1EMms3MDFiYXdzeXp5R3VpZ3pYZ0lGZWtfTFN5YU9wamRQY0x6c05rc1JQVWJ2Tm40NnFkTnRkNzQ?oc=5",
-      "source": "CBS Sports",
-      "publishedAt": "2026-12-16T00:58:00.000Z",
-      "snippet": "CBS Sports",
       "official": false
     },
     {
@@ -250,6 +242,14 @@
       "source": "B95.5",
       "publishedAt": "2026-12-13T02:15:52.000Z",
       "snippet": "B95.5",
+      "official": false
+    },
+    {
+      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-12T19:06:35.000Z",
+      "snippet": "Athlon Sports",
       "official": false
     }
   ]
