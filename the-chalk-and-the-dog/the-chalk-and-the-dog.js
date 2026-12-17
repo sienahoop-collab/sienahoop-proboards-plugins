@@ -953,7 +953,7 @@
     var overPctTxt = sie.overPct >= 0 ? sie.overPct.toFixed(1) + "% Over" : "—";
     var avgCovTxt = sie.avgCover != null ? (sie.avgCover > 0 ? "+" : "") + sie.avgCover.toFixed(1) + " pts" : "—";
 
-    var logRows = sie.logs.slice(0, 10).map(function (g) {
+    var logRows = sie.logs.map(function (g) {
       var resPill = g.atsRes
         ? '<span class="cd-pill ' + (g.atsRes === "W" ? "is-win" : g.atsRes === "L" ? "is-loss" : "is-push") + '">' +
           g.atsRes + ' (' + (g.coverMargin >= 0 ? "+" : "") + g.coverMargin.toFixed(1) + ')</span>'
@@ -982,7 +982,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">SIENA SAINTS BETTING PROFILE &amp; GAME LOG</h2><div class="cd-sec-sub">' + SEASON + ' Season Closing DraftKings Lines &middot; Straight-Up: ' + sie.suW + '–' + sie.suL + '</div></div>' +
+      '  <div><h2 class="cd-sec-title">SIENA SAINTS BETTING PROFILE &amp; GAME LOG</h2><div class="cd-sec-sub">' + SEASON + ' Full Season (' + sie.logs.length + ' games) &middot; Closing DraftKings Lines &middot; Straight-Up: ' + sie.suW + '–' + sie.suL + '</div></div>' +
       '</div>' +
       '<div class="cd-splits-grid">' +
       '  <div class="cd-split-box"><span>OVERALL ATS</span><strong>' + sie.atsW + '–' + sie.atsL + (sie.atsP ? '–' + sie.atsP : '') + '</strong><small>' + atsPctTxt + '</small></div>' +
@@ -1080,7 +1080,7 @@
     var selTeam = state.trackerRows.find(function (r) { return r.id === state.selectedTeamId; });
     var drillHtml = "";
     if (selTeam) {
-      var dRows = selTeam.logs.slice(0, 8).map(function (g) {
+      var dRows = selTeam.logs.map(function (g) {
         return (
           '<tr>' +
           '<td>' + esc(fmtDateShort(g.date)) + '</td>' +
@@ -1095,7 +1095,7 @@
       drillHtml =
         '<div class="cd-drilldown">' +
         '  <div class="cd-sec-head" style="padding-bottom:6px;border-bottom-color:#264635;">' +
-        '    <div class="cd-sec-title" style="font-size:13px;">' + esc(selTeam.name.toUpperCase()) + ' — GAME-BY-GAME ATS &amp; TOTALS LOG</div>' +
+        '    <div class="cd-sec-title" style="font-size:13px;">' + esc(selTeam.name.toUpperCase()) + ' — FULL SEASON GAME-BY-GAME ATS &amp; TOTALS LOG (' + selTeam.logs.length + ' GAMES)</div>' +
         '    <div class="cd-sec-sub">Click any Metro team row above to inspect splits</div>' +
         '  </div>' +
         '  <div class="cd-table-wrap"><table class="cd-table">' +
