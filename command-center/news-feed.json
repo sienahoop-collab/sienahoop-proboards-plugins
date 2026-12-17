@@ -1,17 +1,23 @@
 {
-  "generatedAt": "2026-12-17T00:42:14.293Z",
+  "generatedAt": "2026-12-17T01:46:18.084Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
-    "Troy Record",
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
-    "Metro & National",
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Elijah Lewis nails the 3 vs. Siena Saints",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE42RzAya21zN2xrNXlVMVMtb1RUZWMxcG1kTHd6ZUlHam9rZDlnQkk1YV90V0JmQVBKQXhPSDB1TmQ4b3M3NEN5a25Fdlk1N2QtcU1GVTRYSms?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-16T12:50:30.000Z",
+      "snippet": "ESPN",
+      "official": false
+    },
     {
       "title": "Trent Egbiremolen's 33 points, late blocked shot lift Siena basketball over Monmouth",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY0gzSjh6dExBeTk2NXhKamdvcDFha0ZNTEwxNVhqdHZDeTM0WjliNkdPWlhyMUpFZjkwUXB6cXE0aC1hNk9KVGlhQTl1cmttTUZUVUw2eUhGVkVLVWJBUjJPZlFrSkE2SXZwWDRTQnBHWUgzQU82RENPNnJIOXB2eDNwLTd4X1ZnWGc3U0JYRnFWWjB6ejNsMjl0MktYcDhjaTRZ?oc=5",
@@ -54,10 +60,10 @@
     },
     {
       "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxON1BIOFNmQjRWOU5aQXhpUGtYQnlLcFJhQ3hZc0VUcjNyTmpuZTVYUUxQUWt5QWxkOFdBbUhxWWRyOVNjR1VLME85U3ZHampLN2xCa3pKQWhOVWp1QUxJMHFGVDJSaWtaRTgyTEJPX2VJSFYxa2k5NUtsYmxVb0UyNktyVUV2WHRBbHdTenFrcXkzTWpjYy1tbFltRkYzVVlubnhfUmtmZ1ZFUzM1OU9NR1ZicjVzYVQyLXhGQXBfclpYblY5aVFKdnozVTIxaldYcG5FTm1vWUNuT2VWZXcwdVVUTHZRQQ?oc=5",
-      "source": "Asbury Park Press",
-      "publishedAt": "2026-12-16T01:14:07.000Z",
-      "snippet": "Asbury Park Press",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMFAxd3pFMzZyNy1HTkV4U2ZRMVZFYzAxR2tPcU5BbnpwWjZKTU94UzlzTlhld0pOX3VHMFhFb09TaTYyOTNoUU5kT0JteTdmVjFyY3hybFNZclJQQ1ZaM0o5NTBZOEdTTjRUdVFWcTYyU0k4Y19CdDBVbnBJWDBsWGk2QU1yZFpWc1FMdW1UVVYzdmNrcEE?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-16T01:12:00.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -117,14 +123,6 @@
       "official": true
     },
     {
-      "title": "Siena's Egbiremolen sweeps week 6 #MetroHoops men's Player and Rookie of the Week",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQS08zYTZlQWIzZFZSMEN4MTg4YnZMbk5SNmUyYkNhS0ZTY2JjcXRwdjRGNDFlVmVuaHNmbDNaLXk0Nlc2ckxXRWtLOHl2Wlc1emZHczFIVVotRkdRTm83eV9uN2dxUUFnUzZuNGJXcmNzOGQwcDBDSjIyV3B1WFdvTUVyYmhVNDRweVVSc3A3R3YzS1RuUEl2eUIwdkFISlp2dkloZFFhUU5lUUtNbXd5UDRoVUV4c0lzeVJJUnlCV284OHhYSFRuallycklqQ3U1T3c?oc=5",
-      "source": "Metro Atlantic Athletic Conference",
-      "publishedAt": "2026-12-15T05:08:04.000Z",
-      "snippet": "Metro Atlantic Athletic Conference",
-      "official": false
-    },
-    {
       "title": "Siena Basketball Ranked 22nd in Latest CollegeInsider.Com Mid-Major Top-25 Poll",
       "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-siena-basketball-ranked-22nd-in-latest-collegeinsider-com-mid-major-top-25-poll.aspx",
       "source": "SienaSaints.com",
@@ -138,14 +136,6 @@
       "source": "WRGB",
       "publishedAt": "2026-12-15T01:57:30.000Z",
       "snippet": "WRGB",
-      "official": false
-    },
-    {
-      "title": "Siena’s Egbiremolen sweeps Metro weekly awards",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQ0RpdzNkckRIZWk0cU1yanZhczdWWXMyRW11MzlmTjFDN09nODN6ZkgxRlQwOG5FNGVHUVdxellwUERCdnhlejFrekJlUlRzcGkwUmRaNURYTWJpY2JOVkpHOW5FZGx6dEttU0VMUTNaaG1INHRkUVA2ZW1IZVk2V1dEaXc0M3p2YVBFZw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-14T20:29:44.000Z",
-      "snippet": "Troy Record",
       "official": false
     },
     {
@@ -250,6 +240,14 @@
       "source": "B95.5",
       "publishedAt": "2026-12-13T02:15:52.000Z",
       "snippet": "B95.5",
+      "official": false
+    },
+    {
+      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-12T19:06:35.000Z",
+      "snippet": "Athlon Sports",
       "official": false
     }
   ]
