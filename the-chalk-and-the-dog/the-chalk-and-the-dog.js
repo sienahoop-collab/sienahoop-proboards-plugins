@@ -739,7 +739,12 @@
       '</div>' +
 '<footer class="cd-footer">' +
       '  <span><strong>SienaHoop.proboards.com</strong> &middot; Created by Timothy Rogers &middot; Odds powered by ESPN / DraftKings feed</span>' +
-      '  <span class="cd-rg">Informational &amp; entertainment use only. Must be 21+ where legal. Gambling problem? Call 1-800-GAMBLER.</span>' +
+      '  <span class="cd-rg" style="flex-basis:100%;line-height:1.5;">' +
+      '    <strong>Disclaimer:</strong> The Chalk &amp; The Dog is provided strictly for informational and entertainment purposes only. ' +
+      '    Odds, spreads, totals, and ATS history are sourced from third-party feeds (ESPN / DraftKings) and are only as accurate and timely as those providers &mdash; ' +
+      '    SienaHoop makes no warranty of accuracy and provides no betting advice. SienaHoop cannot be used for placing, brokering, or facilitating wagers or gambling transactions; ' +
+      '    violating accounts will be suspended. Intended for 21+ where legal. Gambling problem? Call 1-800-GAMBLER or 877-8-HOPENY (NY).' +
+      '  </span>' +
       '</footer>';
      
     document.getElementById("cd-refresh-all").addEventListener("click", function () {
