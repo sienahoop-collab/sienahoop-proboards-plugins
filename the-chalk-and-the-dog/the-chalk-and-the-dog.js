@@ -715,9 +715,9 @@
     state.root.innerHTML =
       '<header class="cd-hero">' +
       '  <div>' +
-      '    <div class="cd-kicker">SIENAHOOP &middot; METRO ATLANTIC BETTING INTEL</div>' +
+      '    <div class="cd-kicker">SIENAHOOP PRESENTS&middot; METRO CONFERENCE BETTING INTEL</div>' +
       '    <h1 class="cd-title">THE <span>CHALK</span> &amp; THE <span>DOG</span></h1>' +
-      '    <p class="cd-subtitle">Siena Front &amp; Center &middot; Live Pace vs. Line Strip &middot; 13-Team MAAC Season ATS &amp; O/U Tracker &middot; Odds &amp; Picks Intel</p>' +
+      '    <p class="cd-subtitle">Live Pace vs. Line Strip &middot; 13-Team Metro Season ATS &amp; O/U Tracker &middot; Odds &amp; Picks Intel</p>' +
       '  </div>' +
       '  <div class="cd-hero-actions">' +
       '    <a class="cd-nav-btn is-primary" href="/page/live-game-center">Live Game Center</a>' +
