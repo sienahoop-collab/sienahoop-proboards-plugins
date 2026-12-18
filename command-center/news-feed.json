@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:19:22.574Z",
+  "generatedAt": "2026-12-18T15:11:30.263Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -8,7 +8,6 @@
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
-    "Metro & National",
     "Game Coverage"
   ],
   "items": [
@@ -141,14 +140,6 @@
       "official": false
     },
     {
-      "title": "Monmouth Men's Basketball Returns Home to Host Siena on Tuesday",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaFhYZDdmNUtlV21haTcwSEdPc0w1MDJhOUxBOExIN3Z4b1ZYXzJmdVlrWTR1bDA2dzBWcmw2SnFIZzFuNmpQMXdGZUIybVROM1d2UXU0V1ZSa1puTnlKY3dEVkE1VXhQLTlJZWNuUDRRRzdPaWpnLUVodGxfUGZRMkpSNW1TRW1nTnZZcWJtaDFMbHNqRzdReWUxNlFvN0JVd2tXV2gxeXJyVmFTQmc?oc=5",
-      "source": "Monmouth University Athletics",
-      "publishedAt": "2026-12-14T19:23:34.000Z",
-      "snippet": "Monmouth University Athletics",
-      "official": false
-    },
-    {
       "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdmxXWnNpcnVFaExSNnBNcFlVc2pSVTdscFhnZEZpVzJYdl80eG94bFdFem5xcEFRemltM2F0U2dhZWVQOTRoTnA4TXpPMXlfZUJnUWk3NFZrWDgzemVFeklabHdyVFB6eXdJUk9veTIyaEhDS0xrY2dZdTBKNm9QbmwyTGpXOTlCUm9ZSkpNTnZaNE9GSVNBekVveUdwUzBjSTBhLXNLakI?oc=5",
       "source": "Times Union",
@@ -251,6 +242,14 @@
       "publishedAt": "2026-12-12T11:03:07.000Z",
       "snippet": "Times Union",
       "official": false
+    },
+    {
+      "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
+      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-12T01:05:00.000Z",
+      "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
+      "official": true
     }
   ]
 }
