@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:34:03.135Z",
+  "generatedAt": "2026-12-18T23:22:26.665Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -18,14 +18,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-18T16:19:51.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Iona College Gaels at Siena Saints Mens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPanZqMVNvWFJETWwxODNCdzM5LUNGYkdGWWRGVUtzYnFNUlE2M3pucnpQYmdUdThSbnM3cHR6SzIyS0tFQnRqT2Y2N2s1eUR6ZUkxZkFTRE1iZ1hETF9YVUtvUE1FMkRXaWhKei1qYU54LWJ5bXJqdXdyR24tenE1b3ZWSEtmVE1kaEd6Y3VSNElyWDZnNUp0UHVJNEszaU41V3lnUEJYVm96SG5KOVpTMFE0bl9yVVZEa3Qta3ZNaGhEazFu?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-18T12:36:25.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -82,14 +74,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Replay: Siena vs Monmouth | Dec 15 @ 5 PM",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWVlmb0dzLU40bC1tWU9rYmJwSExCc0hpUFdvd1FrYldNOEMxWDV0WkZINFJWdm1tWEUzOElnX2o1eTBvdmN6T3lHSjBJZUNaTjJlY0dQQ2ppd2c0WFl1U1E0emwxeFRoSTdEcklfZlpaTmFWWGVXRzJTTFJNdWRDQWhB?oc=5",
-      "source": "FloHoops",
-      "publishedAt": "2026-12-16T00:18:28.000Z",
-      "snippet": "FloHoops",
       "official": false
     },
     {
@@ -251,6 +235,22 @@
       "publishedAt": "2026-12-12T11:03:07.000Z",
       "snippet": "Times Union",
       "official": false
+    },
+    {
+      "title": "Saints Set For Albany Cup Saturday Night at Broadview Center",
+      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-saints-set-for-albany-cup-saturday-night-at-broadview-center.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-12T01:05:00.000Z",
+      "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
+      "official": true
+    },
+    {
+      "title": "Ibukunoluwa, Prosser Named to Mid-Major Madness Midseason All-America Watchlist",
+      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-ibukunoluwa-prosser-named-to-mid-major-madness-midseason-all-america-watchlist.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-11T20:03:00.000Z",
+      "snippet": "Siena Basketball standouts Tim Ibukunoluwa and Pace Prosser have been named to the Mid-Major Madness Midseason All-America Watchlist.",
+      "official": true
     }
   ]
 }
