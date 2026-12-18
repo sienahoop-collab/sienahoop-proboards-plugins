@@ -737,11 +737,11 @@
       '    <section class="cd-section" id="cd-links-card"></section>' +
       '  </div>' +
       '</div>' +
-      '<footer class="cd-footer">' +
+'<footer class="cd-footer">' +
       '  <span><strong>SienaHoop.proboards.com</strong> &middot; Created by Timothy Rogers &middot; Odds powered by ESPN / DraftKings feed</span>' +
       '  <span class="cd-rg">Informational &amp; entertainment use only. Must be 21+ where legal. Gambling problem? Call 1-800-GAMBLER.</span>' +
       '</footer>';
-
+     
     document.getElementById("cd-refresh-all").addEventListener("click", function () {
       refreshAll();
     });
