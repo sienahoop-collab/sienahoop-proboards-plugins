@@ -730,10 +730,10 @@
       '<div class="cd-body">' +
       '  <section id="cd-pace-wrap"><div class="cd-loading">Loading Siena Live Pace vs. Line Strip...</div></section>' +
       '  <section class="cd-section" id="cd-siena-card"><div class="cd-loading">Calculating Siena Season ATS &amp; O/U splits...</div></section>' +
-      '  <section class="cd-section" id="cd-slate-card"><div class="cd-loading">Loading Metro Conference (MAAC) Spreads &amp; Totals Board...</div></section>' +
-      '  <section class="cd-section" id="cd-tracker-card"><div class="cd-loading">Building 13-Team MAAC Season ATS &amp; O/U Tracker...</div></section>' +
+      '  <section class="cd-section" id="cd-slate-card"><div class="cd-loading">Loading Metro Conference Spreads &amp; Totals Board...</div></section>' +
+      '  <section class="cd-section" id="cd-tracker-card"><div class="cd-loading">Building 13-Team Metro Season ATS &amp; O/U Tracker...</div></section>' +
       '  <div class="cd-two-col">' +
-      '    <section class="cd-section" id="cd-news-card"><div class="cd-loading">Fetching Siena &amp; MAAC betting headlines...</div></section>' +
+      '    <section class="cd-section" id="cd-news-card"><div class="cd-loading">Fetching Siena &amp; Metro betting headlines...</div></section>' +
       '    <section class="cd-section" id="cd-links-card"></section>' +
       '  </div>' +
       '</div>' +
@@ -1039,7 +1039,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">METRO CONFERENCE (MAAC) UPCOMING SPREADS &amp; TOTALS</h2><div class="cd-sec-sub">Live &amp; next 7 days across all 13 MAAC teams &middot; Siena pinned first</div></div>' +
+      '  <div><h2 class="cd-sec-title">METRO CONFERENCE UPCOMING SPREADS &amp; TOTALS</h2><div class="cd-sec-sub">Live &amp; next 7 days across all 13 Metro teams &middot; Siena pinned first</div></div>' +
       '</div>' +
       bodyHtml;
   }
@@ -1113,7 +1113,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">METRO CONFERENCE SEASON ATS &amp; O/U TRACKER</h2><div class="cd-sec-sub">All 13 MAAC teams &middot; Closing DraftKings spreads &amp; totals &middot; Click any team for game log</div></div>' +
+      '  <div><h2 class="cd-sec-title">METRO CONFERENCE SEASON ATS &amp; O/U TRACKER</h2><div class="cd-sec-sub">All 13 Metro teams &middot; Closing DraftKings spreads &amp; totals &middot; Click any team for game log</div></div>' +
       '  <div class="cd-btn-group">' +
       sortBtn("atsPct", "ATS %") +
       sortBtn("overPct", "Over %") +
@@ -1173,7 +1173,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">SIENA &amp; MAAC GAMBLING NEWS</h2><div class="cd-sec-sub">Odds previews, picks, betting splits &amp; line coverage</div></div>' +
+      '  <div><h2 class="cd-sec-title">SIENA &amp; METRO GAMBLING NEWS</h2><div class="cd-sec-sub">Odds previews, picks, betting splits &amp; line coverage</div></div>' +
       '  <div class="cd-btn-group">' + fBtn("all", "All") + fBtn("siena", "Siena") + fBtn("maac", "MAAC") + '</div>' +
       '</div>' +
       '<div class="cd-news-list">' + listHtml + '</div>';
@@ -1192,19 +1192,19 @@
 
     var links = [
       { title: "ESPN Siena Odds & Schedule", desc: "Live Saints spreads, totals & matchups", url: "https://www.espn.com/mens-college-basketball/team/_/id/2561/siena-saints" },
-      { title: "DraftKings NCAAB Odds", desc: "Live MAAC & Siena betting markets", url: "https://sportsbook.draftkings.com/leagues/basketball/ncaab" },
+      { title: "DraftKings NCAAB Odds", desc: "Live Metro & Siena betting markets", url: "https://sportsbook.draftkings.com/leagues/basketball/ncaab" },
       { title: "Action Network — Siena", desc: "Public betting %, sharp money & picks", url: "https://www.actionnetwork.com/ncaab/teams/siena-saints" },
       { title: "Covers — Siena ATS & Totals", desc: "Historical ATS trends & consensus", url: "https://www.covers.com/sport/basketball/ncaab/teams/main/siena-saints" },
       { title: "TeamRankings — Siena Trends", desc: "Situational ATS, Rest & O/U splits", url: "https://www.teamrankings.com/ncaa-basketball/team/siena-saints/betting-trends" },
-      { title: "BartTorvik — Siena & MAAC", desc: "T-Rank projections & tempo margins", url: "https://barttorvik.com/team.php?team=Siena" },
+      { title: "BartTorvik — Siena & Metro", desc: "T-Rank projections & tempo margins", url: "https://barttorvik.com/team.php?team=Siena" },
       { title: "KenPom Ratings", desc: "Adjusted efficiency & tempo matchups", url: "https://kenpom.com/" },
-      { title: "ESPN MAAC Scoreboard", desc: "Full conference slate & live lines", url: "https://www.espn.com/mens-college-basketball/scoreboard/_/group/13" },
+      { title: "ESPN Metro Scoreboard", desc: "Full conference slate & live lines", url: "https://www.espn.com/mens-college-basketball/scoreboard/_/group/13" },
       { title: "SienaHoop Main Board", desc: "Discuss picks & live lines with Saints fans", url: "https://sienahoop.proboards.com/board/2/sienahoop-men-basketball" }
     ];
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">SIENA &amp; MAAC BETTING LINKS</h2><div class="cd-sec-sub">Direct sportsbook, consensus &amp; analytics research links</div></div>' +
+      '  <div><h2 class="cd-sec-title">SIENA &amp; METRO BETTING LINKS</h2><div class="cd-sec-sub">Direct sportsbook, consensus &amp; analytics research links</div></div>' +
       '</div>' +
       '<div class="cd-links-grid">' +
       links.map(function (l) {
