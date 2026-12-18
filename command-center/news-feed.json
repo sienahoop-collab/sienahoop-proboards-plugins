@@ -1,12 +1,10 @@
 {
-  "generatedAt": "2026-12-18T20:27:20.824Z",
+  "generatedAt": "2026-12-18T21:05:57.282Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
-    "Troy Record",
     "Times Union",
     "Daily Gazette",
-    "Capital Region TV",
     "Beat & National",
     "Metro & National",
     "Game Coverage"
@@ -18,14 +16,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-18T16:19:51.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Quinnipiac Bobcats at Siena Saints Womens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeVIxMEt6SDFhWVFQQ2tlMEdkdzNSNEx3UTZIWTdieF92a3IwaEtjOFptODhpZ0lxTWJ5ZFdKZjRUT3pvSk8yMHdRa3FaQXhXemZYU21WMDdic0gyb2dSbE9wV1ZEZ0FSZVpDZE1kZDRnaHRVekhHdmhIaGY5SmJ2RWJGMXgtTVpMay1jdXNwbEMwVEl4dUdGNUMwSHZCVmgtQ05jRTl6bHhjZHRuVS01Q3lSaEh4T2tHT0h5R25jWDV0YVlFa0dZ?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-17T21:09:04.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -250,6 +240,14 @@
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-12T01:05:00.000Z",
       "snippet": "Two teams. One city. One Cup. Capital Region bragging rights are on the line when Siena Basketball battles crosstown rival UAlbany for the Albany Cup Saturday night at 7 p.m....",
+      "official": true
+    },
+    {
+      "title": "Ibukunoluwa, Prosser Named to Mid-Major Madness Midseason All-America Watchlist",
+      "url": "https://sienasaints.com/news/2026/12/11/mens-basketball-ibukunoluwa-prosser-named-to-mid-major-madness-midseason-all-america-watchlist.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-11T20:03:00.000Z",
+      "snippet": "Siena Basketball standouts Tim Ibukunoluwa and Pace Prosser have been named to the Mid-Major Madness Midseason All-America Watchlist.",
       "official": true
     }
   ]
