@@ -1,17 +1,22 @@
 {
-  "generatedAt": "2026-12-18T09:39:28.883Z",
+  "generatedAt": "2026-12-18T11:30:05.929Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
-    "Troy Record",
     "Times Union",
     "Daily Gazette",
-    "Capital Region TV",
-    "Beat & National",
     "Metro & National",
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Quinnipiac Bobcats at Siena Saints Womens Basketball",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeVIxMEt6SDFhWVFQQ2tlMEdkdzNSNEx3UTZIWTdieF92a3IwaEtjOFptODhpZ0lxTWJ5ZFdKZjRUT3pvSk8yMHdRa3FaQXhXemZYU21WMDdic0gyb2dSbE9wV1ZEZ0FSZVpDZE1kZDRnaHRVekhHdmhIaGY5SmJ2RWJGMXgtTVpMay1jdXNwbEMwVEl4dUdGNUMwSHZCVmgtQ05jRTl6bHhjZHRuVS01Q3lSaEh4T2tHT0h5R25jWDV0YVlFa0dZ?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-17T21:09:04.000Z",
+      "snippet": "The Daily Gazette",
+      "official": false
+    },
     {
       "title": "Trent Egbiremolen's 33 points, late blocked shot lift Siena basketball over Monmouth",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY0gzSjh6dExBeTk2NXhKamdvcDFha0ZNTEwxNVhqdHZDeTM0WjliNkdPWlhyMUpFZjkwUXB6cXE0aC1hNk9KVGlhQTl1cmttTUZUVUw2eUhGVkVLVWJBUjJPZlFrSkE2SXZwWDRTQnBHWUgzQU82RENPNnJIOXB2eDNwLTd4X1ZnWGc3U0JYRnFWWjB6ejNsMjl0MktYcDhjaTRZ?oc=5",
@@ -77,14 +82,6 @@
       "official": false
     },
     {
-      "title": "Siena 78-77 Monmouth (Dec 15, 2026) Final Score",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBTMEU0QkF2Uk9OZnJDTUxuSk1WcS1PUi10eUdCUU5ueWJJNzlUaFQ1M0ZPQzBveGZzLUJubFI5YVJPeWxrUnA0N01EWE5nMUxsUWV4dGN1VzJvOEFvdVlnSU1rV0NaR3lKNURBc1d6c21wOXpUOVhZ?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2026-12-15T22:17:09.000Z",
-      "snippet": "ESPN",
-      "official": false
-    },
-    {
       "title": "Facing the champs: How UAlbany and Siena basketball teams have fared against coaches with national titles",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeldsb3kwMDdJekJVR3IwSHBpS1BsZnF2R0VJUmFfaG9rOUowU3pZVHY0VmNsbW5tYnZlcU1sZDN3amF2NVY5N2pwYXNpY2hBdHNmV215eG5PQ0dhZjVRRERjME1FMmlHZUVqcmQ2SGFfVVRSNXdUVnFoQmJQSDJVdUloeG5ZNzg5UlFHczZhV3NpMV9sT2lTQTFrdkNTX2pvdFpTUl9icWM?oc=5",
       "source": "Times Union",
@@ -106,6 +103,14 @@
       "source": "FOX Sports",
       "publishedAt": "2026-12-15T09:22:18.000Z",
       "snippet": "FOX Sports",
+      "official": false
+    },
+    {
+      "title": "Siena 78-77 Monmouth (Dec 15, 2026) Final Score",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd1pORHlrN2pQMDZTbXZ2ZWJVZUVIMUNiWUxra3NfR1Rxa0d6a1VCOHdMQW9ybGJFdXlGVlJTUDZ0N243R0Z3UUZuVVcwYUUtNEFYMHJiTm81SmdrRnRKSlpQbElqeXNoX0FTYmdNLWNGN2hRYnBHd2dOcUQ2c1V2WmhmVWRLcTQ0NmhF?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "snippet": "ESPN",
       "official": false
     },
     {
@@ -226,14 +231,6 @@
       "source": "B95.5",
       "publishedAt": "2026-12-13T02:15:52.000Z",
       "snippet": "B95.5",
-      "official": false
-    },
-    {
-      "title": "University at Albany vs. Siena Preview: Three-Game Win Streak on Line Against Struggling Hosts",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNczRkVW1CM2hfNEhSWVQ5V2dYVEJkeW9zRTd4VU5VemJKZWlGUExFRTd3UVNDdFBoQ3UyZ0JicGdOT1JadnpLQU1QRENtMy1HRWhKY2t1TDU4RldjcXdTWkNqaDB6dmJZbWVWWmxMcHptWW4tOWpDZ1l3ekJBUXU5TVFxekgtRl9valhTdC1RY2xOQXZKbkZBVUlFMWlKR0FGcEtYVUVFV25BRU1FQ1U4dDZsdjdWRVJSVlZrcDczT01WWDVEdVJfS2daMA?oc=5",
-      "source": "Athlon Sports",
-      "publishedAt": "2026-12-12T19:06:35.000Z",
-      "snippet": "Athlon Sports",
       "official": false
     },
     {
