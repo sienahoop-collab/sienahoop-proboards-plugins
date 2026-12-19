@@ -1,0 +1,282 @@
+/* =====================================================================
+   SIENAHOOP — GROWTH INTEL & REPEAT-GUEST PROMPT
+   Strictly scoped under #sh-guest-nudge and .sh-soft-gate-* for ProBoards
+   ===================================================================== */
+
+#sh-guest-nudge {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 99990;
+  width: min(390px, calc(100vw - 24px));
+  background: #0b1e15;
+  color: #eef4f0;
+  border: 1px solid rgba(232, 185, 35, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.45;
+  overflow: hidden;
+  animation: shNudgeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#sh-guest-nudge *,
+#sh-guest-nudge *::before,
+#sh-guest-nudge *::after {
+  box-sizing: border-box;
+}
+
+@keyframes shNudgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#sh-guest-nudge .sh-nudge-inner {
+  padding: 16px 18px 18px;
+}
+
+#sh-guest-nudge .sh-nudge-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+#sh-guest-nudge .sh-nudge-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f3d267;
+}
+
+#sh-guest-nudge .sh-nudge-close {
+  background: transparent;
+  border: 1px solid rgba(212, 232, 219, 0.16);
+  color: #b7ccc0;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+#sh-guest-nudge .sh-nudge-close:hover {
+  color: #ffffff;
+  border-color: #e8b923;
+  background: rgba(232, 185, 35, 0.12);
+}
+
+#sh-guest-nudge .sh-nudge-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+#sh-guest-nudge .sh-nudge-msg {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #c7dad0;
+}
+
+#sh-guest-nudge .sh-nudge-perks {
+  margin: 0 0 14px;
+  padding: 0 0 0 16px;
+  font-size: 12.5px;
+  color: #dbe8e0;
+}
+
+#sh-guest-nudge .sh-nudge-perks li {
+  margin-bottom: 3px;
+}
+
+#sh-guest-nudge .sh-nudge-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#sh-guest-nudge .sh-nudge-btn-primary,
+#sh-guest-nudge .sh-nudge-btn-secondary {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#sh-guest-nudge .sh-nudge-btn-primary {
+  background: #e8b923;
+  color: #09160f;
+  border: 1px solid #e8b923;
+}
+
+#sh-guest-nudge .sh-nudge-btn-primary:hover {
+  background: #f5d367;
+  color: #09160f;
+}
+
+#sh-guest-nudge .sh-nudge-btn-secondary {
+  background: #122a1e;
+  color: #eef4f0;
+  border: 1px solid rgba(212, 232, 219, 0.2);
+}
+
+#sh-guest-nudge .sh-nudge-btn-secondary:hover {
+  border-color: #e8b923;
+  color: #ffffff;
+}
+
+#sh-guest-nudge .sh-nudge-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #8ca898;
+}
+
+#sh-guest-nudge .sh-nudge-dismiss-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #a8c1b3;
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#sh-guest-nudge .sh-nudge-dismiss-link:hover {
+  color: #ffffff;
+}
+
+#sh-guest-nudge .sh-nudge-close:focus-visible,
+#sh-guest-nudge .sh-nudge-btn-primary:focus-visible,
+#sh-guest-nudge .sh-nudge-btn-secondary:focus-visible,
+#sh-guest-nudge .sh-nudge-dismiss-link:focus-visible {
+  outline: 2px solid #f5d367;
+  outline-offset: 2px;
+}
+
+/* ---------- Optional Soft-Gate Overlay ---------- */
+.sh-soft-gate-host {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 220px;
+}
+
+.sh-soft-gate-host > .sh-soft-gate-blur {
+  filter: blur(5px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.45;
+}
+
+.sh-soft-gate-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(7, 19, 13, 0.55) 0%, rgba(7, 19, 13, 0.92) 55%, rgba(7, 19, 13, 0.97) 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.sh-soft-gate-card {
+  max-width: 440px;
+  width: 100%;
+  background: #0d2217;
+  border: 1px solid rgba(232, 185, 35, 0.45);
+  border-radius: 12px;
+  padding: 22px 24px;
+  text-align: center;
+  color: #eef4f0;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+
+.sh-soft-gate-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sh-soft-gate-card p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #c5d9ce;
+  line-height: 1.5;
+}
+
+.sh-soft-gate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sh-soft-gate-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sh-soft-gate-actions a.is-primary {
+  background: #e8b923;
+  color: #09160f;
+}
+
+.sh-soft-gate-actions a.is-secondary {
+  background: #122a1e;
+  color: #eef4f0;
+  border: 1px solid rgba(212, 232, 219, 0.25);
+}
+
+@media (max-width: 600px) {
+  #sh-guest-nudge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sh-guest-nudge {
+    animation: none;
+    transition: none;
+  }
+}
