@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:24:12.357Z",
+  "generatedAt": "2026-12-19T14:24:16.526Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -34,14 +34,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-18T12:36:25.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Relato Siena 83-68 Manhattan (18 Ene., 2010)",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalg4cWhhNlE0QkY1MUdUeGJBM1djQmhpRVRXcExmZlpLYlJXOUpfSVBXTEc5NTNiZVBEcFNOVTdmVWxidlNST1I0ZGVTMUc1Z3JoNlJtWjltTTFJamlTUkEyZzdYdXRKeFk2MGhQZkxfd0Qyb0JYQVdocXNNSlhMYnYxdw?oc=5",
-      "source": "ESPN Ecuador",
-      "publishedAt": "2026-12-18T02:51:56.000Z",
-      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -251,6 +243,14 @@
       "publishedAt": "2026-12-13T04:26:00.000Z",
       "snippet": "Troy Record",
       "official": false
+    },
+    {
+      "title": "Capital Gains",
+      "url": "https://sienasaints.com/news/2026/12/12/mens-basketball-capital-gains.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-13T04:05:00.000Z",
+      "snippet": "The Saints cup runneth over. Following a last-second Franciscan Cup victory Wednesday, Siena Basketball punctuated a Cup Week sweep by slamming crosstown rival UAlbany 104-72...",
+      "official": true
     }
   ]
 }
