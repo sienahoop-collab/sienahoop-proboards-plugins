@@ -1193,7 +1193,7 @@
     var links = [
       { title: "ESPN Siena Odds & Schedule", desc: "Live Saints spreads, totals & matchups", url: "https://www.espn.com/mens-college-basketball/team/_/id/2561/siena-saints" },
       { title: "DraftKings NCAAB Odds", desc: "Live Metro & Siena betting markets", url: "https://sportsbook.draftkings.com/leagues/basketball/ncaab" },
-      { title: "Action Network — Siena", desc: "Public betting %, sharp money & picks", url: "https://www.actionnetwork.com/ncaab/teams/siena-saints" },
+      { title: "Action Network — Siena", desc: "Public betting %, sharp money & picks", url: "https://www.actionnetwork.com/ncaab/odds/siena-saints" },
       { title: "Covers — Siena ATS & Totals", desc: "Historical ATS trends & consensus", url: "https://www.covers.com/sport/basketball/ncaab/teams/main/siena-saints" },
       { title: "TeamRankings — Siena Trends", desc: "Situational ATS, Rest & O/U splits", url: "https://www.teamrankings.com/ncaa-basketball/team/siena-saints/betting-trends" },
       { title: "BartTorvik — Siena & Metro", desc: "T-Rank projections & tempo margins", url: "https://barttorvik.com/team.php?team=Siena" },
