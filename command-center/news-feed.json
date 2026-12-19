@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:02:17.276Z",
+  "generatedAt": "2026-12-19T07:23:16.767Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -18,6 +18,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-18T16:19:51.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Iona College Gaels at Siena Saints Mens Basketball",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPanZqMVNvWFJETWwxODNCdzM5LUNGYkdGWWRGVUtzYnFNUlE2M3pucnpQYmdUdThSbnM3cHR6SzIyS0tFQnRqT2Y2N2s1eUR6ZUkxZkFTRE1iZ1hETF9YVUtvUE1FMkRXaWhKei1qYU54LWJ5bXJqdXdyR24tenE1b3ZWSEtmVE1kaEd6Y3VSNElyWDZnNUp0UHVJNEszaU41V3lnUEJYVm96SG5KOVpTMFE0bl9yVVZEa3Qta3ZNaGhEazFu?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-18T12:36:25.000Z",
+      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -226,14 +234,6 @@
       "source": "ESPN",
       "publishedAt": "2026-12-13T03:08:07.000Z",
       "snippet": "ESPN",
-      "official": false
-    },
-    {
-      "title": "Egbiremolen scores 25 as Siena defeats Albany (NY) 104-72",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPejNHX3FmRnBLSzFwMDI2dklYNUVVcHhEUVJINWJ1dlY0a0VrYW5aZk4wMWtrU1lsWXVkYmxWZEdXT2NqR1MxcU5YTERvOHV4dHM5bEM3VVIzWWRnRmpseXBWbzNwbGN3YnEwTVVDdXhlTk82ZGEzVTZvamN0a25CMzhFdlI2WG5LcE0taE11c3NuVFhjY3NPZUZYOVNyRThxUVE?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-13T02:55:48.000Z",
-      "snippet": "Times Union",
       "official": false
     },
     {
