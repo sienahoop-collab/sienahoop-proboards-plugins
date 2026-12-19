@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:00:15.206Z",
+  "generatedAt": "2026-12-19T22:25:49.742Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -34,14 +34,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-18T12:36:25.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Relato Siena 83-68 Manhattan (18 Ene., 2010)",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalg4cWhhNlE0QkY1MUdUeGJBM1djQmhpRVRXcExmZlpLYlJXOUpfSVBXTEc5NTNiZVBEcFNOVTdmVWxidlNST1I0ZGVTMUc1Z3JoNlJtWjltTTFJamlTUkEyZzdYdXRKeFk2MGhQZkxfd0Qyb0JYQVdocXNNSlhMYnYxdw?oc=5",
-      "source": "ESPN Ecuador",
-      "publishedAt": "2026-12-18T02:51:56.000Z",
-      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -250,6 +242,14 @@
       "source": "NEWS10 ABC",
       "publishedAt": "2026-12-13T06:39:25.000Z",
       "snippet": "NEWS10 ABC",
+      "official": false
+    },
+    {
+      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSVRjN2Fla04tNk1fdTd3UmszbFVNOTFrQUF1RzRTX2VVM2o4M2tRUkFfb1hCNlZfa1VhcVgtWGhvT29zeDhLOGEzTEphcVhzd1RNSnVjYjJHQ0JzaFBOMjNsQmxhUklMVVJQbURWaGc2dUNXdnZGNmZyRDdvUGxMR0t6MjhVbG9uRzE5czVvUUZSZVd4TUk4ci1ONTlDNGxxQXBJdmVxYV9kS0kxMnU5d1kzYjNZczB3VmFFZW5WZE5EZw?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-13T04:26:00.000Z",
+      "snippet": "Troy Record",
       "official": false
     }
   ]
