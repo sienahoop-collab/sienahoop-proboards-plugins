@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:57:49.626Z",
+  "generatedAt": "2026-12-19T16:00:15.206Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -82,6 +82,14 @@
       "source": "ESPN",
       "publishedAt": "2026-12-16T02:43:55.000Z",
       "snippet": "ESPN",
+      "official": false
+    },
+    {
+      "title": "Monmouth Men's Basketball Falls Just Short to Siena, 78-77",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeDQ1eW5iaXhUVVVWeFRSa1hiWGNZRVpGd3dNb0NqMTVWdk9jQ3ZNVHoxR2FOZ2U4dVRGVDB1eVE3N0tMM3NvREJwLUU4Smt0UE02TS1XS0o2WkZYSlVCbkh6Sm1LbmxjeTQ3Slhha1ZsYUdLX195WWJseUROVlhnU1gwUlExUWRaMmFSS2Z2WHBlUEI0d0FCU2ZEcDVnQkdtVFc5N3Rn?oc=5",
+      "source": "Monmouth University Athletics",
+      "publishedAt": "2026-12-16T02:42:42.000Z",
+      "snippet": "Monmouth University Athletics",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "NEWS10 ABC",
       "publishedAt": "2026-12-13T06:39:25.000Z",
       "snippet": "NEWS10 ABC",
-      "official": false
-    },
-    {
-      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSVRjN2Fla04tNk1fdTd3UmszbFVNOTFrQUF1RzRTX2VVM2o4M2tRUkFfb1hCNlZfa1VhcVgtWGhvT29zeDhLOGEzTEphcVhzd1RNSnVjYjJHQ0JzaFBOMjNsQmxhUklMVVJQbURWaGc2dUNXdnZGNmZyRDdvUGxMR0t6MjhVbG9uRzE5czVvUUZSZVd4TUk4ci1ONTlDNGxxQXBJdmVxYV9kS0kxMnU5d1kzYjNZczB3VmFFZW5WZE5EZw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-13T04:26:00.000Z",
-      "snippet": "Troy Record",
       "official": false
     }
   ]
