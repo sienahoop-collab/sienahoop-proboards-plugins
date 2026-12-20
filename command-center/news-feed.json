@@ -1,13 +1,10 @@
 {
-  "generatedAt": "2026-12-20T12:45:05.736Z",
+  "generatedAt": "2026-12-20T14:41:10.868Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "Times Union",
-    "Daily Gazette",
-    "Capital Region TV",
-    "Beat & National",
     "Metro & National",
     "Game Coverage"
   ],
@@ -42,30 +39,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-18T16:19:51.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Iona College Gaels at Siena Saints Mens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPanZqMVNvWFJETWwxODNCdzM5LUNGYkdGWWRGVUtzYnFNUlE2M3pucnpQYmdUdThSbnM3cHR6SzIyS0tFQnRqT2Y2N2s1eUR6ZUkxZkFTRE1iZ1hETF9YVUtvUE1FMkRXaWhKei1qYU54LWJ5bXJqdXdyR24tenE1b3ZWSEtmVE1kaEd6Y3VSNElyWDZnNUp0UHVJNEszaU41V3lnUEJYVm96SG5KOVpTMFE0bl9yVVZEa3Qta3ZNaGhEazFu?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-18T12:36:25.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Relato Siena 83-68 Manhattan (18 Ene., 2010)",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalg4cWhhNlE0QkY1MUdUeGJBM1djQmhpRVRXcExmZlpLYlJXOUpfSVBXTEc5NTNiZVBEcFNOVTdmVWxidlNST1I0ZGVTMUc1Z3JoNlJtWjltTTFJamlTUkEyZzdYdXRKeFk2MGhQZkxfd0Qyb0JYQVdocXNNSlhMYnYxdw?oc=5",
-      "source": "ESPN Ecuador",
-      "publishedAt": "2026-12-18T02:51:56.000Z",
-      "snippet": "ESPN Ecuador",
-      "official": false
-    },
-    {
-      "title": "Quinnipiac Bobcats at Siena Saints Womens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeVIxMEt6SDFhWVFQQ2tlMEdkdzNSNEx3UTZIWTdieF92a3IwaEtjOFptODhpZ0lxTWJ5ZFdKZjRUT3pvSk8yMHdRa3FaQXhXemZYU21WMDdic0gyb2dSbE9wV1ZEZ0FSZVpDZE1kZDRnaHRVekhHdmhIaGY5SmJ2RWJGMXgtTVpMay1jdXNwbEMwVEl4dUdGNUMwSHZCVmgtQ05jRTl6bHhjZHRuVS01Q3lSaEh4T2tHT0h5R25jWDV0YVlFa0dZ?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-17T21:09:04.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     },
     {
@@ -251,6 +224,30 @@
       "publishedAt": "2026-12-13T08:11:48.000Z",
       "snippet": "Times Union",
       "official": false
+    },
+    {
+      "title": "Siena reaches triple digits in dominant Albany Cup win",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
+      "source": "NEWS10 ABC",
+      "publishedAt": "2026-12-13T06:39:25.000Z",
+      "snippet": "NEWS10 ABC",
+      "official": false
+    },
+    {
+      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSVRjN2Fla04tNk1fdTd3UmszbFVNOTFrQUF1RzRTX2VVM2o4M2tRUkFfb1hCNlZfa1VhcVgtWGhvT29zeDhLOGEzTEphcVhzd1RNSnVjYjJHQ0JzaFBOMjNsQmxhUklMVVJQbURWaGc2dUNXdnZGNmZyRDdvUGxMR0t6MjhVbG9uRzE5czVvUUZSZVd4TUk4ci1ONTlDNGxxQXBJdmVxYV9kS0kxMnU5d1kzYjNZczB3VmFFZW5WZE5EZw?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2026-12-13T04:26:00.000Z",
+      "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Capital Gains",
+      "url": "https://sienasaints.com/news/2026/12/12/mens-basketball-capital-gains.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-13T04:05:00.000Z",
+      "snippet": "The Saints cup runneth over. Following a last-second Franciscan Cup victory Wednesday, Siena Basketball punctuated a Cup Week sweep by slamming crosstown rival UAlbany 104-72...",
+      "official": true
     }
   ]
 }
