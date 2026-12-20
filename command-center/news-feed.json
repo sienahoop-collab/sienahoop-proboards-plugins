@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:58:01.589Z",
+  "generatedAt": "2026-12-20T11:28:50.795Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -50,6 +50,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-18T12:36:25.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Relato Siena 83-68 Manhattan (18 Ene., 2010)",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalg4cWhhNlE0QkY1MUdUeGJBM1djQmhpRVRXcExmZlpLYlJXOUpfSVBXTEc5NTNiZVBEcFNOVTdmVWxidlNST1I0ZGVTMUc1Z3JoNlJtWjltTTFJamlTUkEyZzdYdXRKeFk2MGhQZkxfd0Qyb0JYQVdocXNNSlhMYnYxdw?oc=5",
+      "source": "ESPN Ecuador",
+      "publishedAt": "2026-12-18T02:51:56.000Z",
+      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-13T08:11:48.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Siena reaches triple digits in dominant Albany Cup win",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
-      "source": "NEWS10 ABC",
-      "publishedAt": "2026-12-13T06:39:25.000Z",
-      "snippet": "NEWS10 ABC",
       "official": false
     }
   ]
