@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-20T00:31:36.296Z",
+  "generatedAt": "2026-12-20T01:40:26.713Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
@@ -11,6 +12,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Saints Square Off With Colgate Sunday",
+      "url": "https://sienasaints.com/news/2026/12/19/mens-basketball-saints-square-off-with-colgate-sunday.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-20T00:24:00.000Z",
+      "snippet": "Siena Basketball looks to head into the Holiday Break on a high note when the Saints take on Colgate Sunday at noon on Cotterell Court.",
+      "official": true
+    },
     {
       "title": "Colgate hosts Siena following Egbiremolen's 33-point showing",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUJiU0ZZRUpFU1U1clNLdWpfRFdLRkNCakw1MFktR3lQeC1EM1ZyMGRYTkMyLTNlMHB0bU8zQWQzLU1Db2NBUDY4U0lTeWZaVFRiOXBPOUhEWnlTellPd19lLWtydm5jNDFTUjVIb3JTRjlvdE0yd3FzMGZxdXgzQnVjbGg3YllOTko0QWNmRGI2MXVkLXFEZXZMYWl6aHJzQjhQeFJPbDdyTXZhV1ctZThrUjloQQ?oc=5",
@@ -84,6 +93,14 @@
       "official": false
     },
     {
+      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUEloRTdqWkpVTW9JVU1lRGF5VzhabVlUR0dKTXpKMEdwdTh0LXVRTE5VcjV3YnYtSVFKRmhTcWpLaWpIb2NYa0Z3R1ozeXZRNmlaMnd4NW5pTW51OVkwaUtrbVlUN0dfQUk2MFY1OEQ1ZHkwbGl6VXVKZmpsMXBtVHVCbnlfRVctMDlEdXNVQWU4dkJpQnFUTHpCRVFvZ2xES1BzMg?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-16T01:20:14.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxON1BIOFNmQjRWOU5aQXhpUGtYQnlLcFJhQ3hZc0VUcjNyTmpuZTVYUUxQUWt5QWxkOFdBbUhxWWRyOVNjR1VLME85U3ZHampLN2xCa3pKQWhOVWp1QUxJMHFGVDJSaWtaRTgyTEJPX2VJSFYxa2k5NUtsYmxVb0UyNktyVUV2WHRBbHdTenFrcXkzTWpjYy1tbFltRkYzVVlubnhfUmtmZ1ZFUzM1OU9NR1ZicjVzYVQyLXhGQXBfclpYblY5aVFKdnozVTIxaldYcG5FTm1vWUNuT2VWZXcwdVVUTHZRQQ?oc=5",
       "source": "Asbury Park Press",
@@ -97,14 +114,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVk9rLW1OMGxlb295S3Z6YS1MYmw3VmFXSG9LcW8yNlJlZ1h5NWJiNXlvVm4yRjAyY25sSzhpdkV1eWEyMmpIR2IxTHA2cVNJTnM2ZENKeFdUUmpxMjhGbmFWSUdGREtVTmhvcHFOVHJCWFRoUG1IMHB4cHB0R3N6QmFpZENDWGJ5aTFxVEMtZzdKTjVWRXNKVUhLQ3BjWVVsbl9reXJRa2phV28?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-16T00:57:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -127,7 +136,7 @@
       "title": "Facing the champs: How UAlbany and Siena basketball teams have fared against coaches with national titles",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeldsb3kwMDdJekJVR3IwSHBpS1BsZnF2R0VJUmFfaG9rOUowU3pZVHY0VmNsbW5tYnZlcU1sZDN3amF2NVY5N2pwYXNpY2hBdHNmV215eG5PQ0dhZjVRRERjME1FMmlHZUVqcmQ2SGFfVVRSNXdUVnFoQmJQSDJVdUloeG5ZNzg5UlFHczZhV3NpMV9sT2lTQTFrdkNTX2pvdFpTUl9icWM?oc=5",
       "source": "Times Union",
-      "publishedAt": "2026-12-15T16:06:35.000Z",
+      "publishedAt": "2026-12-15T16:07:52.000Z",
       "snippet": "Times Union",
       "official": false
     },
@@ -241,14 +250,6 @@
       "source": "NEWS10 ABC",
       "publishedAt": "2026-12-13T06:39:25.000Z",
       "snippet": "NEWS10 ABC",
-      "official": false
-    },
-    {
-      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSVRjN2Fla04tNk1fdTd3UmszbFVNOTFrQUF1RzRTX2VVM2o4M2tRUkFfb1hCNlZfa1VhcVgtWGhvT29zeDhLOGEzTEphcVhzd1RNSnVjYjJHQ0JzaFBOMjNsQmxhUklMVVJQbURWaGc2dUNXdnZGNmZyRDdvUGxMR0t6MjhVbG9uRzE5czVvUUZSZVd4TUk4ci1ONTlDNGxxQXBJdmVxYV9kS0kxMnU5d1kzYjNZczB3VmFFZW5WZE5EZw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-13T04:26:00.000Z",
-      "snippet": "Troy Record",
       "official": false
     }
   ]
