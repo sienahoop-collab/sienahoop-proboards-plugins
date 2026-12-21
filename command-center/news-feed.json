@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:33:30.250Z",
+  "generatedAt": "2026-12-21T19:37:15.693Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -141,14 +141,6 @@
       "official": false
     },
     {
-      "title": "Siena vs. Iona 1/1/27 - Stream the Game Live - Watch ESPN",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sVi12VmJsa0JCMENiRGdVMThwYnhDVUkwMHNMQmk2bUtPYWpsNUxCZy1iMVRLTFZENGkzdXc2WldKTjdWOVFVOHQwa1R0NDVZc3h1X1M0anowU2dPdzBIdmQzOVV0OFNLRTMtQnNfb1FyZw?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2026-12-16T03:52:40.000Z",
-      "snippet": "ESPN",
-      "official": false
-    },
-    {
       "title": "Egbiremolen Saints, Ice Out Monmouth",
       "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
       "source": "SienaSaints.com",
@@ -173,6 +165,14 @@
       "official": false
     },
     {
+      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUEloRTdqWkpVTW9JVU1lRGF5VzhabVlUR0dKTXpKMEdwdTh0LXVRTE5VcjV3YnYtSVFKRmhTcWpLaWpIb2NYa0Z3R1ozeXZRNmlaMnd4NW5pTW51OVkwaUtrbVlUN0dfQUk2MFY1OEQ1ZHkwbGl6VXVKZmpsMXBtVHVCbnlfRVctMDlEdXNVQWU4dkJpQnFUTHpCRVFvZ2xES1BzMg?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-16T01:20:14.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxON1BIOFNmQjRWOU5aQXhpUGtYQnlLcFJhQ3hZc0VUcjNyTmpuZTVYUUxQUWt5QWxkOFdBbUhxWWRyOVNjR1VLME85U3ZHampLN2xCa3pKQWhOVWp1QUxJMHFGVDJSaWtaRTgyTEJPX2VJSFYxa2k5NUtsYmxVb0UyNktyVUV2WHRBbHdTenFrcXkzTWpjYy1tbFltRkYzVVlubnhfUmtmZ1ZFUzM1OU9NR1ZicjVzYVQyLXhGQXBfclpYblY5aVFKdnozVTIxaldYcG5FTm1vWUNuT2VWZXcwdVVUTHZRQQ?oc=5",
       "source": "Asbury Park Press",
@@ -186,22 +186,6 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVk9rLW1OMGxlb295S3Z6YS1MYmw3VmFXSG9LcW8yNlJlZ1h5NWJiNXlvVm4yRjAyY25sSzhpdkV1eWEyMmpIR2IxTHA2cVNJTnM2ZENKeFdUUmpxMjhGbmFWSUdGREtVTmhvcHFOVHJCWFRoUG1IMHB4cHB0R3N6QmFpZENDWGJ5aTFxVEMtZzdKTjVWRXNKVUhLQ3BjWVVsbl9reXJRa2phV28?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-16T00:57:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
-      "title": "Fairfield vs. Siena 12/29/26 - Stream the Game Live - Watch ESPN",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE50QVJ0c3NzV0FQZnFsbnduMjdQbjFNQUU3MVlkbk0tU2pKMmpLWEowM0NtRm90b19ELXd0bG5CcHJrZlFzVHFBQlNiaE4xOHFmRlBxZG5aYkU2aGNfQmxfcm9tb3ZLRTFIOHVkV3NBWXQtZW8xeVhoMDln?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2026-12-15T21:24:14.000Z",
-      "snippet": "ESPN",
       "official": false
     },
     {
@@ -250,6 +234,22 @@
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-15T02:40:00.000Z",
       "snippet": "Winners of four straight and off to a stellar 9-3 start, surging Siena Basketball has secured national recognition. The Saints have been ranked No. 22 nationally according to...",
+      "official": true
+    },
+    {
+      "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdnlYWlFUTVJxUDF1aHI3VWtTNGdSWllJZzExMFhBRDl3SFdoNUNweUQwVUJXbkhOMm1wNkxOWXljUGF6VlNpOUxzV2ZvTHV4V3dpMGs1SnV6SmJNNjloMUxGVk9WS012ZkEwS2dJaW1TandWRGFiMnNaMWNDRS16MW5BejIwa2tUNS1kYmZJaU1fVk1rY0JZbEZ2dTVYcVN5azA5QWtEUHNSQk1iZWF4NFRhTzV5dw?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-14T19:51:12.000Z",
+      "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Trent’s Turn: Egbiremolen Sweeps Metro Weekly Awards",
+      "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-trents-turn-egbiremolen-sweeps-metro-weekly-awards.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-14T17:56:00.000Z",
+      "snippet": "For a remarkable sixth consecutive week to open the 2026-27 season, a Siena Basketball freshman has swept Metro Conference weekly awards. Following a conference-record five...",
       "official": true
     }
   ]
