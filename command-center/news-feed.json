@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:30:21.967Z",
+  "generatedAt": "2026-12-21T21:15:31.755Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -24,7 +24,7 @@
       "title": "Sam Wright scores 26 in Colgate's victory against Siena",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSC13dy10U1JsbmdBREpISGZOUm8ydmFQS2ZPSnV2RTVNcWRxT1ZCekhibWxpaEItSWZ0TmpxS1MzWDFKUVdFNDMyX0N0VEZTRnV2b2M3NVgtYUs2RS1BNWFIajc1Z2pUMmlOa1lTNWNtRFg2WjZxRC1mTkZRYW5qZjRKWHFwTWNGSms4OWpIREI1N2Q1QThOWFBmbzU2NFFRZFBuQ0ZQc0phWkxINjRGa0tHOGVKSTNlamVxQWVCdkpOaXpHdmdVbnN6QWNibHRjNGpHVzhkVVZiTEU?oc=5",
       "source": "Rome Sentinel",
-      "publishedAt": "2026-12-21T12:00:00.000Z",
+      "publishedAt": "2026-12-21T13:00:00.000Z",
       "snippet": "Rome Sentinel",
       "official": false
     },
@@ -221,14 +221,6 @@
       "official": false
     },
     {
-      "title": "Siena 78-77 Monmouth (Dec 15, 2026) Final Score",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd1pORHlrN2pQMDZTbXZ2ZWJVZUVIMUNiWUxra3NfR1Rxa0d6a1VCOHdMQW9ybGJFdXlGVlJTUDZ0N243R0Z3UUZuVVcwYUUtNEFYMHJiTm81SmdrRnRKSlpQbElqeXNoX0FTYmdNLWNGN2hRYnBHd2dOcUQ2c1V2WmhmVWRLcTQ0NmhF?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "snippet": "ESPN",
-      "official": false
-    },
-    {
       "title": "Surging Saints Face Former Conference Rival Monmouth Tuesday",
       "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-surging-saints-face-former-conference-rival-monmouth-tuesday.aspx",
       "source": "SienaSaints.com",
@@ -251,6 +243,14 @@
       "publishedAt": "2026-12-14T19:51:12.000Z",
       "snippet": "Yahoo Sports",
       "official": false
+    },
+    {
+      "title": "Trent’s Turn: Egbiremolen Sweeps Metro Weekly Awards",
+      "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-trents-turn-egbiremolen-sweeps-metro-weekly-awards.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-14T17:56:00.000Z",
+      "snippet": "For a remarkable sixth consecutive week to open the 2026-27 season, a Siena Basketball freshman has swept Metro Conference weekly awards. Following a conference-record five...",
+      "official": true
     }
   ]
 }
