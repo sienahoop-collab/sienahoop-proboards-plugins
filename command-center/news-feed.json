@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:30:59.055Z",
+  "generatedAt": "2026-12-21T05:27:34.741Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -90,6 +90,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-18T12:36:25.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Relato Siena 83-68 Manhattan (18 Ene., 2010)",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalg4cWhhNlE0QkY1MUdUeGJBM1djQmhpRVRXcExmZlpLYlJXOUpfSVBXTEc5NTNiZVBEcFNOVTdmVWxidlNST1I0ZGVTMUc1Z3JoNlJtWjltTTFJamlTUkEyZzdYdXRKeFk2MGhQZkxfd0Qyb0JYQVdocXNNSlhMYnYxdw?oc=5",
+      "source": "ESPN Ecuador",
+      "publishedAt": "2026-12-18T02:51:56.000Z",
+      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "WNYT.com",
       "publishedAt": "2026-12-14T02:34:32.000Z",
       "snippet": "WNYT.com",
-      "official": false
-    },
-    {
-      "title": "Siena fully in sync; UAlbany just disjointed pieces",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWk43VjRHQmxma3JHcHF3OTRaTVBZUGZkTXdaSTA4cGhPS0NwalBDRklCZU8wTjgwQlVSUmtGd2RvUS11S1VHRDZFUG81R3lRVDdMdU0tNjBEYlhPamtRTjNxUVFrYlM4OTcwX0ZlaTd6TnRoMk9Xd1NaOHhldmxiVmNlX0NRYUdNczVVLTZ6YnhoaFhKNlhUOXA3M1Z1cEZrQVEyTEZKVXJCamxVRTYzMFlSOFJ0dzk4VkowNi1uVm5weHl0VWdFSUNlMkZ1dHM?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-13T19:15:00.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     }
   ]
