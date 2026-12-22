@@ -278,7 +278,7 @@
 
     var auth = resolveAuthUrls();
     var top = topCategory(guestState);
-    var focusCat = CATEGORY_HEADLINES[top.category] ? top.category : pageInfo.category;
+    var focusCat = pageInfo.category;
     var daysCount = Math.max(1, (guestState.days || []).length);
     var viewsCount = Math.max(1, guestState.totalViews || 0);
 
