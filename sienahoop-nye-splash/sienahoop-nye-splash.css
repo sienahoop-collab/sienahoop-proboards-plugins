@@ -1,1 +1,358 @@
+/* =====================================================================
+   SIENAHOOP — NEW YEAR'S EVE SPLASH & AMBIENT OVERLAY
+   Strictly scoped under #sh-nye-splash, #sh-nye-ambient,
+   and #sh-nye-ctrl for ProBoards Global Footer safety.
+   ===================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ---------------- Full-Screen NYE Splash Overlay ---------------- */
+#sh-nye-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 22%, #0d2b1f 0%, #05130d 55%, #020805 100%);
+  color: #f4f7f2;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.42s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+#sh-nye-splash.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#sh-nye-splash *,
+#sh-nye-splash *::before,
+#sh-nye-splash *::after,
+#sh-nye-ctrl *,
+#sh-nye-ctrl *::before,
+#sh-nye-ctrl *::after {
+  box-sizing: border-box;
+}
+
+#sh-nye-splash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+#sh-nye-splash .shn-card {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  width: calc(100% - 32px);
+  margin: 0 auto 12vh;
+  padding: 28px 32px 26px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(3, 13, 9, 0.66);
+  border: 1px solid rgba(248, 224, 142, 0.32);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 248, 220, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+#sh-nye-splash .shn-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f8e08e;
+}
+
+#sh-nye-splash .shn-title {
+  margin: 0 0 12px;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+#sh-nye-splash .shn-title span {
+  color: #f8e08e;
+}
+
+#sh-nye-splash .shn-countdown {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f3e5ae;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+#sh-nye-splash .shn-countdown strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+#sh-nye-splash .shn-sep {
+  margin: 0 8px;
+  color: rgba(248, 224, 142, 0.5);
+}
+
+#sh-nye-splash .shn-sub {
+  margin: 0 auto 22px;
+  max-width: 470px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #dce9e1;
+}
+
+#sh-nye-splash .shn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#sh-nye-splash button.shn-btn-primary,
+#sh-nye-splash button.shn-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+#sh-nye-splash button.shn-btn-primary {
+  background: #e8b923 !important;
+  color: #06150e !important;
+  border: 1px solid #e8b923 !important;
+  box-shadow: 0 6px 20px rgba(232, 185, 35, 0.3) !important;
+}
+
+#sh-nye-splash button.shn-btn-primary:hover {
+  background: #f8e08e !important;
+  border-color: #f8e08e !important;
+  transform: translateY(-1px);
+}
+
+#sh-nye-splash button.shn-btn-secondary {
+  background: rgba(8, 26, 18, 0.74) !important;
+  color: #eaf3ed !important;
+  border: 1px solid rgba(220, 233, 225, 0.28) !important;
+  box-shadow: none !important;
+}
+
+#sh-nye-splash button.shn-btn-secondary:hover {
+  background: rgba(15, 44, 30, 0.9) !important;
+  border-color: rgba(248, 224, 142, 0.65) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+#sh-nye-splash button.shn-btn-primary:focus-visible,
+#sh-nye-splash button.shn-btn-secondary:focus-visible,
+#sh-nye-splash button.shn-close-x:focus-visible,
+#sh-nye-ctrl button:focus-visible {
+  outline: 2px solid #f8e08e !important;
+  outline-offset: 2px !important;
+}
+
+#sh-nye-splash .shn-hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: #a9c4b5;
+}
+
+#sh-nye-splash button.shn-close-x {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+  background: rgba(6, 20, 14, 0.76) !important;
+  color: #eef5f0 !important;
+  border: 1px solid rgba(248, 224, 142, 0.36) !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+#sh-nye-splash button.shn-close-x:hover {
+  background: rgba(232, 185, 35, 0.24) !important;
+  border-color: #f8e08e !important;
+  color: #ffffff !important;
+  transform: scale(1.04);
+}
+
+/* ---------------- Non-Blocking Ambient Page Overlay ---------------- */
+#sh-nye-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482900;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+
+#sh-nye-ambient.is-active {
+  display: block;
+}
+
+#sh-nye-ambient-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------------- Compact Floating Corner Toggle ---------------- */
+#sh-nye-ctrl {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483050;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(5, 18, 12, 0.92);
+  border: 1px solid rgba(248, 224, 142, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#sh-nye-ctrl button.shn-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#sh-nye-ctrl button.shn-ctrl-toggle {
+  background: #e8b923 !important;
+  color: #06150e !important;
+}
+
+#sh-nye-ctrl button.shn-ctrl-toggle:hover {
+  background: #f8e08e !important;
+}
+
+#sh-nye-ctrl.is-off button.shn-ctrl-toggle {
+  background: #102a1d !important;
+  color: #d6e6dc !important;
+  border-color: rgba(214, 230, 220, 0.24) !important;
+}
+
+#sh-nye-ctrl.is-off button.shn-ctrl-toggle:hover {
+  background: #173a29 !important;
+  color: #ffffff !important;
+  border-color: rgba(248, 224, 142, 0.52) !important;
+}
+
+#sh-nye-ctrl button.shn-ctrl-replay {
+  background: transparent !important;
+  color: #f8e08e !important;
+  border-color: rgba(248, 224, 142, 0.32) !important;
+}
+
+#sh-nye-ctrl button.shn-ctrl-replay:hover {
+  background: rgba(248, 224, 142, 0.16) !important;
+  color: #ffffff !important;
+}
+
+#sh-nye-ctrl.is-off button.shn-ctrl-replay {
+  display: none !important;
+}
+
+#sh-nye-ctrl .shn-ctrl-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 720px) {
+  #sh-nye-splash .shn-card {
+    padding: 22px 20px 20px;
+    margin-bottom: 18vh;
+  }
+
+  #sh-nye-splash .shn-sub {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  #sh-nye-splash .shn-actions {
+    flex-direction: column;
+  }
+
+  #sh-nye-splash button.shn-btn-primary,
+  #sh-nye-splash button.shn-btn-secondary {
+    width: 100%;
+  }
+
+  #sh-nye-ctrl {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  #sh-nye-ctrl button.shn-ctrl-btn {
+    min-height: 40px;
+    padding: 8px 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sh-nye-splash,
+  #sh-nye-splash button,
+  #sh-nye-ctrl button {
+    transition: none !important;
+  }
+}
