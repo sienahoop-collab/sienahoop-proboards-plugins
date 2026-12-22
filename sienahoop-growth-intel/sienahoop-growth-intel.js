@@ -23,21 +23,21 @@
     signupUrl: "/register",
     loginUrl: "/login",
 
-    // Optional soft gates (only active when enableSoftGates: true)
-    // Example entries target deep analytics sections while keeping SEO previews open.
+    // Optional soft gates (kept OFF by default; enableSoftGates: true to activate)
+    // Targets deep analytics sections while keeping top summaries & SEO previews open.
     softGates: [
       {
-        pathPrefix: "/page/the-chalk-and-the-dog",
+        pathPrefixes: ["/page/the-chalk-and-the-dog", "/the-chalk-and-the-dog"],
         selector: "#cd-tracker-card",
         title: "Unlock the Full 13-Team MAAC ATS & O/U Tracker",
         body: "Create a free SienaHoop account or log in to explore full season cover splits, game-by-game ATS logs, and team drilldowns.",
         minGuestViewsOnSite: 1
       },
       {
-        pathPrefix: "/page/referee-intel",
-        selector: "#ri-simulator",
-        title: "Unlock the 3-Man Referee Crew Simulator",
-        body: "Log in or join SienaHoop free to scout custom officiating trios, foul tempo projections, and home-court bias metrics.",
+        pathPrefixes: ["/page/metro-center"],
+        selector: "#metro-section-8",
+        title: "Unlock MAAC Advanced Analytics",
+        body: "Create a free SienaHoop account or log in to view full conference offensive/defensive efficiency tables and tempo rankings.",
         minGuestViewsOnSite: 1
       }
     ]
@@ -59,18 +59,34 @@
 
   var CATEGORY_LABELS = {
     chalk_and_dog: "The Chalk & The Dog",
-    whistle_report: "The Whistle Report",
     live_game_center: "Live Game Center",
     metro_center: "Metro Center",
+    tnt_power_rankings: "TNT Power Rankings",
     shakedown_street: "Shakedown Street",
+    whistle_report: "The Whistle Report", // Dormant until page goes live
     board: "the message boards",
     thread: "SienaHoop threads",
     home: "SienaHoop",
-    custom_page: "SienaHoop custom tools",
+    custom_page: "SienaHoop",
     other: "SienaHoop"
   };
 
+  var CATEGORY_HEADLINES = {
+    metro_center: "You've been checking out Metro Center!",
+    chalk_and_dog: "Following the lines on The Chalk & The Dog?",
+    live_game_center: "Following Siena on Live Game Center?",
+    tnt_power_rankings: "Checking out TNT Power Rankings?",
+    shakedown_street: "Hanging out on Shakedown Street?",
+    whistle_report: "Checking out The Whistle Report?"
+  };
+
   /* ---------------- Safe Helpers ---------------- */
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
   function isLikelyBot() {
     var ua = (navigator && navigator.userAgent) || "";
     if (navigator && navigator.webdriver) return true;
@@ -148,6 +164,7 @@
     }
     if (path.indexOf("/page/live-game-center") === 0) return { category: "live_game_center", entity: "live-game-center" };
     if (path.indexOf("/page/metro-center") === 0) return { category: "metro_center", entity: "metro-center" };
+    if (path.indexOf("/page/tnt-power-rankings") === 0) return { category: "tnt_power_rankings", entity: "tnt-power-rankings" };
     if (path.indexOf("/page/shakedown-street") === 0) return { category: "shakedown_street", entity: "shakedown-street" };
     if (path.indexOf("/page/") === 0) return { category: "custom_page", entity: parts[1] || "custom" };
     if (path.indexOf("/board/") === 0) return { category: "board", entity: "board_" + (parts[1] || "unknown") };
@@ -261,23 +278,17 @@
 
     var auth = resolveAuthUrls();
     var top = topCategory(guestState);
-    var label = CATEGORY_LABELS[top.category] || CATEGORY_LABELS[pageInfo.category] || "SienaHoop";
+    var focusCat = CATEGORY_HEADLINES[top.category] ? top.category : pageInfo.category;
     var daysCount = Math.max(1, (guestState.days || []).length);
     var viewsCount = Math.max(1, guestState.totalViews || 0);
 
     var returningMember = Boolean(guestState.hasLoggedInBefore);
-    var kicker = returningMember ? "WELCOME BACK TO SIENAHOOP" : "FREE SIENAHOOP ACCOUNT";
-    var title = returningMember
-      ? "Log back in to unlock everything"
-      : daysCount >= 2
-      ? "You're back on " + label + "!"
-      : "Enjoying " + label + "?";
-
-    var body = returningMember
-      ? "It looks like you're browsing as a guest right now. Sign back in to post, get alerts, and view full member features."
-      : "You've checked out " + viewsCount + " page" + (viewsCount === 1 ? "" : "s") +
-        (daysCount >= 2 ? " across " + daysCount + " days" : "") +
-        ". Join SienaHoop free to talk Saints hoops with the community.";
+    var kicker = "FREE SIENAHOOP ACCOUNT";
+    var title = CATEGORY_HEADLINES[focusCat] || "Enjoying SienaHoop?";
+    var body =
+      "You've checked out " + viewsCount + " page" + (viewsCount === 1 ? "" : "s") +
+      (daysCount >= 2 ? " across " + daysCount + " days" : "") +
+      ". Join SienaHoop free or log in to talk Saints hoops with the community.";
 
     var el = document.createElement("aside");
     el.id = "sh-guest-nudge";
@@ -286,19 +297,19 @@
     el.innerHTML =
       '<div class="sh-nudge-inner">' +
       '  <div class="sh-nudge-top">' +
-      '    <div class="sh-nudge-kicker">' + kicker + '</div>' +
+      '    <div class="sh-nudge-kicker">' + esc(kicker) + '</div>' +
       '    <button type="button" class="sh-nudge-close" aria-label="Dismiss">&times;</button>' +
       '  </div>' +
-      '  <h3 class="sh-nudge-title">' + title + '</h3>' +
-      '  <p class="sh-nudge-msg">' + body + '</p>' +
+      '  <h3 class="sh-nudge-title">' + esc(title) + '</h3>' +
+      '  <p class="sh-nudge-msg">' + esc(body) + '</p>' +
       '  <ul class="sh-nudge-perks">' +
       '    <li>Post in gameday threads, polls, and recruiting talk</li>' +
-      '    <li>Full access to custom tools &amp; member-only boards</li>' +
+      '    <li>Full access to gameday pages, stats, and member-only boards</li>' +
       '    <li>100% free Saints fan community</li>' +
       '  </ul>' +
       '  <div class="sh-nudge-actions">' +
-      '    <a class="sh-nudge-btn-primary" href="' + auth.signup + '" data-sh-nudge-act="signup">Create Free Account</a>' +
-      '    <a class="sh-nudge-btn-secondary" href="' + auth.login + '" data-sh-nudge-act="login">Log In</a>' +
+      '    <a class="sh-nudge-btn-primary" href="' + esc(auth.signup) + '" data-sh-nudge-act="signup">Create Free Account</a>' +
+      '    <a class="sh-nudge-btn-secondary" href="' + esc(auth.login) + '" data-sh-nudge-act="login">Log In</a>' +
       '  </div>' +
       '  <div class="sh-nudge-foot">' +
       '    <span>Stored locally in your browser &mdash; no spam</span>' +
@@ -343,37 +354,32 @@
   }
 
   /* ---------------- Phase 2B: Optional Soft Gates ---------------- */
-  function applySoftGate(rule, pageInfo) {
-    var host = document.querySelector(rule.selector);
-    if (!host || host.getAttribute("data-sh-gated") === "1") return;
-    host.setAttribute("data-sh-gated", "1");
-    host.classList.add("sh-soft-gate-host");
+  var gatedEventSent = {};
 
-    var children = Array.prototype.slice.call(host.children);
-    var blurWrap = document.createElement("div");
-    blurWrap.className = "sh-soft-gate-blur";
-    children.forEach(function (ch) { blurWrap.appendChild(ch); });
-    host.appendChild(blurWrap);
+  function matchesRulePath(rule, path) {
+    var prefixes = Array.isArray(rule.pathPrefixes)
+      ? rule.pathPrefixes
+      : (rule.pathPrefix ? [rule.pathPrefix] : []);
+    if (!prefixes.length) return true;
+    return prefixes.some(function (p) {
+      return path.indexOf(String(p).toLowerCase()) === 0;
+    });
+  }
 
+  function buildGateOverlay(rule, pageInfo) {
     var auth = resolveAuthUrls();
     var ov = document.createElement("div");
     ov.className = "sh-soft-gate-overlay";
     ov.innerHTML =
       '<div class="sh-soft-gate-card">' +
-      '  <h3>' + rule.title + '</h3>' +
-      '  <p>' + rule.body + '</p>' +
+      '  <div class="sh-soft-gate-kicker">FREE MEMBER ACCESS</div>' +
+      '  <h3>' + esc(rule.title || "Unlock Full SienaHoop Access") + '</h3>' +
+      '  <p>' + esc(rule.body || "Create a free account or log in to unlock this section.") + '</p>' +
       '  <div class="sh-soft-gate-actions">' +
-      '    <a class="is-primary" href="' + auth.signup + '" data-sh-gate-act="signup">Join SienaHoop Free</a>' +
-      '    <a class="is-secondary" href="' + auth.login + '" data-sh-gate-act="login">Log In</a>' +
+      '    <a class="is-primary" href="' + esc(auth.signup) + '" data-sh-gate-act="signup">Join SienaHoop Free</a>' +
+      '    <a class="is-secondary" href="' + esc(auth.login) + '" data-sh-gate-act="login">Log In</a>' +
       '  </div>' +
       '</div>';
-
-    host.appendChild(ov);
-
-    sendGaEvent("sh_gate_hit", {
-      page_category: pageInfo.category,
-      gate_selector: rule.selector
-    });
 
     ov.querySelector('[data-sh-gate-act="signup"]').addEventListener("click", function () {
       sendGaEvent("sh_signup_click", { source: "soft_gate", page_category: pageInfo.category });
@@ -381,13 +387,50 @@
     ov.querySelector('[data-sh-gate-act="login"]').addEventListener("click", function () {
       sendGaEvent("sh_login_click", { source: "soft_gate", page_category: pageInfo.category });
     });
+    return ov;
+  }
+
+  function applySoftGate(rule, pageInfo) {
+    var host = document.querySelector(rule.selector);
+    if (!host) return;
+    host.classList.add("sh-soft-gate-host");
+    host.setAttribute("data-sh-gated", "1");
+
+    function ensureOverlay() {
+      if (!host.querySelector(".sh-soft-gate-overlay")) {
+        host.appendChild(buildGateOverlay(rule, pageInfo));
+      }
+    }
+
+    ensureOverlay();
+
+    if (!gatedEventSent[rule.selector]) {
+      gatedEventSent[rule.selector] = true;
+      sendGaEvent("sh_gate_hit", {
+        page_category: pageInfo.category,
+        gate_selector: rule.selector
+      });
+    }
+
+    // Re-attach overlay automatically if async page JS replaces host.innerHTML
+    if (typeof MutationObserver === "function" && host.getAttribute("data-sh-gate-obs") !== "1") {
+      host.setAttribute("data-sh-gate-obs", "1");
+      var obs = new MutationObserver(function () {
+        if (!host.classList.contains("sh-soft-gate-host")) host.classList.add("sh-soft-gate-host");
+        if (!host.querySelector(".sh-soft-gate-overlay")) {
+          ensureOverlay();
+        }
+      });
+      obs.observe(host, { childList: true });
+    }
   }
 
   function runSoftGates(guestState, pageInfo, forceApply) {
     if ((!CFG.enableSoftGates && !forceApply) || isLikelyBot()) return;
     var path = ((window.location && window.location.pathname) || "/").toLowerCase();
     (CFG.softGates || []).forEach(function (rule) {
-      if (rule.pathPrefix && path.indexOf(rule.pathPrefix.toLowerCase()) !== 0) return;
+      if (!forceApply && !matchesRulePath(rule, path)) return;
+      if (forceApply && !matchesRulePath(rule, path)) return;
       if (!forceApply && (guestState.totalViews || 0) < (rule.minGuestViewsOnSite || 1)) return;
 
       // Retry briefly in case custom page JS renders the section asynchronously
@@ -396,9 +439,9 @@
         var host = document.querySelector(rule.selector);
         if (host) {
           applySoftGate(rule, pageInfo);
-        } else if (tries < 12) {
+        } else if (tries < 16) {
           tries++;
-          window.setTimeout(attempt, 500);
+          window.setTimeout(attempt, 450);
         }
       }
       attempt();
