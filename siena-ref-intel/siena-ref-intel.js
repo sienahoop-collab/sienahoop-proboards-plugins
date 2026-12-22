@@ -708,7 +708,7 @@
       '  <nav class="ri-nav">' +
       '    <a class="ri-nav-link" href="/page/live-game-center">Live Game Center</a>' +
       '    <a class="ri-nav-link" href="/page/metro-center">Metro Center</a>' +
-      '    <a class="ri-nav-link" href="/page/the-chalk-and-the-dog">The Chalk &amp; The Dog</a>' +
+      '    <a class="ri-nav-link" href="/page/the-chalk-the-dog">The Chalk &amp; The Dog</a>' +
       '    <a class="ri-nav-link" href="/board/2/sienahoop-men-basketball">MBB Board</a>' +
       '    <button type="button" class="ri-btn-primary" id="ri-refresh-btn">&#8635; Refresh</button>' +
       '  </nav>' +
