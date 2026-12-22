@@ -186,38 +186,47 @@
 .sh-soft-gate-host {
   position: relative !important;
   overflow: hidden !important;
-  min-height: 220px;
+  min-height: 240px !important;
+  max-height: 440px !important;
 }
 
-.sh-soft-gate-host > .sh-soft-gate-blur {
-  filter: blur(5px);
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.45;
+.sh-soft-gate-host > :not(.sh-soft-gate-overlay) {
+  filter: blur(5px) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  opacity: 0.42 !important;
 }
 
 .sh-soft-gate-overlay {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 25;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: linear-gradient(180deg, rgba(7, 19, 13, 0.55) 0%, rgba(7, 19, 13, 0.92) 55%, rgba(7, 19, 13, 0.97) 100%);
+  padding: 24px 20px;
+  background: linear-gradient(180deg, rgba(7, 19, 13, 0.42) 0%, rgba(7, 19, 13, 0.88) 48%, rgba(7, 19, 13, 0.96) 100%);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .sh-soft-gate-card {
-  max-width: 440px;
+  max-width: 460px;
   width: 100%;
   background: #0d2217;
-  border: 1px solid rgba(232, 185, 35, 0.45);
+  border: 1px solid rgba(232, 185, 35, 0.48);
   border-radius: 12px;
   padding: 22px 24px;
   text-align: center;
   color: #eef4f0;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+}
+
+.sh-soft-gate-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f3d267;
+  margin-bottom: 6px;
 }
 
 .sh-soft-gate-card h3 {
@@ -225,6 +234,7 @@
   font-size: 18px;
   font-weight: 700;
   color: #ffffff;
+  text-wrap: balance;
 }
 
 .sh-soft-gate-card p {
@@ -252,6 +262,7 @@
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .sh-soft-gate-actions a.is-primary {
@@ -259,10 +270,25 @@
   color: #09160f;
 }
 
+.sh-soft-gate-actions a.is-primary:hover {
+  background: #f5d367;
+  color: #09160f;
+}
+
 .sh-soft-gate-actions a.is-secondary {
   background: #122a1e;
   color: #eef4f0;
   border: 1px solid rgba(212, 232, 219, 0.25);
+}
+
+.sh-soft-gate-actions a.is-secondary:hover {
+  border-color: #e8b923;
+  color: #ffffff;
+}
+
+.sh-soft-gate-actions a:focus-visible {
+  outline: 2px solid #f5d367;
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
