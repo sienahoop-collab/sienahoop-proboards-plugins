@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:34:53.765Z",
+  "generatedAt": "2026-12-22T21:28:26.031Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -8,7 +8,8 @@
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
-    "Metro & National"
+    "Metro & National",
+    "Game Coverage"
   ],
   "items": [
     {
@@ -34,6 +35,30 @@
       "publishedAt": "2026-12-21T19:46:00.000Z",
       "snippet": "Seven weeks, seven sweeps. Siena Basketball kept its remarkable streak of Metro Conference weekly award sweeps going Monday, with junior Pace Prosser and freshman Trent...",
       "official": true
+    },
+    {
+      "title": "Sam Wright scores 26 in Colgate's victory against Siena",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSC13dy10U1JsbmdBREpISGZOUm8ydmFQS2ZPSnV2RTVNcWRxT1ZCekhibWxpaEItSWZ0TmpxS1MzWDFKUVdFNDMyX0N0VEZTRnV2b2M3NVgtYUs2RS1BNWFIajc1Z2pUMmlOa1lTNWNtRFg2WjZxRC1mTkZRYW5qZjRKWHFwTWNGSms4OWpIREI1N2Q1QThOWFBmbzU2NFFRZFBuQ0ZQc0phWkxINjRGa0tHOGVKSTNlamVxQWVCdkpOaXpHdmdVbnN6QWNibHRjNGpHVzhkVVZiTEU?oc=5",
+      "source": "Rome Sentinel",
+      "publishedAt": "2026-12-21T13:00:00.000Z",
+      "snippet": "Rome Sentinel",
+      "official": false
+    },
+    {
+      "title": "Monmouth men's basketball takes on Siena (Dec. 15, 2026)",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSndaWVhwZ2dDN2Q4OV9TajQ5MzY3a1B3dVBIRHM5VHNvblpvOUFhVGNFTklsYXRXTjF2MmZfWXJXR3J5VzNYQmhDM3N2UFlhR3FWLTExdlcyYnU3V0NuYXEzR2FfaDZBX01hUC16RUhaQzNWUmJsNGxETDR4QlUyTlF5X3F1SDdUNS1MX000SFg5RDdwSVE?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-21T10:08:17.000Z",
+      "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Colgate 102-82 Siena (Dec 20, 2026) Final Score",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRWRqejVUVzFGblYzcVAzcV9CUEdQbHVHR25qQThwa1ZRdUtyX193Wm5KQWZGTUZMOWtZem5DYWZRQnFZZDJXVTBrR0FBem9RY3NhTVFxcy0wcUJsOFJmUXFHa2RZWkZZa2RNRmtnNTV5OUhmWmIxQkhFdVI0V2xyNDAxMHRXbldSdEE?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-21T06:15:08.000Z",
+      "snippet": "ESPN",
+      "official": false
     },
     {
       "title": "Siena men's basketball has 5-game win streak snapped at Colgate",
@@ -68,11 +93,27 @@
       "official": true
     },
     {
+      "title": "Siena vs. Colgate",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzYtOVRhTWppcVkzcWI3UnpfeUo4Q2VZSFBEZXFXZVZwREN6UXp1TVBVRDg5T21IM0JZZklRQTdnQ25KbkdPUG5yME1RMlFCTURaT3ExcThRellZUUlMek1SeWo3R1hJNHMwM1NMRmZ2ZG9tazdFRUNucVppMFdRbFY4ZmdfZEtCMFVyYkRjUWw2WjM4RkQwZlVEd0M1MUVWZ1MweEZ6cjk?oc=5",
+      "source": "ESPN",
+      "publishedAt": "2026-12-20T16:57:13.000Z",
+      "snippet": "ESPN",
+      "official": false
+    },
+    {
       "title": "Colgate vs. Siena Preview: Siena Takes Five-Game Winning Streak Into Colgate Showdown",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaE1iVEVsS05seXhDNGRDMkNIWkd4dmQ1T0lXbERKZDZJMm54X2FxVGNEXy02TWx0RVZjNnE1SVBBYzNKdVRscEs2cjdSaWFPWjBGRFJmNUx2bjQ0WnQ0WjEtMW4wYjhwRXhITC1pY3dpZ2N6dXBnbUpVMEhFdVdXaFgza3pxc3hZYmxZVUNZa2ozQnJreTFJZkdWbk5ZSFphSGVWWjlKOEIzUUhKc0llUGI5c2k?oc=5",
       "source": "Athlon Sports",
       "publishedAt": "2026-12-20T16:12:41.000Z",
       "snippet": "Athlon Sports",
+      "official": false
+    },
+    {
+      "title": "Siena visits Colgate after Egbiremolen's 33-point game",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb1lhNWc0eXRKVjZkcTNnYjRGV25UUFItanQ4YlF3cGZNSGpvdzJJU2lXb1pJaTlDTDZOampFNG1ETEEydlBIakRTWFFDZzlYM3d1elRER3F0bUtxdUFZMzd0cmhtdmdxQ1UyQlBUNUxoeURVM01UdFh4Y2JESmN0V0NlbW9UNmJFSVRKY1UzelRuajNSN3c?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-20T09:22:16.000Z",
+      "snippet": "FOX Sports",
       "official": false
     },
     {
@@ -82,6 +123,14 @@
       "publishedAt": "2026-12-20T00:24:00.000Z",
       "snippet": "Siena Basketball looks to head into the Holiday Break on a high note when the Saints take on Colgate Sunday at noon on Cotterell Court.",
       "official": true
+    },
+    {
+      "title": "Colgate hosts Siena following Egbiremolen's 33-point showing",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUJiU0ZZRUpFU1U1clNLdWpfRFdLRkNCakw1MFktR3lQeC1EM1ZyMGRYTkMyLTNlMHB0bU8zQWQzLU1Db2NBUDY4U0lTeWZaVFRiOXBPOUhEWnlTellPd19lLWtydm5jNDFTUjVIb3JTRjlvdE0yd3FzMGZxdXgzQnVjbGg3YllOTko0QWNmRGI2MXVkLXFEZXZMYWl6aHJzQjhQeFJPbDdyTXZhV1ctZThrUjloQQ?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-19T09:23:00.000Z",
+      "snippet": "Yahoo Sports",
+      "official": false
     },
     {
       "title": "Siena men's basketball's next opponent is missing its best player",
@@ -124,6 +173,22 @@
       "official": true
     },
     {
+      "title": "Siena wins fifth straight, edges Monmouth 78-77 on Egbiremolen's game-sealing block",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOLVpUYnRGdEVrU25lV01qNk54X2l4djM0bzN4YS1RR1JibVRUeEZodmRDMTl0WE8wdU56eXB1UTlodkpvWm8xbTU4ZGZyNEhKUDRkZE5jQ2VOWnl2UWFvZzNXNG44MUVkNGZMMnhJUWlVUU5SZnZyYkJLSWJ0dGtxV2dKWDE2d1hhX1lzdjEwUTRPMW1uUGhaTnRTbDFfZHNWM2IxZEtrYmpiVVR0eEhPQ3prOTQ1VmdubnRN?oc=5",
+      "source": "WRGB",
+      "publishedAt": "2026-12-16T02:31:47.000Z",
+      "snippet": "WRGB",
+      "official": false
+    },
+    {
+      "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxON1BIOFNmQjRWOU5aQXhpUGtYQnlLcFJhQ3hZc0VUcjNyTmpuZTVYUUxQUWt5QWxkOFdBbUhxWWRyOVNjR1VLME85U3ZHampLN2xCa3pKQWhOVWp1QUxJMHFGVDJSaWtaRTgyTEJPX2VJSFYxa2k5NUtsYmxVb0UyNktyVUV2WHRBbHdTenFrcXkzTWpjYy1tbFltRkYzVVlubnhfUmtmZ1ZFUzM1OU9NR1ZicjVzYVQyLXhGQXBfclpYblY5aVFKdnozVTIxaldYcG5FTm1vWUNuT2VWZXcwdVVUTHZRQQ?oc=5",
+      "source": "Asbury Park Press",
+      "publishedAt": "2026-12-16T01:14:07.000Z",
+      "snippet": "Asbury Park Press",
+      "official": false
+    },
+    {
       "title": "Trent Egbiremolen's 33 points, late blocked shot lift Siena basketball over Monmouth",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONlhuR1UtRW4xZXk5bU9NTUdXVlg3bUlJOFdWemE0QXIyMjMxUmxzS0czTlVKcHhpOWdzaGpyUmU1TmVvNEFNektNN3ZFOW1NM1NRamEzdURnU0lfWlpHQVNtM1lJM3UycXZzWFZ1eDhDb1ZqRDY4M21GTzNHQWFxdnRVVVdEeTEwcUhPMnViV1VxRlJiLTFtUjBITUF2WUVzMFd6OV9hNFZOamRh?oc=5",
       "source": "Yahoo Sports",
@@ -137,6 +202,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-16T01:05:00.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVk9rLW1OMGxlb295S3Z6YS1MYmw3VmFXSG9LcW8yNlJlZ1h5NWJiNXlvVm4yRjAyY25sSzhpdkV1eWEyMmpIR2IxTHA2cVNJTnM2ZENKeFdUUmpxMjhGbmFWSUdGREtVTmhvcHFOVHJCWFRoUG1IMHB4cHB0R3N6QmFpZENDWGJ5aTFxVEMtZzdKTjVWRXNKVUhLQ3BjWVVsbl9reXJRa2phV28?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-16T00:57:00.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -156,6 +229,14 @@
       "official": false
     },
     {
+      "title": "Siena visits Spartalis and Monmouth",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3RXdzZXpYREtYeV9LWmZ4WTRPQ0RQYnVKTTI1MWgyTU85ek1WbVRURGxrdGNBTERiWlJoS1prREN1aG9VQXc3dzhNN0lDblZQZ0dNYXJJN0J2elF5RVRxa2tRVW13MjJRRzcycTlkZXpwNEZmWmRyYlZ0eUEyVGs?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-15T09:22:18.000Z",
+      "snippet": "FOX Sports",
+      "official": false
+    },
+    {
       "title": "Surging Saints Face Former Conference Rival Monmouth Tuesday",
       "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-surging-saints-face-former-conference-rival-monmouth-tuesday.aspx",
       "source": "SienaSaints.com",
@@ -170,86 +251,6 @@
       "publishedAt": "2026-12-15T02:40:00.000Z",
       "snippet": "Winners of four straight and off to a stellar 9-3 start, surging Siena Basketball has secured national recognition. The Saints have been ranked No. 22 nationally according to...",
       "official": true
-    },
-    {
-      "title": "Siena Saints vs. Monmouth Hawks",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40ZVRmbE9TV3B3NktfTXJ6M05Wckc4SHZQTkk1cUQ2ZGVVOFI2SnlTMlhzYmlnSWlHX1BaUDdXeENscnlOYTA2eFkwYkVQd0N2Y0Vsd1lfdmZzZWVHb2lPaV9xcFVVQ1A2ZnpQZ2lmLVNSZw?oc=5",
-      "source": "Decrypt",
-      "publishedAt": "2026-12-14T23:13:04.000Z",
-      "snippet": "Decrypt",
-      "official": false
-    },
-    {
-      "title": "Siena basketball's Egbiremolen sweeps Metro Conference weekly awards, halts teammate's streak",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdmxXWnNpcnVFaExSNnBNcFlVc2pSVTdscFhnZEZpVzJYdl80eG94bFdFem5xcEFRemltM2F0U2dhZWVQOTRoTnA4TXpPMXlfZUJnUWk3NFZrWDgzemVFeklabHdyVFB6eXdJUk9veTIyaEhDS0xrY2dZdTBKNm9QbmwyTGpXOTlCUm9ZSkpNTnZaNE9GSVNBekVveUdwUzBjSTBhLXNLakI?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-14T19:00:12.000Z",
-      "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Trent’s Turn: Egbiremolen Sweeps Metro Weekly Awards",
-      "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-trents-turn-egbiremolen-sweeps-metro-weekly-awards.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-14T17:56:00.000Z",
-      "snippet": "For a remarkable sixth consecutive week to open the 2026-27 season, a Siena Basketball freshman has swept Metro Conference weekly awards. Following a conference-record five...",
-      "official": true
-    },
-    {
-      "title": "Siena blows out UAlbany to retain Albany Cup",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQ0RxQWo4eGVRX21URk14dEJ0MTlDWFJfMzlaV1dpeWNSZzd2QXZBLVJERWVza1NJQVVGR1hxXzBBLVd4cmV4Vzk3d0ZBUUw2Z2c4VVFJLVlmd3pjb2tiUXBRU0pMRHNhdFBiS3p3VGdmSzg0UXN0dFpvVDhWZ3c5S1V1Vk9Jdw?oc=5",
-      "source": "WNYT.com",
-      "publishedAt": "2026-12-14T02:34:32.000Z",
-      "snippet": "WNYT.com",
-      "official": false
-    },
-    {
-      "title": "Siena fully in sync; UAlbany just disjointed pieces",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQWk43VjRHQmxma3JHcHF3OTRaTVBZUGZkTXdaSTA4cGhPS0NwalBDRklCZU8wTjgwQlVSUmtGd2RvUS11S1VHRDZFUG81R3lRVDdMdU0tNjBEYlhPamtRTjNxUVFrYlM4OTcwX0ZlaTd6TnRoMk9Xd1NaOHhldmxiVmNlX0NRYUdNczVVLTZ6YnhoaFhKNlhUOXA3M1Z1cEZrQVEyTEZKVXJCamxVRTYzMFlSOFJ0dzk4VkowNi1uVm5weHl0VWdFSUNlMkZ1dHM?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-13T19:15:00.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "Siena reaches triple digits in dominant Albany Cup win",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
-      "source": "NEWS10 ABC",
-      "publishedAt": "2026-12-13T08:00:00.000Z",
-      "snippet": "NEWS10 ABC",
-      "official": false
-    },
-    {
-      "title": "Capital Gains",
-      "url": "https://sienasaints.com/news/2026/12/12/mens-basketball-capital-gains.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-13T04:05:00.000Z",
-      "snippet": "The Saints cup runneth over. Following a last-second Franciscan Cup victory Wednesday, Siena Basketball punctuated a Cup Week sweep by slamming crosstown rival UAlbany 104-72...",
-      "official": true
-    },
-    {
-      "title": "Siena runs UAlbany off the floor in Albany Cup rout",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT3diQVhqWWxTZW4wc1RBcmE3aXIwbHNsS2hpMWI5QUtUdkpxbXRGejdtRTB3YUZVTF9wMmNVVzVyTE4yYW9hanlCZHJqbUxNXzM0OThZUk5tczcxNGF4OUtmTlBMa2FHSzJ4Wk1iUmd2RzlaTk01QjR3MEh1Qjg3bkpoLWhSNjdtSlJPVVdxRnVQLUZwaGxCOGV2amNqMXhUS3RyNXVZOG5iSElYNjRma2VQYzdZalZILUJsNlVzak5paG5EbHRCMy1n?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-13T02:36:00.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
-      "title": "NCAA MEN’S BASKETBALL: Siena vs. UAlbany; Albany Cup (PHOTO GALLERY)",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSVBXRXIzeUIyWmxxVW50SVdXOW4zZzRMM2diSnhBMHA5Wk5IVDhjczYxdlhNd242MXJNaWU3bVlzVkNEQTZNQmtuOGFZY0VPRWdINmVHVkF1S3BlTVhxbEk5Mk00emE2RV9FYm1sQXJPZ1FuNzVvVGRDcm1GSmFiallEZEcyeC1EN2xtWTJKX2JGOTNqdGpKenRjbkFuTlhTalBR?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-12T08:00:00.000Z",
-      "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "Ducharme dazzles as Siena men’s basketball tops UAlbany for second straight Albany Cup",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSVRjN2Fla04tNk1fdTd3UmszbFVNOTFrQUF1RzRTX2VVM2o4M2tRUkFfb1hCNlZfa1VhcVgtWGhvT29zeDhLOGEzTEphcVhzd1RNSnVjYjJHQ0JzaFBOMjNsQmxhUklMVVJQbURWaGc2dUNXdnZGNmZyRDdvUGxMR0t6MjhVbG9uRzE5czVvUUZSZVd4TUk4ci1ONTlDNGxxQXBJdmVxYV9kS0kxMnU5d1kzYjNZczB3VmFFZW5WZE5EZw?oc=5",
-      "source": "Troy Record",
-      "publishedAt": "2026-12-12T08:00:00.000Z",
-      "snippet": "Troy Record",
-      "official": false
     }
   ]
 }
