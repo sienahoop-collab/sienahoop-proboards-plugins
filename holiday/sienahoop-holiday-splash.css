@@ -1,0 +1,340 @@
+/* =====================================================================
+   SIENAHOOP — HOLIDAY SPLASH & AMBIENT OVERLAY
+   Strictly scoped under #sh-holiday-splash, #sh-holiday-ambient,
+   and #sh-holiday-ctrl for ProBoards Global Footer safety.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ---------------- Full-Screen Holiday Splash Overlay ---------------- */
+#sh-holiday-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 24%, #0f3624 0%, #061810 56%, #030b07 100%);
+  color: #f4f7f2;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.42s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+#sh-holiday-splash.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#sh-holiday-splash *,
+#sh-holiday-splash *::before,
+#sh-holiday-splash *::after,
+#sh-holiday-ctrl *,
+#sh-holiday-ctrl *::before,
+#sh-holiday-ctrl *::after {
+  box-sizing: border-box;
+}
+
+#sh-holiday-splash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+/* Soft contrast scrim behind the centered greeting so text is always AA+ legible */
+#sh-holiday-splash .shh-card {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  width: calc(100% - 32px);
+  margin: 0 auto 12vh;
+  padding: 28px 32px 26px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(4, 17, 11, 0.64);
+  border: 1px solid rgba(232, 185, 35, 0.28);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+#sh-holiday-splash .shh-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5d367;
+}
+
+#sh-holiday-splash .shh-title {
+  margin: 0 0 10px;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-wrap: balance;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+}
+
+#sh-holiday-splash .shh-title span {
+  color: #f5d367;
+}
+
+#sh-holiday-splash .shh-sub {
+  margin: 0 auto 22px;
+  max-width: 460px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #dce9e1;
+}
+
+#sh-holiday-splash .shh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#sh-holiday-splash button.shh-btn-primary,
+#sh-holiday-splash button.shh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+#sh-holiday-splash button.shh-btn-primary {
+  background: #e8b923 !important;
+  color: #07160f !important;
+  border: 1px solid #e8b923 !important;
+  box-shadow: 0 6px 20px rgba(232, 185, 35, 0.28) !important;
+}
+
+#sh-holiday-splash button.shh-btn-primary:hover {
+  background: #f5d367 !important;
+  border-color: #f5d367 !important;
+  transform: translateY(-1px);
+}
+
+#sh-holiday-splash button.shh-btn-secondary {
+  background: rgba(9, 28, 19, 0.72) !important;
+  color: #eaf3ed !important;
+  border: 1px solid rgba(220, 233, 225, 0.28) !important;
+  box-shadow: none !important;
+}
+
+#sh-holiday-splash button.shh-btn-secondary:hover {
+  background: rgba(16, 46, 32, 0.88) !important;
+  border-color: rgba(245, 211, 103, 0.65) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+#sh-holiday-splash button.shh-btn-primary:focus-visible,
+#sh-holiday-splash button.shh-btn-secondary:focus-visible,
+#sh-holiday-splash button.shh-close-x:focus-visible,
+#sh-holiday-ctrl button:focus-visible {
+  outline: 2px solid #f5d367 !important;
+  outline-offset: 2px !important;
+}
+
+#sh-holiday-splash .shh-hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: #a9c4b5;
+}
+
+#sh-holiday-splash button.shh-close-x {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+  background: rgba(6, 22, 14, 0.72) !important;
+  color: #eef5f0 !important;
+  border: 1px solid rgba(232, 185, 35, 0.35) !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+#sh-holiday-splash button.shh-close-x:hover {
+  background: rgba(232, 185, 35, 0.22) !important;
+  border-color: #f5d367 !important;
+  color: #ffffff !important;
+  transform: scale(1.04);
+}
+
+/* ---------------- Non-Blocking Ambient Page Overlay ---------------- */
+#sh-holiday-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482900;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+
+#sh-holiday-ambient.is-active {
+  display: block;
+}
+
+#sh-holiday-ambient-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------------- Compact Floating Corner Toggle ---------------- */
+#sh-holiday-ctrl {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483050;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(6, 22, 14, 0.92);
+  border: 1px solid rgba(232, 185, 35, 0.36);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#sh-holiday-ctrl button.shh-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#sh-holiday-ctrl button.shh-ctrl-toggle {
+  background: #e8b923 !important;
+  color: #07160f !important;
+}
+
+#sh-holiday-ctrl button.shh-ctrl-toggle:hover {
+  background: #f5d367 !important;
+}
+
+#sh-holiday-ctrl.is-off button.shh-ctrl-toggle {
+  background: #102a1d !important;
+  color: #d6e6dc !important;
+  border-color: rgba(214, 230, 220, 0.24) !important;
+}
+
+#sh-holiday-ctrl.is-off button.shh-ctrl-toggle:hover {
+  background: #173a29 !important;
+  color: #ffffff !important;
+  border-color: rgba(232, 185, 35, 0.5) !important;
+}
+
+#sh-holiday-ctrl button.shh-ctrl-replay {
+  background: transparent !important;
+  color: #f5d367 !important;
+  border-color: rgba(232, 185, 35, 0.3) !important;
+}
+
+#sh-holiday-ctrl button.shh-ctrl-replay:hover {
+  background: rgba(232, 185, 35, 0.16) !important;
+  color: #ffffff !important;
+}
+
+#sh-holiday-ctrl.is-off button.shh-ctrl-replay {
+  display: none !important;
+}
+
+#sh-holiday-ctrl .shh-ctrl-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 720px) {
+  #sh-holiday-splash .shh-card {
+    padding: 22px 20px 20px;
+    margin-bottom: 18vh;
+  }
+
+  #sh-holiday-splash .shh-sub {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  #sh-holiday-splash .shh-actions {
+    flex-direction: column;
+  }
+
+  #sh-holiday-splash button.shh-btn-primary,
+  #sh-holiday-splash button.shh-btn-secondary {
+    width: 100%;
+  }
+
+  #sh-holiday-ctrl {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  #sh-holiday-ctrl button.shh-ctrl-btn {
+    min-height: 40px;
+    padding: 8px 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sh-holiday-splash,
+  #sh-holiday-splash button,
+  #sh-holiday-ctrl button {
+    transition: none !important;
+  }
+}
