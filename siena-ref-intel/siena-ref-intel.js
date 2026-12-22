@@ -1,7 +1,7 @@
 /* =====================================================================
    SIENAHOOP — THE WHISTLE REPORT (SIENA REFEREE & CREW INTEL)
-   Version 1.0.0
-   Tracks Siena & MAAC referees, fouls, technicals, foul-outs,
+   Version 2.2.0
+   Tracks Siena & Metro Conference referees, fouls, technicals, foul-outs,
    1H/2H/Crunch-time whistle pace, home bias, O/U & Siena win %.
    ===================================================================== */
 (function () {
@@ -322,7 +322,7 @@
   }
 
   /* =====================================================================
-     DATA LOADER (2-PHASE: SIENA FIRST, THEN ALL MAAC)
+     DATA LOADER (2-PHASE: SIENA FIRST, THEN ALL METRO)
      ===================================================================== */
   function loadMaacTeams() {
     return fetchJson(STANDINGS_URL)
@@ -422,7 +422,7 @@
         recomputeAll(sienaPostIds);
         renderAll();
 
-        // Phase 2: remaining MAAC completed games in parallel batches of 20
+        // Phase 2: remaining Metro completed games in parallel batches of 20
         var remainingIds = Object.keys(allPostIdsMap).filter(function (id) { return !cache[id]; });
         if (!remainingIds.length) {
           state.loadingFullMaac = false;
@@ -651,7 +651,7 @@
     state.allDigests = allDigests;
     state.sienaGameDigests = sienaDigests;
 
-    // Compute MAAC League Averages
+    // Compute Metro Conference League Averages
     if (allDigests.length) {
       var totF40 = 0, totFta40 = 0;
       allDigests.forEach(function (g) {
@@ -701,9 +701,9 @@
     state.root.innerHTML =
       '<header class="ri-header">' +
       '  <div class="ri-brand">' +
-      '    <div class="ri-kicker">SIENAHOOP &middot; THE WHISTLE REPORT</div>' +
+      '    <div class="ri-kicker">SIENAHOOP PRESENTS &middot; THE WHISTLE REPORT</div>' +
       '    <h1 class="ri-title">SIENA <span>REFEREE</span> &amp; CREW INTEL</h1>' +
-      '    <p class="ri-sub">Plain-English crew scouting for Siena fans &mdash; instant Tight / Balanced / Let \'Em Play read plus full boxscore detail</p>' +
+      '    <p class="ri-sub">Referee crew scouting for Siena fans &mdash; instant Tight / Balanced / Let \'Em Play read plus full boxscore detail</p>' +
       '  </div>' +
       '  <nav class="ri-nav">' +
       '    <a class="ri-nav-link" href="/page/live-game-center">Live Game Center</a>' +
@@ -723,7 +723,7 @@
       '</div>' +
       '<footer class="ri-footer">' +
       '  <span><strong>SienaHoop.proboards.com</strong> &middot; Created by Timothy Rogers &middot; Official Boxscore &amp; Play-by-Play Data</span>' +
-      '  <span id="ri-db-status" class="ri-num">Loading MAAC official database...</span>' +
+      '  <span id="ri-db-status" class="ri-num">Loading Metro Conference official database...</span>' +
       '</footer>';
 
     document.getElementById("ri-refresh-btn").addEventListener("click", function () {
@@ -792,11 +792,11 @@
     var t = whistleTier(opts.fouls40);
     var parts = [];
     if (t.key === "tight") {
-      parts.push("Expect a whistle-heavy, stop-and-start game (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " MAAC avg) with earlier bonuses and extra foul-trouble risk for Siena's bigs.");
+      parts.push("Expect a whistle-heavy, stop-and-start game (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " Metro avg) with earlier bonuses and extra foul-trouble risk for Siena's bigs.");
     } else if (t.key === "loose") {
-      parts.push("Expect a physical, faster-flowing game (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " MAAC avg) where officials let contact go and free throws are harder to come by.");
+      parts.push("Expect a physical, faster-flowing game (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " Metro avg) where officials let contact go and free throws are harder to come by.");
     } else {
-      parts.push("Expect a standard MAAC whistle (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " MAAC avg) — neither overly choppy nor unusually physical.");
+      parts.push("Expect a standard Metro whistle (" + opts.fouls40.toFixed(1) + " fouls/40 vs. " + state.maacAvgFouls40.toFixed(1) + " Metro avg) — neither overly choppy nor unusually physical.");
     }
 
     if (opts.homeBias >= 1.5) {
@@ -816,7 +816,7 @@
   function buildWhistleMeterHtml(opts) {
     var t = whistleTier(opts.fouls40);
     var conf = sampleConfidence(opts.sampleGames || 0);
-    var diffTxt = (t.diff >= 0 ? "+" : "") + t.diff.toFixed(1) + " vs. MAAC avg (" + state.maacAvgFouls40.toFixed(1) + ")";
+    var diffTxt = (t.diff >= 0 ? "+" : "") + t.diff.toFixed(1) + " vs. Metro avg (" + state.maacAvgFouls40.toFixed(1) + ")";
     return (
       '<div class="ri-meter-card is-' + t.key + '">' +
       '  <div class="ri-meter-top">' +
@@ -835,7 +835,7 @@
       '  </div>' +
       '  <div class="ri-meter-axis">' +
       '    <span>Let \'Em Play (Fewer whistles)</span>' +
-      '    <span>MAAC Avg (' + state.maacAvgFouls40.toFixed(1) + ')</span>' +
+      '    <span>Metro Avg (' + state.maacAvgFouls40.toFixed(1) + ')</span>' +
       '    <span>Tight Whistle (More fouls)</span>' +
       '  </div>' +
       '  <p class="ri-meter-takeaway">' + esc(buildTakeawayText(opts)) + '</p>' +
@@ -850,8 +850,7 @@
       '<div class="ri-guide-panel">' +
       '  <div class="ri-guide-head">' +
       '    <div>' +
-      '      <h2 class="ri-guide-title">Why This Matters to Siena Fans (30-Second Guide)</h2>' +
-      '      <div class="ri-guide-sub">Plain-English translation of the numbers below &mdash; every hoop-junkie stat is still right underneath.</div>' +
+      '      <h2 class="ri-guide-title">Why This Matters to Siena Fans</h2>' +
       '    </div>' +
       '    <button type="button" class="ri-btn" id="ri-toggle-guide">' + (state.guideOpen ? "Hide Guide" : "Show Guide") + '</button>' +
       '  </div>' +
@@ -870,7 +869,7 @@
           '    <p><strong>Home Bias</strong> measures whether the home crowd gets extra calls. <strong>Siena Foul +/-</strong> is opponents\' fouls minus Siena\'s — positive means Siena gets to the bonus more often.</p>' +
           '  </div>' +
           '</div>' +
-          '<p class="ri-guide-note"><strong>Quick guardrail:</strong> Treat 1&ndash;2 game samples as an early snapshot only &mdash; a single blowout or intentional-foul ending can swing foul totals sharply. Crews with 5+ MAAC games give the most reliable read.</p>'
+          '<p class="ri-guide-note"><strong>Quick guardrail:</strong> Treat 1&ndash;2 game samples as an early snapshot only &mdash; a single blowout or intentional-foul ending can swing foul totals sharply. Crews with 5+ Metro games give the most reliable read.</p>'
         : '') +
       '</div>';
 
@@ -936,11 +935,11 @@
         var styleRow = info ? '<div class="ri-crew-style-row">' + styleTagHtml(info.foulsPer40).replace('margin-left:6px;', 'margin-left:0;') + '</div>' : '';
         var statsLine = info
           ? 'Siena: <strong class="ri-num">' + info.sienaW + '-' + info.sienaL + '</strong> &middot; ' +
-            'MAAC G: <strong class="ri-num">' + info.games + '</strong> &middot; ' +
+            'Metro G: <strong class="ri-num">' + info.games + '</strong> &middot; ' +
             'Fouls/40: <strong class="ri-num">' + info.foulsPer40.toFixed(1) + '</strong> &middot; ' +
             'FTA/40: <strong class="ri-num">' + info.ftaPer40.toFixed(1) + '</strong> &middot; ' +
             'Techs: <strong class="ri-num">' + info.techs + '</strong>'
-          : "First tracked appearance in MAAC database this season.";
+          : "First tracked appearance in Metro Conference database this season.";
 
         return (
           '<div class="ri-crew-slot is-clickable" data-ri-pick-ref="' + esc(o.name) + '">' +
@@ -1063,13 +1062,13 @@
       '    <div class="ri-kpi-label">SIENA GAMES &amp; OFFICIALS</div>' +
       '    <div class="ri-kpi-val ri-num is-gold">' + n + ' G &middot; ' + state.refRowsSiena.length + ' Refs</div>' +
       '    <div class="ri-kpi-meta">Siena ' + sW + '-' + sL + ' &middot; ' + repeatCount + ' repeat officials seen 2+ times</div>' +
-      '    <div class="ri-kpi-explain">Familiar refs matter &mdash; you\'ll see the same MAAC crews all winter.</div>' +
+      '    <div class="ri-kpi-explain">Familiar refs matter &mdash; you\'ll see the same Metro crews all winter.</div>' +
       '  </div>' +
       '  <div class="ri-kpi">' +
       '    <div class="ri-kpi-label">SIENA GAME WHISTLE PACE</div>' +
       '    <div class="ri-kpi-val ri-num">' + avgF40.toFixed(1) + ' <small style="font-size:13px;font-weight:600;color:#98b3a4;">fouls/40</small></div>' +
-      '    <div class="ri-kpi-meta">' + styleTagHtml(avgF40).replace('margin-left:6px;', 'margin-left:0;') + ' &middot; 1 every ' + secPerFoul.toFixed(0) + 's (' + (fDiffMaac >= 0 ? "+" : "") + fDiffMaac.toFixed(1) + ' vs MAAC)</div>' +
-      '    <div class="ri-kpi-explain">' + (sienaWhistle.key === "tight" ? "Siena games have been called tighter than league average." : sienaWhistle.key === "loose" ? "Siena games have flowed with fewer whistles than average." : "Siena games sit right near the MAAC average whistle pace.") + '</div>' +
+      '    <div class="ri-kpi-meta">' + styleTagHtml(avgF40).replace('margin-left:6px;', 'margin-left:0;') + ' &middot; 1 every ' + secPerFoul.toFixed(0) + 's (' + (fDiffMaac >= 0 ? "+" : "") + fDiffMaac.toFixed(1) + ' vs Metro)</div>' +
+      '    <div class="ri-kpi-explain">' + (sienaWhistle.key === "tight" ? "Siena games have been called tighter than league average." : sienaWhistle.key === "loose" ? "Siena games have flowed with fewer whistles than average." : "Siena games sit right near the Metro average whistle pace.") + '</div>' +
       '  </div>' +
       '  <div class="ri-kpi">' +
       '    <div class="ri-kpi-label">HALF &amp; CRUNCH SPLIT (1H / 2H / &le;5m)</div>' +
@@ -1101,7 +1100,7 @@
     function buildOptions(selectedVal) {
       var opts = '<option value="">— Select Official —</option>';
       pool.forEach(function (r) {
-        var tag = r.sienaGames > 0 ? " [SIE " + r.sienaW + "-" + r.sienaL + ", " + r.games + "G]" : " [" + r.games + "G MAAC]";
+        var tag = r.sienaGames > 0 ? " [SIE " + r.sienaW + "-" + r.sienaL + ", " + r.games + "G]" : " [" + r.games + "G Metro]";
         opts += '<option value="' + esc(r.name) + '"' + (r.name === selectedVal ? " selected" : "") + '>' + esc(r.name + tag) + '</option>';
       });
       return opts;
@@ -1181,7 +1180,7 @@
         '  <div class="ri-sim-stat">' +
         '    <span>SCORING VS. VEGAS (O/U)</span>' +
         '    <strong class="ri-num">' + (ouDec ? crewOver + '-' + crewUnder + ' (' + ((crewOver / ouDec) * 100).toFixed(0) + '% O)' : '—') + '</strong>' +
-        '    <small>' + (ouDec ? 'Over = higher scoring than expected' : 'Across ' + totalCrewGames + ' unique MAAC games') + '</small>' +
+        '    <small>' + (ouDec ? 'Over = higher scoring than expected' : 'Across ' + totalCrewGames + ' unique Metro games') + '</small>' +
         '  </div>' +
         '</div>';
     }
@@ -1257,7 +1256,7 @@
 
   function exportCsv(rows) {
     var cols = [
-      "Referee", "Games", "MAAC Total G", "Lead R1", "Siena W", "Siena L", "Siena Win %",
+      "Referee", "Games", "Metro Total G", "Lead R1", "Siena W", "Siena L", "Siena Win %",
       "Fouls/40", "1H Fouls", "2H Fouls", "Crunch <=5m", "FTA/40", "FT Rate %", "Sec/Foul",
       "Siena Foul Edge", "Siena FTA Edge", "Home Foul Bias", "Techs", "Flagrants", "Foul-Outs (5PF)", "Over", "Under"
     ];
@@ -1348,7 +1347,7 @@
       var ouTxt = ouDec ? r.overW + "-" + r.underW + " (" + r.overPct.toFixed(0) + "% O)" : "—";
 
       var subLine = state.scope === "siena" && r.maacTotalGames > r.games
-        ? 'Lead ' + r.leadGames + 'x &middot; ' + r.maacTotalGames + 'G MAAC (' + r.maacBaselineFouls40.toFixed(1) + ' F/40)'
+        ? 'Lead ' + r.leadGames + 'x &middot; ' + r.maacTotalGames + 'G Metro (' + r.maacBaselineFouls40.toFixed(1) + ' F/40)'
         : 'Lead R1 ' + r.leadGames + 'x &middot; ' + r.secPerFoul.toFixed(0) + 's/foul';
 
       return (
@@ -1356,7 +1355,7 @@
         '  <td><span class="ri-ref-main">' + esc(r.name) + styleTagHtml(r.foulsPer40) + '</span><span class="ri-ref-sub">' + subLine + '</span></td>' +
         '  <td class="is-right ri-num">' + r.games + '</td>' +
         '  <td class="is-right ri-num ' + sieWinCls + '">' + sieWinTxt + '</td>' +
-        '  <td class="is-right ri-num">' + r.foulsPer40.toFixed(1) + '<span class="ri-ref-sub ' + wLbl.cls + '">' + esc((wLbl.txt.match(/\([^)]+\)/) || [""])[0]) + ' vs MAAC</span></td>' +
+        '  <td class="is-right ri-num">' + r.foulsPer40.toFixed(1) + '<span class="ri-ref-sub ' + wLbl.cls + '">' + esc((wLbl.txt.match(/\([^)]+\)/) || [""])[0]) + ' vs Metro</span></td>' +
         '  <td class="is-right ri-num">' + r.f1hAvg.toFixed(1) + ' / ' + r.f2hAvg.toFixed(1) + ' / <strong>' + r.fCrunchAvg.toFixed(1) + '</strong></td>' +
         '  <td class="is-right ri-num">' + r.ftaPer40.toFixed(1) + '<span class="ri-ref-sub">' + r.ftRate.toFixed(0) + '% FTR</span></td>' +
         '  <td class="is-right ri-num ' + fEdgeCls + '">' + fEdgeTxt + (r.sienaFtaEdge != null ? '<span class="ri-ref-sub">' + (r.sienaFtaEdge >= 0 ? "+" : "") + r.sienaFtaEdge.toFixed(1) + ' FTA</span>' : '') + '</td>' +
@@ -1433,7 +1432,7 @@
         '  <div class="ri-sec-head">' +
         '    <div>' +
         '      <h3 class="ri-sec-title">WHISTLE DOSSIER: ' + esc(fullObj.name.toUpperCase()) + styleTagHtml(fullObj.foulsPer40) + '</h3>' +
-        '      <div class="ri-sec-sub">Full ' + SEASON + ' MAAC database profile &middot; ' + fullObj.games + ' games (' + fullObj.sienaGames + ' Siena) &middot; ' + fullObj.possPer40.toFixed(1) + ' avg possessions/40</div>' +
+        '      <div class="ri-sec-sub">Full ' + SEASON + ' Metro Conference database profile &middot; ' + fullObj.games + ' games (' + fullObj.sienaGames + ' Siena) &middot; ' + fullObj.possPer40.toFixed(1) + ' avg possessions/40</div>' +
         '    </div>' +
         '  </div>' +
         buildWhistleMeterHtml({
@@ -1446,7 +1445,7 @@
         '  <div class="ri-scouting-blurb">' + refScoutingSentence + '</div>' +
         '  <div class="ri-dossier-meta ri-num">' +
         '    <span>Lead R1: ' + fullObj.leadGames + 'x</span><span>&middot;</span>' +
-        '    <span>Fouls/40: ' + fullObj.foulsPer40.toFixed(1) + ' (MAAC ' + state.maacAvgFouls40.toFixed(1) + ')</span><span>&middot;</span>' +
+        '    <span>Fouls/40: ' + fullObj.foulsPer40.toFixed(1) + ' (Metro ' + state.maacAvgFouls40.toFixed(1) + ')</span><span>&middot;</span>' +
         '    <span>Whistle Pace: 1 every ' + fullObj.secPerFoul.toFixed(0) + 's</span><span>&middot;</span>' +
         '    <span>Home Foul Bias: ' + (fullObj.homeFoulBias >= 0 ? "+" : "") + fullObj.homeFoulBias.toFixed(1) + ' (' + esc(homeBiasPlain(fullObj.homeFoulBias)) + ')</span><span>&middot;</span>' +
         '    <span>Home FTA Bias: ' + (fullObj.homeFtaBias >= 0 ? "+" : "") + fullObj.homeFtaBias.toFixed(1) + '</span>' +
@@ -1472,7 +1471,7 @@
       '<div class="ri-sec-head">' +
       '  <div>' +
       '    <h2 class="ri-sec-title">REFEREE WHISTLE LEADERBOARD &amp; SCOUTING MATRIX</h2>' +
-      '    <div class="ri-sec-sub">' + (state.scope === "siena" ? "Showing " + filtered.length + " of " + state.refRowsSiena.length + " officials who worked Siena games" : "Full MAAC database: " + filtered.length + " of " + state.refRowsAll.length + " officials across " + state.allDigests.length + " games") + ' &middot; Hover dotted headers for plain-English definitions &middot; Click any row for dossier</div>' +
+      '    <div class="ri-sec-sub">' + (state.scope === "siena" ? "Showing " + filtered.length + " of " + state.refRowsSiena.length + " officials who worked Siena games" : "Full Metro Conference database: " + filtered.length + " of " + state.refRowsAll.length + " officials across " + state.allDigests.length + " games") + ' &middot; Hover dotted headers for plain-English definitions &middot; Click any row for dossier</div>' +
       '  </div>' +
       '  <button type="button" class="ri-btn" id="ri-export-csv">Download CSV</button>' +
       '</div>' +
@@ -1480,7 +1479,7 @@
       '  <div class="ri-toolbar-left">' +
       '    <div class="ri-seg">' +
       '      <button type="button" class="ri-tab ' + (state.scope === "siena" ? "is-active" : "") + '" data-ri-scope="siena">Siena Refs (' + state.refRowsSiena.length + ')</button>' +
-      '      <button type="button" class="ri-tab ' + (state.scope === "all" ? "is-active" : "") + '" data-ri-scope="all">All MAAC Refs (' + state.refRowsAll.length + ')</button>' +
+      '      <button type="button" class="ri-tab ' + (state.scope === "all" ? "is-active" : "") + '" data-ri-scope="all">All Metro Refs (' + state.refRowsAll.length + ')</button>' +
       '    </div>' +
       '    <div class="ri-seg">' +
       '      <button type="button" class="ri-tab ' + (state.styleFilter === "all" ? "is-active" : "") + '" data-ri-style="all">All Styles</button>' +
@@ -1651,9 +1650,9 @@
     var el = document.getElementById("ri-db-status");
     if (!el) return;
     if (state.loadingFullMaac) {
-      el.textContent = "Loaded " + state.sienaGameDigests.length + " Siena games · Expanding full MAAC database...";
+      el.textContent = "Loaded " + state.sienaGameDigests.length + " Siena games · Expanding full Metro database...";
     } else {
-      el.textContent = "Database ready · " + state.allDigests.length + " MAAC games · " + state.refRowsAll.length + " officials tracked";
+      el.textContent = "Database ready · " + state.allDigests.length + " Metro games · " + state.refRowsAll.length + " officials tracked";
     }
   }
 

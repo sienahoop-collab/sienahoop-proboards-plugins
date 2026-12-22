@@ -301,16 +301,45 @@
   margin-bottom: 5px;
 }
 
+#sh-ref-intel select.ri-select,
+#sh-ref-intel input.ri-input,
 #sh-ref-intel .ri-select,
 #sh-ref-intel .ri-input {
   width: 100%;
-  background: #08150f;
+  height: auto !important;
+  min-height: 46px !important;
+  max-height: none !important;
+  line-height: 1.5 !important;
+  overflow: visible !important;
+  background-color: #08150f !important;
+  background-image: none;
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 232, 219, 0.22) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 13.5px !important;
+  font-family: inherit !important;
+  box-shadow: none !important;
+  text-indent: 0 !important;
+  vertical-align: middle !important;
+  -webkit-appearance: menulist;
+  appearance: auto;
+}
+
+#sh-ref-intel select.ri-select option {
+  background-color: #08150f !important;
+  color: #ffffff !important;
+  padding: 6px 10px !important;
+  font-size: 13.5px !important;
+}
+
+#sh-ref-intel input.ri-input::placeholder {
+  color: #7c9a89 !important;
+}
+
+#sh-ref-intel ::selection {
+  background: rgba(232, 185, 35, 0.35);
   color: #ffffff;
-  border: 1px solid var(--ri-border);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 13px;
-  font-family: inherit;
 }
 
 #sh-ref-intel .ri-sim-out {
@@ -406,76 +435,143 @@
   border-radius: 8px;
 }
 
-#sh-ref-intel .ri-table {
+#sh-ref-intel table.ri-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
+  background-color: #0b1b13 !important;
+  color: #eef4f0 !important;
 }
 
-#sh-ref-intel .ri-table th {
+#sh-ref-intel table.ri-table th {
   text-align: left;
   padding: 10px 10px;
   font-size: 11px;
   font-weight: 700;
-  color: var(--ri-muted);
-  background: #091811;
-  border-bottom: 1px solid var(--ri-border);
+  color: var(--ri-muted) !important;
+  background-color: #091811 !important;
+  border-bottom: 1px solid var(--ri-border) !important;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
 }
 
-#sh-ref-intel .ri-table th:hover,
-#sh-ref-intel .ri-table th.is-sorted {
-  color: var(--ri-gold-soft);
+#sh-ref-intel table.ri-table th:hover,
+#sh-ref-intel table.ri-table th.is-sorted {
+  color: var(--ri-gold-soft) !important;
+  background-color: #0e2218 !important;
 }
 
-#sh-ref-intel .ri-table th.is-right,
-#sh-ref-intel .ri-table td.is-right {
+#sh-ref-intel table.ri-table th.is-right,
+#sh-ref-intel table.ri-table td.is-right {
   text-align: right;
 }
 
-#sh-ref-intel .ri-table td {
+#sh-ref-intel table.ri-table tbody tr {
+  background-color: #0b1b13 !important;
+}
+
+#sh-ref-intel table.ri-table tbody tr:nth-child(even) {
+  background-color: #0e2218 !important;
+}
+
+#sh-ref-intel table.ri-table tbody tr td {
   padding: 10px 10px;
-  border-bottom: 1px solid rgba(212, 232, 219, 0.07);
+  border-bottom: 1px solid rgba(212, 232, 219, 0.08) !important;
   vertical-align: middle;
-  color: var(--ri-text);
+  color: #eef4f0 !important;
+  background-color: #0b1b13 !important;
   white-space: nowrap;
 }
 
-#sh-ref-intel .ri-table tbody tr:last-child td {
-  border-bottom: none;
+#sh-ref-intel table.ri-table tbody tr:nth-child(even) td {
+  background-color: #0e2218 !important;
 }
 
-#sh-ref-intel .ri-table tbody tr.is-clickable {
+#sh-ref-intel table.ri-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+#sh-ref-intel table.ri-table tbody tr.is-clickable {
   cursor: pointer;
   transition: background-color 0.12s ease;
 }
 
-#sh-ref-intel .ri-table tbody tr.is-clickable:hover {
-  background: rgba(232, 185, 35, 0.06);
+#sh-ref-intel table.ri-table tbody tr:hover,
+#sh-ref-intel table.ri-table tbody tr:hover td,
+#sh-ref-intel table.ri-table tbody tr.is-clickable:hover,
+#sh-ref-intel table.ri-table tbody tr.is-clickable:hover td {
+  background-color: #173425 !important;
+  color: #ffffff !important;
 }
 
-#sh-ref-intel .ri-table tbody tr.is-selected {
-  background: rgba(232, 185, 35, 0.12);
+#sh-ref-intel table.ri-table tbody tr.is-selected,
+#sh-ref-intel table.ri-table tbody tr.is-selected td {
+  background-color: #153122 !important;
+  color: #f6fbf8 !important;
+  box-shadow: inset 0 1px 0 rgba(232, 185, 35, 0.34), inset 0 -1px 0 rgba(232, 185, 35, 0.34);
+}
+
+#sh-ref-intel table.ri-table tbody tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 #e8b923, inset 0 1px 0 rgba(232, 185, 35, 0.34), inset 0 -1px 0 rgba(232, 185, 35, 0.34);
+}
+
+#sh-ref-intel table.ri-table tbody tr.is-selected:hover,
+#sh-ref-intel table.ri-table tbody tr.is-selected:hover td {
+  background-color: #1d402d !important;
+  color: #ffffff !important;
+}
+
+#sh-ref-intel table.ri-table td strong {
+  color: #ffffff !important;
 }
 
 #sh-ref-intel .ri-ref-main {
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 #sh-ref-intel .ri-ref-sub {
   display: block;
   font-size: 11px;
-  color: var(--ri-muted);
+  color: #a9c2b4 !important;
   font-weight: 500;
 }
 
-#sh-ref-intel .ri-pos { color: #5ce890; font-weight: 700; }
-#sh-ref-intel .ri-neg { color: #ff8e8e; font-weight: 700; }
-#sh-ref-intel .ri-warn { color: var(--ri-gold-soft); font-weight: 700; }
-#sh-ref-intel .ri-muted { color: var(--ri-muted); }
+#sh-ref-intel .ri-pos,
+#sh-ref-intel table.ri-table tbody tr td.ri-pos,
+#sh-ref-intel table.ri-table tbody tr:hover td.ri-pos,
+#sh-ref-intel table.ri-table tbody tr.is-selected td.ri-pos,
+#sh-ref-intel .ri-ref-sub.ri-pos {
+  color: #5ce890 !important;
+  font-weight: 700;
+}
+
+#sh-ref-intel .ri-neg,
+#sh-ref-intel table.ri-table tbody tr td.ri-neg,
+#sh-ref-intel table.ri-table tbody tr:hover td.ri-neg,
+#sh-ref-intel table.ri-table tbody tr.is-selected td.ri-neg,
+#sh-ref-intel .ri-ref-sub.ri-neg {
+  color: #ff8e8e !important;
+  font-weight: 700;
+}
+
+#sh-ref-intel .ri-warn,
+#sh-ref-intel table.ri-table tbody tr td.ri-warn,
+#sh-ref-intel table.ri-table tbody tr:hover td.ri-warn,
+#sh-ref-intel table.ri-table tbody tr.is-selected td.ri-warn,
+#sh-ref-intel .ri-ref-sub.ri-warn {
+  color: var(--ri-gold-soft) !important;
+  font-weight: 700;
+}
+
+#sh-ref-intel .ri-muted,
+#sh-ref-intel table.ri-table tbody tr td.ri-muted,
+#sh-ref-intel table.ri-table tbody tr:hover td.ri-muted,
+#sh-ref-intel table.ri-table tbody tr.is-selected td.ri-muted,
+#sh-ref-intel .ri-ref-sub.ri-muted {
+  color: #a9c2b4 !important;
+}
 
 /* ---------------- Dossier Panel ---------------- */
 #sh-ref-intel .ri-dossier {
@@ -525,21 +621,25 @@
   margin-bottom: 4px;
 }
 
+#sh-ref-intel button.ri-ref-link,
 #sh-ref-intel .ri-ref-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--ri-gold-soft);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--ri-gold-soft) !important;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: rgba(232, 185, 35, 0.35);
+  text-decoration-color: rgba(232, 185, 35, 0.45);
   text-underline-offset: 2px;
 }
 
+#sh-ref-intel button.ri-ref-link:hover,
 #sh-ref-intel .ri-ref-link:hover {
-  color: #ffffff;
+  background: transparent !important;
+  color: #ffffff !important;
   text-decoration-color: #ffffff;
 }
 
