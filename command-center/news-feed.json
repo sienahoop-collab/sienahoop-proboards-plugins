@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:40:10.038Z",
+  "generatedAt": "2026-12-24T17:33:40.818Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -182,14 +182,6 @@
       "official": false
     },
     {
-      "title": "Quinnipiac Bobcats at Siena Saints Womens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeVIxMEt6SDFhWVFQQ2tlMEdkdzNSNEx3UTZIWTdieF92a3IwaEtjOFptODhpZ0lxTWJ5ZFdKZjRUT3pvSk8yMHdRa3FaQXhXemZYU21WMDdic0gyb2dSbE9wV1ZEZ0FSZVpDZE1kZDRnaHRVekhHdmhIaGY5SmJ2RWJGMXgtTVpMay1jdXNwbEMwVEl4dUdGNUMwSHZCVmgtQ05jRTl6bHhjZHRuVS01Q3lSaEh4T2tHT0h5R25jWDV0YVlFa0dZ?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-17T21:09:04.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
       "title": "Egbiremolen Saints, Ice Out Monmouth",
       "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
       "source": "SienaSaints.com",
@@ -251,6 +243,14 @@
       "source": "Athlon Sports",
       "publishedAt": "2026-12-15T08:00:00.000Z",
       "snippet": "Athlon Sports",
+      "official": false
+    },
+    {
+      "title": "Monmouth men's basketball falls to Siena in close game (Dec. 15, 2026)",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMFAxd3pFMzZyNy1HTkV4U2ZRMVZFYzAxR2tPcU5BbnpwWjZKTU94UzlzTlhld0pOX3VHMFhFb09TaTYyOTNoUU5kT0JteTdmVjFyY3hybFNZclJQQ1ZaM0o5NTBZOEdTTjRUdVFWcTYyU0k4Y19CdDBVbnBJWDBsWGk2QU1yZFpWc1FMdW1UVVYzdmNrcEE?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     }
   ]
