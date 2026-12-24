@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-24T08:52:51.611Z",
+  "generatedAt": "2026-12-24T09:43:33.265Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
+    "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
     "Times Union",
     "Daily Gazette",
@@ -12,6 +13,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "After building Siena basketball back up, Gerry McNamara is doing the same with Syracuse",
+      "url": "https://www.news10.com/sports/college-sports/gerry-mcnamara-building-his-siena-magic-at-syracuse/",
+      "source": "WTEN / NEWS10 (WNYA/WXXA)",
+      "publishedAt": "2026-12-24T06:35:45.000Z",
+      "snippet": "Gerry McNamara is no stranger to raising up a program. He did it with Siena, adopting a 4-28 team and leading the Saints to the NCAA Tournament two seasons later. Now, he’s...",
+      "official": false
+    },
     {
       "title": "Fairfield vs Siena Prediction & Odds - College Basketball W",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBYWlNYc3R6VzdzTmFHcnEyR2hnM1ZZYWp1LVliNjRsQUM5QUNoVjlBX0EwSlJVdngwQy1Yb3kwS0VEYXZTeVFiZlBac1QwYUM1b1JtNnNKYkVWYkMwYURsbTlIVlpQbmJLOUs4?oc=5",
@@ -234,14 +243,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-15T16:06:35.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Monmouth vs. Siena Preview: Saints Face Struggling Hawks With Four-Game Win Streak",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWEx4bzVCNVJISTFQaUh6MHBqZ3lyVzlYaVJlaG9GODFHdzFZV2xQWEdZMmNBN2lHZnJ4dTM4VlhSNmxvdG5mdEFGYTZ1M0VDWUV6bzJZeW5LTVBWbWtEQzVuODRuVDlKOGtKNHViUWt5R25ISDlLeFMycElWcDh5eHhIYUhRWVowLVdudURyRUwtZHZ6UmVBbXFyNGJrcTJsZUJyMHRXdS1zV1pEczZOeEJzVQ?oc=5",
-      "source": "Athlon Sports",
-      "publishedAt": "2026-12-15T16:00:00.000Z",
-      "snippet": "Athlon Sports",
       "official": false
     },
     {
