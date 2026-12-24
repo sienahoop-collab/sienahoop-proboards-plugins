@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T01:55:12.329Z",
+  "generatedAt": "2026-12-24T03:42:41.986Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -173,14 +173,6 @@
       "official": false
     },
     {
-      "title": "Quinnipiac Bobcats at Siena Saints Womens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeVIxMEt6SDFhWVFQQ2tlMEdkdzNSNEx3UTZIWTdieF92a3IwaEtjOFptODhpZ0lxTWJ5ZFdKZjRUT3pvSk8yMHdRa3FaQXhXemZYU21WMDdic0gyb2dSbE9wV1ZEZ0FSZVpDZE1kZDRnaHRVekhHdmhIaGY5SmJ2RWJGMXgtTVpMay1jdXNwbEMwVEl4dUdGNUMwSHZCVmgtQ05jRTl6bHhjZHRuVS01Q3lSaEh4T2tHT0h5R25jWDV0YVlFa0dZ?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-17T21:09:04.000Z",
-      "snippet": "The Daily Gazette",
-      "official": false
-    },
-    {
       "title": "Egbiremolen Saints, Ice Out Monmouth",
       "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
       "source": "SienaSaints.com",
@@ -229,14 +221,6 @@
       "official": false
     },
     {
-      "title": "Monmouth vs. Siena Preview: Saints Face Struggling Hawks With Four-Game Win Streak",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWEx4bzVCNVJISTFQaUh6MHBqZ3lyVzlYaVJlaG9GODFHdzFZV2xQWEdZMmNBN2lHZnJ4dTM4VlhSNmxvdG5mdEFGYTZ1M0VDWUV6bzJZeW5LTVBWbWtEQzVuODRuVDlKOGtKNHViUWt5R25ISDlLeFMycElWcDh5eHhIYUhRWVowLVdudURyRUwtZHZ6UmVBbXFyNGJrcTJsZUJyMHRXdS1zV1pEczZOeEJzVQ?oc=5",
-      "source": "Athlon Sports",
-      "publishedAt": "2026-12-15T16:00:00.000Z",
-      "snippet": "Athlon Sports",
-      "official": false
-    },
-    {
       "title": "Siena visits Spartalis and Monmouth",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3RXdzZXpYREtYeV9LWmZ4WTRPQ0RQYnVKTTI1MWgyTU85ek1WbVRURGxrdGNBTERiWlJoS1prREN1aG9VQXc3dzhNN0lDblZQZ0dNYXJJN0J2elF5RVRxa2tRVW13MjJRRzcycTlkZXpwNEZmWmRyYlZ0eUEyVGs?oc=5",
       "source": "FOX Sports",
@@ -251,6 +235,22 @@
       "publishedAt": "2026-12-15T08:00:00.000Z",
       "snippet": "Times Union",
       "official": false
+    },
+    {
+      "title": "Monmouth vs. Siena Preview: Saints Face Struggling Hawks With Four-Game Win Streak",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWEx4bzVCNVJISTFQaUh6MHBqZ3lyVzlYaVJlaG9GODFHdzFZV2xQWEdZMmNBN2lHZnJ4dTM4VlhSNmxvdG5mdEFGYTZ1M0VDWUV6bzJZeW5LTVBWbWtEQzVuODRuVDlKOGtKNHViUWt5R25ISDlLeFMycElWcDh5eHhIYUhRWVowLVdudURyRUwtZHZ6UmVBbXFyNGJrcTJsZUJyMHRXdS1zV1pEczZOeEJzVQ?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "snippet": "Athlon Sports",
+      "official": false
+    },
+    {
+      "title": "Surging Saints Face Former Conference Rival Monmouth Tuesday",
+      "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-surging-saints-face-former-conference-rival-monmouth-tuesday.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-15T05:48:00.000Z",
+      "snippet": "Winners of four straight, surging Siena Basketball continues its season-long, four-game road trip at former conference rival Monmouth Tuesday at 5 p.m. at Hackensack Meridian...",
+      "official": true
     }
   ]
 }
