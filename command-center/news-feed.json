@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-25T15:35:15.299Z",
+  "generatedAt": "2026-12-25T16:36:08.961Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
     "Times Union",
+    "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
     "Metro & National",
@@ -157,6 +158,14 @@
       "official": false
     },
     {
+      "title": "Iona College Gaels at Siena Saints Mens Basketball",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPanZqMVNvWFJETWwxODNCdzM5LUNGYkdGWWRGVUtzYnFNUlE2M3pucnpQYmdUdThSbnM3cHR6SzIyS0tFQnRqT2Y2N2s1eUR6ZUkxZkFTRE1iZ1hETF9YVUtvUE1FMkRXaWhKei1qYU54LWJ5bXJqdXdyR24tenE1b3ZWSEtmVE1kaEd6Y3VSNElyWDZnNUp0UHVJNEszaU41V3lnUEJYVm96SG5KOVpTMFE0bl9yVVZEa3Qta3ZNaGhEazFu?oc=5",
+      "source": "The Daily Gazette",
+      "publishedAt": "2026-12-18T12:36:25.000Z",
+      "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
       "title": "Egbiremolen scores 33, Siena knocks off Monmouth 78-77",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVk9rLW1OMGxlb295S3Z6YS1MYmw3VmFXSG9LcW8yNlJlZ1h5NWJiNXlvVm4yRjAyY25sSzhpdkV1eWEyMmpIR2IxTHA2cVNJTnM2ZENKeFdUUmpxMjhGbmFWSUdGREtVTmhvcHFOVHJCWFRoUG1IMHB4cHB0R3N6QmFpZENDWGJ5aTFxVEMtZzdKTjVWRXNKVUhLQ3BjWVVsbl9reXJRa2phV28?oc=5",
       "source": "Yahoo Sports",
@@ -206,10 +215,10 @@
     },
     {
       "title": "Facing the champs: How UAlbany and Siena basketball teams have fared against coaches with national titles",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeldsb3kwMDdJekJVR3IwSHBpS1BsZnF2R0VJUmFfaG9rOUowU3pZVHY0VmNsbW5tYnZlcU1sZDN3amF2NVY5N2pwYXNpY2hBdHNmV215eG5PQ0dhZjVRRERjME1FMmlHZUVqcmQ2SGFfVVRSNXdUVnFoQmJQSDJVdUloeG5ZNzg5UlFHczZhV3NpMV9sT2lTQTFrdkNTX2pvdFpTUl9icWM?oc=5",
-      "source": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNnJBX2g2Tm5hZnNsNEs1UG05ZjJGMS1VSUxPTEYyZ1Awb0lLZGNPMlRUTUJIUW4yeTJKdkVoTmtSOGZDRGl6Sk1nNlREN2prNXR0cFdaX0pRaHA1SkJlNGZBR0R5enlzR2k2QlNOTWFJdEhDbTdDNVZ5M0hXanpJQTNPLXQ5UzlVTlpGYWtqLTByUkcwc1YtaDR4MXhqdDNpZVIyZlM4UFkxa0hGUHN4UQ?oc=5",
+      "source": "Yahoo Sports",
       "publishedAt": "2026-12-15T08:00:00.000Z",
-      "snippet": "Times Union",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -243,14 +252,6 @@
       "publishedAt": "2026-12-15T02:40:00.000Z",
       "snippet": "Winners of four straight and off to a stellar 9-3 start, surging Siena Basketball has secured national recognition. The Saints have been ranked No. 22 nationally according to...",
       "official": true
-    },
-    {
-      "title": "Siena Saints vs. Monmouth Hawks",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40ZVRmbE9TV3B3NktfTXJ6M05Wckc4SHZQTkk1cUQ2ZGVVOFI2SnlTMlhzYmlnSWlHX1BaUDdXeENscnlOYTA2eFkwYkVQd0N2Y0Vsd1lfdmZzZWVHb2lPaV9xcFVVQ1A2ZnpQZ2lmLVNSZw?oc=5",
-      "source": "Decrypt",
-      "publishedAt": "2026-12-14T23:13:04.000Z",
-      "snippet": "Decrypt",
-      "official": false
     }
   ]
 }
