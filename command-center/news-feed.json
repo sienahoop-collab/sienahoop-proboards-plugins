@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:25:05.488Z",
+  "generatedAt": "2026-12-26T22:57:29.790Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -126,14 +126,6 @@
       "official": false
     },
     {
-      "title": "Siena Saints vs. Merrimack College Warriors (W)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb0czUmF0STRCQ2pmeEp6eURZdk5qNko1LW5vNEtQanB6Und0Y1NHaTlQejl5M1Rya1VmRURLQjdaWnl0b1pWODNLVU5UTk10ZXl2cFNUbzdfRlh6OTR4eWdoX1Y4ZkFjU25XUjA2clptRzdTMjI1R28zUy1BMGI0bkdGT0M?oc=5",
-      "source": "Decrypt",
-      "publishedAt": "2026-12-20T00:43:55.000Z",
-      "snippet": "Decrypt",
-      "official": false
-    },
-    {
       "title": "Saints Square Off With Colgate Sunday",
       "url": "https://sienasaints.com/news/2026/12/19/mens-basketball-saints-square-off-with-colgate-sunday.aspx",
       "source": "SienaSaints.com",
@@ -251,6 +243,14 @@
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-15T05:48:00.000Z",
       "snippet": "Winners of four straight, surging Siena Basketball continues its season-long, four-game road trip at former conference rival Monmouth Tuesday at 5 p.m. at Hackensack Meridian...",
+      "official": true
+    },
+    {
+      "title": "Siena Basketball Ranked 22nd in Latest CollegeInsider.Com Mid-Major Top-25 Poll",
+      "url": "https://sienasaints.com/news/2026/12/14/mens-basketball-siena-basketball-ranked-22nd-in-latest-collegeinsider-com-mid-major-top-25-poll.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-15T02:40:00.000Z",
+      "snippet": "Winners of four straight and off to a stellar 9-3 start, surging Siena Basketball has secured national recognition. The Saints have been ranked No. 22 nationally according to...",
       "official": true
     }
   ]
