@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T04:58:27.682Z",
+  "generatedAt": "2026-12-28T05:57:44.116Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -57,14 +57,6 @@
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMWNKMlotLUU2QjBTa3lscWQtRE13b0VMRUxUU0RFdDNNLWhBUkxielhlWHVnUmk4empRVUU5NlVmOXA1Z0VyQ3kxVUszXzVuZWs3NXlwVC1rbF84YmdmVENpVVJGeE1OaUc0b0FVOUlVNmhYNTRiM0w5R2xvTGg1MlM3S2hYQ002V25hekxoS25CTUx0aWhTcU83NG9acV9zenU0cHBR?oc=5",
       "source": "Times Union",
       "publishedAt": "2026-12-20T22:34:29.000Z",
-      "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Manhattan Jaspers at Siena Saints Womens Basketball",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUVdtMFpTUlNTNTJndktwbE5DRmxGSGthc2FjYng5MkdLV1U0V3BXSDRLdVExRk1kbklpRjFqRDR3MXphbUJSSmpyeFctYXZ0ejUzOHFtLWxVQ1J3M005ajlJLWxIMnlhY1Zlbk50azd1QVdVaXViZXVMaXRjeU1EckJlUE03UEQ4bzdFY1hBek11SzM0eGUtLWxhaDRTSmt3eVRNZlUzMGN6dmVaU2M4S2RBTFBURTRlV01kdjhmYlRBQk9HM0VydQ?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-20T20:41:17.000Z",
       "snippet": "Times Union",
       "official": false
     },
@@ -250,6 +242,14 @@
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-14T08:00:00.000Z",
       "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Siena reaches triple digits in dominant Albany Cup win",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV0lYUV9DRlhjazV2OVJMTVY4WGtYMTRVTmNxZjBkeGlXejd5RjlWb3FibFRUZVhlZjFoWDZyQ09EcHRwNU9vOU5fTEZkSGV1a3lKUzhtdFlUS1c3anFBTGVPOTBaUW1TbEJGM0V6bUNKU3V1WmE2bUdYWU04T0hzQmh3VTNRSWwyVXpERFNQZ2FLTllrTm80M1ZQdzVnS01pQUhBdNIBqgFBVV95cUxObDJmRG0yZ0tyY0I3RzVQSjdSQnhrTjE3djFnRmNjbzk0OGJFV1FJS3pDWDAzeDdteW1vdEQ5TmxjQzk1TzYwRUZWZUpwelM1QnlyRnZzcG9HYWRONmpvN0p3UG5aWVNFQ25taUt6WUpFNTV2dlllV3NuRTlyZFVFY3gtVFVQd2NpRU9KbnhSUmdPcWZPdm5jN05YMm85cmoyVjZKbnVZc2dydw?oc=5",
+      "source": "NEWS10 ABC",
+      "publishedAt": "2026-12-13T08:00:00.000Z",
+      "snippet": "NEWS10 ABC",
       "official": false
     }
   ]
