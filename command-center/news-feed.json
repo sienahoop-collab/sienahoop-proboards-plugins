@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-29T00:03:46.845Z",
+  "generatedAt": "2026-12-29T02:29:28.655Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "Times Union",
     "Daily Gazette",
-    "Capital Region TV",
     "Beat & National",
     "Metro & National",
     "Game Coverage"
@@ -18,6 +17,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-28T23:03:47.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Siena @ Fairfield Prediction & Odds - College Basketball M - OG.com",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuaDRpdnhtcUxzdzRnWXRhaUtrWHR5SjJhLTlDZ1AzSGFuS25wamp4NllBdGk2Tl96dDdJRjhvLVY4NWVmdzNwUFhvSFgzdE9yRWtjRFp1NWdUVFN0Z1RaS1Z0SDBFVWhoNlY0?oc=5",
+      "source": "OG Prediction Markets",
+      "publishedAt": "2026-12-28T19:16:45.000Z",
+      "snippet": "OG Prediction Markets",
       "official": false
     },
     {
@@ -38,10 +45,10 @@
     },
     {
       "title": "Prosser leads Siena against Fairfield after 20-point game",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWjdFYkZUeWpXNGk4TzR0RTE0bEdnSC10OG80MTJIVXd1eUROWW5fS0hmYWpyNWlxd1kwSDJ4YlBNTkRXMk0zUzhaTmlsWFlPVm9VMFhONTVmd0hyZVAyMERrWmRfbHctRE0xVEJKVEVkNmhPRlBnU0l6TF94ZFkzVXAyR3Nfako0TzdpS3BpUlN4ZU4xaW5iSnFYaw?oc=5",
-      "source": "FOX Sports",
-      "publishedAt": "2026-12-28T09:26:15.000Z",
-      "snippet": "FOX Sports",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYXhNeUs3XzBUQTRxTTdZOTV6V01OSVhUZ0FfYVZWQ3hrckgyUVpOR3NNRW5vMEtlZ1FyYWlTUm02V1pSTnlHNFNUWjlOYllndHdkcG5YUHJwSmFnWmZaMGl5QVM3RXVCWkljTUlJS3lvaDhVdzNPTlhHc1o0dHh2b2FYWTVhblowNGo5QmNEVXpWaXA2RUZYS2hfdmJQbFhnd1paYjR0bDVWWHV0cVZ6ZGhZWHZPNUEzVlJ2SHVEc25YMWhfUTBVcGVWU0wzTndWeFdDR01PUVhlV3JVc09HTWY0Wno?oc=5",
+      "source": "Daily Jefferson County Union",
+      "publishedAt": "2026-12-28T09:42:38.000Z",
+      "snippet": "Daily Jefferson County Union",
       "official": false
     },
     {
@@ -101,6 +108,14 @@
       "official": false
     },
     {
+      "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmpMRUNpcTNTa0JNcnpTUlhGcnlvalg1aUx2bzBJam05Yk5JUW5HWUZqOVFQZkVBMzhlZTF4UWNScTR5bUEwSXBHemVaalBxTnVKVHNJM0R0NGdXVTg1OWNHRXUyVnIzNFhkb0ZJVS1KN1BUWW0tUGdxSHlRSEZnOG1qVXIzdENQSkhOci1XOGs3MDZzUzQ1LU1kVXZlU0hl?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-20T20:12:01.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Saints Drop Non-Conference Finale",
       "url": "https://sienasaints.com/news/2026/12/20/mens-basketball-saints-drop-non-conference-finale.aspx",
       "source": "SienaSaints.com",
@@ -117,27 +132,19 @@
       "official": false
     },
     {
+      "title": "Siena visits Colgate after Egbiremolen's 33-point game",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb1lhNWc0eXRKVjZkcTNnYjRGV25UUFItanQ4YlF3cGZNSGpvdzJJU2lXb1pJaTlDTDZOampFNG1ETEEydlBIakRTWFFDZzlYM3d1elRER3F0bUtxdUFZMzd0cmhtdmdxQ1UyQlBUNUxoeURVM01UdFh4Y2JESmN0V0NlbW9UNmJFSVRKY1UzelRuajNSN3c?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-20T09:22:16.000Z",
+      "snippet": "FOX Sports",
+      "official": false
+    },
+    {
       "title": "Colgate 102-82 Siena (Dec 20, 2026) Final Score",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRWRqejVUVzFGblYzcVAzcV9CUEdQbHVHR25qQThwa1ZRdUtyX193Wm5KQWZGTUZMOWtZem5DYWZRQnFZZDJXVTBrR0FBem9RY3NhTVFxcy0wcUJsOFJmUXFHa2RZWkZZa2RNRmtnNTV5OUhmWmIxQkhFdVI0V2xyNDAxMHRXbldSdEE?oc=5",
       "source": "ESPN",
       "publishedAt": "2026-12-20T08:00:00.000Z",
       "snippet": "ESPN",
-      "official": false
-    },
-    {
-      "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQU0pVb2NRN0hCa19BZmN6eEpkOXFOdVItUEIxWm1rVkl1eUppSUEtLW9TcUo1VjN3UE9DbVlHa1IwdFhBQS1Zc200aFQ4WVVQSjRjcUVzRFYzZFU4dmtSNFVoak41Y3ZER1VyNDNjX1ZlMVAtMUxiWVg4VzZFb0tILUpOakZoR2sweUxkeVRaMXl0TXppR1J2ZdIBngFBVV95cUxPeEtsNGtEVDhjMDB4TFliSkpVQTBlYUZsUTROaUNoV25YeEtZWlhsNm5ZV3BFOTN2MVA1b0FIVlZhWnJkWVI4NFd1aERsTjhfUmxMMDExallDWUQtZ2dvTzNxaTc1TnZmS0lpc3VBc05pakl0TW9RbFhQSTQ2bjFrWjRGMUN1b25hSER1cVpoTjc5R01remlnRmxGOFVLZw?oc=5",
-      "source": "ABC News - Breaking News, Latest News and Videos",
-      "publishedAt": "2026-12-20T08:00:00.000Z",
-      "snippet": "ABC News - Breaking News, Latest News and Videos",
-      "official": false
-    },
-    {
-      "title": "Siena visits Colgate after Egbiremolen's 33-point game",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPR2xQVnh0d21JTmc3T3BIdU81elY2LUdjRW9WWkdUOWhvSi1vTnl6S0pScWNKR3dzRjZKc3FDQ1lhd3BsMVZ3Y1Nxclh3TDhUOGxaOE5reXI4c21hNVVlcmxud2F1d2xrRXVqNVNVX1Z6SWkyRmxWVmV0cV9NQnhQOG5jWDNPVDNxeHRKZldnZlNwOTM0NHRzN3BzUU5VY2RkT29WY29FVGhKdURZM3c?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-20T08:00:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -242,14 +249,6 @@
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-15T08:00:00.000Z",
       "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
-      "title": "Egbiremolen does it all as Siena survives Monmouth",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONzQwVE5FcEQzdWlkQkZNVTg1ZWxydlJybnJqNU9LSHFtVEZicFhqaXZEdWJrSXVvOHBBcXlHcHhVaXZ6QlhxSFBlOXhGTnBCTjdQZ2s1bGozRkNOazNienJVWTRiYzZYUC1iaVR0NDZoSUFiV0FmYnBqTktyTXQwbW0tT2dzVGdyYV9vdkRkNi1PSUxnYjVKeUR3Z3pWUmFtaHhReGdQTGNOdVBrSVZwVzhqS0wteDBtUHZLQXRaSzl1V3lJcFJOMktablZVZjA1MWc?oc=5",
-      "source": "The Daily Gazette",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "snippet": "The Daily Gazette",
       "official": false
     }
   ]
