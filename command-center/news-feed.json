@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-29T18:40:57.485Z",
+  "generatedAt": "2026-12-29T19:42:51.968Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
     "Times Union",
     "Daily Gazette",
+    "Capital Region TV",
     "Beat & National",
     "Metro & National",
     "Game Coverage"
@@ -172,14 +173,6 @@
       "official": false
     },
     {
-      "title": "Quinnipiac Bobcats vs. Siena Saints (W)",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5MQXNFMWNOdFhvUWtaQUZFQjhiUDMwZjllQjl6THcyY0dTdWFXMm5ha19mbVdYSXdxOFJhY1dKTFBKdHltVXQtci1mTVplLWU3ZXRmN0RWSW4tWUxBYVNUNGcxTFl6RkY1N1ZzVE4wMGpmY1FHMGdBb3hR?oc=5",
-      "source": "Decrypt",
-      "publishedAt": "2026-12-21T08:00:00.000Z",
-      "snippet": "Decrypt",
-      "official": false
-    },
-    {
       "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmpMRUNpcTNTa0JNcnpTUlhGcnlvalg1aUx2bzBJam05Yk5JUW5HWUZqOVFQZkVBMzhlZTF4UWNScTR5bUEwSXBHemVaalBxTnVKVHNJM0R0NGdXVTg1OWNHRXUyVnIzNFhkb0ZJVS1KN1BUWW0tUGdxSHlRSEZnOG1qVXIzdENQSkhOci1XOGs3MDZzUzQ1LU1kVXZlU0hl?oc=5",
       "source": "Times Union",
@@ -213,10 +206,10 @@
     },
     {
       "title": "Siena men's basketball has 5-game win streak snapped at Colgate",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMWNKMlotLUU2QjBTa3lscWQtRE13b0VMRUxUU0RFdDNNLWhBUkxielhlWHVnUmk4empRVUU5NlVmOXA1Z0VyQ3kxVUszXzVuZWs3NXlwVC1rbF84YmdmVENpVVJGeE1OaUc0b0FVOUlVNmhYNTRiM0w5R2xvTGg1MlM3S2hYQ002V25hekxoS25CTUx0aWhTcU83NG9acV9zenU0cHBR?oc=5",
-      "source": "Times Union",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOThEcHgwTTctMEVEMVhacDhCZlN0bUd3U3lRczBvWDRjUlRXd3NyNmRKZnhBTkw4bG4yakYtWUh5MVFJemxhOEJmYnFKbVdpTW5HUk5panlZelBIVUZxdW1Ma1VVdWxGTk5NRFR6Zk1VRG9pd1U5QzNsZ3pEbmpjZWlaTU5pYjU4UXdQVlllS1VWYzMwYlNhR0RPeFplWUJLZEdv?oc=5",
+      "source": "Yahoo Sports",
       "publishedAt": "2026-12-20T08:00:00.000Z",
-      "snippet": "Times Union",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -249,6 +242,14 @@
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-18T08:00:00.000Z",
       "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Iona Gaels vs. Siena Saints",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hN0syT2pMYm84MEtrNk9oU0NEeGVYWHJTSElaeGNPS203ckw3VDEwbTk3bzgtWUpfNDJ6ZEZxaEpNOGRJbEVDY1luR1VkN3Q0Qml1NVpoc2phWHdINXpJX3pWQUtzMGpQYmNjWg?oc=5",
+      "source": "Decrypt",
+      "publishedAt": "2026-12-17T08:00:00.000Z",
+      "snippet": "Decrypt",
       "official": false
     }
   ]
