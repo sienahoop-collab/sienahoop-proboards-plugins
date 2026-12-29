@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:36:16.768Z",
+  "generatedAt": "2026-12-29T21:31:59.492Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -74,14 +74,6 @@
       "source": "Tony's Picks",
       "publishedAt": "2026-12-29T08:10:45.000Z",
       "snippet": "Tony's Picks",
-      "official": false
-    },
-    {
-      "title": "Relato Siena 67-62 Niagara (21 Ene., 2008) - - ESPN (EC)",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT3A5ekhIZ2h3aUhZWVhvY25QM2d3cXhjZjd1c0NQVXkxWHFIV0NZTzg1Rl9vMmlkNE5fb01oWGE4X016blhBM3dZRDktRDVuaFQzNFREMlZLU0M5WVMzdXVXZG5TNkhQTWxqWlg0QkNSS1JIZ3JfSnRYZFRjYnFFblRVaVNMdw?oc=5",
-      "source": "ESPN Ecuador",
-      "publishedAt": "2026-12-29T04:35:29.000Z",
-      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -189,14 +181,6 @@
       "official": true
     },
     {
-      "title": "Colgate vs. Siena Preview: Siena Takes Five-Game Winning Streak Into Colgate Showdown",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBHQ1huTXl0cWhMUEdEaV9TU3VIVGkyaXYyQnFqQ2EyM2F3VWN2M3pjbU84UUNtdGFjUVFUS1NwT3FVejE3YnJ3ZDhHYWhIMzZSS0ZZNVpKaktSeTRXYm5LbmFQcS1HclFMZGFCdnNOR0t0TUkzUW5OWTVhQV90Vm8?oc=5",
-      "source": "AOL.com",
-      "publishedAt": "2026-12-20T16:12:41.000Z",
-      "snippet": "AOL.com",
-      "official": false
-    },
-    {
       "title": "Siena visits Colgate after Egbiremolen's 33-point game",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb1lhNWc0eXRKVjZkcTNnYjRGV25UUFItanQ4YlF3cGZNSGpvdzJJU2lXb1pJaTlDTDZOampFNG1ETEEydlBIakRTWFFDZzlYM3d1elRER3F0bUtxdUFZMzd0cmhtdmdxQ1UyQlBUNUxoeURVM01UdFh4Y2JESmN0V0NlbW9UNmJFSVRKY1UzelRuajNSN3c?oc=5",
       "source": "FOX Sports",
@@ -210,6 +194,14 @@
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-20T08:00:00.000Z",
       "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Colgate vs. Siena Preview: Siena Takes Five-Game Winning Streak Into Colgate Showdown",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaE1iVEVsS05seXhDNGRDMkNIWkd4dmQ1T0lXbERKZDZJMm54X2FxVGNEXy02TWx0RVZjNnE1SVBBYzNKdVRscEs2cjdSaWFPWjBGRFJmNUx2bjQ0WnQ0WjEtMW4wYjhwRXhITC1pY3dpZ2N6dXBnbUpVMEhFdVdXaFgza3pxc3hZYmxZVUNZa2ozQnJreTFJZkdWbk5ZSFphSGVWWjlKOEIzUUhKc0llUGI5c2k?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-20T08:00:00.000Z",
+      "snippet": "Athlon Sports",
       "official": false
     },
     {
@@ -251,6 +243,14 @@
       "publishedAt": "2026-12-17T08:00:00.000Z",
       "snippet": "Decrypt",
       "official": false
+    },
+    {
+      "title": "Egbiremolen Saints, Ice Out Monmouth",
+      "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-16T02:53:00.000Z",
+      "snippet": "Ice cold. The Iceman Trent Egbiremolen punctuated a career-best performance with the game-saving block on the final play of the game as Siena Basketball escaped Hackensack...",
+      "official": true
     }
   ]
 }
