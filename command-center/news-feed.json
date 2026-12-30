@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T01:53:36.837Z",
+  "generatedAt": "2026-12-30T02:43:25.649Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -12,6 +12,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Siena men's basketball uses great free-throw shooting to win at Fairfield",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOS1JMZTRJYXFEZHg0cFBmZm84WHhZUll6WTF1RlZ3TS05Y0laa0ZBY2QyTE9YUm1aeHVSa3IyeGVLVDNSYWlfdFowbjVpMG1SbENsb2xVTFVEOXFSMzUta0VZZkhVc2tyVHp0VVd5bTlsemhoSHRkSC05MHU3SWZRQ04zNFAwNUVXTXhhRHR2cEFQbmNxZDhNRC1ZQ0U0bUVtQlZHXw?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-30T02:13:56.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
     {
       "title": "Fairfield vs. Siena Preview: Favored Saints Face Red-Hot Fairfield",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPekUxaHNrQldTQ2NhVzhiSVEtWFd0bmZFQzJTM2ZFTW1waGhKeFJxRE9VQVRPMUIyZEJrOHdFQnJHRTVDTi13cGZUanF1bU1NU0xYTzlHTkc0RkJaal8tZVNqVUhrVk5HYVNmUFBkZ0JDS2VvZGV1dzZNMU1ZSjhYY08tRVB1M09KQnBUSndUSzQwVlV2QXAxb0h4eTBYd0o3M3hKT0dGZHpkdng5U05fNzlJbnQ?oc=5",
@@ -118,10 +126,10 @@
     },
     {
       "title": "Prosser leads Siena against Fairfield after 20-point game",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYXhNeUs3XzBUQTRxTTdZOTV6V01OSVhUZ0FfYVZWQ3hrckgyUVpOR3NNRW5vMEtlZ1FyYWlTUm02V1pSTnlHNFNUWjlOYllndHdkcG5YUHJwSmFnWmZaMGl5QVM3RXVCWkljTUlJS3lvaDhVdzNPTlhHc1o0dHh2b2FYWTVhblowNGo5QmNEVXpWaXA2RUZYS2hfdmJQbFhnd1paYjR0bDVWWHV0cVZ6ZGhZWHZPNUEzVlJ2SHVEc25YMWhfUTBVcGVWU0wzTndWeFdDR01PUVhlV3JVc09HTWY0Wno?oc=5",
-      "source": "Daily Jefferson County Union",
-      "publishedAt": "2026-12-28T09:42:38.000Z",
-      "snippet": "Daily Jefferson County Union",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWjdFYkZUeWpXNGk4TzR0RTE0bEdnSC10OG80MTJIVXd1eUROWW5fS0hmYWpyNWlxd1kwSDJ4YlBNTkRXMk0zUzhaTmlsWFlPVm9VMFhONTVmd0hyZVAyMERrWmRfbHctRE0xVEJKVEVkNmhPRlBnU0l6TF94ZFkzVXAyR3Nfako0TzdpS3BpUlN4ZU4xaW5iSnFYaw?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-28T09:26:15.000Z",
+      "snippet": "FOX Sports",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-18T08:00:00.000Z",
       "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
-      "title": "Iona Gaels vs. Siena Saints",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hN0syT2pMYm84MEtrNk9oU0NEeGVYWHJTSElaeGNPS203ckw3VDEwbTk3bzgtWUpfNDJ6ZEZxaEpNOGRJbEVDY1luR1VkN3Q0Qml1NVpoc2phWHdINXpJX3pWQUtzMGpQYmNjWg?oc=5",
-      "source": "Decrypt",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "snippet": "Decrypt",
       "official": false
     }
   ]
