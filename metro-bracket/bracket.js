@@ -2,7 +2,7 @@
   "use strict";
 
   // Dedicated Google Apps Script Web App URL (SEPARATE from SienaHoop Pick'em!)
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsofYBAnuPd3qwB8DxvogN4m0LQAzZca14QoqFaT5YDAuQxrAjD4S755hQ8Bq2Yz84/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_NEW_BRACKET_WEB_APP_ID/exec";
   var CHALK_BREAKER_BONUS = 15;
   var DOWNSTREAM = {
     g1: ["g3", "g7", "g9"],
@@ -36,7 +36,10 @@
     activeDay: "all",
     compareA: "",
     compareB: "",
-    inspectedMemberId: null
+    inspectedMemberId: null,
+    isSubmitting: false,
+    showValidationErrors: false,
+    statusMessage: null
   };
 
   var jsonpSeq = 0;
@@ -116,13 +119,33 @@
   }
 
   function postAction(payload) {
-    return fetch(ENDPOINT, {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, 18000) : null;
+    var options = {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error("Server request failed.");
-      return res.json();
+    };
+    if (controller) options.signal = controller.signal;
+
+    return fetch(ENDPOINT, options).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+      return res.text().then(function (text) {
+        if (!res.ok) {
+          throw new Error("Server returned HTTP " + res.status + ". Please try again.");
+        }
+        try {
+          return JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("Server returned an unexpected response (check Apps Script deployment access & re-deploy New Version).");
+        }
+      });
+    }).catch(function (err) {
+      if (timer) window.clearTimeout(timer);
+      if (err && err.name === "AbortError") {
+        throw new Error("Request timed out talking to Google Sheets. Please try again.");
+      }
+      throw err;
     });
   }
 
@@ -130,8 +153,8 @@
   function requestChallenge(member) {
     return postAction({
       action: "getChallenge",
-      memberId: member.id,
-      username: member.username
+      memberId: String(member.id),
+      username: String(member.username)
     }).then(function (data) {
       if (!data || data.success !== true || !/^[a-f0-9]{64}$/i.test(data.challenge || "")) {
         throw new Error((data && data.message) || "Invalid security challenge returned.");
@@ -140,12 +163,14 @@
     });
   }
 
-  function submitBracketToServer(member, payload) {
+  function submitBracketToServer(member, payload, onStep) {
+    if (typeof onStep === "function") onStep("Step 1 of 2: Requesting security challenge...");
     return requestChallenge(member).then(function (challenge) {
+      if (typeof onStep === "function") onStep("Step 2 of 2: Saving your bracket to Google Sheets...");
       return postAction({
         action: "submitBracket",
-        memberId: member.id,
-        username: member.username,
+        memberId: String(member.id),
+        username: String(member.username),
         challenge: challenge,
         picks: payload.picks,
         chalkBreakerTeamId: payload.chalkBreakerTeamId,
@@ -183,8 +208,92 @@
     return { a: slot(game.slotA), b: slot(game.slotB) };
   }
 
+  function isWholeNumberInRange(raw, min, max) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!/^-?d+$/.test(s)) return false;
+    var n = Number(s);
+    return n >= min && n <= max;
+  }
+
+  function getValidationSummary() {
+    var missingGames = [];
+    state.games.forEach(function (g) {
+      if (!state.draftPicks[g.id]) missingGames.push(g);
+    });
+    var missingFields = {};
+    var messages = [];
+
+    if (missingGames.length > 0) {
+      messages.push("Pick all 9 matchups (missing: " + missingGames.map(function (g) { return g.roundLabel; }).join(", ") + ")");
+    }
+    if (!state.chalkBreakerTeamId || state.chalkBreakerTeamId === "siena") {
+      missingFields.cb = true;
+      messages.push("Chalk Breaker non-Siena team");
+    }
+    if (!isWholeNumberInRange(state.tbTotal, 70, 240)) {
+      missingFields.total = true;
+      messages.push("TB1 Total Points (whole number 70–240)");
+    }
+    if (!isWholeNumberInRange(state.tbMargin, 1, 50)) {
+      missingFields.margin = true;
+      messages.push("TB2 Winning Margin (whole number 1–50)");
+    }
+    if (!isWholeNumberInRange(state.tbThreePointers, 0, 45)) {
+      missingFields.threes = true;
+      messages.push("TB3 Total 3-Pointers (whole number 0–45)");
+    }
+
+    var bonusDone = (missingFields.cb ? 0 : 1) +
+      (missingFields.total ? 0 : 1) +
+      (missingFields.margin ? 0 : 1) +
+      (missingFields.threes ? 0 : 1);
+
+    return {
+      valid: messages.length === 0,
+      missingGames: missingGames,
+      missingFields: missingFields,
+      messages: messages,
+      pickedCount: state.games.length - missingGames.length,
+      bonusDone: bonusDone
+    };
+  }
+
+  function setStatusMessage(type, text) {
+    state.statusMessage = text ? { type: type || "info", text: text } : null;
+    var msg = document.getElementById("sh-bracket-msg");
+    if (!msg) return;
+    if (!state.statusMessage) {
+      msg.hidden = true;
+      msg.className = "sh-status-box";
+      msg.textContent = "";
+      return;
+    }
+    msg.hidden = false;
+    msg.className = "sh-status-box is-" + state.statusMessage.type;
+    msg.textContent = state.statusMessage.text;
+  }
+
+  function syncDraftFormValues() {
+    var cbEl = document.getElementById("sh-cb-team");
+    var totEl = document.getElementById("sh-tb-total");
+    var marEl = document.getElementById("sh-tb-margin");
+    var thrEl = document.getElementById("sh-tb-threes");
+    if (cbEl) state.chalkBreakerTeamId = cbEl.value;
+    if (totEl) state.tbTotal = totEl.value.trim();
+    if (marEl) state.tbMargin = marEl.value.trim();
+    if (thrEl) state.tbThreePointers = thrEl.value.trim();
+  }
+
+  function formatSavedTimestamp(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
   function setPick(gameId, teamId) {
     if (state.config && state.config.locked) return;
+    syncDraftFormValues();
     var prev = state.draftPicks[gameId];
     state.draftPicks[gameId] = teamId;
     if (prev && prev !== teamId) {
@@ -256,8 +365,9 @@
       );
     }
 
+    var isMissing = state.showValidationErrors && !readOnly && !chosen;
     return (
-      '<div class="sh-game-card' + (game.id === "g9" ? " is-champ" : "") + '">' +
+      '<div class="sh-game-card' + (game.id === "g9" ? " is-champ" : "") + (isMissing ? " is-missing" : "") + '">' +
         '<div class="sh-game-meta"><span>' + escapeHtml(game.roundLabel) + '</span><span>' + escapeHtml(game.points) + ' pts</span></div>' +
         btn(m.a) + btn(m.b) +
       '</div>'
@@ -270,8 +380,27 @@
     var locked = isContestLocked();
     var byId = {};
     state.games.forEach(function (g) { byId[g.id] = g; });
+    var check = getValidationSummary();
+    var hasSaved = Boolean(state.myBracket && state.myBracket.memberId);
 
-    var html =
+    var savedBanner = hasSaved
+      ? '<div class="sh-saved-banner"><strong>Saved Bracket on File:</strong> ' +
+        'Champion ' + escapeHtml(teamLabel(state.myBracket.picks && state.myBracket.picks.g9)) +
+        (state.myBracket.submittedAt ? ' &middot; Saved ' + escapeHtml(formatSavedTimestamp(state.myBracket.submittedAt)) : '') +
+        (state.myBracket.editCount ? ' &middot; Revision #' + escapeHtml(state.myBracket.editCount) : '') +
+        (locked ? '' : ' &mdash; Change any pick or tiebreaker and click <strong>Update Bracket</strong> anytime before lock.') +
+        '</div>'
+      : '';
+
+    var completionBar = locked
+      ? ''
+      : '<div class="sh-completion-bar">' +
+          '<span><strong>Matchups Picked:</strong> ' + check.pickedCount + ' of ' + state.games.length + '</span>' +
+          '<span><strong>Bonus &amp; Tiebreakers:</strong> ' + check.bonusDone + ' of 4</span>' +
+          '<span>' + (check.valid ? 'Ready to submit!' : 'All fields marked <span class="sh-required">*</span> are required') + '</span>' +
+        '</div>';
+
+    var html = savedBanner + completionBar +
       '<div class="sh-bracket-grid">' +
         '<div class="sh-bracket-col"><div class="sh-round-title">R1 &middot; Mar 4 (10)</div>' + renderGameCard(byId.g1, state.draftPicks, locked) + '</div>' +
         '<div class="sh-bracket-col"><div class="sh-round-title">QF &middot; Mar 6 (20)</div>' + renderGameCard(byId.g3, state.draftPicks, locked) + renderGameCard(byId.g4, state.draftPicks, locked) + '</div>' +
@@ -291,27 +420,39 @@
       })
     ).join("");
 
+    var submitLabel = state.isSubmitting
+      ? "Saving..."
+      : (hasSaved ? "Update Bracket" : "Submit Bracket");
+
+    var statusCls = state.statusMessage ? "sh-status-box is-" + state.statusMessage.type : "sh-status-box";
+    var statusText = state.statusMessage ? escapeHtml(state.statusMessage.text) : "";
+
     html +=
       '<div class="sh-entry-panel">' +
         '<h3>Chalk Breaker Bonus &amp; 3-Tier Tiebreaker</h3>' +
+        '<p class="sh-entry-note" style="margin:0 0 8px;">Fields marked <span class="sh-required">*</span> are required before submitting. You can return and update your saved bracket anytime before the deadline.</p>' +
         '<div class="sh-form-grid">' +
-          '<div><label for="sh-cb-team">Chalk Breaker (+15 pts)</label>' +
-            '<select id="sh-cb-team"' + (locked ? " disabled" : "") + '>' + nonSienaOpts + '</select></div>' +
-          '<div><label for="sh-tb-total">TB1: Champ Total Pts</label>' +
-            '<input id="sh-tb-total" type="number" min="70" max="240" value="' + escapeHtml(state.tbTotal) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 139"></div>' +
-          '<div><label for="sh-tb-margin">TB2: Winning Margin</label>' +
-            '<input id="sh-tb-margin" type="number" min="1" max="50" value="' + escapeHtml(state.tbMargin) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 7"></div>' +
-          '<div><label for="sh-tb-threes">TB3: Total 3-Pointers</label>' +
-            '<input id="sh-tb-threes" type="number" min="0" max="45" value="' + escapeHtml(state.tbThreePointers) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 16"></div>' +
+          '<div><label for="sh-cb-team">Chalk Breaker (+15 pts)<span class="sh-required">*</span></label>' +
+            '<select id="sh-cb-team" required' + (state.showValidationErrors && check.missingFields.cb ? ' class="is-missing"' : '') + (locked ? " disabled" : "") + '>' + nonSienaOpts + '</select>' +
+            '<span class="sh-field-hint">1 non-Siena team to reach Semifinals</span></div>' +
+          '<div><label for="sh-tb-total">TB1: Champ Total Pts<span class="sh-required">*</span></label>' +
+            '<input id="sh-tb-total" type="number" min="70" max="240" step="1" required' + (state.showValidationErrors && check.missingFields.total ? ' class="is-missing"' : '') + ' value="' + escapeHtml(state.tbTotal) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 139">' +
+            '<span class="sh-field-hint">Whole number, 70&ndash;240</span></div>' +
+          '<div><label for="sh-tb-margin">TB2: Winning Margin<span class="sh-required">*</span></label>' +
+            '<input id="sh-tb-margin" type="number" min="1" max="50" step="1" required' + (state.showValidationErrors && check.missingFields.margin ? ' class="is-missing"' : '') + ' value="' + escapeHtml(state.tbMargin) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 7">' +
+            '<span class="sh-field-hint">Whole number, 1&ndash;50</span></div>' +
+          '<div><label for="sh-tb-threes">TB3: Total 3-Pointers<span class="sh-required">*</span></label>' +
+            '<input id="sh-tb-threes" type="number" min="0" max="45" step="1" required' + (state.showValidationErrors && check.missingFields.threes ? ' class="is-missing"' : '') + ' value="' + escapeHtml(state.tbThreePointers) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 16">' +
+            '<span class="sh-field-hint">Whole number, 0&ndash;45</span></div>' +
         '</div>' +
         '<div class="sh-toolbar" style="margin-top:14px;">' +
           (locked
             ? '<span class="sh-entry-note">Entries are locked. Your saved bracket is shown in read-only mode.</span>'
-            : '<button type="button" class="sh-btn-primary" id="sh-bracket-submit">Submit Bracket</button>' +
-              '<button type="button" class="sh-btn-clear" id="sh-bracket-clear">Clear / Start Over</button>') +
-          '<button type="button" class="sh-btn-secondary" id="sh-download-my-bracket">Download My Bracket (CSV)</button>' +
-          '<span id="sh-bracket-msg" class="sh-entry-note" role="status"></span>' +
+            : '<button type="button" class="sh-btn-primary" id="sh-bracket-submit"' + (state.isSubmitting ? " disabled" : "") + '>' + submitLabel + '</button>' +
+              '<button type="button" class="sh-btn-clear" id="sh-bracket-clear"' + (state.isSubmitting ? " disabled" : "") + '>Clear / Start Over</button>') +
+          '<button type="button" class="sh-btn-secondary" id="sh-download-my-bracket"' + (hasSaved ? "" : " disabled") + '>Download My Saved Bracket (CSV)</button>' +
         '</div>' +
+        '<div id="sh-bracket-msg" class="' + statusCls + '" role="status" aria-live="polite"' + (state.statusMessage ? "" : " hidden") + '>' + statusText + '</div>' +
       '</div>';
 
     root.innerHTML = html;
@@ -482,12 +623,13 @@
       state.standings = data.standings || [];
       state.entries = data.entries || [];
 
-      if (data.myBracket) {
-        state.draftPicks = data.myBracket.picks || {};
-        state.chalkBreakerTeamId = data.myBracket.chalkBreakerTeamId || "";
-        state.tbTotal = data.myBracket.totalPoints != null ? String(data.myBracket.totalPoints) : "";
-        state.tbMargin = data.myBracket.margin != null ? String(data.myBracket.margin) : "";
-        state.tbThreePointers = data.myBracket.threePointers != null ? String(data.myBracket.threePointers) : "";
+      state.myBracket = data.myBracket || null;
+      if (state.myBracket) {
+        state.draftPicks = Object.assign({}, state.myBracket.picks || {});
+        state.chalkBreakerTeamId = state.myBracket.chalkBreakerTeamId || "";
+        state.tbTotal = state.myBracket.totalPoints != null ? String(state.myBracket.totalPoints) : "";
+        state.tbMargin = state.myBracket.margin != null ? String(state.myBracket.margin) : "";
+        state.tbThreePointers = state.myBracket.threePointers != null ? String(state.myBracket.threePointers) : "";
       }
 
       var statusEl = document.getElementById("sh-bracket-status-text");
@@ -557,39 +699,62 @@
       state.tbTotal = "";
       state.tbMargin = "";
       state.tbThreePointers = "";
+      state.showValidationErrors = false;
+      state.statusMessage = { type: "info", text: "Draft board cleared (any previously saved bracket remains in the spreadsheet until you submit an update)." };
       renderPicksView();
-      var clearedMsg = document.getElementById("sh-bracket-msg");
-      if (clearedMsg) clearedMsg.textContent = "Bracket cleared. Click teams to start over.";
       return;
     }
 
     if (t.closest("#sh-bracket-submit")) {
       event.preventDefault();
+      if (state.isSubmitting || isContestLocked()) return;
       var member = getBracketMember();
-      var msg = document.getElementById("sh-bracket-msg");
-      if (!member) return;
-      var cbEl = document.getElementById("sh-cb-team");
-      var totEl = document.getElementById("sh-tb-total");
-      var marEl = document.getElementById("sh-tb-margin");
-      var thrEl = document.getElementById("sh-tb-threes");
-      state.chalkBreakerTeamId = cbEl ? cbEl.value : "";
-      state.tbTotal = totEl ? totEl.value.trim() : "";
-      state.tbMargin = marEl ? marEl.value.trim() : "";
-      state.tbThreePointers = thrEl ? thrEl.value.trim() : "";
+      if (!member) {
+        setStatusMessage("error", "Please sign in to ProBoards to submit your bracket.");
+        return;
+      }
 
-      if (msg) msg.textContent = "Requesting security challenge...";
+      syncDraftFormValues();
+      var validation = getValidationSummary();
+      if (!validation.valid) {
+        state.showValidationErrors = true;
+        state.statusMessage = {
+          type: "error",
+          text: "Cannot submit yet — please complete: " + validation.messages.join("; ") + "."
+        };
+        renderPicksView();
+        return;
+      }
+
+      state.showValidationErrors = false;
+      state.isSubmitting = true;
+      var submitBtn = document.getElementById("sh-bracket-submit");
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Saving..."; }
+
       submitBracketToServer(member, {
         picks: state.draftPicks,
         chalkBreakerTeamId: state.chalkBreakerTeamId,
         totalPoints: Number(state.tbTotal),
         margin: Number(state.tbMargin),
         threePointers: Number(state.tbThreePointers)
+      }, function (stepText) {
+        setStatusMessage("info", stepText);
       }).then(function (res) {
         if (!res || res.success !== true) throw new Error((res && res.message) || "Could not save bracket.");
-        if (msg) msg.textContent = res.message || "Bracket submitted successfully!";
+        state.isSubmitting = false;
+        state.statusMessage = {
+          type: "success",
+          text: res.message || "Bracket saved to Google Sheets! You can update your picks anytime before lock."
+        };
         loadAll();
       }).catch(function (err) {
-        if (msg) msg.textContent = err.message || "Submission failed. Please try again.";
+        state.isSubmitting = false;
+        var retryBtn = document.getElementById("sh-bracket-submit");
+        if (retryBtn) {
+          retryBtn.disabled = false;
+          retryBtn.textContent = (state.myBracket && state.myBracket.memberId) ? "Update Bracket" : "Submit Bracket";
+        }
+        setStatusMessage("error", (err && err.message) || "Submission failed. Please try again.");
       });
       return;
     }
@@ -597,15 +762,20 @@
     if (t.closest("#sh-download-my-bracket")) {
       var me = getBracketMember();
       if (!me) return;
-      var myRows = [["Game", "Round", "Pick", "Pts Value"]];
+      if (!state.myBracket || !state.myBracket.picks) {
+        setStatusMessage("error", "No saved bracket found in the spreadsheet yet. Complete all required fields and submit first.");
+        return;
+      }
+      var myRows = [["Game", "Round", "Saved Pick", "Pts Value"]];
       state.games.forEach(function (g) {
-        myRows.push([g.id.toUpperCase(), g.roundLabel, teamLabel(state.draftPicks[g.id]), g.points]);
+        myRows.push([g.id.toUpperCase(), g.roundLabel, teamLabel(state.myBracket.picks[g.id]), g.points]);
       });
-      myRows.push(["CHALK", "Chalk Breaker (+15)", teamLabel(state.chalkBreakerTeamId), CHALK_BREAKER_BONUS]);
-      myRows.push(["TB1", "Champ Total Pts", state.tbTotal, ""]);
-      myRows.push(["TB2", "Champ Winning Margin", state.tbMargin, ""]);
-      myRows.push(["TB3", "Champ Total 3-Pointers", state.tbThreePointers, ""]);
-      downloadCsv("SienaHoop-My-Metro-Bracket.csv", myRows);
+      myRows.push(["CHALK", "Chalk Breaker (+15)", teamLabel(state.myBracket.chalkBreakerTeamId), CHALK_BREAKER_BONUS]);
+      myRows.push(["TB1", "Champ Total Pts", state.myBracket.totalPoints, ""]);
+      myRows.push(["TB2", "Champ Winning Margin", state.myBracket.margin, ""]);
+      myRows.push(["TB3", "Champ Total 3-Pointers", state.myBracket.threePointers, ""]);
+      myRows.push(["META", "Saved At", state.myBracket.submittedAt || "", state.myBracket.editCount ? "Rev " + state.myBracket.editCount : ""]);
+      downloadCsv("SienaHoop-My-Saved-Metro-Bracket.csv", myRows);
       return;
     }
 
@@ -624,9 +794,30 @@
     }
   });
 
+  document.addEventListener("input", function (event) {
+    var t = event.target;
+    if (!t) return;
+    if (t.id === "sh-tb-total") {
+      state.tbTotal = t.value.trim();
+      t.classList.toggle("is-missing", state.showValidationErrors && !isWholeNumberInRange(state.tbTotal, 70, 240));
+    }
+    if (t.id === "sh-tb-margin") {
+      state.tbMargin = t.value.trim();
+      t.classList.toggle("is-missing", state.showValidationErrors && !isWholeNumberInRange(state.tbMargin, 1, 50));
+    }
+    if (t.id === "sh-tb-threes") {
+      state.tbThreePointers = t.value.trim();
+      t.classList.toggle("is-missing", state.showValidationErrors && !isWholeNumberInRange(state.tbThreePointers, 0, 45));
+    }
+  });
+
   document.addEventListener("change", function (event) {
     var t = event.target;
     if (!t) return;
+    if (t.id === "sh-cb-team") {
+      state.chalkBreakerTeamId = t.value;
+      t.classList.toggle("is-missing", state.showValidationErrors && (!state.chalkBreakerTeamId || state.chalkBreakerTeamId === "siena"));
+    }
     if (t.id === "sh-cmp-a") { state.compareA = t.value; renderCompareView(); }
     if (t.id === "sh-cmp-b") { state.compareB = t.value; renderCompareView(); }
   });
