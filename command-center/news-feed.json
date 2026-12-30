@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:27:50.914Z",
+  "generatedAt": "2026-12-30T00:00:02.715Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -74,6 +74,14 @@
       "source": "Tony's Picks",
       "publishedAt": "2026-12-29T08:10:45.000Z",
       "snippet": "Tony's Picks",
+      "official": false
+    },
+    {
+      "title": "Relato Siena 67-62 Niagara (21 Ene., 2008) - - ESPN (EC)",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT3A5ekhIZ2h3aUhZWVhvY25QM2d3cXhjZjd1c0NQVXkxWHFIV0NZTzg1Rl9vMmlkNE5fb01oWGE4X016blhBM3dZRDktRDVuaFQzNFREMlZLU0M5WVMzdXVXZG5TNkhQTWxqWlg0QkNSS1JIZ3JfSnRYZFRjYnFFblRVaVNMdw?oc=5",
+      "source": "ESPN Ecuador",
+      "publishedAt": "2026-12-29T04:35:29.000Z",
+      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -243,14 +251,6 @@
       "publishedAt": "2026-12-16T02:53:00.000Z",
       "snippet": "Ice cold. The Iceman Trent Egbiremolen punctuated a career-best performance with the game-saving block on the final play of the game as Siena Basketball escaped Hackensack...",
       "official": true
-    },
-    {
-      "title": "Trent Egbiremolen's 33 points, late blocked shot lift Siena basketball over Monmouth",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY0gzSjh6dExBeTk2NXhKamdvcDFha0ZNTEwxNVhqdHZDeTM0WjliNkdPWlhyMUpFZjkwUXB6cXE0aC1hNk9KVGlhQTl1cmttTUZUVUw2eUhGVkVLVWJBUjJPZlFrSkE2SXZwWDRTQnBHWUgzQU82RENPNnJIOXB2eDNwLTd4X1ZnWGc3U0JYRnFWWjB6ejNsMjl0MktYcDhjaTRZ?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "snippet": "Times Union",
-      "official": false
     }
   ]
 }
