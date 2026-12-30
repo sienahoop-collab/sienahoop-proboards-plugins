@@ -1,1 +1,426 @@
+/* SienaHoop Metro Tournament Bracket — isolated styles (safe alongside #sh-pickem) */
+#sh-bracket {
+  background: #101812;
+  color: #f7f7f2;
+  border: 1px solid #b99a45;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#sh-bracket * {
+  box-sizing: border-box;
+}
+
+#sh-bracket .sh-bracket-header {
+  text-align: center;
+  padding: 22px 14px 18px;
+  background: linear-gradient(135deg, #17643b, #0b3822);
+  border-bottom: 3px solid #d4b34f;
+}
+
+#sh-bracket .sh-bracket-eyebrow {
+  color: #e3c86b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#sh-bracket .sh-bracket-header h2 {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 900;
+  margin: 8px 0 5px;
+  line-height: 1.15;
+}
+
+#sh-bracket .sh-bracket-header p {
+  color: #f0df9c;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+#sh-bracket #sh-bracket-collapse {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: #244c32;
+  color: #ffffff;
+  border: 1px solid #d4b34f;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#sh-bracket #sh-bracket-collapse:hover {
+  background: #367b50;
+}
+
+#sh-bracket .sh-bracket-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-bottom: 1px solid #344238;
+  color: #e3c86b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+#sh-bracket .sh-bracket-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4b34f;
+  flex: 0 0 auto;
+}
+
+#sh-bracket #sh-bracket-body[hidden],
+#sh-bracket .sh-bracket-view[hidden],
+#sh-bracket .sh-bracket-watch-strip[hidden] {
+  display: none !important;
+}
+
+#sh-bracket .sh-bracket-content {
+  padding: 18px 16px;
+}
+
+#sh-bracket .sh-bracket-content h3 {
+  color: #ffffff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+#sh-bracket .sh-bracket-welcome,
+#sh-bracket .sh-bracket-intro {
+  color: #c9d1ca;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+/* Watch stats strip (Siena Watch, Perfect Bracket, Biggest Upset, Bracket Busts) */
+#sh-bracket .sh-bracket-watch-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+#sh-bracket .sh-watch-card {
+  background: #19271d;
+  border: 1px solid #3d5944;
+  border-radius: 7px;
+  padding: 11px 12px;
+}
+
+#sh-bracket .sh-watch-label {
+  color: #e3c86b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+#sh-bracket .sh-watch-value {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+#sh-bracket .sh-watch-sub {
+  color: #c9d1ca;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* Navigation action buttons */
+#sh-bracket .sh-bracket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+#sh-bracket .sh-bracket-actions button {
+  flex: 1 1 110px;
+  padding: 10px 12px;
+  border: 1px solid #3d5944;
+  border-radius: 5px;
+  background: #19271d;
+  color: #f7f7f2;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#sh-bracket .sh-bracket-actions button:hover {
+  background: #213426;
+  border-color: #b99a45;
+}
+
+#sh-bracket .sh-bracket-actions button.is-active {
+  background: #245b37;
+  border-color: #d4b34f;
+  color: #ffffff;
+}
+
+/* Bracket board layout */
+#sh-bracket .sh-bracket-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(175px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  align-items: stretch;
+}
+
+#sh-bracket .sh-bracket-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+#sh-bracket .sh-round-title {
+  color: #e3c86b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #344238;
+  margin-bottom: 6px;
+}
+
+#sh-bracket .sh-game-card {
+  background: #19271d;
+  border: 1px solid #3d5944;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#sh-bracket .sh-game-card.is-champ {
+  border: 2px solid #d4b34f;
+}
+
+#sh-bracket .sh-game-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  font-size: 10px;
+  color: #aab9ac;
+  background: #132016;
+  border-bottom: 1px solid #2b3f30;
+}
+
+#sh-bracket .sh-team-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 0;
+  border-bottom: 1px solid #2b3f30;
+  background: transparent;
+  color: #f7f7f2;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+#sh-bracket .sh-team-btn:last-child {
+  border-bottom: 0;
+}
+
+#sh-bracket .sh-team-btn:hover:not(:disabled) {
+  background: #223828;
+}
+
+#sh-bracket .sh-team-btn.is-picked {
+  background: #17643b;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#sh-bracket .sh-team-btn.is-correct {
+  background: #165935;
+  color: #f7f7f2;
+}
+
+#sh-bracket .sh-team-btn.is-busted {
+  background: #2a1818;
+  color: #d96b6b;
+  text-decoration: line-through;
+}
+
+#sh-bracket .sh-team-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+#sh-bracket .sh-seed {
+  color: #e3c86b;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  margin-right: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tiebreaker & Chalk Breaker form */
+#sh-bracket .sh-entry-panel {
+  margin-top: 16px;
+  padding: 16px;
+  background: #19271d;
+  border: 1px solid #3d5944;
+  border-top: 3px solid #d4b34f;
+  border-radius: 7px;
+}
+
+#sh-bracket .sh-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#sh-bracket .sh-entry-panel label {
+  display: block;
+  color: #e3c86b;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+#sh-bracket .sh-entry-panel input,
+#sh-bracket .sh-entry-panel select,
+#sh-bracket .sh-toolbar select {
+  width: 100%;
+  padding: 9px 10px;
+  background: #101812;
+  color: #f7f7f2;
+  border: 1px solid #3d5944;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+#sh-bracket .sh-btn-primary {
+  padding: 10px 18px;
+  background: #d4b34f;
+  color: #101812;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#sh-bracket .sh-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#sh-bracket .sh-btn-secondary {
+  padding: 8px 14px;
+  background: #245b37;
+  color: #ffffff;
+  border: 1px solid #b99a45;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#sh-bracket .sh-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tables (matches #sh-pickem-table styling) */
+#sh-bracket .sh-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+#sh-bracket table.sh-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#sh-bracket table.sh-table th,
+#sh-bracket table.sh-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+#sh-bracket table.sh-table th {
+  background: #17643b;
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 2px solid #d4b34f;
+}
+
+#sh-bracket table.sh-table tbody tr:nth-child(even) {
+  background: rgba(185, 154, 69, 0.08);
+}
+
+#sh-bracket table.sh-table tbody tr:hover {
+  background: rgba(185, 154, 69, 0.16);
+}
+
+#sh-bracket .sh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#sh-bracket .sh-entry-note {
+  color: #c9d1ca;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+#sh-bracket .sh-bracket-footer {
+  padding: 12px;
+  text-align: center;
+  background: #0b3822;
+  border-top: 1px solid #b99a45;
+  color: #e3c86b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 780px) {
+  #sh-bracket .sh-bracket-watch-strip,
+  #sh-bracket .sh-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #sh-bracket .sh-bracket-watch-strip,
+  #sh-bracket .sh-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
