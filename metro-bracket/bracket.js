@@ -210,7 +210,7 @@
 
   function isWholeNumberInRange(raw, min, max) {
     var s = String(raw == null ? "" : raw).trim();
-    if (!/^-?d+$/.test(s)) return false;
+    if (!/^-?[0-9]+$/.test(s)) return false;
     var n = Number(s);
     return n >= min && n <= max;
   }
