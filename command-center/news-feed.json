@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:48:03.927Z",
+  "generatedAt": "2026-12-30T05:45:38.634Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -18,6 +18,22 @@
       "source": "Times Union",
       "publishedAt": "2026-12-30T04:30:53.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Saints Wrap Memorable 2026 on High Note",
+      "url": "https://sienasaints.com/news/2026/12/29/mens-basketball-saints-wrap-memorable-2026-on-high-note.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-30T04:27:00.000Z",
+      "snippet": "The final act of a memorable 2026 calendar year for Siena Basketball provided one more highlight. Freshman phenom Tim Ibukunoluwa produced yet another record-setting...",
+      "official": true
+    },
+    {
+      "title": "Tim Ibukunoluwa's 29-point double-double lifts Siena past Fairfield",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSEN0SDF5Nk8xRFQ4dGNKdzJiSXUzb1RnMEtUNVEyUlowZHZpRzFWLWF3QXRVcGhlN05ncWRBcEdid1FaUDBaLXpPdzA5Zjl5OUZIS19WeW16OE5JSEkzcW91OFJEQ3c0TUdUcU9rTFd1LTJLU3RQX0stS25JNC1UcjF3Njk3VkwyUmR6azdkNldPWkQ4SUx4WHc3Ry13cGxwWTIxcHljOUd5VzJpT2VsRFJrT3VNMlQ0?oc=5",
+      "source": "CBS Sports",
+      "publishedAt": "2026-12-30T04:23:00.000Z",
+      "snippet": "CBS Sports",
       "official": false
     },
     {
@@ -234,22 +250,6 @@
       "source": "Decrypt",
       "publishedAt": "2026-12-20T00:43:55.000Z",
       "snippet": "Decrypt",
-      "official": false
-    },
-    {
-      "title": "Saints Square Off With Colgate Sunday",
-      "url": "https://sienasaints.com/news/2026/12/19/mens-basketball-saints-square-off-with-colgate-sunday.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-20T00:24:00.000Z",
-      "snippet": "Siena Basketball looks to head into the Holiday Break on a high note when the Saints take on Colgate Sunday at noon on Cotterell Court.",
-      "official": true
-    },
-    {
-      "title": "Colgate hosts Siena following Egbiremolen's 33-point showing",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUJiU0ZZRUpFU1U1clNLdWpfRFdLRkNCakw1MFktR3lQeC1EM1ZyMGRYTkMyLTNlMHB0bU8zQWQzLU1Db2NBUDY4U0lTeWZaVFRiOXBPOUhEWnlTellPd19lLWtydm5jNDFTUjVIb3JTRjlvdE0yd3FzMGZxdXgzQnVjbGg3YllOTko0QWNmRGI2MXVkLXFEZXZMYWl6aHJzQjhQeFJPbDdyTXZhV1ctZThrUjloQQ?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-19T08:00:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     }
   ]
