@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:55:51.332Z",
+  "generatedAt": "2026-12-30T01:53:36.837Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -118,10 +118,10 @@
     },
     {
       "title": "Prosser leads Siena against Fairfield after 20-point game",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWjdFYkZUeWpXNGk4TzR0RTE0bEdnSC10OG80MTJIVXd1eUROWW5fS0hmYWpyNWlxd1kwSDJ4YlBNTkRXMk0zUzhaTmlsWFlPVm9VMFhONTVmd0hyZVAyMERrWmRfbHctRE0xVEJKVEVkNmhPRlBnU0l6TF94ZFkzVXAyR3Nfako0TzdpS3BpUlN4ZU4xaW5iSnFYaw?oc=5",
-      "source": "FOX Sports",
-      "publishedAt": "2026-12-28T09:26:15.000Z",
-      "snippet": "FOX Sports",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYXhNeUs3XzBUQTRxTTdZOTV6V01OSVhUZ0FfYVZWQ3hrckgyUVpOR3NNRW5vMEtlZ1FyYWlTUm02V1pSTnlHNFNUWjlOYllndHdkcG5YUHJwSmFnWmZaMGl5QVM3RXVCWkljTUlJS3lvaDhVdzNPTlhHc1o0dHh2b2FYWTVhblowNGo5QmNEVXpWaXA2RUZYS2hfdmJQbFhnd1paYjR0bDVWWHV0cVZ6ZGhZWHZPNUEzVlJ2SHVEc25YMWhfUTBVcGVWU0wzTndWeFdDR01PUVhlV3JVc09HTWY0Wno?oc=5",
+      "source": "Daily Jefferson County Union",
+      "publishedAt": "2026-12-28T09:42:38.000Z",
+      "snippet": "Daily Jefferson County Union",
       "official": false
     },
     {
@@ -162,6 +162,14 @@
       "source": "Rome Sentinel",
       "publishedAt": "2026-12-21T13:00:00.000Z",
       "snippet": "Rome Sentinel",
+      "official": false
+    },
+    {
+      "title": "Quinnipiac Bobcats vs. Siena Saints (W)",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5MQXNFMWNOdFhvUWtaQUZFQjhiUDMwZjllQjl6THcyY0dTdWFXMm5ha19mbVdYSXdxOFJhY1dKTFBKdHltVXQtci1mTVplLWU3ZXRmN0RWSW4tWUxBYVNUNGcxTFl6RkY1N1ZzVE4wMGpmY1FHMGdBb3hR?oc=5",
+      "source": "Decrypt",
+      "publishedAt": "2026-12-21T08:00:00.000Z",
+      "snippet": "Decrypt",
       "official": false
     },
     {
@@ -243,14 +251,6 @@
       "publishedAt": "2026-12-17T08:00:00.000Z",
       "snippet": "Decrypt",
       "official": false
-    },
-    {
-      "title": "Egbiremolen Saints, Ice Out Monmouth",
-      "url": "https://sienasaints.com/news/2026/12/15/mens-basketball-egbiremolen-saints-ice-out-monmouth.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-16T02:53:00.000Z",
-      "snippet": "Ice cold. The Iceman Trent Egbiremolen punctuated a career-best performance with the game-saving block on the final play of the game as Siena Basketball escaped Hackensack...",
-      "official": true
     }
   ]
 }
