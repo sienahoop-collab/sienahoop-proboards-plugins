@@ -2,7 +2,7 @@
   "use strict";
 
   // Dedicated Google Apps Script Web App URL (SEPARATE from SienaHoop Pick'em!)
-  var ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_NEW_BRACKET_WEB_APP_ID/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsofYBAnuPd3qwB8DxvogN4m0LQAzZca14QoqFaT5YDAuQxrAjD4S755hQ8Bq2Yz84/exec";
   var CHALK_BREAKER_BONUS = 15;
   var DOWNSTREAM = {
     g1: ["g3", "g7", "g9"],
