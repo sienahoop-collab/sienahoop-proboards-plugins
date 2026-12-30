@@ -1,0 +1,51 @@
+<!-- SienaHoop Metro Conference Tournament Bracket — isolated container -->
+<!-- Host bracket.css & bracket.js on GitHub (e.g., jsDelivr / GitHub Pages) and load on your ProBoards Custom Page. -->
+<div id="sh-bracket" class="sh-bracket" hidden>
+  <div class="sh-bracket-header">
+    <div class="sh-bracket-eyebrow">SIENAHOOP PRESENTS</div>
+    <h2>METRO TOURNAMENT BRACKET</h2>
+    <p>2027 ATLANTIC CITY &middot; BOARDWALK HALL &middot; MAR 4&ndash;9</p>
+    <button type="button"
+            id="sh-bracket-collapse"
+            aria-expanded="true"
+            aria-controls="sh-bracket-body">
+      Collapse
+    </button>
+  </div>
+
+  <div class="sh-bracket-status">
+    <span class="sh-bracket-status-dot"></span>
+    <span id="sh-bracket-status-text">LOADING CONTEST...</span>
+  </div>
+
+  <div id="sh-bracket-body">
+    <div class="sh-bracket-content">
+      <h3 id="sh-bracket-heading">2027 Metro Conference Championship</h3>
+      <p id="sh-bracket-welcome" class="sh-bracket-welcome"></p>
+      <p id="sh-bracket-intro" class="sh-bracket-intro">
+        Classic 10 / 20 / 40 / 80 Big Dance scoring + 15-pt Chalk Breaker bonus.
+      </p>
+
+      <div id="sh-bracket-watch-strip" class="sh-bracket-watch-strip" hidden></div>
+
+      <div class="sh-bracket-actions" role="tablist" aria-label="Bracket contest views">
+        <button type="button" id="sh-bracket-tab-picks" data-sh-view="picks" class="is-active">My Bracket</button>
+        <button type="button" id="sh-bracket-tab-standings" data-sh-view="standings">Leaderboard</button>
+        <button type="button" id="sh-bracket-tab-compare" data-sh-view="compare">Compare</button>
+        <button type="button" id="sh-bracket-tab-trends" data-sh-view="trends">Pick Trends</button>
+        <button type="button" id="sh-bracket-tab-rules" data-sh-view="rules">Rules</button>
+      </div>
+
+      <div id="sh-bracket-view-picks" class="sh-bracket-view"></div>
+      <div id="sh-bracket-view-standings" class="sh-bracket-view" hidden></div>
+      <div id="sh-bracket-view-compare" class="sh-bracket-view" hidden></div>
+      <div id="sh-bracket-view-trends" class="sh-bracket-view" hidden></div>
+      <div id="sh-bracket-view-rules" class="sh-bracket-view" hidden></div>
+    </div>
+
+    <div class="sh-bracket-footer">
+      GREEN. GOLD. GRIT. GLORY.
+    </div>
+  </div>
+</div>
+<br>
