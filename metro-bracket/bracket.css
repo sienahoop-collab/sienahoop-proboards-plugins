@@ -62,14 +62,189 @@
 
 #sh-bracket .sh-bracket-status {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 11px 16px;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
   border-bottom: 1px solid #344238;
   color: #e3c86b;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.9px;
+}
+
+#sh-bracket .sh-status-left,
+#sh-bracket .sh-status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#sh-bracket .sh-bracket-updated {
+  color: #aab9ac;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+#sh-bracket .sh-refresh-btn {
+  padding: 5px 11px;
+  background: #19271d !important;
+  color: #e3c86b !important;
+  border: 1px solid #b99a45 !important;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+
+#sh-bracket .sh-refresh-btn:hover:not(:disabled) {
+  background: #245b37 !important;
+  color: #ffffff !important;
+}
+
+#sh-bracket .sh-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#sh-bracket .sh-winner-banner {
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #1b4d31, #0e2819) !important;
+  border: 2px solid #d4b34f !important;
+  border-radius: 8px;
+  color: #f7f7f2 !important;
+}
+
+#sh-bracket .sh-winner-banner .sh-winner-eyebrow {
+  color: #e3c86b !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+#sh-bracket .sh-winner-banner .sh-winner-title {
+  color: #ffffff !important;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+#sh-bracket .sh-winner-banner .sh-winner-sub {
+  color: #f0df9c !important;
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+#sh-bracket .sh-bracket-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+#sh-bracket .sh-bracket-mode-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#sh-bracket .sh-actual-note {
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #f0df9c !important;
+  background: #132016 !important;
+  border-top: 1px solid #2b3f30;
+  line-height: 1.3;
+}
+
+#sh-bracket .sh-game-score {
+  color: #e3c86b !important;
+  font-weight: 700;
+}
+
+#sh-bracket .sh-tb-sub {
+  display: block;
+  color: #e3c86b !important;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+#sh-bracket .sh-awards-section {
+  margin-top: 18px;
+  padding: 14px;
+  background: #132016 !important;
+  border: 1px solid #3d5944 !important;
+  border-top: 3px solid #d4b34f !important;
+  border-radius: 7px;
+}
+
+#sh-bracket .sh-awards-section h4 {
+  margin: 0 0 10px;
+  color: #e3c86b !important;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+#sh-bracket .sh-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#sh-bracket .sh-award-card {
+  background: #19271d !important;
+  border: 1px solid #3d5944 !important;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+#sh-bracket .sh-award-title {
+  color: #e3c86b !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+#sh-bracket .sh-award-winner {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+#sh-bracket .sh-award-detail {
+  color: #c9d1ca !important;
+  font-size: 11px;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+@media (max-width: 780px) {
+  #sh-bracket .sh-awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #sh-bracket .sh-awards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 #sh-bracket .sh-bracket-status-dot {
@@ -82,7 +257,8 @@
 
 #sh-bracket #sh-bracket-body[hidden],
 #sh-bracket .sh-bracket-view[hidden],
-#sh-bracket .sh-bracket-watch-strip[hidden] {
+#sh-bracket .sh-bracket-watch-strip[hidden],
+#sh-bracket .sh-winner-banner[hidden] {
   display: none !important;
 }
 

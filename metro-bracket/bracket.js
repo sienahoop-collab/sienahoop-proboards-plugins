@@ -2,7 +2,7 @@
   "use strict";
 
   // Dedicated Google Apps Script Web App URL (SEPARATE from SienaHoop Pick'em!)
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsofYBAnuPd3qwB8DxvogN4m0LQAzZca14QoqFaT5YDAuQxrAjD4S755hQ8Bq2Yz84/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_NEW_BRACKET_WEB_APP_ID/exec";
   var CHALK_BREAKER_BONUS = 15;
   var DOWNSTREAM = {
     g1: ["g3", "g7", "g9"],
@@ -25,6 +25,7 @@
     games: [],
     results: { winners: {}, scores: {}, finalTiebreakers: null },
     standings: [],
+    standingsByDay: { day1: [], day2: [], day3: [], all: [] },
     entries: [],
     myBracket: null,
     draftPicks: {},
@@ -34,10 +35,13 @@
     tbThreePointers: "",
     activeView: "picks",
     activeDay: "all",
+    bracketMode: "my",
     compareA: "",
     compareB: "",
     inspectedMemberId: null,
     isSubmitting: false,
+    isRefreshing: false,
+    lastUpdatedAt: "",
     showValidationErrors: false,
     statusMessage: null
   };
@@ -334,10 +338,69 @@
         '<div class="sh-watch-sub">Champion pick eliminated</div></div>';
   }
 
-  function renderGameCard(game, picks, readOnly) {
+  function getEliminatedTeamsMap() {
+    var map = {};
+    var winners = (state.results && state.results.winners) || {};
+    state.games.forEach(function (g) {
+      var w = winners[g.id];
+      if (!w) return;
+      var m = resolveMatchup(g, winners);
+      if (m.a && m.a.id !== w) map[m.a.id] = true;
+      if (m.b && m.b.id !== w) map[m.b.id] = true;
+    });
+    return map;
+  }
+
+  function renderWinnerBanner() {
+    var banner = document.getElementById("sh-bracket-winner-banner");
+    if (!banner || !state.config) return;
+    var locked = isContestLocked();
+    var allStandings = (state.standingsByDay && state.standingsByDay.all) || state.standings || [];
+    var winnersObj = (state.results && state.results.winners) || {};
+    var decidedCount = Object.keys(winnersObj).length;
+    var isFinal = Boolean(winnersObj.g9);
+
+    if (!locked || !allStandings.length || decidedCount === 0) {
+      banner.hidden = true;
+      return;
+    }
+
+    var topRank = allStandings[0].rank;
+    var leaders = allStandings.filter(function (s) { return s.rank === topRank; });
+    var leaderNames = leaders.map(function (s) { return s.username; }).join(", ");
+    var topPts = leaders[0].points;
+    var sub = "";
+
+    if (isFinal) {
+      if (leaders.length === 1 && allStandings.length > 1 && allStandings[1].points === topPts) {
+        sub = "Won on tiebreaker over " + allStandings[1].username + " (" + (leaders[0].tiebreakerNote || "closest TB") + ").";
+      } else if (leaders.length > 1) {
+        sub = "Co-champions tied on points and all tiebreakers!";
+      } else {
+        sub = "Final Champion: " + teamLabel(winnersObj.g9) +
+          (state.results.scores && state.results.scores.g9 ? " (" + state.results.scores.g9 + ")" : "") +
+          (leaders[0].championId ? " · Picked " + teamLabel(leaders[0].championId) : "");
+      }
+      banner.innerHTML =
+        '<div class="sh-winner-eyebrow">' + (leaders.length > 1 ? "2027 Metro Bracket Co-Champions" : "2027 Metro Bracket Champion") + '</div>' +
+        '<div class="sh-winner-title">' + escapeHtml(leaderNames) + ' &mdash; ' + escapeHtml(topPts) + ' pts</div>' +
+        '<div class="sh-winner-sub">' + escapeHtml(sub) + '</div>';
+    } else {
+      sub = (leaders.length > 1 ? leaders.length + "-way tie" : "Sole leader") +
+        " · Max possible: " + leaders[0].maxPossible + " pts · " + decidedCount + " of 9 games final";
+      banner.innerHTML =
+        '<div class="sh-winner-eyebrow">' + (leaders.length > 1 ? "Current Co-Leaders" : "Current Leader") + '</div>' +
+        '<div class="sh-winner-title">' + escapeHtml(leaderNames) + ' &mdash; ' + escapeHtml(topPts) + ' pts</div>' +
+        '<div class="sh-winner-sub">' + escapeHtml(sub) + '</div>';
+    }
+    banner.hidden = false;
+  }
+
+  function renderGameCard(game, picks, readOnly, mode, eliminatedMap) {
     var m = resolveMatchup(game, picks);
     var chosen = picks[game.id] || "";
-    var official = state.results.winners[game.id] || "";
+    var officialWinner = (state.results.winners && state.results.winners[game.id]) || "";
+    var scoreText = (state.results.scores && state.results.scores[game.id]) || "";
 
     function btn(team) {
       if (!team) {
@@ -345,17 +408,37 @@
       }
       var cls = ["sh-team-btn"];
       var tag = "";
-      if (chosen === team.id) {
-        if (official) {
-          cls.push(official === team.id ? "is-correct" : "is-busted");
-          tag = official === team.id ? "&#10003;" : "OUT";
-        } else {
-          cls.push("is-picked");
-          tag = "&#10003;";
+      var isTeamEliminated = Boolean(eliminatedMap && eliminatedMap[team.id]);
+
+      if (mode === "official") {
+        if (officialWinner === team.id) {
+          cls.push("is-correct");
+          tag = "WIN";
+        } else if (officialWinner) {
+          cls.push("is-busted");
+          tag = "OUT";
         }
-      } else if (official === team.id) {
-        tag = "WIN";
+      } else {
+        if (chosen === team.id) {
+          if (officialWinner) {
+            cls.push(officialWinner === team.id ? "is-correct" : "is-busted");
+            tag = officialWinner === team.id ? "&#10003;" : "OUT";
+          } else if (isTeamEliminated) {
+            // Carry red/crossed-out elimination through future rounds!
+            cls.push("is-busted");
+            tag = "OUT";
+          } else {
+            cls.push("is-picked");
+            tag = "&#10003;";
+          }
+        } else if (officialWinner === team.id) {
+          tag = "WIN";
+        } else if (officialWinner || isTeamEliminated) {
+          cls.push("is-busted");
+          tag = "OUT";
+        }
       }
+
       return (
         '<button type="button" class="' + cls.join(" ") + '"' +
           (readOnly ? " disabled" : ' data-sh-game="' + escapeHtml(game.id) + '" data-sh-team="' + escapeHtml(team.id) + '"') + '>' +
@@ -365,11 +448,21 @@
       );
     }
 
+    var actualNote = "";
+    if (mode !== "official" && officialWinner && (chosen !== officialWinner || !m.a || !m.b)) {
+      actualNote = '<div class="sh-actual-note">Actual: ' + escapeHtml(teamLabel(officialWinner)) +
+        (scoreText ? " (" + escapeHtml(scoreText) + ")" : "") + '</div>';
+    } else if (officialWinner && scoreText) {
+      actualNote = '<div class="sh-actual-note">Final: ' + escapeHtml(teamLabel(officialWinner)) + " &middot; " + escapeHtml(scoreText) + '</div>';
+    }
+
     var isMissing = state.showValidationErrors && !readOnly && !chosen;
     return (
       '<div class="sh-game-card' + (game.id === "g9" ? " is-champ" : "") + (isMissing ? " is-missing" : "") + '">' +
-        '<div class="sh-game-meta"><span>' + escapeHtml(game.roundLabel) + '</span><span>' + escapeHtml(game.points) + ' pts</span></div>' +
-        btn(m.a) + btn(m.b) +
+        '<div class="sh-game-meta"><span>' + escapeHtml(game.roundLabel) + '</span>' +
+          (scoreText ? '<span class="sh-game-score">' + escapeHtml(scoreText) + '</span>' : '<span>' + escapeHtml(game.points) + ' pts</span>') +
+        '</div>' +
+        btn(m.a) + btn(m.b) + actualNote +
       '</div>'
     );
   }
@@ -382,6 +475,11 @@
     state.games.forEach(function (g) { byId[g.id] = g; });
     var check = getValidationSummary();
     var hasSaved = Boolean(state.myBracket && state.myBracket.memberId);
+    var eliminatedMap = getEliminatedTeamsMap();
+    var isOfficialMode = state.bracketMode === "official";
+    var displayPicks = isOfficialMode ? (state.results.winners || {}) : state.draftPicks;
+    var boardReadOnly = locked || isOfficialMode;
+    var hasAnyResult = Object.keys(state.results.winners || {}).length > 0;
 
     var savedBanner = hasSaved
       ? '<div class="sh-saved-banner"><strong>Saved Bracket on File:</strong> ' +
@@ -400,17 +498,27 @@
           '<span>' + (check.valid ? 'Ready to submit!' : 'All fields marked <span class="sh-required">*</span> are required') + '</span>' +
         '</div>';
 
-    var html = savedBanner + completionBar +
+    var modeBar = (locked || hasAnyResult)
+      ? '<div class="sh-bracket-mode-bar">' +
+          '<div class="sh-bracket-mode-btns">' +
+            '<button type="button" class="sh-btn-secondary' + (!isOfficialMode ? " is-active" : "") + '" data-sh-bmode="my">My Bracket (Graded)</button>' +
+            '<button type="button" class="sh-btn-secondary' + (isOfficialMode ? " is-active" : "") + '" data-sh-bmode="official">Official Live Results</button>' +
+          '</div>' +
+          '<span class="sh-entry-note" style="margin:0;">' + (isOfficialMode ? "Showing actual Atlantic City tournament results &amp; final scores." : "Red/crossed-out = eliminated; check Actual line below any missed pick.") + '</span>' +
+        '</div>'
+      : '';
+
+    var html = savedBanner + completionBar + modeBar +
       '<div class="sh-bracket-grid">' +
-        '<div class="sh-bracket-col"><div class="sh-round-title">R1 &middot; Mar 4 (10)</div>' + renderGameCard(byId.g1, state.draftPicks, locked) + '</div>' +
-        '<div class="sh-bracket-col"><div class="sh-round-title">QF &middot; Mar 6 (20)</div>' + renderGameCard(byId.g3, state.draftPicks, locked) + renderGameCard(byId.g4, state.draftPicks, locked) + '</div>' +
+        '<div class="sh-bracket-col"><div class="sh-round-title">R1 &middot; Mar 4 (10)</div>' + renderGameCard(byId.g1, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + '</div>' +
+        '<div class="sh-bracket-col"><div class="sh-round-title">QF &middot; Mar 6 (20)</div>' + renderGameCard(byId.g3, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + renderGameCard(byId.g4, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + '</div>' +
         '<div class="sh-bracket-col"><div class="sh-round-title">Semis &amp; Final</div>' +
-          renderGameCard(byId.g7, state.draftPicks, locked) +
-          renderGameCard(byId.g9, state.draftPicks, locked) +
-          renderGameCard(byId.g8, state.draftPicks, locked) +
+          renderGameCard(byId.g7, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) +
+          renderGameCard(byId.g9, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) +
+          renderGameCard(byId.g8, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) +
         '</div>' +
-        '<div class="sh-bracket-col"><div class="sh-round-title">QF &middot; Mar 6 (20)</div>' + renderGameCard(byId.g5, state.draftPicks, locked) + renderGameCard(byId.g6, state.draftPicks, locked) + '</div>' +
-        '<div class="sh-bracket-col"><div class="sh-round-title">R1 &middot; Mar 4 (10)</div>' + renderGameCard(byId.g2, state.draftPicks, locked) + '</div>' +
+        '<div class="sh-bracket-col"><div class="sh-round-title">QF &middot; Mar 6 (20)</div>' + renderGameCard(byId.g5, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + renderGameCard(byId.g6, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + '</div>' +
+        '<div class="sh-bracket-col"><div class="sh-round-title">R1 &middot; Mar 4 (10)</div>' + renderGameCard(byId.g2, displayPicks, boardReadOnly, state.bracketMode, eliminatedMap) + '</div>' +
       '</div>';
 
     var nonSienaOpts = ['<option value="">Choose non-Siena team...</option>'].concat(
@@ -463,10 +571,14 @@
     if (!root) return;
     var locked = isContestLocked();
     var rows = state.standings.map(function (r) {
+      var rankLabel = r.displayRank || String(r.rank);
+      var tbNote = (locked && state.activeDay === "all" && r.tiebreakerNote)
+        ? '<span class="sh-tb-sub">' + escapeHtml(r.tiebreakerNote) + '</span>'
+        : '';
       return (
         '<tr>' +
-          '<td>' + escapeHtml(r.rank) + '</td>' +
-          '<td><strong>' + escapeHtml(r.username) + '</strong>' + (r.isPerfect && locked ? ' &middot; PERFECT' : '') + '</td>' +
+          '<td><strong>' + escapeHtml(rankLabel) + '</strong></td>' +
+          '<td><strong>' + escapeHtml(r.username) + '</strong>' + (r.isPerfect && locked ? ' &middot; PERFECT' : '') + tbNote + '</td>' +
           '<td>' + escapeHtml(locked ? teamLabel(r.championId) : "Hidden until lock") + (r.championEliminated ? ' (OUT)' : '') + '</td>' +
           '<td>' + escapeHtml(r.points) + '</td>' +
           '<td>' + escapeHtml(r.maxPossible) + '</td>' +
@@ -489,6 +601,26 @@
         escapeHtml(state.results.finalTiebreakers.threePointers) + '</p>'
       : '';
 
+    var awards = (state.config && state.config.summary && state.config.summary.awards) || [];
+    var awardsHtml = "";
+    if (locked && awards.length) {
+      awardsHtml =
+        '<div class="sh-awards-section">' +
+          '<h4>Tournament Token Awards</h4>' +
+          '<div class="sh-awards-grid">' +
+            awards.map(function (a) {
+              return (
+                '<div class="sh-award-card">' +
+                  '<div class="sh-award-title">' + escapeHtml(a.title) + '</div>' +
+                  '<div class="sh-award-winner">' + escapeHtml(a.winner) + '</div>' +
+                  '<div class="sh-award-detail">' + escapeHtml(a.detail) + '</div>' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>' +
+        '</div>';
+    }
+
     root.innerHTML =
       '<div class="sh-toolbar">' +
         dayBtn("day1", "Day 1 (R1)") +
@@ -502,7 +634,8 @@
         '<thead><tr><th>Rank</th><th>Member</th><th>Champion</th><th>Pts</th><th>Max</th><th>TB1 Total</th><th>TB2 Margin</th><th>TB3 3PT</th><th>Chalk Bonus</th></tr></thead>' +
         '<tbody>' + (rows || '<tr><td colspan="9">No entries submitted yet.</td></tr>') + '</tbody>' +
       '</table></div>' +
-      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — all picks are public." : "Pre-lock privacy: picks &amp; tiebreakers stay hidden until tip-off.") + '</p>';
+      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — tied players share the same rank (e.g. T-1) until final Championship tiebreakers decide the winner." : "Pre-lock privacy: picks &amp; tiebreakers stay hidden until tip-off.") + '</p>' +
+      awardsHtml;
   }
 
   function renderCompareView() {
@@ -586,7 +719,7 @@
           '<tr><td>Chalk Breaker Bonus (1 non-Siena team to SF)</td><td>1</td><td>+15</td><td>15</td></tr>' +
           '<tr class="is-summary-row"><td>Total Possible</td><td>9 + Bonus</td><td>&mdash;</td><td>275</td></tr>' +
         '</tbody></table></div>' +
-      '<p class="sh-entry-note"><strong>3-Tier Option A Tiebreaker:</strong> (1) Closest Championship combined total points &rarr; (2) Closest Championship winning margin &rarr; (3) Closest total 3-pointers made in the Championship &rarr; (4) Earliest server submission timestamp.</p>';
+      '<p class="sh-entry-note"><strong>3-Tier Tiebreaker:</strong> (1) Closest Championship combined total points &rarr; (2) Closest Championship winning margin &rarr; (3) Closest total 3-pointers made in the Championship &rarr; (4) Earliest server submission timestamp.</p>';
   }
 
   function switchView(view) {
@@ -604,7 +737,7 @@
     if (view === "rules") renderRulesView();
   }
 
-  function loadAll() {
+  function loadAll(isManualRefresh) {
     var panel = findPanel();
     if (!panel) return;
     var member = getBracketMember();
@@ -614,13 +747,26 @@
     var welcome = document.getElementById("sh-bracket-welcome");
     if (welcome) welcome.textContent = "Welcome, " + member.displayName + "! Pick the Atlantic City champion below.";
 
+    var refreshBtn = document.getElementById("sh-bracket-refresh");
+    if (refreshBtn && isManualRefresh) {
+      state.isRefreshing = true;
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Refreshing...";
+    }
+
     requestJsonp("state", { memberId: member.id, day: state.activeDay }).then(function (data) {
       if (!data || data.status !== "online") throw new Error("Unexpected state response.");
       state.config = data.config;
       state.teams = data.teams || [];
       state.games = data.games || [];
       state.results = data.results || { winners: {}, scores: {}, finalTiebreakers: null };
-      state.standings = data.standings || [];
+      state.standingsByDay = data.standingsByDay || {
+        day1: data.standings || [],
+        day2: data.standings || [],
+        day3: data.standings || [],
+        all: data.standings || []
+      };
+      state.standings = state.standingsByDay[state.activeDay] || data.standings || [];
       state.entries = data.entries || [];
 
       state.myBracket = data.myBracket || null;
@@ -634,11 +780,23 @@
 
       var statusEl = document.getElementById("sh-bracket-status-text");
       if (statusEl) statusEl.textContent = state.config.statusBanner || "METRO BRACKET CONTEST";
+      var updatedEl = document.getElementById("sh-bracket-updated");
+      state.lastUpdatedAt = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      if (updatedEl) updatedEl.textContent = "Updated " + state.lastUpdatedAt;
+
+      renderWinnerBanner();
       renderWatchStrip();
       switchView(state.activeView);
     }).catch(function (err) {
       var statusEl = document.getElementById("sh-bracket-status-text");
       if (statusEl) statusEl.textContent = err.message || "Unable to load contest.";
+    }).finally(function () {
+      state.isRefreshing = false;
+      var btn = document.getElementById("sh-bracket-refresh");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
     });
   }
 
@@ -672,10 +830,32 @@
       return;
     }
 
+    var refreshBtn = t.closest("#sh-bracket-refresh");
+    if (refreshBtn) {
+      event.preventDefault();
+      if (!state.isRefreshing) loadAll(true);
+      return;
+    }
+
+    var bmodeBtn = t.closest("[data-sh-bmode]");
+    if (bmodeBtn) {
+      event.preventDefault();
+      state.bracketMode = bmodeBtn.getAttribute("data-sh-bmode");
+      renderPicksView();
+      return;
+    }
+
     var dayBtn = t.closest("[data-sh-day]");
     if (dayBtn) {
+      event.preventDefault();
       state.activeDay = dayBtn.getAttribute("data-sh-day");
-      loadAll();
+      // Instant client-side switch from preloaded standingsByDay (zero network delay!)
+      if (state.standingsByDay && state.standingsByDay[state.activeDay]) {
+        state.standings = state.standingsByDay[state.activeDay];
+        renderStandingsView();
+      } else {
+        loadAll(true);
+      }
       return;
     }
 
