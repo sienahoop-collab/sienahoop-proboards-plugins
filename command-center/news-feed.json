@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T20:35:55.530Z",
+  "generatedAt": "2026-12-30T21:31:12.688Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
-    "Troy Record",
     "WTEN / NEWS10 (WNYA/WXXA)",
+    "Troy Record",
     "Times Union",
     "Daily Gazette",
     "Capital Region TV",
@@ -51,6 +51,14 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-30T05:57:50.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Wagner Seahawks at Siena Saints - WNCAAB Odds - Dec 10, 2026",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAtUUM5blVETjV0S2JUcTRpQTFjS0hkTUh3enZUeGlNOUcxZTZVcUIyU2NlckpqUjdjbUhNbFJMa2tPWUIxaXhacFZzQUpiMTZzc0dwODc5cnVuVl9jMGdkQ0VYNTd4X0tvYm1pYldSUQ?oc=5",
+      "source": "USA Today",
+      "publishedAt": "2026-12-30T04:35:33.000Z",
+      "snippet": "USA Today",
       "official": false
     },
     {
@@ -199,10 +207,10 @@
     },
     {
       "title": "Prosser leads Siena against Fairfield after 20-point game",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbHpzTEtVVElUbndFMWtfT1FCY3p2NzJ1NjZDYlV4RFZqOU8yd1M4UDdzeE5WeUJkV1FsUkcybmQ1azlYaldEWkJzWkQtZWJWM1lmeVJ0cWVXSDNYUTVZRlp1TzdzZ1lPZjdBT1AtU1BWeHhKOU43LUJSeGQ3NkV6enBPNTlnS0RROHZpZWVnYkhMYmtfNHRabktISWc3QWprUXFtZWh6WTZVSVJxNzMw?oc=5",
-      "source": "Yahoo Sports",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWjdFYkZUeWpXNGk4TzR0RTE0bEdnSC10OG80MTJIVXd1eUROWW5fS0hmYWpyNWlxd1kwSDJ4YlBNTkRXMk0zUzhaTmlsWFlPVm9VMFhONTVmd0hyZVAyMERrWmRfbHctRE0xVEJKVEVkNmhPRlBnU0l6TF94ZFkzVXAyR3Nfako0TzdpS3BpUlN4ZU4xaW5iSnFYaw?oc=5",
+      "source": "FOX Sports",
       "publishedAt": "2026-12-28T09:26:15.000Z",
-      "snippet": "Yahoo Sports",
+      "snippet": "FOX Sports",
       "official": false
     },
     {
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-20T20:12:01.000Z",
       "snippet": "Times Union",
       "official": false
-    },
-    {
-      "title": "Saints Drop Non-Conference Finale",
-      "url": "https://sienasaints.com/news/2026/12/20/mens-basketball-saints-drop-non-conference-finale.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-20T19:59:00.000Z",
-      "snippet": "All five starters scored in double figures while accounting for all but four points to propel Colgate past Siena Basketball 102-82 in the Saints non-conference finale at...",
-      "official": true
     }
   ]
 }
