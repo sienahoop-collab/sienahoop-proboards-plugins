@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-30T03:44:55.151Z",
+  "generatedAt": "2026-12-30T04:48:03.927Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "Troy Record",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
@@ -12,11 +13,11 @@
   ],
   "items": [
     {
-      "title": "Siena men's basketball uses great free-throw shooting to win at Fairfield",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlhNZTBkWkNkbTBWX3BlR0xTYjk5ZXNJamVpLWVqV2FVbnpkbmtIOFBwcUxoVDczOW03N2c1dGJhR0hueTMydTFTRTIwVHJWd3BCWkhpS3RETFVCak1OeVl4cmI1U3hMdlRHZ3ZFNklnTVY5NmRLSXpTeE9jbWpyejF1NUQwdXFfMjNURVRNYVdHaURiRzZyM0ktOFR5UEZ2VnZSQkRsLWI?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-30T03:08:00.000Z",
-      "snippet": "Yahoo Sports",
+      "title": "Ibukunoluwa's 29 lead Siena over Fairfield 79-72",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVTgzQmpCRHE1bmhVQzVsaTU1UFVCVktTRnJYRFVVelMtWDFmMkI5WGJXTzlhVzlSM29aQm1zWlItcjRrd19vcHN0Q3cwQTlZYzQwUGlwdjNCNWRCSXh6WmxvTGlnbzNJekF6VWtIcERyUjdiQl9Fb0hTWFFud0NPcFFnNlFjVTZVMGZYV2hNVU0zYzdpc0RCSkk2TkFrUWIzU2R6TlVR?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-30T04:30:53.000Z",
+      "snippet": "Times Union",
       "official": false
     },
     {
@@ -25,6 +26,14 @@
       "source": "The Daily Gazette",
       "publishedAt": "2026-12-30T03:00:00.000Z",
       "snippet": "The Daily Gazette",
+      "official": false
+    },
+    {
+      "title": "Siena men's basketball uses great free-throw shooting to win at Fairfield",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOS1JMZTRJYXFEZHg0cFBmZm84WHhZUll6WTF1RlZ3TS05Y0laa0ZBY2QyTE9YUm1aeHVSa3IyeGVLVDNSYWlfdFowbjVpMG1SbENsb2xVTFVEOXFSMzUta0VZZkhVc2tyVHp0VVd5bTlsemhoSHRkSC05MHU3SWZRQ04zNFAwNUVXTXhhRHR2cEFQbmNxZDhNRC1ZQ0U0bUVtQlZHXw?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-30T02:13:56.000Z",
+      "snippet": "Times Union",
       "official": false
     },
     {
@@ -180,20 +189,20 @@
       "official": false
     },
     {
+      "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmpMRUNpcTNTa0JNcnpTUlhGcnlvalg1aUx2bzBJam05Yk5JUW5HWUZqOVFQZkVBMzhlZTF4UWNScTR5bUEwSXBHemVaalBxTnVKVHNJM0R0NGdXVTg1OWNHRXUyVnIzNFhkb0ZJVS1KN1BUWW0tUGdxSHlRSEZnOG1qVXIzdENQSkhOci1XOGs3MDZzUzQ1LU1kVXZlU0hl?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-20T20:12:01.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Saints Drop Non-Conference Finale",
       "url": "https://sienasaints.com/news/2026/12/20/mens-basketball-saints-drop-non-conference-finale.aspx",
       "source": "SienaSaints.com",
       "publishedAt": "2026-12-20T19:59:00.000Z",
       "snippet": "All five starters scored in double figures while accounting for all but four points to propel Colgate past Siena Basketball 102-82 in the Saints non-conference finale at...",
       "official": true
-    },
-    {
-      "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYU5ra083Z2tEUW5zdmlSb01qOE1hdW4tZ0JPODJtTy1QQV9iSGRUcmtlTjR1WHdWY2w2T091SmlLR2xydllKT3pyTjlXNkhMRUd4RWdnQWtab3ZRRjl1YXQ5WVhEaUNzSlJ3Q0NjR3FxRzh0N2Q4U1ZHVmNsTlZqODZ3S1FhMTJYY0hraHVGQVBTYlVrdWU4RDhnSQ?oc=5",
-      "source": "FOX Sports",
-      "publishedAt": "2026-12-20T19:42:29.000Z",
-      "snippet": "FOX Sports",
-      "official": false
     },
     {
       "title": "Siena visits Colgate after Egbiremolen's 33-point game",
@@ -240,14 +249,6 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOUJiU0ZZRUpFU1U1clNLdWpfRFdLRkNCakw1MFktR3lQeC1EM1ZyMGRYTkMyLTNlMHB0bU8zQWQzLU1Db2NBUDY4U0lTeWZaVFRiOXBPOUhEWnlTellPd19lLWtydm5jNDFTUjVIb3JTRjlvdE0yd3FzMGZxdXgzQnVjbGg3YllOTko0QWNmRGI2MXVkLXFEZXZMYWl6aHJzQjhQeFJPbDdyTXZhV1ctZThrUjloQQ?oc=5",
       "source": "Yahoo Sports",
       "publishedAt": "2026-12-19T08:00:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball's next opponent is missing its best player",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeVVfb1JQR2JXTnBudDdnc0Vha0x2aU9zLXFUbzVMZ0ViRnBsRnN6eXFKank1NW5xa29tZlJNYWJEeVVocm02REIyY091UVluMzY1SzJvOUxQXzBtZmtaQm4xVE8zYWRRT0J2NlpWV2ZsbDhtSDZSNG84ankwZTROc1VCREpSUkMtZ0dFbXVocEVSOE82emlJbVhHT1hQcUhMLVFTSHFab0dkeEdxS1E?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-18T08:00:00.000Z",
       "snippet": "Yahoo Sports",
       "official": false
     }
