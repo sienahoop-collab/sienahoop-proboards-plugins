@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:52:55.284Z",
+  "generatedAt": "2026-12-30T09:42:49.486Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -34,6 +34,14 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-30T05:57:50.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Wagner Seahawks at Siena Saints - WNCAAB Odds - Dec 10, 2026",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAtUUM5blVETjV0S2JUcTRpQTFjS0hkTUh3enZUeGlNOUcxZTZVcUIyU2NlckpqUjdjbUhNbFJMa2tPWUIxaXhacFZzQUpiMTZzc0dwODc5cnVuVl9jMGdkQ0VYNTd4X0tvYm1pYldSUQ?oc=5",
+      "source": "USA Today",
+      "publishedAt": "2026-12-30T04:35:33.000Z",
+      "snippet": "USA Today",
       "official": false
     },
     {
@@ -242,14 +250,6 @@
       "source": "FOX Sports",
       "publishedAt": "2026-12-20T09:22:16.000Z",
       "snippet": "FOX Sports",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball has 5-game win streak snapped at Colgate",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOThEcHgwTTctMEVEMVhacDhCZlN0bUd3U3lRczBvWDRjUlRXd3NyNmRKZnhBTkw4bG4yakYtWUh5MVFJemxhOEJmYnFKbVdpTW5HUk5panlZelBIVUZxdW1Ma1VVdWxGTk5NRFR6Zk1VRG9pd1U5QzNsZ3pEbmpjZWlaTU5pYjU4UXdQVlllS1VWYzMwYlNhR0RPeFplWUJLZEdv?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-20T08:00:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     }
   ]
