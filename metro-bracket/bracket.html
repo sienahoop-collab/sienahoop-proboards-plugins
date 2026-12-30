@@ -14,8 +14,14 @@
   </div>
 
   <div class="sh-bracket-status">
-    <span class="sh-bracket-status-dot"></span>
-    <span id="sh-bracket-status-text">LOADING CONTEST...</span>
+    <div class="sh-status-left">
+      <span class="sh-bracket-status-dot"></span>
+      <span id="sh-bracket-status-text">LOADING CONTEST...</span>
+    </div>
+    <div class="sh-status-right">
+      <span id="sh-bracket-updated" class="sh-bracket-updated"></span>
+      <button type="button" id="sh-bracket-refresh" class="sh-refresh-btn">Refresh</button>
+    </div>
   </div>
 
   <div id="sh-bracket-body">
@@ -26,7 +32,9 @@
         Classic 10 / 20 / 40 / 80 Big Dance scoring + 15-pt Chalk Breaker bonus.
       </p>
 
+      <div id="sh-bracket-winner-banner" class="sh-winner-banner" hidden></div>
       <div id="sh-bracket-watch-strip" class="sh-bracket-watch-strip" hidden></div>
+      <div id="sh-bracket-honorable-mentions" class="sh-awards-section" hidden></div>
 
       <div class="sh-bracket-actions" role="tablist" aria-label="Bracket contest views">
         <button type="button" id="sh-bracket-tab-picks" data-sh-view="picks" class="is-active">My Bracket</button>

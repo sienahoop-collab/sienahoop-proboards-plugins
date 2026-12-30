@@ -2,7 +2,7 @@
   "use strict";
 
   // Dedicated Google Apps Script Web App URL (SEPARATE from SienaHoop Pick'em!)
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsofYBAnuPd3qwB8DxvogN4m0LQAzZca14QoqFaT5YDAuQxrAjD4S755hQ8Bq2Yz84/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_NEW_BRACKET_WEB_APP_ID/exec";
   var CHALK_BREAKER_BONUS = 15;
   var DOWNSTREAM = {
     g1: ["g3", "g7", "g9"],
@@ -314,6 +314,72 @@
 
   var clearConfirmTimer = null;
 
+  function ensureLayoutElements() {
+    var panel = findPanel();
+    if (!panel) return;
+
+    // 1. Self-heal status bar if older bracket.html lacks .sh-status-left / #sh-bracket-refresh
+    var statusBar = panel.querySelector(".sh-bracket-status");
+    if (statusBar && !statusBar.querySelector("#sh-bracket-refresh")) {
+      var oldDot = statusBar.querySelector(".sh-bracket-status-dot");
+      var oldText = document.getElementById("sh-bracket-status-text");
+      var currentText = oldText ? oldText.textContent : "LOADING CONTEST...";
+      statusBar.innerHTML =
+        '<div class="sh-status-left">' +
+          '<span class="sh-bracket-status-dot"></span>' +
+          '<span id="sh-bracket-status-text">' + escapeHtml(currentText) + '</span>' +
+        '</div>' +
+        '<div class="sh-status-right">' +
+          '<span id="sh-bracket-updated" class="sh-bracket-updated"></span>' +
+          '<button type="button" id="sh-bracket-refresh" class="sh-refresh-btn">Refresh</button>' +
+        '</div>';
+      if (oldDot && oldDot.parentNode === statusBar) oldDot.remove();
+    }
+
+    // 2. Ensure Winner Banner sits right above the Watch Strip
+    var strip = document.getElementById("sh-bracket-watch-strip");
+    if (strip && !document.getElementById("sh-bracket-winner-banner")) {
+      var wb = document.createElement("div");
+      wb.id = "sh-bracket-winner-banner";
+      wb.className = "sh-winner-banner";
+      wb.hidden = true;
+      strip.parentNode.insertBefore(wb, strip);
+    }
+
+    // 3. Ensure Tournament Honorable Mentions sits right below the Watch Strip (near top, above tabs)
+    if (strip && !document.getElementById("sh-bracket-honorable-mentions")) {
+      var hm = document.createElement("div");
+      hm.id = "sh-bracket-honorable-mentions";
+      hm.className = "sh-awards-section";
+      hm.hidden = true;
+      strip.insertAdjacentElement("afterend", hm);
+    }
+  }
+
+  function renderHonorableMentions() {
+    var box = document.getElementById("sh-bracket-honorable-mentions");
+    if (!box || !state.config) return;
+    var awards = (state.config.summary && state.config.summary.awards) || [];
+    if (!isContestLocked() || !awards.length) {
+      box.hidden = true;
+      return;
+    }
+    box.innerHTML =
+      '<h4>Tournament Honorable Mentions</h4>' +
+      '<div class="sh-awards-grid">' +
+        awards.map(function (a) {
+          return (
+            '<div class="sh-award-card">' +
+              '<div class="sh-award-title">' + escapeHtml(a.title) + '</div>' +
+              '<div class="sh-award-winner">' + escapeHtml(a.winner) + '</div>' +
+              '<div class="sh-award-detail">' + escapeHtml(a.detail) + '</div>' +
+            '</div>'
+          );
+        }).join("") +
+      '</div>';
+    box.hidden = false;
+  }
+
   function renderWatchStrip() {
     var strip = document.getElementById("sh-bracket-watch-strip");
     if (!strip || !state.config) return;
@@ -601,26 +667,6 @@
         escapeHtml(state.results.finalTiebreakers.threePointers) + '</p>'
       : '';
 
-    var awards = (state.config && state.config.summary && state.config.summary.awards) || [];
-    var awardsHtml = "";
-    if (locked && awards.length) {
-      awardsHtml =
-        '<div class="sh-awards-section">' +
-          '<h4>Tournament Token Awards</h4>' +
-          '<div class="sh-awards-grid">' +
-            awards.map(function (a) {
-              return (
-                '<div class="sh-award-card">' +
-                  '<div class="sh-award-title">' + escapeHtml(a.title) + '</div>' +
-                  '<div class="sh-award-winner">' + escapeHtml(a.winner) + '</div>' +
-                  '<div class="sh-award-detail">' + escapeHtml(a.detail) + '</div>' +
-                '</div>'
-              );
-            }).join("") +
-          '</div>' +
-        '</div>';
-    }
-
     root.innerHTML =
       '<div class="sh-toolbar">' +
         dayBtn("day1", "Day 1 (R1)") +
@@ -634,8 +680,7 @@
         '<thead><tr><th>Rank</th><th>Member</th><th>Champion</th><th>Pts</th><th>Max</th><th>TB1 Total</th><th>TB2 Margin</th><th>TB3 3PT</th><th>Chalk Bonus</th></tr></thead>' +
         '<tbody>' + (rows || '<tr><td colspan="9">No entries submitted yet.</td></tr>') + '</tbody>' +
       '</table></div>' +
-      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — tied players share the same rank (e.g. T-1) until final Championship tiebreakers decide the winner." : "Pre-lock privacy: picks &amp; tiebreakers stay hidden until tip-off.") + '</p>' +
-      awardsHtml;
+      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — tied players share the same rank (e.g. T-1) until final Championship tiebreakers decide the winner." : "Pre-lock privacy: picks &amp; tiebreakers stay hidden until tip-off.") + '</p>';
   }
 
   function renderCompareView() {
@@ -738,6 +783,7 @@
   }
 
   function loadAll(isManualRefresh) {
+    ensureLayoutElements();
     var panel = findPanel();
     if (!panel) return;
     var member = getBracketMember();
@@ -786,6 +832,7 @@
 
       renderWinnerBanner();
       renderWatchStrip();
+      renderHonorableMentions();
       switchView(state.activeView);
     }).catch(function (err) {
       var statusEl = document.getElementById("sh-bracket-status-text");
@@ -1014,8 +1061,9 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { restoreCollapse(); loadAll(); });
+    document.addEventListener("DOMContentLoaded", function () { ensureLayoutElements(); restoreCollapse(); loadAll(); });
   } else {
+    ensureLayoutElements();
     restoreCollapse();
     loadAll();
   }

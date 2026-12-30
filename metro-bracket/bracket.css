@@ -81,6 +81,16 @@
   gap: 8px;
 }
 
+#sh-bracket .sh-status-left {
+  text-align: left !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#sh-bracket #sh-bracket-status-text {
+  text-align: left !important;
+}
+
 #sh-bracket .sh-bracket-updated {
   color: #aab9ac;
   font-size: 10px;
@@ -181,8 +191,8 @@
 }
 
 #sh-bracket .sh-awards-section {
-  margin-top: 18px;
-  padding: 14px;
+  margin: 0 0 14px;
+  padding: 13px 14px;
   background: #132016 !important;
   border: 1px solid #3d5944 !important;
   border-top: 3px solid #d4b34f !important;
@@ -258,7 +268,8 @@
 #sh-bracket #sh-bracket-body[hidden],
 #sh-bracket .sh-bracket-view[hidden],
 #sh-bracket .sh-bracket-watch-strip[hidden],
-#sh-bracket .sh-winner-banner[hidden] {
+#sh-bracket .sh-winner-banner[hidden],
+#sh-bracket .sh-awards-section[hidden] {
   display: none !important;
 }
 
