@@ -2,7 +2,7 @@
   "use strict";
 
   // Dedicated Google Apps Script Web App URL (SEPARATE from SienaHoop Pick'em!)
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxsofYBAnuPd3qwB8DxvogN4m0LQAzZca14QoqFaT5YDAuQxrAjD4S755hQ8Bq2Yz84/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/REPLACE_WITH_NEW_BRACKET_WEB_APP_ID/exec";
   var CHALK_BREAKER_BONUS = 15;
   var DOWNSTREAM = {
     g1: ["g3", "g7", "g9"],
@@ -199,12 +199,15 @@
     return Boolean(state.config && state.config.locked);
   }
 
+  var clearConfirmTimer = null;
+
   function renderWatchStrip() {
     var strip = document.getElementById("sh-bracket-watch-strip");
     if (!strip || !state.config) return;
     var s = state.config.summary || {};
     var upset = s.biggestUpsetOverall
-      ? "#" + s.biggestUpsetOverall.winnerSeed + " over #" + s.biggestUpsetOverall.loserSeed
+      ? "#" + s.biggestUpsetOverall.winnerSeed + " " + s.biggestUpsetOverall.winnerName +
+        " over #" + s.biggestUpsetOverall.loserSeed
       : (isContestLocked() ? "None yet" : "Unlocks at tip-off");
     strip.hidden = false;
     strip.innerHTML =
@@ -216,7 +219,7 @@
         '<div class="sh-watch-sub">' + escapeHtml(isContestLocked() ? "Brackets still unblemished" : "Tracks once R1 tips") + '</div></div>' +
       '<div class="sh-watch-card"><div class="sh-watch-label">Biggest Upset Called</div>' +
         '<div class="sh-watch-value">' + escapeHtml(upset) + '</div>' +
-        '<div class="sh-watch-sub">' + escapeHtml(s.biggestUpsetOverall ? s.biggestUpsetOverall.callerCount + " called it" : "Largest seed diff hit") + '</div></div>' +
+        '<div class="sh-watch-sub">' + escapeHtml(s.biggestUpsetOverall ? s.biggestUpsetOverall.callerCount + " called (+" + s.biggestUpsetOverall.seedDiff + " diff)" : "Largest seed diff hit") + '</div></div>' +
       '<div class="sh-watch-card"><div class="sh-watch-label">Bracket Busts</div>' +
         '<div class="sh-watch-value">' + escapeHtml(s.bustedCount != null ? s.bustedCount : "—") + '</div>' +
         '<div class="sh-watch-sub">Champion pick eliminated</div></div>';
@@ -301,10 +304,11 @@
           '<div><label for="sh-tb-threes">TB3: Total 3-Pointers</label>' +
             '<input id="sh-tb-threes" type="number" min="0" max="45" value="' + escapeHtml(state.tbThreePointers) + '"' + (locked ? " disabled" : "") + ' placeholder="e.g. 16"></div>' +
         '</div>' +
-        '<div class="sh-toolbar" style="margin-top:12px;">' +
+        '<div class="sh-toolbar" style="margin-top:14px;">' +
           (locked
             ? '<span class="sh-entry-note">Entries are locked. Your saved bracket is shown in read-only mode.</span>'
-            : '<button type="button" class="sh-btn-primary" id="sh-bracket-submit">Submit Bracket</button>') +
+            : '<button type="button" class="sh-btn-primary" id="sh-bracket-submit">Submit Bracket</button>' +
+              '<button type="button" class="sh-btn-clear" id="sh-bracket-clear">Clear / Start Over</button>') +
           '<button type="button" class="sh-btn-secondary" id="sh-download-my-bracket">Download My Bracket (CSV)</button>' +
           '<span id="sh-bracket-msg" class="sh-entry-note" role="status"></span>' +
         '</div>' +
@@ -333,19 +337,31 @@
       );
     }).join("");
 
+    function dayBtn(key, label) {
+      return '<button type="button" class="sh-btn-secondary' + (state.activeDay === key ? " is-active" : "") + '" data-sh-day="' + key + '">' + label + '</button>';
+    }
+
+    var tbBanner = state.results.finalTiebreakers
+      ? '<p class="sh-entry-note"><strong>Official Championship Tiebreakers:</strong> TB1 Total ' +
+        escapeHtml(state.results.finalTiebreakers.totalPoints) + ' &middot; TB2 Margin ' +
+        escapeHtml(state.results.finalTiebreakers.margin) + ' &middot; TB3 3-Pointers ' +
+        escapeHtml(state.results.finalTiebreakers.threePointers) + '</p>'
+      : '';
+
     root.innerHTML =
       '<div class="sh-toolbar">' +
-        '<button type="button" class="sh-btn-secondary" data-sh-day="day1">Day 1 (R1)</button>' +
-        '<button type="button" class="sh-btn-secondary" data-sh-day="day2">Day 2 (QF)</button>' +
-        '<button type="button" class="sh-btn-secondary" data-sh-day="day3">Day 3 (SF)</button>' +
-        '<button type="button" class="sh-btn-secondary" data-sh-day="all">Overall / Final</button>' +
-        '<button type="button" class="sh-btn-secondary" id="sh-download-community">Download Community Brackets (CSV)</button>' +
+        dayBtn("day1", "Day 1 (R1)") +
+        dayBtn("day2", "Day 2 (QF)") +
+        dayBtn("day3", "Day 3 (SF)") +
+        dayBtn("all", "Overall / Final") +
+        '<button type="button" class="sh-btn-secondary" id="sh-download-community"' + (locked ? "" : " disabled") + '>Download Community Brackets (CSV)</button>' +
       '</div>' +
+      tbBanner +
       '<div class="sh-table-wrap"><table class="sh-table">' +
         '<thead><tr><th>Rank</th><th>Member</th><th>Champion</th><th>Pts</th><th>Max</th><th>TB1 Total</th><th>TB2 Margin</th><th>TB3 3PT</th><th>Chalk Bonus</th></tr></thead>' +
         '<tbody>' + (rows || '<tr><td colspan="9">No entries submitted yet.</td></tr>') + '</tbody>' +
       '</table></div>' +
-      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — all picks are public." : "Pre-lock privacy: picks & tiebreakers stay hidden until tip-off.") + '</p>';
+      '<p class="sh-entry-note">' + (locked ? "Bracket Reveal is active — all picks are public." : "Pre-lock privacy: picks &amp; tiebreakers stay hidden until tip-off.") + '</p>';
   }
 
   function renderCompareView() {
@@ -401,8 +417,16 @@
     var rows = (summary.champCounts || []).map(function (c) {
       return '<tr><td>' + escapeHtml(teamLabel(c.teamId)) + '</td><td>' + c.count + '</td><td>' + c.pct + '%</td></tr>';
     }).join("");
-    root.innerHTML = '<h3>Champion Pick Distribution (Siena Watch)</h3>' +
-      '<div class="sh-table-wrap"><table class="sh-table"><thead><tr><th>Team</th><th>Picks</th><th>Share</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    var cbRows = (summary.chalkBreakerCounts || []).map(function (c) {
+      return '<tr><td>' + escapeHtml(teamLabel(c.teamId)) + '</td><td>' + c.count + '</td><td>' + c.pct + '%</td></tr>';
+    }).join("");
+    root.innerHTML =
+      '<h3>Champion Pick Distribution (Siena Watch)</h3>' +
+      '<div class="sh-table-wrap"><table class="sh-table"><thead><tr><th>Team</th><th>Picks</th><th>Share</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="3">No entries yet.</td></tr>') + '</tbody></table></div>' +
+      '<h3 style="margin-top:18px;">Chalk Breaker Bonus Picks (+15 pts)</h3>' +
+      '<div class="sh-table-wrap"><table class="sh-table"><thead><tr><th>Non-Siena Team</th><th>Picks</th><th>Share</th></tr></thead><tbody>' +
+        (cbRows || '<tr><td colspan="3">No Chalk Breaker picks yet.</td></tr>') + '</tbody></table></div>';
   }
 
   function renderRulesView() {
@@ -419,7 +443,7 @@
           '<tr><td>Semifinals</td><td>2</td><td>40</td><td>80</td></tr>' +
           '<tr><td>Championship</td><td>1</td><td>80</td><td>80</td></tr>' +
           '<tr><td>Chalk Breaker Bonus (1 non-Siena team to SF)</td><td>1</td><td>+15</td><td>15</td></tr>' +
-          '<tr><td><strong>Total Possible</strong></td><td><strong>9 + Bonus</strong></td><td>&mdash;</td><td><strong>275</strong></td></tr>' +
+          '<tr class="is-summary-row"><td>Total Possible</td><td>9 + Bonus</td><td>&mdash;</td><td>275</td></tr>' +
         '</tbody></table></div>' +
       '<p class="sh-entry-note"><strong>3-Tier Option A Tiebreaker:</strong> (1) Closest Championship combined total points &rarr; (2) Closest Championship winning margin &rarr; (3) Closest total 3-pointers made in the Championship &rarr; (4) Earliest server submission timestamp.</p>';
   }
@@ -513,6 +537,32 @@
       return;
     }
 
+    var clearBtn = t.closest("#sh-bracket-clear");
+    if (clearBtn) {
+      event.preventDefault();
+      if (isContestLocked()) return;
+      if (!clearBtn.classList.contains("is-confirming")) {
+        clearBtn.classList.add("is-confirming");
+        clearBtn.textContent = "Click Again to Clear";
+        window.clearTimeout(clearConfirmTimer);
+        clearConfirmTimer = window.setTimeout(function () {
+          clearBtn.classList.remove("is-confirming");
+          clearBtn.textContent = "Clear / Start Over";
+        }, 4000);
+        return;
+      }
+      window.clearTimeout(clearConfirmTimer);
+      state.draftPicks = {};
+      state.chalkBreakerTeamId = "";
+      state.tbTotal = "";
+      state.tbMargin = "";
+      state.tbThreePointers = "";
+      renderPicksView();
+      var clearedMsg = document.getElementById("sh-bracket-msg");
+      if (clearedMsg) clearedMsg.textContent = "Bracket cleared. Click teams to start over.";
+      return;
+    }
+
     if (t.closest("#sh-bracket-submit")) {
       event.preventDefault();
       var member = getBracketMember();
@@ -599,4 +649,3 @@
     loadAll();
   }
 })();
-

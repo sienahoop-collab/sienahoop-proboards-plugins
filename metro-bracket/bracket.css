@@ -282,7 +282,8 @@
 #sh-bracket .sh-entry-panel {
   margin-top: 16px;
   padding: 16px;
-  background: #19271d;
+  background: #19271d !important;
+  color: #f7f7f2 !important;
   border: 1px solid #3d5944;
   border-top: 3px solid #d4b34f;
   border-radius: 7px;
@@ -290,40 +291,76 @@
 
 #sh-bracket .sh-form-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 10px;
 }
 
 #sh-bracket .sh-entry-panel label {
   display: block;
-  color: #e3c86b;
+  color: #e3c86b !important;
   font-size: 11px;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
+/* Override ProBoards global select/input sizing so Chalk Breaker & TB fields stay tall and readable */
 #sh-bracket .sh-entry-panel input,
 #sh-bracket .sh-entry-panel select,
 #sh-bracket .sh-toolbar select {
+  display: block;
   width: 100%;
-  padding: 9px 10px;
-  background: #101812;
+  height: 46px !important;
+  min-height: 46px !important;
+  line-height: 1.4 !important;
+  padding: 10px 12px !important;
+  background-color: #101812 !important;
+  color: #f7f7f2 !important;
+  border: 1px solid #647968 !important;
+  border-radius: 5px !important;
+  font-size: 14px !important;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: menulist;
+  appearance: auto;
+}
+
+#sh-bracket .sh-entry-panel select option,
+#sh-bracket .sh-toolbar select option {
+  background-color: #101812;
   color: #f7f7f2;
-  border: 1px solid #3d5944;
-  border-radius: 4px;
-  font-size: 13px;
+  font-size: 14px;
+  padding: 6px 8px;
+}
+
+#sh-bracket .sh-entry-panel input:focus,
+#sh-bracket .sh-entry-panel select:focus,
+#sh-bracket .sh-toolbar select:focus {
+  outline: 2px solid #d4b34f !important;
+  outline-offset: 1px;
+  border-color: #d4b34f !important;
+}
+
+#sh-bracket .sh-entry-panel input:disabled,
+#sh-bracket .sh-entry-panel select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 #sh-bracket .sh-btn-primary {
+  min-height: 42px;
   padding: 10px 18px;
-  background: #d4b34f;
-  color: #101812;
+  background: #d4b34f !important;
+  color: #101812 !important;
   border: 0;
   border-radius: 5px;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
+}
+
+#sh-bracket .sh-btn-primary:hover:not(:disabled) {
+  background: #e3c86b !important;
 }
 
 #sh-bracket .sh-btn-primary:disabled {
@@ -332,14 +369,27 @@
 }
 
 #sh-bracket .sh-btn-secondary {
+  min-height: 40px;
   padding: 8px 14px;
-  background: #245b37;
-  color: #ffffff;
-  border: 1px solid #b99a45;
+  background: #19271d !important;
+  color: #f7f7f2 !important;
+  border: 1px solid #3d5944 !important;
   border-radius: 5px;
   font-weight: 700;
   font-size: 12px;
   cursor: pointer;
+}
+
+#sh-bracket .sh-btn-secondary:hover:not(:disabled) {
+  background: #24402d !important;
+  border-color: #b99a45 !important;
+  color: #ffffff !important;
+}
+
+#sh-bracket .sh-btn-secondary.is-active {
+  background: #245b37 !important;
+  border-color: #d4b34f !important;
+  color: #ffffff !important;
 }
 
 #sh-bracket .sh-btn-secondary:disabled {
@@ -347,11 +397,38 @@
   cursor: not-allowed;
 }
 
-/* Tables (matches #sh-pickem-table styling) */
+#sh-bracket .sh-btn-clear {
+  min-height: 42px;
+  padding: 8px 14px;
+  background: #101812 !important;
+  color: #f0df9c !important;
+  border: 1px solid #647968 !important;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#sh-bracket .sh-btn-clear:hover {
+  background: #2a1818 !important;
+  border-color: #d96b6b !important;
+  color: #ffd4d4 !important;
+}
+
+#sh-bracket .sh-btn-clear.is-confirming {
+  background: #6b2323 !important;
+  border-color: #d96b6b !important;
+  color: #ffffff !important;
+}
+
+/* Tables — opaque dark backgrounds on every cell so ProBoards global theme CSS cannot wash out text */
 #sh-bracket .sh-table-wrap {
   width: 100%;
   overflow-x: auto;
   margin-top: 10px;
+  background: #101812 !important;
+  border: 1px solid #3d5944;
+  border-radius: 6px;
 }
 
 #sh-bracket table.sh-table {
@@ -359,29 +436,57 @@
   min-width: 680px;
   border-collapse: collapse;
   font-size: 13px;
+  background: #101812 !important;
+  color: #f7f7f2 !important;
 }
 
 #sh-bracket table.sh-table th,
 #sh-bracket table.sh-table td {
-  padding: 10px 12px;
+  padding: 11px 12px;
   text-align: left;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  border-bottom: 1px solid #2b3f30 !important;
   font-variant-numeric: tabular-nums;
+  vertical-align: middle;
 }
 
-#sh-bracket table.sh-table th {
-  background: #17643b;
-  color: #ffffff;
+#sh-bracket table.sh-table thead th {
+  background: #17643b !important;
+  color: #ffffff !important;
   font-weight: 700;
-  border-bottom: 2px solid #d4b34f;
+  border-bottom: 2px solid #d4b34f !important;
 }
 
-#sh-bracket table.sh-table tbody tr:nth-child(even) {
-  background: rgba(185, 154, 69, 0.08);
+#sh-bracket table.sh-table tbody tr:nth-child(odd) td {
+  background: #142017 !important;
+  color: #f7f7f2 !important;
 }
 
-#sh-bracket table.sh-table tbody tr:hover {
-  background: rgba(185, 154, 69, 0.16);
+#sh-bracket table.sh-table tbody tr:nth-child(even) td {
+  background: #1c2d20 !important;
+  color: #f7f7f2 !important;
+}
+
+#sh-bracket table.sh-table tbody tr:hover td {
+  background: #24402d !important;
+  color: #ffffff !important;
+}
+
+#sh-bracket table.sh-table tbody tr.is-summary-row td {
+  background: #0b3822 !important;
+  color: #e3c86b !important;
+  font-weight: 700;
+  border-top: 1px solid #b99a45 !important;
+}
+
+#sh-bracket table.sh-table td strong,
+#sh-bracket table.sh-table td span,
+#sh-bracket table.sh-table td small {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+#sh-bracket table.sh-table tbody tr:last-child td {
+  border-bottom: 0 !important;
 }
 
 #sh-bracket .sh-toolbar {
@@ -392,19 +497,28 @@
   margin-bottom: 10px;
 }
 
+#sh-bracket .sh-toolbar select {
+  flex: 1 1 200px;
+  max-width: 300px;
+}
+
 #sh-bracket .sh-entry-note {
-  color: #c9d1ca;
+  color: #c9d1ca !important;
   font-size: 12px;
   line-height: 1.5;
   margin-top: 8px;
 }
 
+#sh-bracket .sh-entry-note strong {
+  color: #e3c86b !important;
+}
+
 #sh-bracket .sh-bracket-footer {
   padding: 12px;
   text-align: center;
-  background: #0b3822;
+  background: #0b3822 !important;
   border-top: 1px solid #b99a45;
-  color: #e3c86b;
+  color: #e3c86b !important;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -423,4 +537,3 @@
     grid-template-columns: 1fr;
   }
 }
-
