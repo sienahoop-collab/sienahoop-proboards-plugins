@@ -1,5 +1,5 @@
 /* ============================================================================
- * SienaHoop — Predictor Lab & Spread Tracker v1.1
+ * SienaHoop — Predictor Lab & Spread Tracker v1.2
  *
  * Tracks Siena's Pregame Intelligence v2.0.8 Game-Winning Predictor against
  * DraftKings opening/closing point spreads, ESPN BPI projections, and actual
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  if (window.SienaHoopPredictorLab && window.SienaHoopPredictorLab.version === "1.1") {
+  if (window.SienaHoopPredictorLab && window.SienaHoopPredictorLab.version === "1.2") {
     return;
   }
 
@@ -25,7 +25,7 @@
   var WEB_STANDINGS = "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings";
   var SIENA_ID = "2561";
   var METRO_GROUP = "13";
-  var VERSION = "1.1";
+  var VERSION = "1.2";
 
   var STORE_PREFIX = "sh_pred_lab_v1_";
   var CACHE_KEY = STORE_PREFIX + "espn_cache";
@@ -1923,19 +1923,29 @@
 
     state.upcomingGames.forEach(function (g) {
       var r = getEffectiveGame(g);
+      var liveV208 = predictGame(g, BASELINE_PARAMS);
       var loc = r.homeAway === "away" ? "@ " : "vs ";
       var isLocked = Boolean(r.ov && r.ov.locked);
       var isLiveLock = Boolean(!isLocked && r.base && r.base.fromLiveCenter);
+      var differsFromLive = Boolean(
+        (isLocked || isLiveLock) &&
+        liveV208.available &&
+        r.base.available &&
+        (r.base.sScore !== liveV208.sScore || r.base.oScore !== liveV208.oScore)
+      );
+      var diffHint = differsFromLive
+        ? '<div style="font-size:10px;color:#9a6700;font-weight:700;">live v2.0.8: SIE ' + liveV208.sScore + '–' + liveV208.oScore + '</div>'
+        : '';
       html += '<tr>' +
         '<td style="white-space:nowrap;font-size:12px;">' + esc(fullDateTime(r.date)) + '</td>' +
         '<td><div class="pl-opp-cell"><span class="pl-opp-main">' + esc(loc + r.opponentName) + '</span><span class="pl-opp-meta">' + (r.isMetro ? "Metro Conf." : "Non-Con") + (r.venue ? " · " + esc(r.venue) : "") + '</span></div></td>' +
-        '<td class="is-right pl-num">' + (r.base.available ? 'SIE ' + r.base.sScore + '–' + r.base.oScore + '<div style="font-size:10.5px;color:#506159;">' + signed(r.base.rawMargin, 1) + '</div>' : '—') + '</td>' +
+        '<td class="is-right pl-num">' + (r.base.available ? 'SIE ' + r.base.sScore + '–' + r.base.oScore + '<div style="font-size:10.5px;color:#506159;">' + signed(r.base.rawMargin, 1) + '</div>' + diffHint : '—') + '</td>' +
         '<td class="is-right pl-num">' + (r.tuned.available ? signed(r.tuned.rawMargin, 1) : '—') + '</td>' +
         '<td class="is-right pl-num">' + (r.vegasMargin != null ? esc(formatSienaLine(r.vegasMargin)) + (r.vegasOU != null ? '<div style="font-size:10.5px;color:#506159;">O/U ' + fmt(r.vegasOU, 1) + '</div>' : '') : '<span style="color:#8b9b93;">Not posted</span>') + '</td>' +
         '<td class="is-right pl-num">' + (r.bpi.mov != null ? signed(r.bpi.mov, 1) + (r.bpi.winPct != null ? '<div style="font-size:10.5px;color:#506159;">' + fmt(r.bpi.winPct, 1) + '% win</div>' : '') : '—') + '</td>' +
         '<td class="is-right pl-num">' + (r.edgeBase != null ? '<span class="' + (Math.abs(r.edgeBase) >= 3 ? (r.edgeBase > 0 ? "pl-good" : "pl-warn") : "") + '">' + signed(r.edgeBase, 1) + '</span>' : '—') + '</td>' +
         '<td class="is-center">' + (isLocked
-          ? '<span class="pl-tag pl-tag-info">Locked</span>'
+          ? '<div style="display:inline-flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;"><span class="pl-tag pl-tag-info">Locked</span><button type="button" class="pl-btn pl-btn-sm" data-action="unlock-upcoming" data-id="' + esc(r.id) + '">Unlock</button></div>'
           : (isLiveLock
             ? '<span class="pl-tag pl-tag-info">Live Lock</span>'
             : '<button type="button" class="pl-btn pl-btn-primary pl-btn-sm" data-action="lock-upcoming" data-id="' + esc(r.id) + '"' + (r.base.available ? "" : " disabled") + '>Lock Snapshot</button>')) +
@@ -2086,19 +2096,26 @@
           if (pred.available) {
             state.overrides[uid] = {
               locked: true,
+              modelVersion: "2.0.8",
               predMargin: round1(pred.rawMargin),
               predSienaScore: pred.sScore,
               predOppScore: pred.oScore,
               predTotal: round1(pred.rawTotal),
               customSpread: ug.odds.closeMargin != null ? ug.odds.closeMargin : "",
               customOU: ug.odds.overUnder != null ? ug.odds.overUnder : "",
-              note: "Locked pregame snapshot (" + new Date().toLocaleDateString("en-US") + ")"
+              note: "Locked pregame snapshot v2.0.8 (" + new Date().toLocaleDateString("en-US") + ")"
             };
             saveOverrides();
             showToast("Locked pregame snapshot for " + ug.opponentName + " (" + signed(pred.rawMargin, 1) + ").");
             render();
           }
         }
+      } else if (action === "unlock-upcoming") {
+        var unId = target.getAttribute("data-id");
+        delete state.overrides[unId];
+        saveOverrides();
+        showToast("Unlocked snapshot — now showing live v2.0.8 projection.");
+        render();
       } else if (action === "auto-optimize") {
         autoOptimizeParams();
       } else if (action === "compare-v206") {

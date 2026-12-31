@@ -1,4 +1,4 @@
-# SienaHoop Predictor Lab & Spread Tracker v1.1
+# SienaHoop Predictor Lab & Spread Tracker v1.2
 
 Tracks your **Pregame Intelligence v2.0.8** Game-Winning Predictor against **DraftKings opening/closing point spreads**, **ESPN BPI**, and **actual final scores** — strictly time-ordered before tip-off with zero lookahead.
 
