@@ -1,15 +1,12 @@
 {
-  "generatedAt": "2026-12-30T23:28:06.734Z",
+  "generatedAt": "2026-12-31T00:02:00.548Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
     "Times Union",
-    "Daily Gazette",
     "Capital Region TV",
-    "Beat & National",
-    "Metro & National",
     "Game Coverage"
   ],
   "items": [
@@ -51,14 +48,6 @@
       "source": "Troy Record",
       "publishedAt": "2026-12-30T05:57:50.000Z",
       "snippet": "Troy Record",
-      "official": false
-    },
-    {
-      "title": "Wagner Seahawks at Siena Saints - WNCAAB Odds - Dec 10, 2026",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAtUUM5blVETjV0S2JUcTRpQTFjS0hkTUh3enZUeGlNOUcxZTZVcUIyU2NlckpqUjdjbUhNbFJMa2tPWUIxaXhacFZzQUpiMTZzc0dwODc5cnVuVl9jMGdkQ0VYNTd4X0tvYm1pYldSUQ?oc=5",
-      "source": "USA Today",
-      "publishedAt": "2026-12-30T04:35:33.000Z",
-      "snippet": "USA Today",
       "official": false
     },
     {
@@ -151,10 +140,10 @@
     },
     {
       "title": "Fairfield hosts Prosser and Siena",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNVGVBeXpVS1lDRVE0Z3Q4eE44US1vVFRRMmFfaHMxZkJ6Q2t5dlIzRTQ1QW9NckRWcGlXY3h4M0x4Nk1WX0JWdkNsNzZNMXM4bkthRjZnMTJ0RWdTU051aHlNNHItSzdBd1ZDLUl2OHZfUTRiTENwaG5qSGFNcVRsN2U0S3k1TnVBZU9zMlg0a3EzU1pWUGVWWEJRWkhTVF9HekZ4Ymd3ZmFxbzBuaUNJalNOU0tsVDFHNzQ2bXgxc25jWXZsWU8yeVc2XzU?oc=5",
-      "source": "Caledonian Record",
-      "publishedAt": "2026-12-29T09:42:51.000Z",
-      "snippet": "Caledonian Record",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaVI5aE5yN2pNMHl0Nlh6ZUZXVFQ1QlhacnVSVUZUckRXRVV2aXN4LXYxd2J4S0lDX2hIaXlQZHMtVEVjendzQmVRalp0ZEJtYWlJaGczcDRBYVNQTFprOGtLeFd3OHF5aFJvbjV5bm5fRk52RUtlNzk3b0p6SmxNcVhhX0p1dFh5aW9NQ1NZUk5ON3hWUXBCUlRLWFlsUGQ1QXB3Ng?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-29T09:24:35.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     },
     {
@@ -163,14 +152,6 @@
       "source": "Tony's Picks",
       "publishedAt": "2026-12-29T08:10:45.000Z",
       "snippet": "Tony's Picks",
-      "official": false
-    },
-    {
-      "title": "Relato Siena 67-62 Niagara (21 Ene., 2008) - - ESPN (EC)",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT3A5ekhIZ2h3aUhZWVhvY25QM2d3cXhjZjd1c0NQVXkxWHFIV0NZTzg1Rl9vMmlkNE5fb01oWGE4X016blhBM3dZRDktRDVuaFQzNFREMlZLU0M5WVMzdXVXZG5TNkhQTWxqWlg0QkNSS1JIZ3JfSnRYZFRjYnFFblRVaVNMdw?oc=5",
-      "source": "ESPN Ecuador",
-      "publishedAt": "2026-12-29T04:35:29.000Z",
-      "snippet": "ESPN Ecuador",
       "official": false
     },
     {
@@ -230,14 +211,6 @@
       "official": true
     },
     {
-      "title": "Siena men's basketball player Pace Prosser earns conference honor",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaTd6RjNuMDI2YzBHdUc1anNRdFBKbHlKWmlnTVhmMkdmeHlsZGdKalJMWGxoRmlhNVAzbGIyVmZqRU5hekxYdzNVXzgyYWdWYzVheG5uOUR6Mmo0eHg3aDBoMDNvX3l2aE9najFjSjd1c0luYWZ2ank1a2JMMDQ4MnI4UDZ5bG9MWlI0SXBJUGlJMnBXYjlvNmtNMmhUcXhBdnFCNlBKWlJ2QQ?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-21T08:00:00.000Z",
-      "snippet": "Yahoo Sports",
-      "official": false
-    },
-    {
       "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmpMRUNpcTNTa0JNcnpTUlhGcnlvalg1aUx2bzBJam05Yk5JUW5HWUZqOVFQZkVBMzhlZTF4UWNScTR5bUEwSXBHemVaalBxTnVKVHNJM0R0NGdXVTg1OWNHRXUyVnIzNFhkb0ZJVS1KN1BUWW0tUGdxSHlRSEZnOG1qVXIzdENQSkhOci1XOGs3MDZzUzQ1LU1kVXZlU0hl?oc=5",
       "source": "Times Union",
@@ -252,6 +225,30 @@
       "publishedAt": "2026-12-20T19:59:00.000Z",
       "snippet": "All five starters scored in double figures while accounting for all but four points to propel Colgate past Siena Basketball 102-82 in the Saints non-conference finale at...",
       "official": true
+    },
+    {
+      "title": "Siena visits Colgate after Egbiremolen's 33-point game",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb1lhNWc0eXRKVjZkcTNnYjRGV25UUFItanQ4YlF3cGZNSGpvdzJJU2lXb1pJaTlDTDZOampFNG1ETEEydlBIakRTWFFDZzlYM3d1elRER3F0bUtxdUFZMzd0cmhtdmdxQ1UyQlBUNUxoeURVM01UdFh4Y2JESmN0V0NlbW9UNmJFSVRKY1UzelRuajNSN3c?oc=5",
+      "source": "FOX Sports",
+      "publishedAt": "2026-12-20T09:22:16.000Z",
+      "snippet": "FOX Sports",
+      "official": false
+    },
+    {
+      "title": "Siena men's basketball has 5-game win streak snapped at Colgate",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOThEcHgwTTctMEVEMVhacDhCZlN0bUd3U3lRczBvWDRjUlRXd3NyNmRKZnhBTkw4bG4yakYtWUh5MVFJemxhOEJmYnFKbVdpTW5HUk5panlZelBIVUZxdW1Ma1VVdWxGTk5NRFR6Zk1VRG9pd1U5QzNsZ3pEbmpjZWlaTU5pYjU4UXdQVlllS1VWYzMwYlNhR0RPeFplWUJLZEdv?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-20T08:00:00.000Z",
+      "snippet": "Yahoo Sports",
+      "official": false
+    },
+    {
+      "title": "Colgate vs. Siena Preview: Siena Takes Five-Game Winning Streak Into Colgate Showdown",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaE1iVEVsS05seXhDNGRDMkNIWkd4dmQ1T0lXbERKZDZJMm54X2FxVGNEXy02TWx0RVZjNnE1SVBBYzNKdVRscEs2cjdSaWFPWjBGRFJmNUx2bjQ0WnQ0WjEtMW4wYjhwRXhITC1pY3dpZ2N6dXBnbUpVMEhFdVdXaFgza3pxc3hZYmxZVUNZa2ozQnJreTFJZkdWbk5ZSFphSGVWWjlKOEIzUUhKc0llUGI5c2k?oc=5",
+      "source": "Athlon Sports",
+      "publishedAt": "2026-12-20T08:00:00.000Z",
+      "snippet": "Athlon Sports",
+      "official": false
     }
   ]
 }
