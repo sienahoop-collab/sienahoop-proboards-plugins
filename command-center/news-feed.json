@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-31T08:02:08.767Z",
+  "generatedAt": "2026-12-31T09:14:09.884Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
     "WTEN / NEWS10 (WNYA/WXXA)",
     "Troy Record",
+    "Times Union",
     "Daily Gazette",
     "Capital Region TV",
     "Beat & National",
@@ -61,6 +62,14 @@
       "official": false
     },
     {
+      "title": "Ibukunoluwa's 29 lead Siena over Fairfield 79-72",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVTgzQmpCRHE1bmhVQzVsaTU1UFVCVktTRnJYRFVVelMtWDFmMkI5WGJXTzlhVzlSM29aQm1zWlItcjRrd19vcHN0Q3cwQTlZYzQwUGlwdjNCNWRCSXh6WmxvTGlnbzNJekF6VWtIcERyUjdiQl9Fb0hTWFFud0NPcFFnNlFjVTZVMGZYV2hNVU0zYzdpc0RCSkk2TkFrUWIzU2R6TlVR?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-30T04:30:53.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
+    {
       "title": "Saints Wrap Memorable 2026 on High Note",
       "url": "https://sienasaints.com/news/2026/12/29/mens-basketball-saints-wrap-memorable-2026-on-high-note.aspx",
       "source": "SienaSaints.com",
@@ -74,14 +83,6 @@
       "source": "CBS Sports",
       "publishedAt": "2026-12-30T04:23:00.000Z",
       "snippet": "CBS Sports",
-      "official": false
-    },
-    {
-      "title": "Ibukunoluwa's 29 lead Siena over Fairfield 79-72",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQWnJlb2YzelhhQXRheFRvdUpJeTY3ZC1qS0s0UlhITW01eG1Qckh5Q29nN2xUaXRJZC1fUVhJaU1pT01VM1FBeVBUc05uZHZqcXFVM19EQWQyXy15STZqbFdHRjQ2cVZTcW9lNjNGb0w3VnFVZFV1bnRPa3BmZFBXbEtGbTBRVk5tdk1pTjNaZHBQQ2dNVE1PTTRkYWlhWU5YcWlTZ2E0b2xHMUJGU2otLW9fQ3FwcFZUdWpiUE43QUhCWGVhc3kxMXJDZ1BQMHV5QWtmM2taZDJjUVM4cERES0tRb0FMZw?oc=5",
-      "source": "Herald Bulletin",
-      "publishedAt": "2026-12-30T04:22:43.000Z",
-      "snippet": "Herald Bulletin",
       "official": false
     },
     {
@@ -245,12 +246,12 @@
       "official": false
     },
     {
-      "title": "Saints Drop Non-Conference Finale",
-      "url": "https://sienasaints.com/news/2026/12/20/mens-basketball-saints-drop-non-conference-finale.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-20T19:59:00.000Z",
-      "snippet": "All five starters scored in double figures while accounting for all but four points to propel Colgate past Siena Basketball 102-82 in the Saints non-conference finale at...",
-      "official": true
+      "title": "Wright scores 26 in Colgate's 102-82 victory against Siena",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmpMRUNpcTNTa0JNcnpTUlhGcnlvalg1aUx2bzBJam05Yk5JUW5HWUZqOVFQZkVBMzhlZTF4UWNScTR5bUEwSXBHemVaalBxTnVKVHNJM0R0NGdXVTg1OWNHRXUyVnIzNFhkb0ZJVS1KN1BUWW0tUGdxSHlRSEZnOG1qVXIzdENQSkhOci1XOGs3MDZzUzQ1LU1kVXZlU0hl?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2026-12-20T20:12:01.000Z",
+      "snippet": "Times Union",
+      "official": false
     }
   ]
 }
