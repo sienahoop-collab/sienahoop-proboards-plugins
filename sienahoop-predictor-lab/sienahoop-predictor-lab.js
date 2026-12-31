@@ -1,7 +1,7 @@
 /* ============================================================================
- * SienaHoop — Predictor Lab & Spread Tracker v1.0
+ * SienaHoop — Predictor Lab & Spread Tracker v1.1
  *
- * Tracks Siena's Pregame Intelligence v2.0.6 Game-Winning Predictor against
+ * Tracks Siena's Pregame Intelligence v2.0.8 Game-Winning Predictor against
  * DraftKings opening/closing point spreads, ESPN BPI projections, and actual
  * final scores using live ESPN public API data (zero mock data, zero API keys).
  *
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  if (window.SienaHoopPredictorLab && window.SienaHoopPredictorLab.version === "1.0") {
+  if (window.SienaHoopPredictorLab && window.SienaHoopPredictorLab.version === "1.1") {
     return;
   }
 
@@ -25,7 +25,7 @@
   var WEB_STANDINGS = "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings";
   var SIENA_ID = "2561";
   var METRO_GROUP = "13";
-  var VERSION = "1.0";
+  var VERSION = "1.1";
 
   var STORE_PREFIX = "sh_pred_lab_v1_";
   var CACHE_KEY = STORE_PREFIX + "espn_cache";
@@ -35,11 +35,12 @@
   var UPCOMING_TTL_MS = 20 * 60 * 1000;  // 20m for live upcoming lines
 
   var BASELINE_PARAMS = {
-    hca: 0.0,
+    hca: 3.5,        // v2.0.8: +1.75 home / -1.75 away = 3.5-pt D1 home-court advantage
     formWeight: 0.20,
     sosMult: 6.0,
-    priorGames: 0 // 0 = pure v2.0.6 (current season only, no prior-season bridge)
+    priorGames: 0    // 0 = pure v2.0.8 (current season only, no prior-season bridge)
   };
+  var V206_PARAMS = { hca: 0.0, formWeight: 0.20, sosMult: 6.0, priorGames: 0 };
 
   var CURRENT_SEASON = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
   // Ensure 2026-27 (season=2027) is default when date is late Dec 2026+
@@ -48,7 +49,7 @@
   var state = {
     mountEl: null,
     seasonMode: String(CURRENT_SEASON), // "2027" | "2026" | "both"
-    sosMode: "exact", // "exact" (2-hop v2.0.6) | "direct" (1-hop fast)
+    sosMode: "exact", // "exact" (2-hop v2.0.8) | "direct" (1-hop fast)
     tab: "overview", // overview | charts | tuning | upcoming | log | method
     filter: "all",
     sortKey: "date",
@@ -562,7 +563,7 @@
     return strengths.length ? avg(strengths) : null;
   }
 
-  /* -------------------- Core v2.0.6 + Tuned Prediction Math -------------------- */
+  /* -------------------- Core v2.0.8 + Tuned Prediction Math -------------------- */
   function predictGame(game, params) {
     var sp = game.sienaPre;
     var op = game.oppPre;
@@ -621,7 +622,7 @@
     var sosMult = Number.isFinite(Number(params.sosMult)) ? Number(params.sosMult) : 6.0;
     var sosAdj = sosDiff * sosMult;
 
-    // Optional Home-Court Advantage (v2.0.6 baseline has 0.0)
+    // Home-Court Advantage (v2.0.8 baseline uses 3.5: +1.75 home / -1.75 away, 0 neutral)
     var hca = Number.isFinite(Number(params.hca)) ? Number(params.hca) : 0.0;
     var hcaDelta = 0;
     if (game.homeAway === "home") hcaDelta = hca / 2;
@@ -630,7 +631,7 @@
     var sProj = Math.max(0, sBase + sRecentAdj + sosAdj + hcaDelta);
     var oProj = Math.max(0, oBase + oRecentAdj - sosAdj - hcaDelta);
 
-    // Rounded regulation + v2.0.6 OT rule
+    // Rounded regulation + v2.0.8 OT rule
     var sRound = Math.round(sProj);
     var oRound = Math.round(oProj);
     var projectedOT = false;
@@ -675,9 +676,21 @@
     };
   }
 
-  /* -------------------- Merge Manual Overrides -------------------- */
+  /* -------------------- Merge Manual Overrides + Live v2.0.8 Locks -------------------- */
+  function readLiveLockedPrediction(gameId) {
+    try {
+      var raw = window.localStorage.getItem("sh_pi_locked_pred_v3_" + String(gameId));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && parsed.version === 3 && parsed.ready) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function getEffectiveGame(g) {
     var ov = state.overrides[g.id] || null;
+    var liveLock = (!ov || !ov.locked) ? readLiveLockedPrediction(g.id) : null;
     var basePred = predictGame(g, BASELINE_PARAMS);
     var tunedPred = predictGame(g, state.params);
 
@@ -695,6 +708,22 @@
           : (ov.predTotal != null ? Number(ov.predTotal) : basePred.total),
         rawTotal: ov.predTotal != null ? Number(ov.predTotal) : basePred.rawTotal,
         lockedSnapshot: true
+      });
+    } else if (liveLock && Number.isFinite(Number(liveLock.sProjection)) && Number.isFinite(Number(liveLock.oProjection))) {
+      var ls = Number(liveLock.sProjection);
+      var lo = Number(liveLock.oProjection);
+      effectiveBase = Object.assign({}, basePred, {
+        available: true,
+        sProj: ls,
+        oProj: lo,
+        rawMargin: ls - lo,
+        margin: (liveLock.sFinal != null ? Number(liveLock.sFinal) : Number(liveLock.sScore)) - (liveLock.oFinal != null ? Number(liveLock.oFinal) : Number(liveLock.oScore)),
+        sScore: liveLock.sFinal != null ? Number(liveLock.sFinal) : Number(liveLock.sScore),
+        oScore: liveLock.oFinal != null ? Number(liveLock.oFinal) : Number(liveLock.oScore),
+        rawTotal: ls + lo,
+        total: (liveLock.sFinal != null ? Number(liveLock.sFinal) : Number(liveLock.sScore)) + (liveLock.oFinal != null ? Number(liveLock.oFinal) : Number(liveLock.oScore)),
+        lockedSnapshot: true,
+        fromLiveCenter: true
       });
     }
 
@@ -913,7 +942,7 @@
       setProgress(22 + (doneOpps / Math.max(1, oppIds.length)) * 23, "Loaded opponent histories (" + doneOpps + "/" + oppIds.length + ")...");
     });
 
-    // Optional 2-hop schedules for exact v2.0.6 Factor 6 pregame SOS
+    // Optional 2-hop schedules for exact v2.0.8 Factor 6 pregame SOS
     var secondHopMap = {};
     if (state.sosMode === "exact") {
       var hopSet = {};
@@ -1171,7 +1200,7 @@
       out += '<text x="' + (padL - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#506159" font-family="monospace">' + (yv > 0 ? "+" + yv : yv) + '</text>';
     }
 
-    // Bars for Actual Margin + markers for Spread / v2.0.6 / Tuned
+    // Bars for Actual Margin + markers for Spread / v2.0.8 / Tuned
     var barW = Math.min(20, Math.max(8, (plotW / chrono.length) * 0.44));
     chrono.forEach(function (r, i) {
       var cx = xOf(i);
@@ -1193,7 +1222,7 @@
       if (r.base.available) {
         var yb = yOf(r.base.rawMargin);
         out += '<circle cx="' + cx.toFixed(1) + '" cy="' + yb.toFixed(1) + '" r="4.8" fill="#0b4f32" stroke="#fff" stroke-width="1.2">';
-        out += '<title>' + esc(r.opponentAbbr + " | v2.0.6 Model: " + signed(r.base.rawMargin, 1)) + '</title></circle>';
+        out += '<title>' + esc(r.opponentAbbr + " | v2.0.8 Model: " + signed(r.base.rawMargin, 1)) + '</title></circle>';
       }
       if (state.showTunedOverlay && r.tuned.available) {
         var yt = yOf(r.tuned.rawMargin);
@@ -1390,7 +1419,7 @@
     lines.push("Season view: " + (state.seasonMode === "both" ? "2025-26 & 2026-27 Combined" : seasonLabel(state.seasonMode)) + " | Games analyzed: " + rows.length);
     lines.push("");
     lines.push("[b]Head-to-Head Accuracy (Lower MAE = Closer to Final Margin)[/b]");
-    lines.push("• [b]SienaHoop v2.0.6 Model:[/b] SU " + mBase.suW + "-" + mBase.suL + " | MAE " + fmt(mBase.mae, 2) + " pts | Bias " + signed(mBase.bias, 2) + " | vs. Vegas MAE " + fmt(mBase.vsVegasMae, 2) + " | ATS " + mBase.atsW + "-" + mBase.atsL + (mBase.atsP ? "-" + mBase.atsP : ""));
+    lines.push("• [b]SienaHoop v2.0.8 Model:[/b] SU " + mBase.suW + "-" + mBase.suL + " | MAE " + fmt(mBase.mae, 2) + " pts | Bias " + signed(mBase.bias, 2) + " | vs. Vegas MAE " + fmt(mBase.vsVegasMae, 2) + " | ATS " + mBase.atsW + "-" + mBase.atsL + (mBase.atsP ? "-" + mBase.atsP : ""));
     lines.push("• [b]DraftKings Closing Spread:[/b] SU " + mVegas.suW + "-" + mVegas.suL + " | MAE " + fmt(mVegas.mae, 2) + " pts | Bias " + signed(mVegas.bias, 2) + " | Siena ATS " + mVegas.sienaCoverW + "-" + mVegas.sienaCoverL + (mVegas.sienaCoverP ? "-" + mVegas.sienaCoverP : ""));
     lines.push("• [b]ESPN BPI Projection:[/b] SU " + mBpi.suW + "-" + mBpi.suL + " | MAE " + fmt(mBpi.mae, 2) + " pts | Bias " + signed(mBpi.bias, 2) + " | ATS " + mBpi.atsW + "-" + mBpi.atsL + (mBpi.atsP ? "-" + mBpi.atsP : ""));
     lines.push("");
@@ -1424,7 +1453,7 @@
           '<div>' +
             '<p class="pl-kicker">SienaHoop Analytics • Live ESPN Backtest</p>' +
             '<h1 class="pl-title">Predictor Lab &amp; Spread Tracker</h1>' +
-            '<p class="pl-subtitle">Compare your Pregame Intelligence v2.0.6 model against DraftKings point spreads, ESPN BPI, and actual final scores — strictly time-ordered before each tip-off.</p>' +
+            '<p class="pl-subtitle">Compare your Pregame Intelligence v2.0.8 model against DraftKings point spreads, ESPN BPI, and actual final scores — strictly time-ordered before each tip-off.</p>' +
           '</div>' +
           '<div class="pl-controls">' +
             '<select class="pl-select" data-action="season" aria-label="Season">' +
@@ -1433,7 +1462,7 @@
               '<option value="both"' + (state.seasonMode === "both" ? " selected" : "") + '>Both Seasons Combined</option>' +
             '</select>' +
             '<select class="pl-select" data-action="sos-mode" aria-label="SOS Calculation Mode">' +
-              '<option value="exact"' + (state.sosMode === "exact" ? " selected" : "") + '>Exact SOS (v2.0.6)</option>' +
+              '<option value="exact"' + (state.sosMode === "exact" ? " selected" : "") + '>Exact SOS (v2.0.8)</option>' +
               '<option value="direct"' + (state.sosMode === "direct" ? " selected" : "") + '>Fast Direct SOS</option>' +
             '</select>' +
             '<button type="button" class="pl-btn pl-btn-gold" data-action="refresh"' + (state.loading ? " disabled" : "") + '>' +
@@ -1508,7 +1537,7 @@
     return (
       '<div class="pl-kpi-grid">' +
         '<div class="pl-kpi ' + maeClass + '">' +
-          '<span class="pl-kpi-label">v2.0.6 Avg Error (MAE)</span>' +
+          '<span class="pl-kpi-label">v2.0.8 Avg Error (MAE)</span>' +
           '<span class="pl-kpi-val">' + (mBase.mae != null ? fmt(mBase.mae, 1) + " pts" : "—") + '</span>' +
           '<span class="pl-kpi-sub">Vegas: ' + fmt(mVegas.mae, 1) + ' • BPI: ' + fmt(mBpi.mae, 1) + (maeDelta != null ? ' (' + signed(maeDelta, 1) + ' vs DK)' : '') + '</span>' +
         '</div>' +
@@ -1533,7 +1562,7 @@
 
   function renderTrackCards(rows) {
     var tracks = [
-      { key: "base",  name: "Your v2.0.6 Model",       m: computeMetrics(rows, "base"),  extra: "Baseline" },
+      { key: "base",  name: "Your v2.0.8 Model",       m: computeMetrics(rows, "base"),  extra: "Baseline" },
       { key: "tuned", name: "Tuned Sandbox Model",     m: computeMetrics(rows, "tuned"), extra: "HCA " + fmt(state.params.hca, 1) + " · Form " + Math.round(state.params.formWeight * 100) + "% · SOS " + fmt(state.params.sosMult, 0) },
       { key: "vegas", name: "DraftKings Closing Line", m: computeMetrics(rows, "vegas"), extra: "Market Benchmark" },
       { key: "bpi",   name: "ESPN BPI Predictor",      m: computeMetrics(rows, "bpi"),   extra: "External Benchmark" }
@@ -1569,6 +1598,7 @@
       '<div class="pl-detail-kv"><span>Base Blend (S / O)</span><strong class="pl-num">' + fmt(b.sBase, 1) + ' / ' + fmt(b.oBase, 1) + '</strong></div>' +
       '<div class="pl-detail-kv"><span>Last-5 Form Adj</span><strong class="pl-num">' + signed(b.sRecentAdj, 2) + ' / ' + signed(b.oRecentAdj, 2) + '</strong></div>' +
       '<div class="pl-detail-kv"><span>Factor 6 SOS Adj</span><strong class="pl-num">' + signed(b.sosAdj, 2) + ' / ' + signed(-b.sosAdj, 2) + '</strong></div>' +
+      '<div class="pl-detail-kv"><span>Home-Court Adj</span><strong class="pl-num">' + signed((b.hcaTotal || 0) / 2, 2) + ' / ' + signed(-((b.hcaTotal || 0) / 2), 2) + '</strong></div>' +
       '<div class="pl-detail-kv"><span>Proj Reg. Score</span><strong class="pl-num">SIE ' + b.sScore + ' – ' + b.oScore + (b.projectedOT ? ' (OT)' : '') + '</strong></div>' +
       '<div class="pl-detail-kv"><span>Exact Margin / Total</span><strong class="pl-num">' + signed(b.rawMargin, 2) + ' / ' + fmt(b.rawTotal, 1) + '</strong></div>' +
       '<div class="pl-detail-kv"><span>Prior Games (S / O)</span><strong class="pl-num">' + r.sienaPre.games + ' / ' + r.oppPre.games + '</strong></div>'
@@ -1591,7 +1621,7 @@
       '<div class="pl-detail-kv"><span>Pregame SOS (S / O)</span><strong class="pl-num">' + (r.sienaSOS != null ? fmt(r.sienaSOS * 100, 1) + '%' : '—') + ' / ' + (r.oppSOS != null ? fmt(r.oppSOS * 100, 1) + '%' : '—') + '</strong></div>' +
       '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">' +
         '<button type="button" class="pl-btn pl-btn-sm pl-btn-primary" data-action="edit-game" data-id="' + esc(r.id) + '">' + (isEditing ? "Close Editor" : "Edit / Lock Snapshot") + '</button>' +
-        (ov.locked ? '<span class="pl-tag pl-tag-info">Snapshot Locked</span>' : '') +
+        (ov.locked ? '<span class="pl-tag pl-tag-info">Snapshot Locked</span>' : (b.fromLiveCenter ? '<span class="pl-tag pl-tag-info">Live Lock</span>' : '')) +
       '</div>'
     );
 
@@ -1618,7 +1648,7 @@
 
     return (
       '<div class="pl-detail-grid">' +
-        '<div class="pl-detail-box"><h4>v2.0.6 Model Breakdown</h4>' + modelBox + '</div>' +
+        '<div class="pl-detail-box"><h4>v2.0.8 Model Breakdown</h4>' + modelBox + '</div>' +
         '<div class="pl-detail-box"><h4>Sportsbook &amp; ESPN BPI</h4>' + marketBox + '</div>' +
         '<div class="pl-detail-box"><h4>Game Context &amp; Inputs</h4>' + contextBox + '</div>' +
       '</div>' +
@@ -1637,7 +1667,7 @@
     html += renderKpis(rows);
     html += renderTrackCards(rows);
 
-    html += '<div class="pl-panel"><div class="pl-panel-head"><div><h2 class="pl-panel-title">Game-by-Game Comparison</h2><p class="pl-panel-sub">Click column headers to sort · Click any row to expand exact v2.0.6 formula inputs, line movement, &amp; manual override editor.</p></div></div>';
+    html += '<div class="pl-panel"><div class="pl-panel-head"><div><h2 class="pl-panel-title">Game-by-Game Comparison</h2><p class="pl-panel-sub">Click column headers to sort · Click any row to expand exact v2.0.8 formula inputs, line movement, &amp; manual override editor.</p></div></div>';
 
     if (!rows.length) {
       html += '<div class="pl-empty">' + (state.loading ? "Loading real ESPN game logs, DraftKings spreads, and BPI projections..." : "No completed games match the current filter.") + '</div></div>';
@@ -1649,7 +1679,7 @@
       '<th data-action="sort" data-key="opponent">Matchup' + sortIndicator("opponent") + '</th>' +
       '<th class="is-right" data-action="sort" data-key="actual">Actual' + sortIndicator("actual") + '</th>' +
       '<th class="is-right" data-action="sort" data-key="vegas">DK Close' + sortIndicator("vegas") + '</th>' +
-      '<th class="is-right" data-action="sort" data-key="base">v2.0.6' + sortIndicator("base") + '</th>' +
+      '<th class="is-right" data-action="sort" data-key="base">v2.0.8' + sortIndicator("base") + '</th>' +
       '<th class="is-right" data-action="sort" data-key="bpi">ESPN BPI' + sortIndicator("bpi") + '</th>' +
       '<th class="is-right" data-action="sort" data-key="edge">Edge vs DK' + sortIndicator("edge") + '</th>' +
       '<th class="is-right" data-action="sort" data-key="err">Model Err' + sortIndicator("err") + '</th>' +
@@ -1667,7 +1697,7 @@
         ? '<span class="pl-num">' + signed(r.vegasMargin, 1) + '</span>' + (r.odds.lineMove ? '<div style="font-size:10px;color:#506159;">move ' + signed(r.odds.lineMove, 1) + '</div>' : '')
         : '<span style="color:#8b9b93;">—</span>';
       var bHtml = r.base.available
-        ? '<span class="pl-num">' + signed(r.base.rawMargin, 1) + '</span>' + (r.ov && r.ov.locked ? ' <span class="pl-tag pl-tag-info">Lock</span>' : '')
+        ? '<span class="pl-num">' + signed(r.base.rawMargin, 1) + '</span>' + (r.ov && r.ov.locked ? ' <span class="pl-tag pl-tag-info">Lock</span>' : (r.base.fromLiveCenter ? ' <span class="pl-tag pl-tag-info">Live Lock</span>' : ''))
         : '<span class="pl-tag pl-tag-muted">No Data</span>';
       var bpiHtml = r.bpi.mov != null
         ? '<span class="pl-num">' + signed(r.bpi.mov, 1) + '</span>'
@@ -1728,7 +1758,7 @@
             '<span class="pl-legend-item"><span class="pl-dot" style="background:#0f7648;"></span>Actual Win Margin</span>' +
             '<span class="pl-legend-item"><span class="pl-dot" style="background:#b42318;"></span>Actual Loss Margin</span>' +
             '<span class="pl-legend-item"><span class="pl-dot" style="background:#1d4ed8;border-radius:1px;"></span>DraftKings Close</span>' +
-            '<span class="pl-legend-item"><span class="pl-dot" style="background:#0b4f32;"></span>v2.0.6 Model</span>' +
+            '<span class="pl-legend-item"><span class="pl-dot" style="background:#0b4f32;"></span>v2.0.8 Model</span>' +
             (state.showTunedOverlay ? '<span class="pl-legend-item"><span class="pl-dot" style="background:#f5b800;"></span>Tuned Sandbox</span>' : '') +
           '</div>' +
         '</div>' +
@@ -1743,7 +1773,7 @@
           '<div class="pl-panel-body">' +
             '<div class="pl-chart-box">' + buildCumulativeMaeSvg(rows) + '</div>' +
             '<div class="pl-legend">' +
-              '<span class="pl-legend-item"><span class="pl-dot" style="background:#0b4f32;"></span>v2.0.6</span>' +
+              '<span class="pl-legend-item"><span class="pl-dot" style="background:#0b4f32;"></span>v2.0.8</span>' +
               '<span class="pl-legend-item"><span class="pl-dot" style="background:#1d4ed8;"></span>DraftKings</span>' +
               '<span class="pl-legend-item"><span class="pl-dot" style="background:#6d28d9;"></span>ESPN BPI</span>' +
               (state.showTunedOverlay ? '<span class="pl-legend-item"><span class="pl-dot" style="background:#d99f00;"></span>Tuned</span>' : '') +
@@ -1754,7 +1784,7 @@
           '<div class="pl-panel-head"><div><h2 class="pl-panel-title">ATS Cover Rate by Model Edge Size</h2><p class="pl-panel-sub">Dashed amber line = 50% (break-even at -110 is ~52.4%).</p></div></div>' +
           '<div class="pl-panel-body">' +
             '<div class="pl-chart-box">' + buildEdgeBucketSvg(buckets) + '</div>' +
-            '<p style="margin:8px 0 0;font-size:11.5px;color:#506159;">Edge = |v2.0.6 Margin − DraftKings Close|. If bigger disagreements win less often, Vegas likely priced in info the box-score model lacks (home court, injuries, pace).</p>' +
+            '<p style="margin:8px 0 0;font-size:11.5px;color:#506159;">Edge = |v2.0.8 Margin − DraftKings Close|. If bigger disagreements win less often, Vegas likely priced in info the box-score model lacks (injuries, pace, matchup quirks).</p>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1774,7 +1804,7 @@
       { label: "Last 5 Completed",  rows: allEffective.slice(-5) }
     ];
 
-    html += '<div class="pl-panel"><div class="pl-panel-head"><div><h2 class="pl-panel-title">Situational Accuracy Splits (All Season Games)</h2><p class="pl-panel-sub">Spots hidden blind spots — e.g., if the model overrates Siena on the road because v2.0.6 has no home-court bonus.</p></div></div>' +
+    html += '<div class="pl-panel"><div class="pl-panel-head"><div><h2 class="pl-panel-title">Situational Accuracy Splits (All Season Games)</h2><p class="pl-panel-sub">Spots hidden blind spots — compare Home vs. Away now that v2.0.8 includes a 3.5-point home-court swing.</p></div></div>' +
       '<div class="pl-panel-body"><div class="pl-splits-grid">' +
       splits.map(function (sp) {
         var mb = computeMetrics(sp.rows, "base");
@@ -1782,8 +1812,8 @@
         return (
           '<div class="pl-split-card">' +
             '<h4><span>' + esc(sp.label) + '</span><span class="pl-num">' + sp.rows.length + 'G</span></h4>' +
-            '<div class="pl-track-row"><span>v2.0.6 MAE / DK MAE</span><strong>' + fmt(mb.mae, 1) + ' / ' + fmt(mv.mae, 1) + '</strong></div>' +
-            '<div class="pl-track-row"><span>v2.0.6 Bias</span><strong>' + signed(mb.bias, 1) + '</strong></div>' +
+            '<div class="pl-track-row"><span>v2.0.8 MAE / DK MAE</span><strong>' + fmt(mb.mae, 1) + ' / ' + fmt(mv.mae, 1) + '</strong></div>' +
+            '<div class="pl-track-row"><span>v2.0.8 Bias</span><strong>' + signed(mb.bias, 1) + '</strong></div>' +
             '<div class="pl-track-row"><span>Model ATS</span><strong>' + mb.atsW + '-' + mb.atsL + (mb.atsP ? '-' + mb.atsP : '') + '</strong></div>' +
             '<div class="pl-track-row"><span>Siena ATS</span><strong>' + mv.sienaCoverW + '-' + mv.sienaCoverL + (mv.sienaCoverP ? '-' + mv.sienaCoverP : '') + '</strong></div>' +
           '</div>'
@@ -1804,14 +1834,15 @@
     var readinessPct = clamp((mBase.n / 40) * 100, 0, 100);
 
     return (
-      '<div class="pl-callout"><strong>Backtest Sandbox:</strong> Tune the parameters below and watch every completed game re-score instantaneously (still strictly zero-lookahead before tip-off). Remember to validate on <strong>Both Seasons Combined</strong> before changing your live v2.0.6 model so you don’t overfit a small sample.</div>' +
+      '<div class="pl-callout"><strong>Backtest Sandbox:</strong> Tune the parameters below and watch every completed game re-score instantaneously (still strictly zero-lookahead before tip-off). Remember to validate on <strong>Both Seasons Combined</strong> before changing your live v2.0.8 model so you don’t overfit a small sample.</div>' +
       '<div class="pl-panel">' +
         '<div class="pl-panel-head">' +
-          '<div><h2 class="pl-panel-title">Model Parameters</h2><p class="pl-panel-sub">Defaults match your live Pregame Intelligence v2.0.6 engine: HCA 0.0, Form 20%, SOS ×6, Prior Bridge 0.</p></div>' +
+          '<div><h2 class="pl-panel-title">Model Parameters</h2><p class="pl-panel-sub">Defaults match your live Pregame Intelligence v2.0.8 engine: HCA 3.5 (±1.75), Form 20%, SOS ×6, Prior Bridge 0.</p></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
             '<button type="button" class="pl-btn pl-btn-gold pl-btn-sm" data-action="auto-optimize">Auto-Fit Best MAE</button>' +
+            '<button type="button" class="pl-btn pl-btn-sm" data-action="compare-v206">Try Old v2.0.6 (HCA 0)</button>' +
             '<button type="button" class="pl-btn pl-btn-primary pl-btn-sm" data-action="save-preset">Save Preset</button>' +
-            '<button type="button" class="pl-btn pl-btn-sm" data-action="reset-params">Reset to v2.0.6</button>' +
+            '<button type="button" class="pl-btn pl-btn-sm" data-action="reset-params">Reset to v2.0.8</button>' +
           '</div>' +
         '</div>' +
         '<div class="pl-panel-body">' +
@@ -1819,17 +1850,17 @@
             '<div class="pl-slider-card">' +
               '<div class="pl-slider-head"><label for="pl-hca">Home-Court Advantage (pts)</label><output>' + fmt(state.params.hca, 1) + ' pts</output></div>' +
               '<input id="pl-hca" type="range" min="0" max="6" step="0.5" value="' + state.params.hca + '" data-param="hca">' +
-              '<p class="pl-slider-help">v2.0.6 uses 0.0. College basketball home court is typically 3.0–3.5 pts total (+1.5 to +1.75 each side).</p>' +
+              '<p class="pl-slider-help">v2.0.8 uses 3.5 (+1.75 home / -1.75 away, 0 neutral). College basketball home court is typically 3.0–3.5 pts total.</p>' +
             '</div>' +
             '<div class="pl-slider-card">' +
               '<div class="pl-slider-head"><label for="pl-fw">Last-5 Form Weight</label><output>' + Math.round(state.params.formWeight * 100) + '%</output></div>' +
               '<input id="pl-fw" type="range" min="0" max="0.5" step="0.05" value="' + state.params.formWeight + '" data-param="formWeight">' +
-              '<p class="pl-slider-help">v2.0.6 uses 20%. Higher reacts faster to hot/cold streaks; lower trusts full-season averages more.</p>' +
+              '<p class="pl-slider-help">v2.0.8 uses 20%. Higher reacts faster to hot/cold streaks; lower trusts full-season averages more.</p>' +
             '</div>' +
             '<div class="pl-slider-card">' +
               '<div class="pl-slider-head"><label for="pl-sos">Factor 6 SOS Multiplier</label><output>×' + fmt(state.params.sosMult, 1) + '</output></div>' +
               '<input id="pl-sos" type="range" min="0" max="12" step="0.5" value="' + state.params.sosMult + '" data-param="sosMult">' +
-              '<p class="pl-slider-help">v2.0.6 uses ×6.0 on (Siena pregame SOS − Opponent pregame SOS). Set to 0 to disable.</p>' +
+              '<p class="pl-slider-help">v2.0.8 uses ×6.0 on (Siena pregame SOS − Opponent pregame SOS). Set to 0 to disable.</p>' +
             '</div>' +
             '<div class="pl-slider-card">' +
               '<div class="pl-slider-head"><label for="pl-prior">Early-Season Prior Bridge (games)</label><output>' + state.params.priorGames + ' games</output></div>' +
@@ -1841,35 +1872,35 @@
             '<div class="pl-kpi ' + (dMae != null && dMae < -0.05 ? "is-good" : (dMae != null && dMae > 0.05 ? "is-bad" : "")) + '">' +
               '<span class="pl-kpi-label">Tuned Margin MAE</span>' +
               '<span class="pl-kpi-val">' + fmt(mTuned.mae, 2) + '</span>' +
-              '<span class="pl-kpi-sub">vs v2.0.6: ' + signed(dMae, 2) + ' · DK: ' + fmt(mVegas.mae, 2) + '</span>' +
+              '<span class="pl-kpi-sub">vs v2.0.8: ' + signed(dMae, 2) + ' · DK: ' + fmt(mVegas.mae, 2) + '</span>' +
             '</div>' +
             '<div class="pl-kpi ' + (dRmse != null && dRmse < -0.05 ? "is-good" : "") + '">' +
               '<span class="pl-kpi-label">Tuned RMSE</span>' +
               '<span class="pl-kpi-val">' + fmt(mTuned.rmse, 2) + '</span>' +
-              '<span class="pl-kpi-sub">vs v2.0.6: ' + signed(dRmse, 2) + ' · DK: ' + fmt(mVegas.rmse, 2) + '</span>' +
+              '<span class="pl-kpi-sub">vs v2.0.8: ' + signed(dRmse, 2) + ' · DK: ' + fmt(mVegas.rmse, 2) + '</span>' +
             '</div>' +
             '<div class="pl-kpi">' +
               '<span class="pl-kpi-label">Tuned Signed Bias</span>' +
               '<span class="pl-kpi-val">' + signed(mTuned.bias, 2) + '</span>' +
-              '<span class="pl-kpi-sub">v2.0.6 was ' + signed(mBase.bias, 2) + '</span>' +
+              '<span class="pl-kpi-sub">v2.0.8 was ' + signed(mBase.bias, 2) + '</span>' +
             '</div>' +
             '<div class="pl-kpi">' +
               '<span class="pl-kpi-label">Tuned ATS Record</span>' +
               '<span class="pl-kpi-val">' + mTuned.atsW + '-' + mTuned.atsL + (mTuned.atsP ? '-' + mTuned.atsP : '') + '</span>' +
-              '<span class="pl-kpi-sub">v2.0.6: ' + mBase.atsW + '-' + mBase.atsL + ' · ' + signed(mTuned.roiUnits, 2) + 'u</span>' +
+              '<span class="pl-kpi-sub">v2.0.8: ' + mBase.atsW + '-' + mBase.atsL + ' · ' + signed(mTuned.roiUnits, 2) + 'u</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pl-panel">' +
-        '<div class="pl-panel-head"><div><h2 class="pl-panel-title">Win-Probability Calibration Readiness</h2><p class="pl-panel-sub">Your v2.0.6 header intentionally withholds win % until a historical backtest dataset is ready.</p></div></div>' +
+        '<div class="pl-panel-head"><div><h2 class="pl-panel-title">Win-Probability Calibration Readiness</h2><p class="pl-panel-sub">Your v2.0.8 header intentionally withholds win % until a historical backtest dataset is ready.</p></div></div>' +
         '<div class="pl-panel-body">' +
           '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>Sample Progress: ' + mBase.n + ' / 40 scored games</span><span>' + Math.round(readinessPct) + '%</span></div>' +
           '<div class="pl-meter"><div class="pl-meter-fill" style="width:' + readinessPct + '%"></div></div>' +
           '<div class="pl-detail-grid" style="margin-top:10px;">' +
-            '<div class="pl-detail-box"><h4>Brier Score (Lower = Better)</h4><div class="pl-detail-kv"><span>v2.0.6 (logistic /7.2)</span><strong class="pl-num">' + fmt(mBase.brier, 3) + '</strong></div><div class="pl-detail-kv"><span>DraftKings Implied</span><strong class="pl-num">' + fmt(mVegas.brier, 3) + '</strong></div><div class="pl-detail-kv"><span>ESPN BPI Direct</span><strong class="pl-num">' + fmt(mBpi_brier(allRows), 3) + '</strong></div></div>' +
-            '<div class="pl-detail-box"><h4>Status</h4><p style="margin:0;font-size:12px;color:#506159;">' + (mBase.n >= 40 ? '<strong>Ready for initial calibration!</strong> Switch to <em>Both Seasons Combined</em> to verify your Tuned settings improve MAE over v2.0.6 across both years before publishing win %.' : 'Keep gathering games (or switch to <strong>Both Seasons Combined</strong> at the top to reach 45+ completed games right now!).') + '</p></div>' +
-            '<div class="pl-detail-box"><h4>Copy Tuned Formula Snippet</h4><button type="button" class="pl-btn pl-btn-sm pl-btn-primary" data-action="copy-snippet">Copy JS Constants for v2.0.7</button><p style="margin:6px 0 0;font-size:11px;color:#506159;">Copies the exact HCA / Form / SOS values to paste into your Pregame Intelligence module when ready.</p></div>' +
+            '<div class="pl-detail-box"><h4>Brier Score (Lower = Better)</h4><div class="pl-detail-kv"><span>v2.0.8 (logistic /7.2)</span><strong class="pl-num">' + fmt(mBase.brier, 3) + '</strong></div><div class="pl-detail-kv"><span>DraftKings Implied</span><strong class="pl-num">' + fmt(mVegas.brier, 3) + '</strong></div><div class="pl-detail-kv"><span>ESPN BPI Direct</span><strong class="pl-num">' + fmt(mBpi_brier(allRows), 3) + '</strong></div></div>' +
+            '<div class="pl-detail-box"><h4>Status</h4><p style="margin:0;font-size:12px;color:#506159;">' + (mBase.n >= 40 ? '<strong>Ready for initial calibration!</strong> Switch to <em>Both Seasons Combined</em> to verify your Tuned settings improve MAE over v2.0.8 across both years before publishing win %.' : 'Keep gathering games (or switch to <strong>Both Seasons Combined</strong> at the top to reach 45+ completed games right now!).') + '</p></div>' +
+            '<div class="pl-detail-box"><h4>Copy Tuned Formula Snippet</h4><button type="button" class="pl-btn pl-btn-sm pl-btn-primary" data-action="copy-snippet">Copy JS Constants for v2.0.9</button><p style="margin:6px 0 0;font-size:11px;color:#506159;">Copies the exact HCA / Form / SOS values to paste into your Pregame Intelligence module when ready.</p></div>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1884,16 +1915,17 @@
     if (!state.upcomingGames.length) {
       return '<div class="pl-panel"><div class="pl-empty">No upcoming Siena games loaded for the current season.</div></div>';
     }
-    var html = '<div class="pl-callout"><strong>Pregame Snapshot Lock:</strong> Before tip-off, click <strong>Lock Snapshot</strong> to freeze your exact v2.0.6 projection in this browser. Once the game finishes, it stays permanently audited so future ESPN stat updates never rewrite what you originally predicted.</div>';
+    var html = '<div class="pl-callout"><strong>Pregame Snapshot Lock:</strong> Before tip-off, click <strong>Lock Snapshot</strong> to freeze your exact v2.0.8 projection in this browser. Live locks saved by Pregame Intelligence (<code>sh_pi_locked_pred_v3_*</code>) sync here automatically on ProBoards.</div>';
     html += '<div class="pl-panel"><div class="pl-panel-head"><div><h2 class="pl-panel-title">Upcoming Siena Slate (Next ' + state.upcomingGames.length + ' Games)</h2><p class="pl-panel-sub">DraftKings live line + ESPN BPI appear automatically as books post odds.</p></div></div>' +
       '<div class="pl-table-wrap"><table class="pl-table"><thead><tr>' +
-      '<th>Tip-Off (ET)</th><th>Matchup</th><th class="is-right">v2.0.6 Proj</th><th class="is-right">Tuned Proj</th><th class="is-right">DraftKings</th><th class="is-right">ESPN BPI</th><th class="is-right">Edge vs DK</th><th class="is-center">Audit</th>' +
+      '<th>Tip-Off (ET)</th><th>Matchup</th><th class="is-right">v2.0.8 Proj</th><th class="is-right">Tuned Proj</th><th class="is-right">DraftKings</th><th class="is-right">ESPN BPI</th><th class="is-right">Edge vs DK</th><th class="is-center">Audit</th>' +
       '</tr></thead><tbody>';
 
     state.upcomingGames.forEach(function (g) {
       var r = getEffectiveGame(g);
       var loc = r.homeAway === "away" ? "@ " : "vs ";
       var isLocked = Boolean(r.ov && r.ov.locked);
+      var isLiveLock = Boolean(!isLocked && r.base && r.base.fromLiveCenter);
       html += '<tr>' +
         '<td style="white-space:nowrap;font-size:12px;">' + esc(fullDateTime(r.date)) + '</td>' +
         '<td><div class="pl-opp-cell"><span class="pl-opp-main">' + esc(loc + r.opponentName) + '</span><span class="pl-opp-meta">' + (r.isMetro ? "Metro Conf." : "Non-Con") + (r.venue ? " · " + esc(r.venue) : "") + '</span></div></td>' +
@@ -1904,7 +1936,9 @@
         '<td class="is-right pl-num">' + (r.edgeBase != null ? '<span class="' + (Math.abs(r.edgeBase) >= 3 ? (r.edgeBase > 0 ? "pl-good" : "pl-warn") : "") + '">' + signed(r.edgeBase, 1) + '</span>' : '—') + '</td>' +
         '<td class="is-center">' + (isLocked
           ? '<span class="pl-tag pl-tag-info">Locked</span>'
-          : '<button type="button" class="pl-btn pl-btn-primary pl-btn-sm" data-action="lock-upcoming" data-id="' + esc(r.id) + '"' + (r.base.available ? "" : " disabled") + '>Lock Snapshot</button>') +
+          : (isLiveLock
+            ? '<span class="pl-tag pl-tag-info">Live Lock</span>'
+            : '<button type="button" class="pl-btn pl-btn-primary pl-btn-sm" data-action="lock-upcoming" data-id="' + esc(r.id) + '"' + (r.base.available ? "" : " disabled") + '>Lock Snapshot</button>')) +
         '</td></tr>';
     });
 
@@ -1944,15 +1978,16 @@
       '<div class="pl-panel">' +
         '<div class="pl-panel-head"><div><h2 class="pl-panel-title">How Your Tracking Works (Zero Lookahead)</h2></div></div>' +
         '<div class="pl-panel-body" style="font-size:13px;line-height:1.58;">' +
-          '<p><strong>1. Exact Time-Ordered Replay:</strong> For every completed game, the Tracker filters both teams’ schedules to games completed <em>strictly before</em> the tip-off date in Eastern Time (<code>dateKey &lt; gameDateKey</code>) — matching your Pregame Intelligence <code>v2.0.6</code> rule so future scores never leak backward.</p>' +
-          '<p><strong>2. Exact v2.0.6 Formula:</strong></p>' +
+          '<p><strong>1. Exact Time-Ordered Replay:</strong> For every completed game, the Tracker filters both teams’ schedules to games completed <em>strictly before</em> the tip-off date in Eastern Time (<code>dateKey &lt; gameDateKey</code>) — matching your Pregame Intelligence <code>v2.0.8</code> rule so future scores never leak backward.</p>' +
+          '<p><strong>2. Exact v2.0.8 Formula:</strong></p>' +
           '<pre class="pl-code-box" style="min-height:auto;">sBase = (Siena_PPG + Opp_PAPG) / 2\n' +
           'oBase = (Opp_PPG   + Siena_PAPG) / 2\n' +
           'sRecentAdj = 0.20 × (Siena_Last5_PPG − Siena_PPG) + 0.20 × (Opp_Last5_PAPG − Opp_PAPG)\n' +
           'oRecentAdj = 0.20 × (Opp_Last5_PPG   − Opp_PPG)   + 0.20 × (Siena_Last5_PAPG − Siena_PAPG)\n' +
           'Factor6_SOS = (Siena_Pregame_SOS − Opp_Pregame_SOS) × 6.0\n' +
-          'Proj_Siena = sBase + sRecentAdj + Factor6_SOS\n' +
-          'Proj_Opp   = oBase + oRecentAdj − Factor6_SOS</pre>' +
+          'Home_Court_Adj = ±1.75 pts (3.5-pt home swing, 0 neutral)\n' +
+          'Proj_Siena = sBase + sRecentAdj + Factor6_SOS + Home_Court_Adj\n' +
+          'Proj_Opp   = oBase + oRecentAdj − Factor6_SOS − Home_Court_Adj</pre>' +
           '<p><strong>3. Sign Convention:</strong> Every margin is <strong>Siena minus Opponent</strong> (<code>+6.0</code> means Siena by 6; <code>−4.5</code> means Opponent by 4.5). DraftKings <code>SIE -3.5</code> is stored as <code>+3.5</code> expected margin; <code>PRIN -2.5</code> is stored as <code>−2.5</code>.</p>' +
           '<p><strong>4. Key Metrics Explained:</strong></p>' +
           '<ul>' +
@@ -1960,7 +1995,7 @@
             '<li><strong>RMSE:</strong> Root Mean Squared Error — penalizes big blowout misses heavily (e.g., St. John’s or Colgate).</li>' +
             '<li><strong>Signed Bias:</strong> Positive means your predictor is too optimistic about Siena on average; negative means too pessimistic.</li>' +
             '<li><strong>Model vs. Vegas MAE:</strong> Measures how close your predictor tracks the closing DraftKings line directly.</li>' +
-            '<li><strong>Brier Score:</strong> Measures win-probability calibration (0.00 = perfect, 0.25 = coin flip). Useful for deciding when to turn win % back on in <code>v2.0.6</code>.</li>' +
+            '<li><strong>Brier Score:</strong> Measures win-probability calibration (0.00 = perfect, 0.25 = coin flip). Useful for deciding when to turn win % back on in <code>v2.0.8</code>.</li>' +
           '</ul>' +
           '<p><strong>5. Data Sources &amp; Cache:</strong> All games, scores, DraftKings opening/closing lines, over/unders, moneylines, and ESPN BPI predictions are pulled live from ESPN public endpoints in your browser. Cached entries currently stored: <strong>' + cacheKeys + '</strong>.</p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
@@ -1997,7 +2032,7 @@
       renderTabs() +
       '<main class="pl-body">' + bodyHtml + '</main>' +
       '<footer class="pl-footer">' +
-        '<span>SienaHoop Predictor Lab v' + VERSION + ' · Replays Pregame Intelligence v2.0.6 with zero lookahead</span>' +
+        '<span>SienaHoop Predictor Lab v' + VERSION + ' · Replays Pregame Intelligence v2.0.8 with zero lookahead</span>' +
         '<span>' + esc(loadedStr) + '</span>' +
       '</footer>';
   }
@@ -2066,9 +2101,13 @@
         }
       } else if (action === "auto-optimize") {
         autoOptimizeParams();
+      } else if (action === "compare-v206") {
+        state.params = Object.assign({}, V206_PARAMS);
+        showToast("Loaded old v2.0.6 parameters (HCA 0.0) in Tuned Sandbox.");
+        render();
       } else if (action === "reset-params") {
         state.params = Object.assign({}, BASELINE_PARAMS);
-        showToast("Reset to v2.0.6 baseline parameters.");
+        showToast("Reset to v2.0.8 baseline parameters.");
         render();
       } else if (action === "save-preset") {
         state.savedPreset = Object.assign({}, state.params);
@@ -2076,7 +2115,7 @@
         showToast("Saved tuned parameter preset locally.");
       } else if (action === "copy-snippet") {
         var snippet = "// SienaHoop Pregame Intelligence tuned constants\n" +
-          "var HOME_COURT_ADVANTAGE = " + state.params.hca.toFixed(1) + "; // total pts (+half home, -half away)\n" +
+          "var HOME_COURT_EDGE = " + (state.params.hca / 2).toFixed(2) + "; // +" + (state.params.hca / 2).toFixed(2) + " home / -" + (state.params.hca / 2).toFixed(2) + " away (" + state.params.hca.toFixed(1) + "-pt swing)\n" +
           "var LAST_FIVE_WEIGHT = " + state.params.formWeight.toFixed(2) + ";\n" +
           "var FACTOR6_SOS_MULT = " + state.params.sosMult.toFixed(1) + ";\n" +
           "var PRIOR_SEASON_BRIDGE_GAMES = " + state.params.priorGames + ";";

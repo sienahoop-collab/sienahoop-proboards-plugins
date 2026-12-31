@@ -1,6 +1,6 @@
-# SienaHoop Predictor Lab & Spread Tracker v1.0
+# SienaHoop Predictor Lab & Spread Tracker v1.1
 
-Tracks your **Pregame Intelligence v2.0.6** Game-Winning Predictor against **DraftKings opening/closing point spreads**, **ESPN BPI**, and **actual final scores** — strictly time-ordered before tip-off with zero lookahead.
+Tracks your **Pregame Intelligence v2.0.8** Game-Winning Predictor against **DraftKings opening/closing point spreads**, **ESPN BPI**, and **actual final scores** — strictly time-ordered before tip-off with zero lookahead.
 
 ## Files Included
 - `sienahoop-predictor-lab.css` — Siena Green & Gold scoreboard stylesheet (scoped under `#sh-predictor-lab`)
@@ -22,7 +22,8 @@ Tracks your **Pregame Intelligence v2.0.6** Game-Winning Predictor against **Dra
 
 ## Key Features
 - **Season Switcher:** Backtest **2026–27** (current), **2025–26** (full season), or **Both Seasons Combined** (49+ completed games).
-- **Exact Zero-Lookahead Replay:** Matches your `v2.0.6` formula (`season blend + 20% Last-5 + Factor 6 pregame SOS × 6`) using only games completed strictly before tip-off.
+- **Exact Zero-Lookahead Replay:** Matches your `v2.0.8` formula (`season blend + 20% Last-5 + Factor 6 pregame SOS × 6 + ±1.75 home-court edge / 3.5-pt swing, 0 neutral`) using only games completed strictly before tip-off.
+- **Auto-Sync with Live Game Center:** Automatically reads pregame snapshots locked by Pregame Intelligence (`sh_pi_locked_pred_v3_<gameId>`) from `localStorage` on ProBoards.
 - **Charts & Splits:** Margin reality check, cumulative MAE error trend, ATS cover rate by edge bucket, plus Home/Away/Metro Conference/Non-Con/Favorite/Underdog/Early/Mature splits.
-- **Tuning Lab:** Interactive sliders for **Home-Court Advantage**, **Last-5 Form Weight**, **Factor 6 SOS Multiplier**, and **Prior-Season Bridge**, plus **Auto-Fit Best MAE** and **Win-Probability Calibration Readiness (Brier score)**.
+- **Tuning Lab:** Interactive sliders for **Home-Court Advantage**, **Last-5 Form Weight**, **Factor 6 SOS Multiplier**, and **Prior-Season Bridge**, plus **Try Old v2.0.6 (HCA 0)** comparison, **Auto-Fit Best MAE**, and **Win-Probability Calibration Readiness (Brier score)**.
 - **Upcoming & Snapshot Lock:** Freeze your pregame prediction before tip-off in `localStorage`, add scouting notes/custom spreads, export **CSV / JSON**, or copy a **BBCode recap** straight into a SienaHoop thread.
