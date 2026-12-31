@@ -1,6 +1,6 @@
 /* =====================================================================
    SIENAHOOP — THE CHALK & THE DOG (METRO / MAAC BETTING INTEL HUB)
-   Version 1.0.0
+   Version 1.0.1
    All-in-one Metro Conference (MAAC) & Siena Men's Basketball Odds,
    Spreads, Season ATS & O/U Tracker, Pace vs. Line Strip, & News.
    ===================================================================== */
@@ -564,9 +564,16 @@
     if (state.sienaSpotlightMode === "last" && recentPost) return { primary: recentPost, alt: nextPre };
     if (state.sienaSpotlightMode === "upcoming" && nextPre) return { primary: nextPre, alt: recentPost };
 
-    // Auto mode: show recent post if within 48h, otherwise upcoming pregame if available
-    if (recentPost && isFinite(Date.parse(recentPost.date || "")) && now - Date.parse(recentPost.date) <= 48 * 3600000) {
-      return { primary: recentPost, alt: nextPre };
+    // Auto mode: keep recent final up for 18h post-tip (or 6h if next game tips within 36h),
+    // otherwise switch automatically to the next upcoming game.
+    if (recentPost) {
+      var postTs = Date.parse(recentPost.date || "");
+      var nextTs = nextPre ? Date.parse(nextPre.date || "") : NaN;
+      var ageMs = isFinite(postTs) ? now - postTs : Infinity;
+      var nextSoon = isFinite(nextTs) && nextTs - now <= 36 * 3600000;
+      if (ageMs <= 6 * 3600000 || (!nextSoon && ageMs <= 18 * 3600000)) {
+        return { primary: recentPost, alt: nextPre };
+      }
     }
     return { primary: nextPre || recentPost, alt: nextPre ? recentPost : null };
   }
@@ -715,9 +722,9 @@
     state.root.innerHTML =
       '<header class="cd-hero">' +
       '  <div>' +
-      '    <div class="cd-kicker">SIENAHOOP PRESENTS&middot; METRO CONFERENCE BETTING INTEL</div>' +
+      '    <div class="cd-kicker">SIENAHOOP &middot; METRO ATLANTIC BETTING INTEL</div>' +
       '    <h1 class="cd-title">THE <span>CHALK</span> &amp; THE <span>DOG</span></h1>' +
-      '    <p class="cd-subtitle">Live Pace vs. Line Strip &middot; 13-Team Metro Season ATS &amp; O/U Tracker &middot; Odds &amp; Picks Intel</p>' +
+      '    <p class="cd-subtitle">Siena Front &amp; Center &middot; Live Pace vs. Line Strip &middot; 13-Team MAAC Season ATS &amp; O/U Tracker &middot; Odds &amp; Picks Intel</p>' +
       '  </div>' +
       '  <div class="cd-hero-actions">' +
       '    <a class="cd-nav-btn is-primary" href="/page/live-game-center">Live Game Center</a>' +
@@ -730,14 +737,14 @@
       '<div class="cd-body">' +
       '  <section id="cd-pace-wrap"><div class="cd-loading">Loading Siena Live Pace vs. Line Strip...</div></section>' +
       '  <section class="cd-section" id="cd-siena-card"><div class="cd-loading">Calculating Siena Season ATS &amp; O/U splits...</div></section>' +
-      '  <section class="cd-section" id="cd-slate-card"><div class="cd-loading">Loading Metro Conference Spreads &amp; Totals Board...</div></section>' +
-      '  <section class="cd-section" id="cd-tracker-card"><div class="cd-loading">Building 13-Team Metro Season ATS &amp; O/U Tracker...</div></section>' +
+      '  <section class="cd-section" id="cd-slate-card"><div class="cd-loading">Loading Metro Conference (MAAC) Spreads &amp; Totals Board...</div></section>' +
+      '  <section class="cd-section" id="cd-tracker-card"><div class="cd-loading">Building 13-Team MAAC Season ATS &amp; O/U Tracker...</div></section>' +
       '  <div class="cd-two-col">' +
-      '    <section class="cd-section" id="cd-news-card"><div class="cd-loading">Fetching Siena &amp; Metro betting headlines...</div></section>' +
+      '    <section class="cd-section" id="cd-news-card"><div class="cd-loading">Fetching Siena &amp; MAAC betting headlines...</div></section>' +
       '    <section class="cd-section" id="cd-links-card"></section>' +
       '  </div>' +
       '</div>' +
-'<footer class="cd-footer">' +
+      '<footer class="cd-footer">' +
       '  <span><strong>SienaHoop.proboards.com</strong> &middot; Created by Timothy Rogers &middot; Odds powered by ESPN / DraftKings feed</span>' +
       '  <span class="cd-rg" style="flex-basis:100%;line-height:1.5;">' +
       '    <strong>Disclaimer:</strong> The Chalk &amp; The Dog is provided strictly for informational and entertainment purposes only. ' +
@@ -746,7 +753,7 @@
       '    violating accounts will be suspended. Intended for 21+ where legal. Gambling problem? Call 1-800-GAMBLER or 877-8-HOPENY (NY).' +
       '  </span>' +
       '</footer>';
-     
+
     document.getElementById("cd-refresh-all").addEventListener("click", function () {
       refreshAll();
     });
@@ -1039,7 +1046,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">METRO CONFERENCE UPCOMING SPREADS &amp; TOTALS</h2><div class="cd-sec-sub">Live &amp; next 7 days across all 13 Metro teams &middot; Siena pinned first</div></div>' +
+      '  <div><h2 class="cd-sec-title">METRO CONFERENCE (MAAC) UPCOMING SPREADS &amp; TOTALS</h2><div class="cd-sec-sub">Live &amp; next 7 days across all 13 MAAC teams &middot; Siena pinned first</div></div>' +
       '</div>' +
       bodyHtml;
   }
@@ -1113,7 +1120,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">METRO CONFERENCE SEASON ATS &amp; O/U TRACKER</h2><div class="cd-sec-sub">All 13 Metro teams &middot; Closing DraftKings spreads &amp; totals &middot; Click any team for game log</div></div>' +
+      '  <div><h2 class="cd-sec-title">METRO CONFERENCE SEASON ATS &amp; O/U TRACKER</h2><div class="cd-sec-sub">All 13 MAAC teams &middot; Closing DraftKings spreads &amp; totals &middot; Click any team for game log</div></div>' +
       '  <div class="cd-btn-group">' +
       sortBtn("atsPct", "ATS %") +
       sortBtn("overPct", "Over %") +
@@ -1173,7 +1180,7 @@
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">SIENA &amp; METRO GAMBLING NEWS</h2><div class="cd-sec-sub">Odds previews, picks, betting splits &amp; line coverage</div></div>' +
+      '  <div><h2 class="cd-sec-title">SIENA &amp; MAAC GAMBLING NEWS</h2><div class="cd-sec-sub">Odds previews, picks, betting splits &amp; line coverage</div></div>' +
       '  <div class="cd-btn-group">' + fBtn("all", "All") + fBtn("siena", "Siena") + fBtn("maac", "MAAC") + '</div>' +
       '</div>' +
       '<div class="cd-news-list">' + listHtml + '</div>';
@@ -1192,19 +1199,19 @@
 
     var links = [
       { title: "ESPN Siena Odds & Schedule", desc: "Live Saints spreads, totals & matchups", url: "https://www.espn.com/mens-college-basketball/team/_/id/2561/siena-saints" },
-      { title: "DraftKings NCAAB Odds", desc: "Live Metro & Siena betting markets", url: "https://sportsbook.draftkings.com/leagues/basketball/ncaab" },
-      { title: "Action Network — Siena", desc: "Public betting %, sharp money & picks", url: "https://www.actionnetwork.com/ncaab/odds/siena-saints" },
+      { title: "DraftKings NCAAB Odds", desc: "Live MAAC & Siena betting markets", url: "https://sportsbook.draftkings.com/leagues/basketball/ncaab" },
+      { title: "Action Network — Siena", desc: "Public betting %, sharp money & picks", url: "https://www.actionnetwork.com/ncaab/teams/siena-saints" },
       { title: "Covers — Siena ATS & Totals", desc: "Historical ATS trends & consensus", url: "https://www.covers.com/sport/basketball/ncaab/teams/main/siena-saints" },
       { title: "TeamRankings — Siena Trends", desc: "Situational ATS, Rest & O/U splits", url: "https://www.teamrankings.com/ncaa-basketball/team/siena-saints/betting-trends" },
-      { title: "BartTorvik — Siena & Metro", desc: "T-Rank projections & tempo margins", url: "https://barttorvik.com/team.php?team=Siena" },
+      { title: "BartTorvik — Siena & MAAC", desc: "T-Rank projections & tempo margins", url: "https://barttorvik.com/team.php?team=Siena" },
       { title: "KenPom Ratings", desc: "Adjusted efficiency & tempo matchups", url: "https://kenpom.com/" },
-      { title: "ESPN Metro Scoreboard", desc: "Full conference slate & live lines", url: "https://www.espn.com/mens-college-basketball/scoreboard/_/group/13" },
+      { title: "ESPN MAAC Scoreboard", desc: "Full conference slate & live lines", url: "https://www.espn.com/mens-college-basketball/scoreboard/_/group/13" },
       { title: "SienaHoop Main Board", desc: "Discuss picks & live lines with Saints fans", url: "https://sienahoop.proboards.com/board/2/sienahoop-men-basketball" }
     ];
 
     card.innerHTML =
       '<div class="cd-sec-head">' +
-      '  <div><h2 class="cd-sec-title">SIENA &amp; METRO BETTING LINKS</h2><div class="cd-sec-sub">Direct sportsbook, consensus &amp; analytics research links</div></div>' +
+      '  <div><h2 class="cd-sec-title">SIENA &amp; MAAC BETTING LINKS</h2><div class="cd-sec-sub">Direct sportsbook, consensus &amp; analytics research links</div></div>' +
       '</div>' +
       '<div class="cd-links-grid">' +
       links.map(function (l) {
