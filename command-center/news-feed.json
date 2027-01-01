@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:28:27.575Z",
+  "generatedAt": "2027-01-01T14:22:16.965Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -59,6 +59,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-31T21:26:21.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Watch Iona vs Siena",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBkWThKbzdudUVJZDVkTHpZRVVSZFFpNzZ6Qm51dWRKVWkzb3BQa1hXcTdEazZwZnB5cGM2NGVFcmpoNmViM0FKTFRpUndjeGVDcnRRM3R4TkluMUZTQkFZdTF5cldKODFES2RyS0RDaGxzd2g2dzNON2gyMzg?oc=5",
+      "source": "Fubo",
+      "publishedAt": "2026-12-31T08:02:43.000Z",
+      "snippet": "Fubo",
       "official": false
     },
     {
@@ -155,14 +163,6 @@
       "source": "ESPN",
       "publishedAt": "2026-12-30T00:01:07.000Z",
       "snippet": "ESPN",
-      "official": false
-    },
-    {
-      "title": "Siena Saints 79 - Fairfield Stags 72: Final score, results, recap, box score, stats",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5VMnh4Wnl5Y0N5aEswSzhIVlo2VUxWYXFTRUhoZGpMSDB0S092R0t6eHotNFg1OTFhM2JRdnFWU3o5UXdwTk9uM1JrRklSRlRZUHNyTGt5TEUtdUVBcVFJZHMyQ3VQQXJxMUtDQ1dTT3d1dnVYMkZadE5jcFlFdw?oc=5",
-      "source": "Yahoo Sports",
-      "publishedAt": "2026-12-30T00:00:00.000Z",
-      "snippet": "Yahoo Sports",
       "official": false
     },
     {
