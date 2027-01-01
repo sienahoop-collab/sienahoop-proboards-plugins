@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:58:44.505Z",
+  "generatedAt": "2027-01-01T00:56:10.077Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -13,6 +13,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Siena Rings In 2027 Against Archrival Iona Friday at MVP Arena",
+      "url": "https://sienasaints.com/news/2026/12/31/mens-basketball-siena-rings-in-2027-against-archrival-iona-friday-at-mvp-arena.aspx",
+      "source": "SienaSaints.com",
+      "publishedAt": "2026-12-31T23:57:00.000Z",
+      "snippet": "The two most storied programs in conference history clash in a New Year's Day showdown when Siena Basketball battles archrival Iona to ring in 2027 on Friday at the special...",
+      "official": true
+    },
     {
       "title": "Siena men's basketball rings in new near with home game vs. Iona",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUzZNRkRQMnJEcjlsemtpVHlGekkyWHEyVE1DNUNPTjQ3bHV0Y29fRjJCUTFWaUYwcTFJTi1ON0FIdWNXMVlWd1FOMnV4TmJWUm9iVElsdE04MFlkb01aYTh5WHp3YUpqeFUtVFEtRVZOVkNLd1loYWdrUTBOck5uenpUN05qYVUtYnd4dlRiell2R3ZCMzZJbW5QT25BdUxPNWxB?oc=5",
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-26T07:08:55.000Z",
       "snippet": "OG Prediction Markets",
       "official": false
-    },
-    {
-      "title": "Saints Sweep Metro Awards For Seventh Straight Week",
-      "url": "https://sienasaints.com/news/2026/12/21/mens-basketball-saints-sweep-metro-awards-for-seventh-straight-week.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-21T19:46:00.000Z",
-      "snippet": "Seven weeks, seven sweeps. Siena Basketball kept its remarkable streak of Metro Conference weekly award sweeps going Monday, with junior Pace Prosser and freshman Trent...",
-      "official": true
     }
   ]
 }
