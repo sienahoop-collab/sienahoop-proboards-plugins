@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:22:16.965Z",
+  "generatedAt": "2027-01-01T16:13:40.468Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -59,14 +59,6 @@
       "source": "Times Union",
       "publishedAt": "2026-12-31T21:26:21.000Z",
       "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Watch Iona vs Siena",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBkWThKbzdudUVJZDVkTHpZRVVSZFFpNzZ6Qm51dWRKVWkzb3BQa1hXcTdEazZwZnB5cGM2NGVFcmpoNmViM0FKTFRpUndjeGVDcnRRM3R4TkluMUZTQkFZdTF5cldKODFES2RyS0RDaGxzd2g2dzNON2gyMzg?oc=5",
-      "source": "Fubo",
-      "publishedAt": "2026-12-31T08:02:43.000Z",
-      "snippet": "Fubo",
       "official": false
     },
     {
@@ -251,6 +243,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-28T23:03:47.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Massive Value On Siena Spread vs. Fairfield",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSUNoSHJXaUVuWjlQanF6TlZuMnM0WTFBeEVPMlp0NFZ6RHVtWWpaZnVnSS1POUFfRzRJYm5zbG9CdFEyQmRqcExVc2gwa0JpZm5Kc3dOTDlqQ2luZ1B2a0c3T3pvcXpSMm9PeTBlMHJLZlliS19kQWNIVVlqZ2lLREM5b0JWZkJoU1RUdQ?oc=5",
+      "source": "Yahoo Sports",
+      "publishedAt": "2026-12-28T18:42:49.000Z",
+      "snippet": "Yahoo Sports",
       "official": false
     }
   ]
