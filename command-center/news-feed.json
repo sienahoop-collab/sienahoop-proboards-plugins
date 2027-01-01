@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:58:13.614Z",
+  "generatedAt": "2027-01-01T02:50:09.287Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -13,6 +13,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Iona @ Siena Prediction & Odds - College Basketball M",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FSVN3ZVd3UDczQzVhZUZxRHlsNG5rY3JwN2g3WWNCa2JuZUJiR3VQNm5YazMxVUNlRW1WcHRpSXh1ejhTVkxZZFRjOGNaWHktRDBFZlJaMkhySFR1LWhvVWt2NlY?oc=5",
+      "source": "OG Prediction Markets",
+      "publishedAt": "2027-01-01T00:59:10.000Z",
+      "snippet": "OG Prediction Markets",
+      "official": false
+    },
     {
       "title": "Siena Rings In 2027 Against Archrival Iona Friday at MVP Arena",
       "url": "https://sienasaints.com/news/2026/12/31/mens-basketball-siena-rings-in-2027-against-archrival-iona-friday-at-mvp-arena.aspx",
@@ -243,14 +251,6 @@
       "source": "Fubo",
       "publishedAt": "2026-12-28T08:50:43.000Z",
       "snippet": "Fubo",
-      "official": false
-    },
-    {
-      "title": "Siena vs Iona Prediction & Odds - College Basketball W",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE83QzJtMllPVFMzRTVDWUttczVHSEZzLUYtNWg0MlpFUnVMTHVUWTgwblVJZGloaVRDeDRfQUQ5YTgzaDM5djZWVHltOTZfQWRBTHdXMGJ3RUN3d1hHN1dySDhIR1c?oc=5",
-      "source": "OG Prediction Markets",
-      "publishedAt": "2026-12-26T07:08:55.000Z",
-      "snippet": "OG Prediction Markets",
       "official": false
     }
   ]
