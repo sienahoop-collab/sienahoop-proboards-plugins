@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:10:44.328Z",
+  "generatedAt": "2027-01-01T19:38:32.596Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -67,6 +67,14 @@
       "source": "Times Union",
       "publishedAt": "2026-12-31T21:26:21.000Z",
       "snippet": "Times Union",
+      "official": false
+    },
+    {
+      "title": "Watch Iona vs Siena",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBkWThKbzdudUVJZDVkTHpZRVVSZFFpNzZ6Qm51dWRKVWkzb3BQa1hXcTdEazZwZnB5cGM2NGVFcmpoNmViM0FKTFRpUndjeGVDcnRRM3R4TkluMUZTQkFZdTF5cldKODFES2RyS0RDaGxzd2g2dzNON2gyMzg?oc=5",
+      "source": "Fubo",
+      "publishedAt": "2026-12-31T08:02:43.000Z",
+      "snippet": "Fubo",
       "official": false
     },
     {
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-29T02:40:00.000Z",
       "snippet": "Siena Basketball returns to action and resumes conference competition when the Saints conclude both a season-long, four-game road trip and the 2026 calendar year against Metro...",
       "official": true
-    },
-    {
-      "title": "Siena men's basketball returns 'with a purpose' from Christmas break",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYmlweS1EaXI1aG4wb2tpdVpjZ1p4bDZYb1hGeFBhNFh6M1BzODIwRTh2ZmgtZkEtVHZ3eHNrUm9ldE9UaHlBLUMxLXBVbGJfYnpKLWJLZi11OFA1TzBSQTNjY3NYVHd0eHQxa0FmcG5vd0F3Z0RGc2x6TGJIX1haaXFTSTZuNmZXQVJkNDktXzFJb25JN0sxc3RSeUg5eFZKTFE?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-28T23:03:47.000Z",
-      "snippet": "Times Union",
-      "official": false
     }
   ]
 }
