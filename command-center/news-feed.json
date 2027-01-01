@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:38:32.596Z",
+  "generatedAt": "2027-01-01T22:00:33.812Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -13,6 +13,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Siena men's basketball remains perfect at home with win over Iona",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUkRaX25QX05ZdFVWd3lCS29BM19UeXI2OTdjdm9KdUh3N3gwd2NmdlNlQThkOXJlVU42SFZGanJmX05WUGE5MXNucHA2Zy1HVkN3Rm1MV1hkRzd6Z1kyc0ZKaDRFQ1pQOVdDQUZRTENuMHh4cGpmdlMteEVnWUk4TnUzOC1XT0RDeEhKelNiZHFqNjZOeGlMNFpkMEFrWDB2aHFQZDBR?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2027-01-01T21:58:07.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
     {
       "title": "Iona vs Siena Free NCAAB Picks and Prediction – Fri, Jan 1",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNY3NDR1dQR29WNE5JbFRQcXlxdmNMY1Z0TDVIdTFNREdkQ3o2UmxHenR4emFkOFBSUzNTRTFOMi1Qa1hBSXNteHotWnQwSjNLNUg2TC1WdExpZkRpRGpaNjJHSDB0Mm1pQTFHNlZnRXh5ZWlKSlh1bXBJSzBCWTl4NjhR?oc=5",
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-29T03:26:38.000Z",
       "snippet": "Football.com",
       "official": false
-    },
-    {
-      "title": "Saints Return to Action at Metro Preseason Favorite Fairfield Tuesday",
-      "url": "https://sienasaints.com/news/2026/12/28/mens-basketball-saints-return-to-action-at-metro-preseason-favorite-fairfield-tuesday.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-29T02:40:00.000Z",
-      "snippet": "Siena Basketball returns to action and resumes conference competition when the Saints conclude both a season-long, four-game road trip and the 2026 calendar year against Metro...",
-      "official": true
     }
   ]
 }
