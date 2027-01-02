@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T03:38:49.485Z",
+  "generatedAt": "2027-01-02T04:39:21.179Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -13,6 +13,14 @@
     "Game Coverage"
   ],
   "items": [
+    {
+      "title": "Siena men's basketball remains perfect at home with Metro win over Iona",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUkRaX25QX05ZdFVWd3lCS29BM19UeXI2OTdjdm9KdUh3N3gwd2NmdlNlQThkOXJlVU42SFZGanJmX05WUGE5MXNucHA2Zy1HVkN3Rm1MV1hkRzd6Z1kyc0ZKaDRFQ1pQOVdDQUZRTENuMHh4cGpmdlMteEVnWUk4TnUzOC1XT0RDeEhKelNiZHFqNjZOeGlMNFpkMEFrWDB2aHFQZDBR?oc=5",
+      "source": "Times Union",
+      "publishedAt": "2027-01-02T03:43:12.000Z",
+      "snippet": "Times Union",
+      "official": false
+    },
     {
       "title": "NCAA MEN’S BASKETBALL: Siena sinks I-87 rival Iona",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb21MM25lOWFFNFlNSFNYVUhieENmc3dXMGNvcjBnRGFMSElhMUh5QlM4a0s4SDhpclBiR2gyVm1BMjFHNEYwQjVqaGJMa1JBdk5fZ290SXMwbTU5aVBxekNCVUdhQkJLc0FjcTVUWkdGeEhLQk9nbktobDNhZWtPNWhwTVJOOTVlU0MzRkZEYmc1aWM?oc=5",
@@ -62,18 +70,18 @@
       "official": false
     },
     {
+      "title": "Siena men's basketball remains perfect at home with win over Iona",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSVM5S05YZ1QwWEt0eUQzZFp1ZXpEQ1NQQWx5UDU5WnlHQ1M0encxQXBYQXVWVzd3MU5POXhBc1pZR2hSU2hBSzRMYUV3QndSMjVWdm5Zd2lreklQemh5RURyYXFJNndFand0cVg0cTN5cFM2WXE2SF9rVXZtaUVQcVNPV3gtWjR5a2hWRmY5NW9JZw?oc=5",
+      "source": "Yahoo",
+      "publishedAt": "2027-01-01T22:54:48.000Z",
+      "snippet": "Yahoo",
+      "official": false
+    },
+    {
       "title": "Siena defeats Iona 84-71",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeDRyVEtFUWZKNFFWbjJXWWEzM0lxa1IySVZmZnRENUYwVXZpek9BM1RKTnlQZlhyNGlvX2NyVGNzaGwtOV91czU3LXFYd29PbzFhNDJvZDJHbE5ZQ1BFczZ6NHRpYVJNbGVBY3I5TG5STV9feDBydHJKUGt4dWpQRmZGalhtdw?oc=5",
       "source": "Times Union",
       "publishedAt": "2027-01-01T22:37:04.000Z",
-      "snippet": "Times Union",
-      "official": false
-    },
-    {
-      "title": "Siena men's basketball remains perfect at home with win over Iona",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUkRaX25QX05ZdFVWd3lCS29BM19UeXI2OTdjdm9KdUh3N3gwd2NmdlNlQThkOXJlVU42SFZGanJmX05WUGE5MXNucHA2Zy1HVkN3Rm1MV1hkRzd6Z1kyc0ZKaDRFQ1pQOVdDQUZRTENuMHh4cGpmdlMteEVnWUk4TnUzOC1XT0RDeEhKelNiZHFqNjZOeGlMNFpkMEFrWDB2aHFQZDBR?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2027-01-01T21:58:07.000Z",
       "snippet": "Times Union",
       "official": false
     },
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-29T16:17:15.000Z",
       "snippet": "Athlon Sports",
       "official": false
-    },
-    {
-      "title": "Saints Selected for First Metro ESPNU Wildcard Matchup",
-      "url": "https://sienasaints.com/news/2026/12/29/mens-basketball-saints-selected-for-first-metro-espnu-wildcard-matchup.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-29T15:02:00.000Z",
-      "snippet": "Following a strong start, Siena Basketball has been rewarded with the first Metro Conference Wildcard Game of the season. The Saints matchup vs. Sacred Heart on Friday, Jan. 8...",
-      "official": true
     }
   ]
 }
