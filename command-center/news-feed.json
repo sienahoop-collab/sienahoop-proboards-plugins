@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T01:49:26.058Z",
+  "generatedAt": "2027-01-02T02:39:43.735Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -19,6 +19,14 @@
       "source": "Troy Record",
       "publishedAt": "2027-01-02T00:17:24.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "NCAA MEN’S BASKETBALL: Siena topples I-87 rival Iona",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWVhILWVfcGo1WUV4d3NTcjJiRVI1Ui13WG9pUkNudHFHMVg5Y1JmRXphVXUxbDYyN3F6RkZSOGc1UU5KeGxxN3FwUmVyV3NodUFvQTIwU0NxYTNHX2x0Y1p6WHBSbmp3NHFEdGU0dkZxTDIxekFaUVhWRkdYSlJzZEVXQ09zLXBlN0I2SWV3OU1zV2M?oc=5",
+      "source": "Saratogian",
+      "publishedAt": "2027-01-02T00:14:07.000Z",
+      "snippet": "Saratogian",
       "official": false
     },
     {
@@ -244,14 +252,6 @@
       "publishedAt": "2026-12-29T16:17:15.000Z",
       "snippet": "Athlon Sports",
       "official": false
-    },
-    {
-      "title": "Saints Selected for First Metro ESPNU Wildcard Matchup",
-      "url": "https://sienasaints.com/news/2026/12/29/mens-basketball-saints-selected-for-first-metro-espnu-wildcard-matchup.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-29T15:02:00.000Z",
-      "snippet": "Following a strong start, Siena Basketball has been rewarded with the first Metro Conference Wildcard Game of the season. The Saints matchup vs. Sacred Heart on Friday, Jan. 8...",
-      "official": true
     }
   ]
 }
