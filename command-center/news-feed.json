@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T23:58:38.414Z",
+  "generatedAt": "2027-01-02T00:52:08.882Z",
   "count": 30,
   "sources": [
     "SienaSaints.com",
@@ -14,11 +14,19 @@
   ],
   "items": [
     {
-      "title": "Siena 84-71 Iona (Jan 1, 2027) Game Recap",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5MUWw0ejFydXhSeV9FazhtblFldkZmWDVRV2g1Q3k3a2FPVV8tNlFOd1Iwc3ltYU1lU3BfR3JLSWsxTEhhTDNzWC0yYTJoblk2WTRFcHhVd0lMVm5YZjR5NkxaSUNlU3d6QWtKdHhJRUVZOHQzUHc?oc=5",
-      "source": "ESPN",
-      "publishedAt": "2027-01-01T23:26:15.000Z",
-      "snippet": "ESPN",
+      "title": "NCAA MEN’S BASKETBALL: Siena topples I-87 rival Iona",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb21MM25lOWFFNFlNSFNYVUhieENmc3dXMGNvcjBnRGFMSElhMUh5QlM4a0s4SDhpclBiR2gyVm1BMjFHNEYwQjVqaGJMa1JBdk5fZ290SXMwbTU5aVBxekNCVUdhQkJLc0FjcTVUWkdGeEhLQk9nbktobDNhZWtPNWhwTVJOOTVlU0MzRkZEYmc1aWM?oc=5",
+      "source": "Troy Record",
+      "publishedAt": "2027-01-02T00:14:32.000Z",
+      "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "NCAA MEN’S BASKETBALL: Siena sinks I-87 rival Iona",
+      "url": "https://www.troyrecord.com/2027/01/01/ncaa-mens-basketball-siena-topples-i-87-rival-iona/",
+      "source": "Troy Record",
+      "publishedAt": "2027-01-02T00:13:47.000Z",
+      "snippet": "ALBANY, N.Y. — New year, another rivalry victory. Coming off the program’s winningest calendar year in 17 years, Siena men’s basketball picked up where it left off. Tim...",
       "official": false
     },
     {
@@ -27,6 +35,14 @@
       "source": "Troy Record",
       "publishedAt": "2027-01-01T23:25:56.000Z",
       "snippet": "Troy Record",
+      "official": false
+    },
+    {
+      "title": "Photos: NCAA men’s basketball – Iona vs. Siena",
+      "url": "https://www.troyrecord.com/2027/01/01/ncaa-mens-basketball-iona-vs-siena-photo-gallery/",
+      "source": "Troy Record",
+      "publishedAt": "2027-01-01T23:23:08.000Z",
+      "snippet": "Siena defeated Iona, 84-71, in an NCAA men's basketball game on Friday, Jan. 1, 2027, at MVP Arena in Albany.",
       "official": false
     },
     {
@@ -235,22 +251,6 @@
       "source": "Athlon Sports",
       "publishedAt": "2026-12-29T16:17:15.000Z",
       "snippet": "Athlon Sports",
-      "official": false
-    },
-    {
-      "title": "Saints Selected for First Metro ESPNU Wildcard Matchup",
-      "url": "https://sienasaints.com/news/2026/12/29/mens-basketball-saints-selected-for-first-metro-espnu-wildcard-matchup.aspx",
-      "source": "SienaSaints.com",
-      "publishedAt": "2026-12-29T15:02:00.000Z",
-      "snippet": "Following a strong start, Siena Basketball has been rewarded with the first Metro Conference Wildcard Game of the season. The Saints matchup vs. Sacred Heart on Friday, Jan. 8...",
-      "official": true
-    },
-    {
-      "title": "For Siena basketball, 2026 was a year of triumph and turnover",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVzlwUEVRZ0tsNUQ4RHJfSWJOaVVEZjNuUDMyOTFCY29Rb0VCcHAxLTJxMVZSQkk3RDBTWWpVd0xrc2I0LUtRUkRCZHZVYnBCWGFVRzFBVU5mRXY0V1dnUVVFMUJ4SmgwTG9EeVk5ZDczWHM3UGhVVThJQ0lyYmZaUVk4aHRjc2dwOUc5U1FfeDg2SFNVU1hZa1piTmRxQzg?oc=5",
-      "source": "Times Union",
-      "publishedAt": "2026-12-29T11:08:10.000Z",
-      "snippet": "Times Union",
       "official": false
     }
   ]
